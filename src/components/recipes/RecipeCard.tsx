@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { dietProfiles } from '../../data/production/dietProfiles';
 import type { Recipe } from '../../domain/types';
+import { useShopping } from '../../shopping/ShoppingContext';
 import { DietCompatibilityBadge } from './DietCompatibilityBadge';
 import { categoryLabels, lactoseLabels } from './recipeLabels';
 
@@ -10,6 +11,10 @@ const dietTitleById = new Map(
 );
 
 export function RecipeCard({ recipe }: { recipe: Recipe }) {
+  const { state, addRecipe, removeRecipe } = useShopping();
+  const selection = state.selectedRecipes.find(
+    ({ recipeId }) => recipeId === recipe.id,
+  );
   const warnings = recipe.dietCompatibility.filter(({ status }) =>
     ['compatible_with_adaptation', 'individual_tolerance'].includes(status),
   );
@@ -59,9 +64,35 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
           деталі.
         </p>
       )}
-      <Link className="text-link" to={`/recipes/${recipe.slug}`}>
-        Відкрити рецепт
-      </Link>
+      <div className="recipe-card-actions">
+        <Link className="text-link" to={`/recipes/${recipe.slug}`}>
+          Відкрити рецепт
+        </Link>
+        {selection ? (
+          <>
+            <span className="selected-shopping-status">
+              У закупах · {selection.servings} порц.
+            </span>
+            <button
+              className="secondary-button"
+              type="button"
+              onClick={() => removeRecipe(recipe.id)}
+              aria-label={`Прибрати «${recipe.titleUk}» із закупів`}
+            >
+              Прибрати із закупів
+            </button>
+          </>
+        ) : (
+          <button
+            className="primary-button"
+            type="button"
+            onClick={() => addRecipe(recipe)}
+            aria-label={`Додати «${recipe.titleUk}» в закупи`}
+          >
+            Додати в закупи
+          </button>
+        )}
+      </div>
     </article>
   );
 }

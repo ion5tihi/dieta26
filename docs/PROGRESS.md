@@ -4,98 +4,85 @@
 
 ## Поточний етап
 
-Етап 6. Розрахункове ядро закупівель.
+Етап 7. Інтерфейс закупівель.
 
 Статус: завершено.
 
 ## Стартова точка етапу
 
 - Робоче дерево перед початком було чистим.
-- Стартовий commit SHA: `c6e61859ea9ce6b0ab5fb7539219b8e2fded79c6`.
+- Стартовий commit SHA: `a3b54db026abbfd3cea6d30f9593d973424551b8`.
 - Baseline перед змінами:
   - `npm.cmd run format:check` — успішно;
   - `npm.cmd run lint` — успішно без попереджень;
-  - `npm.cmd run test` — 7 test files passed, 56 tests passed;
+  - `npm.cmd run test` — 8 test files passed, 110 tests passed;
   - `npm.cmd run build` — успішно, PWA precache містив 10 записів.
 
 ## Що зроблено
 
-- Додано незалежне від React, браузера й local storage ядро в
-  `src/domain/shopping/`.
-- Реалізовано:
-  - `calculateShoppingList`;
-  - масштабування порцій без мутації input;
-  - канонічну нормалізацію mass, volume, piece і spoon;
-  - aggregation key за productId, state і unit family;
-  - простежувані RecipeContribution;
-  - optional omission/include policy;
-  - exact, display і suggested purchase amounts;
-  - warning для optional omission і fractional piece;
-  - стабільне сортування;
-  - `removeSelectedRecipe` із повним повторним розрахунком;
-  - `ShoppingCalculationError` із code, message, ID і path/context.
-- Розширено runtime-схеми `RecipeContribution` і `ShoppingItem`.
-- UI, кнопки закупівель, вибір порцій у картці, local storage, production-рецепти,
-  GitHub Actions і деплой не додавалися.
-- Дієтичний контент не змінювався.
+- Додано in-memory `ShoppingProvider` і reducer без local storage.
+- Каталог дозволяє додати або прибрати кожен demo-рецепт, показує стан «У
+  закупах» і кількість вибраних рецептів у навігації.
+- Сторінка рецепта дозволяє задати цілу кількість порцій, додати рецепт, оновити
+  порції або прибрати його із закупів.
+- Маршрут `/shopping` містить:
+  - вибрані рецепти, редагування порцій і видалення;
+  - явні кнопки розрахунку та перерахунку через ядро Етапу 6;
+  - optional toggle й окремий перелік пропущених optional-інгредієнтів;
+  - stale-стан із видимим попереднім результатом;
+  - групування за закупівельними категоріями;
+  - точну потребу, окрему безпечну purchase suggestion, коли вона відрізняється,
+    і fractional-piece warnings;
+  - простежувані recipe contributions у нативному disclosure;
+  - взаємовиключні «Уже є вдома» та «Куплено»;
+  - окремі секції потрібного, придбаного й домашнього запасу;
+  - копіювання лише решти покупок з успішним і помилковим live-status.
+- Додано mobile-first стилі, touch targets, доступні labels, помилки вводу,
+  порожні стани й повідомлення про неактуальний результат.
+- Дієтичний контент, production-рецепти й зовнішні системи не змінювалися.
 
-## Одиниці та агрегація
+## Межі стану
 
-- `g`, `kg` → `g`.
-- `ml`, `l` → `ml`.
-- `piece` → `piece`.
-- `tsp`, `tbsp` → `tsp`; `1 tbsp = 3 tsp`.
-- Міжсімейні конверсії заборонені: немає ml→g, spoon→g або piece→g.
-- Позиції агрегуються лише за однаковими productId, state і family.
-- Два входження продукту в одному рецепті лишаються окремими contributions.
+- Стан існує лише в пам’яті поточної вкладки та зникає після перезавантаження.
+- `calculateShoppingList` лишається єдиним джерелом розрахункових позицій.
+- Pantry/purchased зберігаються окремо від результату ядра за aggregation key.
+- Зміна входів не запускає прихований розрахунок: попередній результат стає
+  stale до явного перерахунку.
+- Package-aware rounding не додано.
 
-## Точність і purchase suggestion
+## Покриті тести
 
-- Пряма формула: `amount × selectedServings / baseServings`.
-- Кінцеві значення контролюються до 12 десяткових знаків.
-- Exact amount не округлюється до магазину.
-- 1500 g показується як 1,5 kg, 1250 ml — як 1,25 l.
-- Для fractional piece exact лишається дробовим, suggested округлюється вгору з
-  warning.
-- Package-aware rounding не реалізований.
-
-## Покриті тести ядра
-
-- Порожній selection і базове/змінене масштабування.
-- g+kg, ml+l, tbsp+tsp і piece+piece.
-- Розділення dry/cooked, fillet/whole та різних unit families.
-- Contributions із двох рецептів і два інгредієнти одного продукту в рецепті.
-- Optional за замовчуванням та з явною опцією.
-- Fractional piece, display units і відсутність package rounding.
-- Floating-point precision, NaN, Infinity і від’ємні amounts.
-- Unknown IDs, duplicates, servings, units, invalid recipe/category/options.
-- Runtime-валідація ShoppingItem.
-- Незмінність recipes/products/selections і повторюваність результату.
-- Видалення рецепта й стабільне сортування незалежно від input order.
-- Відсутність tsp/tbsp→g, ml→g і piece→g.
+- Додавання без дублікатів, видалення, оновлення й валідація порцій.
+- Розрахунок, stale після кожного типу зміни й очищення stale після перерахунку.
+- Optional toggle, пропущені optional ingredients і безпечна помилка ядра.
+- Точна потреба проти rounded purchase suggestion та fractional warning.
+- Contributions, category groups і повний сценарій з усіма 10 demo-рецептами.
+- Взаємовиключні pantry/purchased, збереження незмінних і очищення зниклих
+  позначок.
+- Чистий clipboard formatter, виключення позначених позицій, success і failure.
 
 ## Виконані перевірки
 
 - `npm.cmd run format:check` — успішно.
 - `npm.cmd run lint` — успішно без попереджень.
-- `npm.cmd run test` — 8 test files passed, 110 tests passed; із них 54 тести
-  нового shopping engine.
+- `npm.cmd run test` — 11 test files passed, 126 tests passed.
 - `npm.cmd run build` — успішно; PWA precache містить 10 записів.
-- `git diff --check` — успішно; були лише Windows line-ending попередження про
-  майбутню заміну LF на CRLF.
+- `git diff --check` — успішно.
+- Production preview на viewport 390×844 — повний сценарій із 10 demo-рецептами,
+  stale, optional, позначками й clipboard пройдено; горизонтального overflow та
+  console errors немає.
 
 ## Відомі обмеження
 
-- Інтерфейс закупівель ще не створений.
+- Перезавантаження сторінки очищає вибір і позначки — це свідома межа Етапу 7.
 - Фасування магазинних товарів не моделюються.
-- Spoon не конвертується в масу або об’єм.
-- Для piece невідома маса однієї штуки й не вгадується.
-- Local storage, pantry та purchased state не підключені до UI.
-- Production-рецептів немає; demo-каталог лишається fixtures.
+- Demo-каталог не є production-рецептурною базою.
+- Fractional-piece warning у UI підтриманий і протестований синтетичним item;
+  поточні 10 demo-рецептів не створюють такого warning на базових порціях.
 
 ## Наступний рекомендований етап
 
-Етап 7. Інтерфейс закупівель.
+Етап 8. Локальне збереження і міграції.
 
 Переходити до нього лише після наступного запуску або прямої команди
 користувача.

@@ -18,6 +18,7 @@ import {
 import { PwaPrompt } from './components/PwaPrompt';
 import { RecipeCatalogPage } from './components/recipes/RecipeCatalogPage';
 import { RecipeDetailPage } from './components/recipes/RecipeDetailPage';
+import { ShoppingPage } from './components/shopping/ShoppingPage';
 import {
   dietProfileSources,
   dietProfiles,
@@ -25,6 +26,7 @@ import {
   getSourcesForDietProfile,
 } from './data/production/dietProfiles';
 import type { DietProfile, RecipeSource } from './domain/types';
+import { ShoppingProvider, useShopping } from './shopping/ShoppingContext';
 
 type NavigationItem = {
   label: string;
@@ -45,10 +47,6 @@ const pages = {
     title: 'DIETA26',
     description:
       'Україномовний довідник режимів харчування з перевіреними джерелами й чітким розмежуванням історичних столів та сучасних клінічних режимів.',
-  },
-  shopping: {
-    title: 'Закупи',
-    description: 'Розрахунок продуктів буде додано на окремому етапі.',
   },
   methodology: {
     title: 'Джерела та методологія',
@@ -247,6 +245,15 @@ function MethodologyPage() {
 
 export function App() {
   return (
+    <ShoppingProvider>
+      <AppContent />
+    </ShoppingProvider>
+  );
+}
+
+function AppContent() {
+  const { state } = useShopping();
+  return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">
         До основного вмісту
@@ -263,7 +270,7 @@ export function App() {
           <Route path="/profiles/:slug" element={<ProfileDetailPage />} />
           <Route path="/recipes" element={<RecipeCatalogPage />} />
           <Route path="/recipes/:slug" element={<RecipeDetailPage />} />
-          <Route path="/shopping" element={<Page {...pages.shopping} />} />
+          <Route path="/shopping" element={<ShoppingPage />} />
           <Route path="/methodology" element={<MethodologyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -280,7 +287,17 @@ export function App() {
             }
           >
             <Icon aria-hidden="true" size={22} strokeWidth={1.8} />
-            <span>{label}</span>
+            <span>
+              {label}
+              {path === '/shopping' && state.selectedRecipes.length > 0 && (
+                <span
+                  className="navigation-count"
+                  aria-label={`${state.selectedRecipes.length} вибраних рецептів`}
+                >
+                  {state.selectedRecipes.length}
+                </span>
+              )}
+            </span>
           </NavLink>
         ))}
       </nav>

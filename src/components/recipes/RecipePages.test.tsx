@@ -19,7 +19,7 @@ function getCount() {
 }
 
 describe('recipe catalog UI', () => {
-  it('показує demo-попередження і всі fixtures без кнопок закупівель', () => {
+  it('показує demo-попередження, усі fixtures і дії закупівель', () => {
     renderRoute();
     expect(
       screen.getByRole('note', { name: 'Попередження про дані' }),
@@ -30,8 +30,8 @@ describe('recipe catalog UI', () => {
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
     ).toHaveLength(demoRecipeFixtures.length);
     expect(
-      screen.queryByRole('button', { name: /закуп/i }),
-    ).not.toBeInTheDocument();
+      screen.getAllByRole('button', { name: /Додати .* в закупи/i }),
+    ).toHaveLength(demoRecipeFixtures.length);
   });
 
   it('фільтрує пошуком і категорією та показує порожній стан', async () => {

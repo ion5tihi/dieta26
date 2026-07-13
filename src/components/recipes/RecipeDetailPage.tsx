@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import {
@@ -5,6 +6,8 @@ import {
   getDemoSourcesForRecipe,
 } from '../../data/demo/recipeFixtures';
 import { dietProfiles } from '../../data/production/dietProfiles';
+import type { Recipe } from '../../domain/types';
+import { useShopping } from '../../shopping/ShoppingContext';
 import { DemoDataNotice } from './DemoDataNotice';
 import { RecipeNotFoundState } from './RecipeNotFoundState';
 import {
@@ -77,6 +80,8 @@ export function RecipeDetailPage() {
           </dd>
         </div>
       </dl>
+
+      <RecipeShoppingControls recipe={recipe} />
 
       <section className="detail-section">
         <h2>Інгредієнти</h2>
@@ -162,5 +167,67 @@ export function RecipeDetailPage() {
         </ul>
       </section>
     </article>
+  );
+}
+
+function RecipeShoppingControls({ recipe }: { recipe: Recipe }) {
+  const { state, addRecipe, updateServings, removeRecipe } = useShopping();
+  const selection = state.selectedRecipes.find(
+    ({ recipeId }) => recipeId === recipe.id,
+  );
+  const [servings, setServings] = useState(
+    String(selection?.servings ?? recipe.baseServings),
+  );
+  const [error, setError] = useState('');
+
+  function submit() {
+    const value = Number(servings);
+    if (!Number.isInteger(value) || value < 1) {
+      setError('Вкажіть цілу кількість порцій від 1.');
+      return;
+    }
+    if (selection) updateServings(recipe.id, value);
+    else addRecipe(recipe, value);
+    setError('');
+  }
+
+  return (
+    <section
+      className="recipe-shopping-controls"
+      aria-labelledby="shopping-control-title"
+    >
+      <h2 id="shopping-control-title">Додати до закупів</h2>
+      <label>
+        <span>Кількість порцій</span>
+        <input
+          type="number"
+          min="1"
+          step="1"
+          inputMode="numeric"
+          value={servings}
+          onChange={(event) => setServings(event.target.value)}
+          aria-describedby={error ? 'servings-error' : undefined}
+        />
+      </label>
+      {error && (
+        <p className="form-error" id="servings-error" role="alert">
+          {error}
+        </p>
+      )}
+      <div className="recipe-shopping-actions">
+        <button className="primary-button" type="button" onClick={submit}>
+          {selection ? 'Оновити порції' : 'Додати в закупи'}
+        </button>
+        {selection && (
+          <button
+            className="secondary-button"
+            type="button"
+            onClick={() => removeRecipe(recipe.id)}
+          >
+            Прибрати із закупів
+          </button>
+        )}
+      </div>
+    </section>
   );
 }
