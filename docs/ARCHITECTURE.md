@@ -97,13 +97,41 @@
 
 ## PWA та GitHub Pages
 
-- Коректний web app manifest.
-- Іконки потрібних розмірів.
-- Service worker із безпечним оновленням кешу.
-- App shell і рецептурна база доступні офлайн після першого завантаження.
-- Зовнішні URL джерел не кешувати як частину застосунку.
-- Показувати зрозуміле повідомлення про доступне оновлення.
-- Врахувати базовий шлях репозиторію GitHub Pages.
-- Пряме відкриття маршрутів не повинно давати 404; обрати HashRouter або коректний SPA fallback і зафіксувати рішення.
-- Deployment workflow запускається після перевірок і production build.
+### Реалізований PWA-каркас
+
+- `vite-plugin-pwa` працює у стратегії `generateSW`.
+- Production build і preview за замовчуванням використовують Vite base
+  `/dieta26/`; для іншого розміщення шлях перевизначається через
+  `VITE_BASE_PATH`.
+- Локальний dev server використовує base `/` і не вмикає production service
+  worker.
+- Клієнтська навігація використовує `HashRouter`, тому маршрути після `#` не
+  потребують server-side SPA fallback і не дають 404 на GitHub Pages.
+- Manifest має scope і start URL `/dieta26/`, українську мову, standalone mode,
+  portrait orientation і локальні PNG-іконки.
+- Workbox precache містить app shell, manifest, favicon та PWA-іконки.
+- `navigateFallback` повертає кешований `index.html` для навігаційних запитів у
+  межах service worker scope.
+- `cleanupOutdatedCaches` видаляє застарілі precache-набори.
+- Runtime caching не налаштований. Зовнішні медичні, кулінарні та інші сайти не
+  кешуються service worker застосунку.
+- Реєстрація виконується через `virtual:pwa-register` у режимі `prompt`.
+- Інтерфейс показує окремі українські повідомлення про готовність до офлайну та
+  доступну версію; оновлення запускається лише кнопкою користувача.
+
+### Локальні PWA-ресурси
+
+- `public/favicon.png` — favicon 48×48.
+- `public/icons/pwa-192x192.png` — стандартна іконка 192×192.
+- `public/icons/pwa-512x512.png` — стандартна іконка 512×512.
+- `public/icons/pwa-maskable-512x512.png` — maskable-іконка 512×512 із мотивом у
+  безпечній зоні.
+- `scripts/generate-pwa-icons.ps1` відтворює службові іконки через системний
+  .NET без runtime-залежності застосунку.
+
+### Подальше розгортання
+
+- GitHub Actions і Pages не налаштовані на Етапі 2.
+- Deployment workflow має запускатися лише після всіх перевірок і production
+  build.
 - Не публікувати до окремої команди користувача.

@@ -139,6 +139,81 @@ a {
   outline-offset: -3px;
 }
 
+.pwa-notice {
+  position: fixed;
+  right: 0.75rem;
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  left: 0.75rem;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  max-width: 34rem;
+  margin-left: auto;
+  padding: 0.9rem 0.9rem 0.9rem 1rem;
+  border: 1px solid #b9c6bd;
+  border-radius: 6px;
+  color: #17211c;
+  background: #ffffff;
+  box-shadow: 0 0.5rem 1.5rem rgb(23 33 28 / 14%);
+}
+
+.pwa-notice p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.pwa-notice-actions {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.pwa-update-button,
+.pwa-close-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.pwa-update-button {
+  gap: 0.45rem;
+  padding: 0.65rem 0.8rem;
+  color: #ffffff;
+  background: #245c43;
+}
+
+.pwa-close-button {
+  width: 2.75rem;
+  padding: 0;
+  color: #38463e;
+  background: transparent;
+}
+
+.pwa-update-button:hover {
+  background: #174b34;
+}
+
+.pwa-close-button:hover {
+  background: #edf1ed;
+}
+
+.pwa-update-button:focus-visible,
+.pwa-close-button:focus-visible {
+  outline: 3px solid #e29b26;
+  outline-offset: 2px;
+}
+
+.pwa-update-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 @media (min-width: 48rem) {
   .app-shell {
     padding-bottom: 0;
@@ -169,5 +244,12 @@ a {
     gap: 0.5rem;
     padding: 0.75rem 1rem;
     font-size: 0.9rem;
+  }
+
+  .pwa-notice {
+    right: 1rem;
+    bottom: 1rem;
+    left: auto;
+    width: min(34rem, calc(100vw - 2rem));
   }
 }

@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import { Navigate, NavLink, Route, Routes } from 'react-router-dom';
 
+import { PwaPrompt } from './components/PwaPrompt';
+
 type NavigationItem = {
   label: string;
   path: string;
@@ -95,6 +97,8 @@ export function App() {
           </NavLink>
         ))}
       </nav>
+
+      <PwaPrompt />
     </div>
   );
 }
