@@ -3,6 +3,26 @@
 Дата повторної перевірки: 2026-07-13. Підетап: 9A.1. Стартовий commit:
 `f1d9cea1d7f8c049522d0d8be1324651f00a7d4a`.
 
+## Ручне рішення власника для 9B
+
+Окремою прямою командою 2026-07-13 власник зафіксував остаточне рішення:
+
+| ID | Рішення | Дозволений варіант |
+| --- | --- | --- |
+| C01 | `approve_for_9b` | лише оригінал |
+| C02 | `approve_for_9b` | лише оригінал |
+| C03 | `approve_for_9b` | лише оригінал |
+| C04 | `hold_for_metric_source` | не імпортувати |
+| C05 | `approve_for_9b` | лише оригінал |
+| C06 | `approve_for_9b` | лише оригінал |
+| C07 | `hold_for_metric_source` | не імпортувати |
+
+Approval означає дозвіл внести конкретну оригінальну версію рецепта до
+production-каталогу. Він не означає автоматичну сумісність з усіма профілями.
+Оскільки адаптацій у batch 01 не створено, клітинки 9A, які вимагали adaptation,
+у production-матрицях стали `not_compatible`. Наведені нижче таблиці 9A.1
+збережені як історичний pre-approval audit і не замінюють production-дані.
+
 ## 1. Мета і межі
 
 Документ готує ручне рішення щодо C01–C07 до будь-якого імпорту. Він не є
@@ -391,25 +411,20 @@ Source IDs наведені з production diet profiles. Confidence оцінює
 rolled oats; C07 drained spinach, chopped onion, diced red pepper. C02 fish mass
 conversion itself підтверджена, але source range не дозволяє single amount.
 
-## 9. Остаточний список для ручного погодження
+## 9. Результат ручного погодження
 
-| ID | Decision | Що має вирішити власник |
+| ID | Decision | Результат |
 | --- | --- | --- |
-| C01 | `hold_for_clarification` | Дозволити exact cap для extra milk і вибрати original або одну конкретну adaptation. |
-| C02 | `hold_for_clarification` | Обрати exact fillet weight та quantified/no-spray pan policy. |
-| C03 | `hold_for_clarification` | Встановити exact yield/baseServings і retained water або відхилити. |
-| C04 | `hold_for_clarification` | Надати institutional solid weights, egg branch і pan treatment. |
-| C05 | `hold_for_clarification` | Встановити complete cookMinutes і garnish policy. |
-| C06 | `hold_for_clarification` | Встановити timing/consistency/pepper policy та вирішити garlic adaptation. |
-| C07 | `hold_for_clarification` | Надати solid weights, rosemary branch і pan treatment; major strict rewrite не дозволяти. |
+| C01 | `approve_for_9b` | Оригінал імпортовано; невиміряне додаткове молоко лишилося process note. |
+| C02 | `approve_for_9b` | Оригінал імпортовано як 4 філе з діапазоном маси в примітці; spray — process note. |
+| C03 | `approve_for_9b` | Оригінал імпортовано як 4 редакційні порції з виходу ≈2 cups; вода — process note. |
+| C04 | `hold_for_metric_source` | Не імпортовано; потрібне інше метричне джерело. |
+| C05 | `approve_for_9b` | Оригінал імпортовано; зелена цибуля — точний optional garnish. |
+| C06 | `approve_for_9b` | Оригінал імпортовано; паралельні 15/10 хв не складено; parsley — optional garnish. |
+| C07 | `hold_for_metric_source` | Не імпортовано; потрібне інше метричне джерело. |
 
-## 10. Що дозволено імпортувати після погодження
+## 10. Межі виконаного імпорту
 
-Наразі — нічого. Після ручного рішення можна передати до 9B лише конкретний
-candidate/version, для якого власник закрив усі blocking fields у таблиці вище
-і окремо погодив кожну moderate adaptation. Major A07-STRICT не можна
-імпортувати як adaptation C07; для такої страви знадобився б новий професійний
-source candidate, що виходить за межі 9A.1.
-
-Навіть після погодження цей документ не запускає 9B автоматично: потрібна
-окрема пряма команда.
+До production внесено рівно C01, C02, C03, C05 і C06 у вихідних версіях.
+Адаптацій не створено. C04 і C07 залишаються `hold_for_metric_source`; наступний
+пошук не входив до 9B.

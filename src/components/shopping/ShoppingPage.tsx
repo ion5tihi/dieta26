@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-import { demoRecipeFixtures } from '../../data/demo/recipeFixtures';
+import { productionRecipes } from '../../data/production/recipeCatalog';
 import type { ShoppingItem } from '../../domain/types';
 import { useShopping } from '../../shopping/ShoppingContext';
 import { getItemMark } from '../../shopping/shoppingState';
@@ -9,7 +9,7 @@ import { ShoppingCategoryGroup } from './ShoppingCategoryGroup';
 import { ShoppingCopyButton } from './ShoppingCopyButton';
 
 const recipeById = new Map(
-  demoRecipeFixtures.map((recipe) => [recipe.id, recipe]),
+  productionRecipes.map((recipe) => [recipe.id, recipe]),
 );
 
 export function ShoppingPage() {

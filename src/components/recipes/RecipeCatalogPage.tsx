@@ -1,13 +1,12 @@
 import { useMemo, useState } from 'react';
 
-import { demoRecipeFixtures } from '../../data/demo/recipeFixtures';
 import { dietProfiles } from '../../data/production/dietProfiles';
+import { productionRecipes } from '../../data/production/recipeCatalog';
 import {
   filterRecipes,
   initialRecipeFilters,
   type RecipeFiltersState,
 } from '../../domain/recipes/filterRecipes';
-import { DemoDataNotice } from './DemoDataNotice';
 import { RecipeCard } from './RecipeCard';
 import { RecipeFilters } from './RecipeFilters';
 
@@ -15,18 +14,17 @@ export function RecipeCatalogPage() {
   const [filters, setFilters] =
     useState<RecipeFiltersState>(initialRecipeFilters);
   const recipes = useMemo(
-    () => filterRecipes(demoRecipeFixtures, filters),
+    () => filterRecipes(productionRecipes, filters),
     [filters],
   );
 
   return (
     <section className="page recipes-page" aria-labelledby="page-title">
       <div className="page-heading">
-        <p className="eyebrow">Етап 5 · demo fixtures</p>
+        <p className="eyebrow">5 перевірених рецептів</p>
         <h1 id="page-title">Каталог рецептів</h1>
-        <p>Перевірте пошук, категорії та перетин кількох дієтичних профілів.</p>
+        <p>Шукайте рецепти та перевіряйте сумісність із вибраними профілями.</p>
       </div>
-      <DemoDataNotice />
       <RecipeFilters
         filters={filters}
         profiles={dietProfiles}

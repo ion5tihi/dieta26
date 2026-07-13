@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { App } from '../../App';
-import { demoRecipeFixtures } from '../../data/demo/recipeFixtures';
+import { productionRecipes } from '../../data/production/recipeCatalog';
 import { testShoppingItem } from '../../data/fixtures/domainTestFixtures';
 import { ShoppingCalculationError } from '../../domain/shopping';
 import { ShoppingProvider } from '../../shopping/ShoppingContext';
@@ -43,7 +43,7 @@ describe('shopping workflow', () => {
   it('adds and removes a recipe from the catalog with a visible count', async () => {
     const user = userEvent.setup();
     renderApp();
-    const title = demoRecipeFixtures[0].titleUk;
+    const title = productionRecipes[0].titleUk;
     await user.click(
       screen.getByRole('button', { name: `Додати «${title}» в закупи` }),
     );
@@ -59,7 +59,7 @@ describe('shopping workflow', () => {
 
   it('validates custom servings and adds from recipe details', async () => {
     const user = userEvent.setup();
-    renderApp(`/recipes/${demoRecipeFixtures[0].slug}`);
+    renderApp(`/recipes/${productionRecipes[0].slug}`);
     const input = screen.getByRole('spinbutton', { name: 'Кількість порцій' });
     await user.clear(input);
     await user.type(input, '0');
@@ -78,21 +78,21 @@ describe('shopping workflow', () => {
     ).toBeInTheDocument();
   });
 
-  it('calculates all demo recipes, exposes details, stale state and marks', async () => {
+  it('calculates all production recipes, exposes details, stale state and marks', async () => {
     const user = userEvent.setup();
     renderApp();
     const addButtons = screen.getAllByRole('button', {
       name: /Додати .* в закупи/,
     });
-    expect(addButtons).toHaveLength(10);
+    expect(addButtons).toHaveLength(5);
     for (const button of addButtons) await user.click(button);
 
     await user.click(screen.getByRole('link', { name: /Закупи/ }));
     expect(
-      screen.getByText('10', { selector: '.count-badge' }),
+      screen.getByText('5', { selector: '.count-badge' }),
     ).toBeInTheDocument();
     const appleServings = screen.getByRole('spinbutton', {
-      name: /Порції для «Запечене яблуко тестове»/,
+      name: /Порції для «Яблучне пюре»/,
     });
     await user.clear(appleServings);
     await user.type(appleServings, '3');
@@ -190,7 +190,7 @@ describe('shopping workflow', () => {
 
   it('shows a safe calculation error', async () => {
     const user = userEvent.setup();
-    const recipe = demoRecipeFixtures[0];
+    const recipe = productionRecipes[0];
     render(
       <MemoryRouter>
         <ShoppingProvider

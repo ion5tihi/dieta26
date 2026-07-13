@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
-import {
-  findDemoRecipeBySlug,
-  getDemoSourcesForRecipe,
-} from '../../data/demo/recipeFixtures';
 import { dietProfiles } from '../../data/production/dietProfiles';
+import {
+  findProductionRecipeBySlug,
+  getProductionSourcesForRecipe,
+} from '../../data/production/recipeCatalog';
+import { scaleRecipe } from '../../domain/shopping';
 import type { Recipe } from '../../domain/types';
 import { useShopping } from '../../shopping/ShoppingContext';
-import { DemoDataNotice } from './DemoDataNotice';
 import { RecipeNotFoundState } from './RecipeNotFoundState';
 import {
   categoryLabels,
@@ -23,19 +23,45 @@ const dietTitleById = new Map(
 
 export function RecipeDetailPage() {
   const { slug } = useParams();
-  const recipe = slug ? findDemoRecipeBySlug(slug) : undefined;
+  const recipe = slug ? findProductionRecipeBySlug(slug) : undefined;
   if (!recipe) return <RecipeNotFoundState />;
 
-  const sources = getDemoSourcesForRecipe(recipe);
+  const sources = getProductionSourcesForRecipe(recipe);
+  return <ProductionRecipeDetail recipe={recipe} sources={sources} />;
+}
+
+function ProductionRecipeDetail({
+  recipe,
+  sources,
+}: {
+  recipe: Recipe;
+  sources: ReturnType<typeof getProductionSourcesForRecipe>;
+}) {
+  const { state } = useShopping();
+  const selection = state.selectedRecipes.find(
+    ({ recipeId }) => recipeId === recipe.id,
+  );
+  const [servings, setServings] = useState(
+    String(selection?.servings ?? recipe.baseServings),
+  );
+  const numericServings = Number(servings);
+  const displayServings =
+    Number.isInteger(numericServings) && numericServings > 0
+      ? numericServings
+      : recipe.baseServings;
+  const scaledIngredients = scaleRecipe(
+    recipe,
+    displayServings,
+    true,
+  ).ingredients;
 
   return (
     <article className="page recipe-detail" aria-labelledby="page-title">
       <Link className="text-link" to="/recipes">
         Назад до каталогу
       </Link>
-      <DemoDataNotice />
       <header className="recipe-detail-header">
-        <span className="demo-badge">Демонстраційний рецепт</span>
+        <span className="status-badge">Перевірене production-джерело</span>
         <h1 id="page-title">{recipe.titleUk}</h1>
         <p>{recipe.summaryUk}</p>
       </header>
@@ -52,12 +78,17 @@ export function RecipeDetailPage() {
         <div>
           <dt>Вихід</dt>
           <dd>
-            {recipe.yieldAmount} {unitLabels[recipe.yieldUnit]}
+            {recipe.yieldDescriptionUk ??
+              `${recipe.yieldAmount} ${unitLabels[recipe.yieldUnit]}`}
           </dd>
         </div>
         <div>
           <dt>Підготовка</dt>
-          <dd>{recipe.prepMinutes} хв</dd>
+          <dd>
+            {recipe.prepMinutes === 0
+              ? 'Не вказано джерелом'
+              : `${recipe.prepMinutes} хв`}
+          </dd>
         </div>
         <div>
           <dt>Приготування</dt>
@@ -74,27 +105,35 @@ export function RecipeDetailPage() {
           <dd>{lactoseLabels[recipe.lactoseStatus]}</dd>
         </div>
         <div>
-          <dt>Статус</dt>
+          <dt>Версія</dt>
           <dd>
             {recipe.originStatus === 'adapted' ? 'Адаптований' : 'Оригінальний'}
           </dd>
         </div>
       </dl>
+      {recipe.timeNotesUk && <p>{recipe.timeNotesUk}</p>}
 
-      <RecipeShoppingControls recipe={recipe} />
+      <RecipeShoppingControls
+        recipe={recipe}
+        servings={servings}
+        setServings={setServings}
+      />
 
       <section className="detail-section">
         <h2>Інгредієнти</h2>
         <ul className="ingredient-list">
-          {recipe.ingredients.map((item, index) => (
-            <li key={`${item.productId}-${index}`}>
-              <strong>{item.displayNameUk}</strong> — {item.amount}{' '}
-              {unitLabels[item.unit]}
-              {item.optional ? ' (необов’язково)' : ''}
-              {item.noteUk ? ` — ${item.noteUk}` : ''}
-            </li>
-          ))}
+          {scaledIngredients.map(
+            ({ ingredient: item, scaledAmount }, index) => (
+              <li key={`${item.productId}-${index}`}>
+                <strong>{item.displayNameUk}</strong> — {scaledAmount}{' '}
+                {unitLabels[item.unit]}
+                {item.optional ? ' (необов’язковий гарнір)' : ''}
+                {item.noteUk ? ` — ${item.noteUk}` : ''}
+              </li>
+            ),
+          )}
         </ul>
+        <p>Кількості показано для {displayServings} порц.</p>
       </section>
       <section className="detail-section">
         <h2>Послідовність приготування</h2>
@@ -104,6 +143,26 @@ export function RecipeDetailPage() {
           ))}
         </ol>
       </section>
+      {recipe.technologyNotesUk?.length ? (
+        <section className="detail-section">
+          <h2>Технологічні примітки</h2>
+          <ul>
+            {recipe.technologyNotesUk.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {recipe.warningsUk?.length ? (
+        <section className="detail-section">
+          <h2>Застереження</h2>
+          <ul>
+            {recipe.warningsUk.map((warning) => (
+              <li key={warning}>{warning}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <section className="detail-section">
         <h2>Алергени</h2>
         <p>
@@ -123,9 +182,7 @@ export function RecipeDetailPage() {
             ))}
           </ul>
         ) : (
-          <p>
-            Рецепт позначений як оригінальний demo-fixture; адаптацій немає.
-          </p>
+          <p>Це погоджена оригінальна версія; адаптацій у batch 01 немає.</p>
         )}
       </section>
       <section className="detail-section compatibility-section">
@@ -152,7 +209,7 @@ export function RecipeDetailPage() {
         </div>
       </section>
       <section className="detail-section">
-        <h2>Джерело fixture</h2>
+        <h2>Оригінальне джерело</h2>
         <ul className="source-list">
           {sources.map((source) => (
             <li key={source.id}>
@@ -160,8 +217,19 @@ export function RecipeDetailPage() {
                 {source.title}
               </a>
               <span>
-                {source.publisher} · demo · {source.accessedAt}
+                {source.publisher}
+                {source.author ? ` · ${source.author}` : ''} · перевірено{' '}
+                {source.accessedAt}
               </span>
+              {source.verificationStatus && (
+                <span>
+                  Статус:{' '}
+                  {source.verificationStatus === 'professional_verified'
+                    ? 'перевірене професійне джерело'
+                    : 'перевірене інституційне джерело'}
+                </span>
+              )}
+              {source.attribution && <span>{source.attribution}</span>}
             </li>
           ))}
         </ul>
@@ -170,13 +238,18 @@ export function RecipeDetailPage() {
   );
 }
 
-function RecipeShoppingControls({ recipe }: { recipe: Recipe }) {
+function RecipeShoppingControls({
+  recipe,
+  servings,
+  setServings,
+}: {
+  recipe: Recipe;
+  servings: string;
+  setServings: (value: string) => void;
+}) {
   const { state, addRecipe, updateServings, removeRecipe } = useShopping();
   const selection = state.selectedRecipes.find(
     ({ recipeId }) => recipeId === recipe.id,
-  );
-  const [servings, setServings] = useState(
-    String(selection?.servings ?? recipe.baseServings),
   );
   const [error, setError] = useState('');
 

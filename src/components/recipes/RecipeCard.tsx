@@ -4,7 +4,7 @@ import { dietProfiles } from '../../data/production/dietProfiles';
 import type { Recipe } from '../../domain/types';
 import { useShopping } from '../../shopping/ShoppingContext';
 import { DietCompatibilityBadge } from './DietCompatibilityBadge';
-import { categoryLabels, lactoseLabels } from './recipeLabels';
+import { categoryLabels } from './recipeLabels';
 
 const dietTitleById = new Map(
   dietProfiles.map((profile) => [profile.id, profile.titleUk]),
@@ -21,7 +21,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
 
   return (
     <article className="recipe-card">
-      <span className="demo-badge">Демонстраційний рецепт</span>
+      <span className="status-badge">Джерело перевірено</span>
       <h2>{recipe.titleUk}</h2>
       <p>{recipe.summaryUk}</p>
       <dl className="recipe-card-facts">
@@ -34,12 +34,14 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
           <dd>{recipe.baseServings}</dd>
         </div>
         <div>
-          <dt>Загальний час</dt>
-          <dd>{recipe.prepMinutes + recipe.cookMinutes} хв</dd>
+          <dt>Версія</dt>
+          <dd>
+            {recipe.originStatus === 'original' ? 'Оригінальна' : 'Адаптована'}
+          </dd>
         </div>
         <div>
-          <dt>Лактоза</dt>
-          <dd>{lactoseLabels[recipe.lactoseStatus]}</dd>
+          <dt>Перевірка</dt>
+          <dd>Джерельна й медична</dd>
         </div>
       </dl>
       <p className="allergen-line">
@@ -50,14 +52,23 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
         className="badge-list"
         aria-label="Сумісність із дієтичними профілями"
       >
-        {recipe.dietCompatibility.map((item) => (
-          <DietCompatibilityBadge
-            key={item.dietId}
-            compatibility={item}
-            dietTitle={dietTitleById.get(item.dietId) ?? item.dietId}
-          />
-        ))}
+        {recipe.dietCompatibility
+          .filter(({ status }) => status === 'compatible')
+          .map((item) => (
+            <DietCompatibilityBadge
+              key={item.dietId}
+              compatibility={item}
+              dietTitle={dietTitleById.get(item.dietId) ?? item.dietId}
+            />
+          ))}
       </div>
+      {!recipe.dietCompatibility.some(
+        ({ status }) => status === 'compatible',
+      ) && (
+        <p className="recipe-warning">
+          Немає профілів із безумовною сумісністю.
+        </p>
+      )}
       {warnings.length > 0 && (
         <p className="recipe-warning">
           Є статус адаптації або індивідуальної переносимості — перегляньте

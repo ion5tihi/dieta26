@@ -9,6 +9,10 @@ import {
 } from './primitives';
 
 export const sourceTypes = ['medical', 'culinary', 'historical'] as const;
+export const sourceVerificationStatuses = [
+  'professional_verified',
+  'institutional_verified',
+] as const;
 
 export const recipeSourceSchema = z
   .object({
@@ -19,6 +23,8 @@ export const recipeSourceSchema = z
     url: httpsUrlSchema,
     sourceType: z.enum(sourceTypes),
     accessedAt: isoDateSchema,
+    verificationStatus: z.enum(sourceVerificationStatuses).optional(),
+    attribution: nonEmptyTextSchema.optional(),
     notesUk: nonEmptyTextSchema.optional(),
   })
   .strict();

@@ -4,81 +4,76 @@
 
 ## Поточний етап
 
-Етап 9A.1. Пакет ручного погодження рецептів Batch 01.
+Етап 9B. Перший production-batch рецептів.
 
-Статус: завершено. 9A залишається завершеним; весь Етап 9 не завершено; 9B не
-розпочато.
+Статус: завершено. Виконано лише 9B; до наступного batch або deploy не
+переходили.
 
-## Стартова точка етапу
+## Стартова точка
 
 - Робоче дерево було чистим; warning глобального Git ignore не змінювався.
-- Стартовий commit SHA 9A.1: `f1d9cea1d7f8c049522d0d8be1324651f00a7d4a`.
-- Baseline: format і lint успішні; 13 test files / 144 tests; production build
-  успішний; PWA precache — 10 записів.
+- Стартовий commit: `f1d9cea1d7f8c049522d0d8be1324651f00a7d4a`.
+- Baseline: 13 test files / 144 tests, успішні format, lint і production build.
+- `docs/CONTENT_POLICY.md`, названий у завданні, у repository відсутній;
+  застосовано `SOURCES_POLICY`, `RECIPE_IMPORT_CHECKLIST`, AGENTS і чинні схеми.
 
 ## Реалізовано
 
-- Фактично відкрито 12 HTTPS recipe URL із 11 напрямів; для кожного встановлено
-  автора або відповідального інституційного/редакційного видавця.
-- Створено `docs/RECIPE_CANDIDATES_BATCH_01.md` із рішенням,
-  `docs/RECIPE_SOURCE_AUDIT_BATCH_01.md` із технологічним і джерельним аудитом
-  та `docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_01.md` із матрицями 9 профілів.
-- Статуси джерел: 3 `professional_verified`, 9 `institutional_verified`; немає
-  `authorship_unclear`, блогів, користувацьких агрегаторів або Клопотенка.
-- `accept_for_9b` (7): C01 rice pudding; C02 seasoned baked cod; C03 golden
-  applesauce; C04 baked oatmeal; C05 pumpkin soup; C06 garlic mashed potatoes;
-  C07 veggie egg bake.
-- `hold` (2): C08 foil-baked fish — приблизні порції, ненормалізований fennel і
-  moderate-адаптація; C09 chicken soup — не містить рису, а перетворення на
-  chicken-rice soup є moderate-адаптацією.
-- `reject` (3): C10 congee — pork і fried shallots; C11 apple pie oatmeal —
-  немає base servings та забагато діапазонів/альтернатив; C12 roast chicken —
-  whole chicken замість fillet і невизначені oil/herbs.
-- Production-рецепти та ProductDefinition не створювалися; UI, `src/data/demo/`
-  і shopping persistence не змінювалися; повні тексти рецептів не копіювалися.
-- Створено `docs/RECIPE_DECISION_PACKET_BATCH_01.md`: повторна перевірка C01–C07,
-  original quantities, proposed normalization, adaptation registry, 63-cell
-  compatibility matrix і список blocking questions для ручного рішення.
-- Результат 9A.1: `approve_for_9b` — 0,
-  `approve_original_and_adapted_for_9b` — 0, `hold_for_clarification` — 7,
-  `reject` — 0. Жоден кандидат не підвищено до import-ready через невизначене
-  production-поле.
-- Точково виправлено factual error 9A для C03: сторінка UMass Chan містить
-  `Recipe & Image Credit: Rene Maserati`; URL і саме джерело не змінювалися.
-- Підтверджені dimensional conversions посилаються на NIST; solid cups без
-  matching product-specific institutional weight залишено непідтвердженими.
-- `docs/CONTENT_POLICY.md`, названий у завданні, відсутній у repository;
-  застосовано чинні `SOURCES_POLICY`, `RECIPE_IMPORT_CHECKLIST`, `AGENTS.md` і
-  Zod-схеми без вигадування змісту відсутнього файла.
+- Зафіксовано ручне рішення: `approve_for_9b` original only для C01, C02, C03,
+  C05, C06; `hold_for_metric_source` для C04 і C07.
+- Створено незалежний production container у
+  `src/data/production/recipeCatalog.ts`: 5 рецептів, 22 ProductDefinition,
+  5 кулінарних RecipeSource, повний AppDataContainer та integrity guard.
+- Імпортовано: рисовий пудинг Great British Chefs; запечену тріску Mayo Clinic;
+  яблучне пюре UMass Chan; гарбузовий суп Mayo Clinic; картопляне пюре з
+  часником Mayo Clinic.
+- Усі рецепти — `original`, `medically_checked`, без adaptation. Кожен має
+  матрицю всіх 9 профілів і посилання на чинні medical source IDs. Клітинки,
+  які вимагали б adaptation, встановлено в `not_compatible`.
+- Catalog, detail, shopping calculation, hydration, persistence і reload
+  переведено з demo на production data. Demo fixtures не видалено й не
+  імпортуються production-модулем.
+- Картка показує категорію, базові порції, original status, безумовно сумісні
+  профілі та badge перевірки. Detail показує масштабовані точні кількості,
+  стислий метод, notes, warnings, повну compatibility, attribution і прямий URL.
+- Catalog marker: `production-catalog-2026-07-13-batch-01`.
+
+## Editorial normalization
+
+- C01: 4 порції; точні 100 g rice, 400 ml milk, 50 g sugar, 1 vanilla pod;
+  невиміряне extra milk лишено process note.
+- C02: 4 порції й 4 fillets у `piece`; діапазон кожного 4–5 oz / 113–142 g
+  показано в note без вигаданої загальної маси; 1 lemon і 1 tsp Old Bay.
+- C03: source yield ≈2 cups представлено як 4 порції ≈1/2 cup; 3 medium peeled
+  apples у `piece`; точні tsp spices; ≈3/4 cup water лишено process note.
+- C05: US volumes/mass переведено за зафіксованими NIST conversions; small onion
+  лишено `piece`; фінальний endpoint — нагріти до гарячого, не кип’ятити, без
+  вигаданих хвилин; 1 green onion — optional garnish.
+- C06: 3 lb peeled potatoes = 1360.7772 g; 0.5 cup milk = 118.2941 ml; 6 garlic
+  cloves у `piece`; 15 хв potatoes і 10 хв garlic можуть іти паралельно й не
+  складені в 25; 2 tbsp parsley — optional garnish.
+
+## Виключено із закупівель
+
+- C01 extra milk: quantity джерелом не визначена.
+- C02 cooking spray: невиміряна підготовка фольги/форми.
+- C03 і C06 process water: приблизна/невиміряна, частково або повністю зливається.
+- C05 і C06 black pepper: serving note без визначеної кількості.
+- Green onion C05 і parsley C06: точні optional ingredients; за замовчуванням
+  пропускаються чинною optional policy, але можуть бути явно включені.
 
 ## Перевірки
 
 - `npm.cmd run format:check` — успішно.
 - `npm.cmd run lint` — успішно без warnings.
-- `npm.cmd run test` — 13 test files, 144 tests успішно.
+- `npm.cmd test -- --run` — 14 test files / 148 tests успішно.
 - `npm.cmd run build` — успішно; PWA precache містить 10 записів.
 - `git diff --check` — успішно.
-- Перевірено відсутність змін у `src/`, demo-каталозі та production recipe
-  collection; shopping persistence лишився покритим 144 наявними тестами.
+- Production preview перевірено на 390×844: 5 production cards; усі detail і
+  source links; scaling; додавання всіх 5, calculation, contributions,
+  optional, stale/recalculate, pantry/purchased і reload; horizontal overflow
+  та console errors відсутні.
 
-## Межі
+## Наступний крок
 
-- 9A підготував лише доказове досьє. `accept_for_9b` не означає імпорт або
-  `approved`.
-- American cups/spoons/oz не перераховувалися довільно в грами; потреби
-  нормалізації зафіксовані для 9B.
-- Moderate-адаптації C08 і C09 не погоджені.
-- Production-рецепти, production ProductDefinition і package-aware rounding не
-  додавалися.
-- Moderate adaptations 9A.1: A01-FAT, A01-SUGAR, A02-SEASON, A03-SPICES,
-  A04-SUGAR, A04-OATS, A05-ONION, A06-GARLIC, A07-CHEESE. Major: A07-STRICT.
-  Жодна з них не погоджена.
-
-## Наступний рекомендований етап
-
-Ручне рішення власника щодо семи `hold_for_clarification`: закрити exact
-quantities/yield/timing/variant blockers або відхилити кандидата. Після цього
-потрібна окрема команда для будь-якого імпорту.
-
-Не переходити до 9B і не імпортувати жодного рецепта без окремої прямої команди
-користувача.
+Аудит другого batch рецептів окремою командою. Не deploy.

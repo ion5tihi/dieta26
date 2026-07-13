@@ -6,9 +6,9 @@ import { describe, expect, it } from 'vitest';
 
 import { App } from '../../App';
 import {
-  demoProducts,
-  demoRecipeFixtures,
-} from '../../data/demo/recipeFixtures';
+  productionProducts,
+  productionRecipes,
+} from '../../data/production/recipeCatalog';
 import {
   createShoppingCalculationSignature,
   createShoppingStorageAdapter,
@@ -53,7 +53,7 @@ function renderApp(storage: TestStorage, route = '/recipes', strict = false) {
 function persistedEnvelope(overrides: Record<string, unknown> = {}) {
   const selectedRecipes = [
     {
-      recipeId: demoRecipeFixtures[0].id,
+      recipeId: productionRecipes[0].id,
       servings: 3,
       selectedAt: '2026-07-13T10:00:00.000Z',
     },
@@ -137,8 +137,8 @@ describe('shopping persistence UI', () => {
     });
     const result = calculateShoppingList({
       selectedRecipes,
-      recipes: demoRecipeFixtures,
-      products: demoProducts,
+      recipes: productionRecipes,
+      products: productionProducts,
     });
     const activeKey = getShoppingItemKey(result.items[0]);
     const disappearedKey = 'removed-product\u001fdry\u001fmass';
@@ -278,7 +278,7 @@ describe('shopping persistence UI', () => {
     await user.click(screen.getByRole('link', { name: /Рецепти/ }));
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(demoRecipeFixtures.length);
+    ).toHaveLength(productionRecipes.length);
     await user.click(screen.getByRole('link', { name: /Режими/ }));
     expect(
       screen.getByRole('heading', { name: 'Дієтичні режими' }),

@@ -103,8 +103,10 @@ export const recipeSchema = z
     baseServings: positiveIntegerSchema,
     yieldAmount: positiveFiniteNumberSchema,
     yieldUnit: ingredientUnitSchema,
+    yieldDescriptionUk: nonEmptyTextSchema.optional(),
     prepMinutes: nonNegativeIntegerSchema,
     cookMinutes: nonNegativeIntegerSchema,
+    timeNotesUk: nonEmptyTextSchema.optional(),
     temperatureC: positiveFiniteNumberSchema
       .max(350, 'Температура має бути реалістичною.')
       .optional(),
@@ -114,6 +116,8 @@ export const recipeSchema = z
     stepsUk: z
       .array(nonEmptyTextSchema)
       .nonempty('Рецепт має містити хоча б один крок.'),
+    technologyNotesUk: z.array(nonEmptyTextSchema).optional(),
+    warningsUk: z.array(nonEmptyTextSchema).optional(),
     dietCompatibility: z
       .array(dietCompatibilitySchema)
       .nonempty('Рецепт має містити дані про сумісність із режимами.'),

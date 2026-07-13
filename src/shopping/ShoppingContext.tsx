@@ -10,7 +10,10 @@ import {
   useState,
 } from 'react';
 
-import { demoProducts, demoRecipeFixtures } from '../data/demo/recipeFixtures';
+import {
+  productionProducts,
+  productionRecipes,
+} from '../data/production/recipeCatalog';
 import {
   createBrowserShoppingStorageAdapter,
   createShoppingCalculationSignature,
@@ -74,7 +77,7 @@ type HydratedShopping = {
 
 const saveErrorMessage = 'Не вдалося зберегти зміни на цьому пристрої';
 
-const knownRecipeIds = new Set(demoRecipeFixtures.map(({ id }) => id));
+const knownRecipeIds = new Set(productionRecipes.map(({ id }) => id));
 export const defaultShoppingStorageAdapter =
   createBrowserShoppingStorageAdapter();
 const ShoppingContext = createContext<ShoppingContextValue | null>(null);
@@ -174,8 +177,8 @@ export function ShoppingProvider({
         try {
           const result = calculateFn({
             selectedRecipes: state.selectedRecipes,
-            recipes: demoRecipeFixtures,
-            products: demoProducts,
+            recipes: productionRecipes,
+            products: productionProducts,
             options: {
               includeOptionalIngredients: state.includeOptionalIngredients,
             },
@@ -292,8 +295,8 @@ export function hydrateShoppingState(
     try {
       calculationResult = calculateFn({
         selectedRecipes: payload.selectedRecipes,
-        recipes: demoRecipeFixtures,
-        products: demoProducts,
+        recipes: productionRecipes,
+        products: productionProducts,
         options: {
           includeOptionalIngredients: payload.includeOptionalIngredients,
         },
