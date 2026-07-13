@@ -95,6 +95,48 @@
 
 Усі дані мають проходити runtime-валідацію. Рецепт без джерела, порцій, коректних інгредієнтів або статусу перевірки не може потрапити в production-каталог.
 
+### Реалізована модель Етапу 3
+
+Доменні схеми лежать у `src/domain/schemas/` і не залежать від React:
+
+- `primitives.ts` — контрольовані одиниці, стани продуктів, категорії закупівель, базові числові, текстові, URL і date/time-схеми;
+- `product.ts` — канонічний `ProductDefinition`, окремий від конкретного інгредієнта рецепта;
+- `source.ts` — `RecipeSource` з обов’язковим HTTPS URL;
+- `recipe.ts` — `Ingredient`, `RecipeAdaptation`, `DietCompatibility`, `Recipe` і колекція рецептів;
+- `dietProfile.ts` — тестова модель `DietProfile` і колекція профілів;
+- `shopping.ts` — схеми `SelectedRecipe`, `RecipeContribution` і `ShoppingItem`;
+- `dataContainer.ts` — версійований контейнер даних із `schemaVersion`, `exportedAt` і `payload`.
+
+TypeScript-типи виводяться зі схем через `z.infer` у `src/domain/types/`.
+Це робить Zod-схеми єдиним джерелом правди й не створює паралельної ручної
+моделі, яка може розійтися з runtime-валідатором.
+
+Валідаційні функції лежать у `src/domain/validation/`. Основні entry points:
+
+- `parseRecipe` і `safeParseRecipe`;
+- `parseDietProfile`;
+- `parseProductDefinition`;
+- `parseRecipeSource`;
+- `parseRecipeCollection`;
+- `parseDietProfileCollection`;
+- `parseSelectedRecipe`;
+- `parseShoppingItem`;
+- `parseAppDataContainer` і `safeParseAppDataContainer`.
+
+Помилки Zod нормалізуються в `DomainValidationError`: кожна issue містить шлях
+до поля, зрозуміле повідомлення і, коли можливо, ідентифікатор проблемного
+елемента. Майбутній імпорт рецептів має проходити через ці parse/safeParse
+функції до потрапляння даних у локальний каталог або сховище.
+
+Модель підтримує майбутній закупівельний калькулятор без реалізації алгоритму
+Етапу 6: `Ingredient` зберігає точну кількість у рецепті, `ProductDefinition`
+описує канонічний продукт, дозволені одиниці й закупівельну категорію, а
+`ShoppingItem` містить нормалізовану кількість і походження з рецептів.
+
+Початкова версія формату зафіксована константою `CURRENT_SCHEMA_VERSION`.
+Контейнер даних приймає лише цю версію, щоб Етап 8 міг додати безпечні міграції
+без припущення, що структура локальних даних ніколи не зміниться.
+
 ## PWA та GitHub Pages
 
 ### Реалізований PWA-каркас
