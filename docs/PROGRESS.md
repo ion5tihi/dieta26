@@ -4,14 +4,15 @@
 
 ## Поточний етап
 
-Етап 9A. Аудит кандидатів першої пілотної рецептурної партії.
+Етап 9A.1. Пакет ручного погодження рецептів Batch 01.
 
-Статус: завершено. Весь Етап 9 не завершено; 9B не розпочато.
+Статус: завершено. 9A залишається завершеним; весь Етап 9 не завершено; 9B не
+розпочато.
 
 ## Стартова точка етапу
 
 - Робоче дерево було чистим; warning глобального Git ignore не змінювався.
-- Стартовий commit SHA: `064676f8a455a22770057f6890473eed9f8cb2cd`.
+- Стартовий commit SHA 9A.1: `f1d9cea1d7f8c049522d0d8be1324651f00a7d4a`.
 - Baseline: format і lint успішні; 13 test files / 144 tests; production build
   успішний; PWA precache — 10 записів.
 
@@ -35,6 +36,20 @@
   whole chicken замість fillet і невизначені oil/herbs.
 - Production-рецепти та ProductDefinition не створювалися; UI, `src/data/demo/`
   і shopping persistence не змінювалися; повні тексти рецептів не копіювалися.
+- Створено `docs/RECIPE_DECISION_PACKET_BATCH_01.md`: повторна перевірка C01–C07,
+  original quantities, proposed normalization, adaptation registry, 63-cell
+  compatibility matrix і список blocking questions для ручного рішення.
+- Результат 9A.1: `approve_for_9b` — 0,
+  `approve_original_and_adapted_for_9b` — 0, `hold_for_clarification` — 7,
+  `reject` — 0. Жоден кандидат не підвищено до import-ready через невизначене
+  production-поле.
+- Точково виправлено factual error 9A для C03: сторінка UMass Chan містить
+  `Recipe & Image Credit: Rene Maserati`; URL і саме джерело не змінювалися.
+- Підтверджені dimensional conversions посилаються на NIST; solid cups без
+  matching product-specific institutional weight залишено непідтвердженими.
+- `docs/CONTENT_POLICY.md`, названий у завданні, відсутній у repository;
+  застосовано чинні `SOURCES_POLICY`, `RECIPE_IMPORT_CHECKLIST`, `AGENTS.md` і
+  Zod-схеми без вигадування змісту відсутнього файла.
 
 ## Перевірки
 
@@ -55,11 +70,15 @@
 - Moderate-адаптації C08 і C09 не погоджені.
 - Production-рецепти, production ProductDefinition і package-aware rounding не
   додавалися.
+- Moderate adaptations 9A.1: A01-FAT, A01-SUGAR, A02-SEASON, A03-SPICES,
+  A04-SUGAR, A04-OATS, A05-ONION, A06-GARLIC, A07-CHEESE. Major: A07-STRICT.
+  Жодна з них не погоджена.
 
 ## Наступний рекомендований етап
 
-Ручне погодження партії 01: окремо прийняти або відхилити сім
-`accept_for_9b`-кандидатів і визначити долю двох `hold`.
+Ручне рішення власника щодо семи `hold_for_clarification`: закрити exact
+quantities/yield/timing/variant blockers або відхилити кандидата. Після цього
+потрібна окрема команда для будь-якого імпорту.
 
 Не переходити до 9B і не імпортувати жодного рецепта без окремої прямої команди
 користувача.

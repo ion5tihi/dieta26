@@ -43,8 +43,9 @@
 ## C03 — Golden Applesauce
 
 - Доступність: `available`, HTTPS, сторінка відкрилася.
-- Авторство й відповідальність: UMass Chan Center for Applied Nutrition;
-  персональний автор не зазначений, відповідальний інституційний видавець є.
+- Авторство й відповідальність: `Recipe & Image Credit: Rene Maserati`;
+  відповідальний інституційний видавець — UMass Chan Center for Applied
+  Nutrition. Авторський credit підтверджено повторною перевіркою 2026-07-13.
 - Точність: 3 medium peeled apples, точні tsp спецій, орієнтовно 3/4 cup water;
   prep 10 min, cook 15–20 min, вихід ≈2 cups.
 - Відтворюваність: достатня; очищення, розм'якшення й пюрування визначені.
