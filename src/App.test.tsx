@@ -23,7 +23,7 @@ describe('App navigation', () => {
     await user.click(screen.getByRole('link', { name: /рецепти/i }));
 
     expect(
-      screen.getByRole('heading', { name: 'Рецепти' }),
+      screen.getByRole('heading', { name: 'Каталог рецептів' }),
     ).toBeInTheDocument();
   });
 

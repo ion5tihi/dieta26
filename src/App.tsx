@@ -16,6 +16,8 @@ import {
 } from 'react-router-dom';
 
 import { PwaPrompt } from './components/PwaPrompt';
+import { RecipeCatalogPage } from './components/recipes/RecipeCatalogPage';
+import { RecipeDetailPage } from './components/recipes/RecipeDetailPage';
 import {
   dietProfileSources,
   dietProfiles,
@@ -43,10 +45,6 @@ const pages = {
     title: 'DIETA26',
     description:
       'Україномовний довідник режимів харчування з перевіреними джерелами й чітким розмежуванням історичних столів та сучасних клінічних режимів.',
-  },
-  recipes: {
-    title: 'Рецепти',
-    description: 'Каталог рецептів буде додано на окремому етапі.',
   },
   shopping: {
     title: 'Закупи',
@@ -263,7 +261,8 @@ export function App() {
           <Route path="/" element={<Page {...pages.home} />} />
           <Route path="/profiles" element={<ProfilesPage />} />
           <Route path="/profiles/:slug" element={<ProfileDetailPage />} />
-          <Route path="/recipes" element={<Page {...pages.recipes} />} />
+          <Route path="/recipes" element={<RecipeCatalogPage />} />
+          <Route path="/recipes/:slug" element={<RecipeDetailPage />} />
           <Route path="/shopping" element={<Page {...pages.shopping} />} />
           <Route path="/methodology" element={<MethodologyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

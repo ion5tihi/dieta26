@@ -168,6 +168,29 @@ Production-реєстр дієтичних профілів лежить у `src
 На Етапі 4 не додавалися рецепти, продукти, закупівельна логіка, local storage,
 GitHub Actions або деплой.
 
+### Демонстраційний каталог Етапу 5
+
+Десять UI-fixtures ізольовані в `src/data/demo/recipeFixtures.ts`. Модуль
+експортує окремі валідовані реєстри demo-рецептів, demo-продуктів і
+demo-джерел. Усі рецепти мають статус `draft`, явну позначку «тестовий» у
+назві, а джерела ведуть лише на `https://example.com/...`.
+
+`assertDemoRecipeIntegrity` додатково перевіряє ID і slug через чинні collection
+schemas, існування кожного diet/source/product ID, дозволені одиниці продуктів,
+наявність адаптацій для adapted-рецептів і неможливість використати demo-рецепт
+зі статусом, відмінним від `draft`.
+
+Чиста функція `src/domain/recipes/filterRecipes.ts` виконує пошук, фільтрацію та
+сортування поза React. Для кількох профілів діє AND: кожен вибраний profile ID
+повинен мати позитивний запис сумісності. `compatible` і
+`compatible_with_adaptation` проходять; `individual_tolerance` проходить лише
+після явного перемикача; `not_compatible` і відсутній запис не проходять ніколи.
+
+Інтерфейс використовує маршрути `/recipes` і `/recipes/:slug` та розділені
+компоненти каталогу, фільтрів, картки, детальної сторінки, badge, demo-notice і
+not-found state. Масштабування порцій, закупівельні дії, local storage і
+production recipe collection навмисно не реалізовані на Етапі 5.
+
 ## PWA та GitHub Pages
 
 ### Реалізований PWA-каркас

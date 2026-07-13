@@ -4,6 +4,7 @@ import {
   appDataContainerSchema,
   dietProfileCollectionSchema,
   dietProfileSchema,
+  productDefinitionCollectionSchema,
   productDefinitionSchema,
   recipeCollectionSchema,
   recipeSchema,
@@ -17,6 +18,7 @@ import type {
   DietProfile,
   DietProfileCollection,
   ProductDefinition,
+  ProductDefinitionCollection,
   Recipe,
   RecipeCollection,
   RecipeSource,
@@ -43,6 +45,16 @@ export function parseDietProfile(input: unknown): DietProfile {
 
 export function parseProductDefinition(input: unknown): ProductDefinition {
   return parseWithSchema(productDefinitionSchema, input, 'продукт');
+}
+
+export function parseProductDefinitionCollection(
+  input: unknown,
+): ProductDefinitionCollection {
+  return parseWithSchema(
+    productDefinitionCollectionSchema,
+    input,
+    'колекцію продуктів',
+  );
 }
 
 export function parseRecipeSource(input: unknown): RecipeSource {

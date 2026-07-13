@@ -80,7 +80,9 @@ a {
 
 .profiles-page,
 .profile-detail,
-.methodology-page {
+.methodology-page,
+.recipes-page,
+.recipe-detail {
   max-width: 64rem;
 }
 
@@ -280,6 +282,285 @@ a {
   line-height: 1.45;
 }
 
+.demo-notice {
+  max-width: 48rem;
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid #c8891f;
+  border-radius: 8px;
+  color: #543407;
+  background: #fff8e7;
+  line-height: 1.5;
+}
+
+.demo-badge {
+  display: inline-flex;
+  padding: 0.3rem 0.5rem;
+  border-radius: 5px;
+  color: #543407;
+  background: #fff1ca;
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.recipe-filters {
+  max-width: 64rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid #d8ddd8;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.recipe-filters h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+.filter-row {
+  display: grid;
+  gap: 1rem;
+}
+
+.filter-field {
+  display: grid;
+  gap: 0.4rem;
+  color: #38463e;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #94a99b;
+  border-radius: 6px;
+  color: #17211c;
+  background: #ffffff;
+  font: inherit;
+}
+
+.diet-filter-list {
+  min-width: 0;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.diet-filter-list legend {
+  padding: 0;
+  color: #38463e;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.diet-filter-list > div {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.diet-filter-list label,
+.tolerance-toggle {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem;
+  border-radius: 5px;
+  line-height: 1.35;
+}
+
+.diet-filter-list input,
+.tolerance-toggle input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.tolerance-toggle {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+.secondary-button {
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #245c43;
+  border-radius: 6px;
+  color: #174b34;
+  background: #ffffff;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.filter-field input:focus-visible,
+.filter-field select:focus-visible,
+.diet-filter-list input:focus-visible,
+.tolerance-toggle input:focus-visible,
+.secondary-button:focus-visible,
+.recipe-card .text-link:focus-visible {
+  outline: 3px solid #e29b26;
+  outline-offset: 2px;
+}
+
+.result-count {
+  margin: 1.25rem 0 0;
+  color: #38463e;
+}
+
+.recipe-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.recipe-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #d8ddd8;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.recipe-card h2 {
+  margin: 0.65rem 0 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.recipe-card p {
+  margin-top: 0.55rem;
+  font-size: 0.94rem;
+}
+
+.recipe-card-facts,
+.recipe-facts {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1rem 0 0;
+}
+
+.recipe-card-facts div,
+.recipe-facts div {
+  min-width: 0;
+  padding: 0.65rem;
+  background: #f4f6f3;
+}
+
+.recipe-card-facts dt,
+.recipe-facts dt {
+  color: #526158;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.recipe-card-facts dd,
+.recipe-facts dd {
+  margin: 0.2rem 0 0;
+  overflow-wrap: anywhere;
+  font-weight: 750;
+}
+
+.allergen-line {
+  overflow-wrap: anywhere;
+}
+
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.compatibility-badge {
+  display: grid;
+  max-width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #b9c6bd;
+  border-radius: 6px;
+  color: #38463e;
+  background: #f4f6f3;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.status-compatible,
+.status-compatible_with_adaptation {
+  border-color: #8eb39d;
+  background: #edf5f0;
+}
+
+.status-individual_tolerance {
+  border-color: #d6ae66;
+  background: #fff8e7;
+}
+
+.status-not_compatible {
+  border-color: #cda09b;
+  background: #fff1ef;
+}
+
+.recipe-warning {
+  padding: 0.65rem;
+  border-left: 3px solid #c8891f;
+  background: #fff8e7;
+}
+
+.empty-state {
+  max-width: 42rem;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px dashed #94a99b;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.empty-state h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.recipe-detail-header {
+  max-width: 48rem;
+  margin-top: 1.25rem;
+}
+
+.recipe-detail-header h1 {
+  margin-top: 0.7rem;
+}
+
+.ingredient-list li,
+.source-list a,
+.compatibility-row {
+  overflow-wrap: anywhere;
+}
+
+.compatibility-table {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.compatibility-row {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border: 1px solid #d8ddd8;
+  border-radius: 6px;
+  background: #ffffff;
+  line-height: 1.45;
+}
+
+.compatibility-head {
+  display: none;
+}
+
 .primary-navigation {
   position: fixed;
   right: 0;
@@ -416,6 +697,34 @@ a {
 
   .profile-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filter-row,
+  .recipe-card-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .diet-filter-list > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recipe-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .compatibility-row {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+  }
+
+  .compatibility-head {
+    display: grid;
+    color: #526158;
+    font-size: 0.82rem;
+    font-weight: 750;
   }
 
   .profile-facts {
