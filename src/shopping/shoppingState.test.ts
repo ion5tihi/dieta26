@@ -52,6 +52,7 @@ describe('shoppingReducer', () => {
     const calculated = shoppingReducer(added, {
       type: 'calculationSucceeded',
       result: createTestCalculationResult([testShoppingItem]),
+      signature: 'test-signature',
     });
     expect(calculated.isStale).toBe(false);
 
@@ -78,6 +79,7 @@ describe('shoppingReducer', () => {
       shoppingReducer(stale, {
         type: 'calculationSucceeded',
         result: createTestCalculationResult([testShoppingItem]),
+        signature: 'test-signature',
       }).isStale,
     ).toBe(false);
   });
@@ -113,11 +115,13 @@ describe('shoppingReducer', () => {
     const preserved = shoppingReducer(marked, {
       type: 'calculationSucceeded',
       result: createTestCalculationResult([testShoppingItem]),
+      signature: 'test-signature',
     });
     expect(preserved.itemMarks[key]?.purchased).toBe(true);
     const cleaned = shoppingReducer(preserved, {
       type: 'calculationSucceeded',
       result: createTestCalculationResult([]),
+      signature: 'test-signature',
     });
     expect(cleaned.itemMarks).toEqual({});
   });

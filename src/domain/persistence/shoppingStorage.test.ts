@@ -1,0 +1,321 @@
+import { describe, expect, it } from 'vitest';
+
+import { demoRecipeFixtures } from '../../data/demo/recipeFixtures';
+import { migrateShoppingV0ToV1 } from './migrations';
+import { createShoppingCalculationSignature } from './shoppingSignature';
+import {
+  clearShoppingStorage,
+  createShoppingStorageAdapter,
+  readShoppingStorage,
+  writeShoppingStorage,
+  type StorageLike,
+} from './shoppingStorage';
+import { shoppingStorageEnvelopeV1Schema } from './shoppingStorageSchema';
+import {
+  CURRENT_CATALOG_VERSION,
+  CURRENT_SHOPPING_STORAGE_SCHEMA_VERSION,
+  SHOPPING_STORAGE_KEY,
+} from './storageKeys';
+
+const recipe = demoRecipeFixtures[0];
+const secondRecipe = demoRecipeFixtures[1];
+const knownIds = new Set(demoRecipeFixtures.map(({ id }) => id));
+const validKey = 'demo-product\u001fdry\u001fmass';
+
+class MemoryStorage implements StorageLike {
+  readonly values = new Map<string, string>();
+  readCount = 0;
+  writeCount = 0;
+  failRead = false;
+  failWrite = false;
+  failClear = false;
+
+  getItem(key: string) {
+    this.readCount += 1;
+    if (this.failRead) throw new DOMException('blocked', 'SecurityError');
+    return this.values.get(key) ?? null;
+  }
+
+  setItem(key: string, value: string) {
+    this.writeCount += 1;
+    if (this.failWrite) throw new DOMException('full', 'QuotaExceededError');
+    this.values.set(key, value);
+  }
+
+  removeItem(key: string) {
+    if (this.failClear) throw new DOMException('blocked', 'SecurityError');
+    this.values.delete(key);
+  }
+}
+
+function selection(recipeId = recipe.id, servings = 2) {
+  return {
+    recipeId,
+    servings,
+    selectedAt: '2026-07-13T10:00:00.000Z',
+  };
+}
+
+function payload(overrides: Record<string, unknown> = {}) {
+  return {
+    selectedRecipes: [selection()],
+    includeOptionalIngredients: true,
+    hasCalculated: false,
+    lastCalculationSignature: null,
+    itemMarks: {
+      [validKey]: { pantryExcluded: true, purchased: false },
+    },
+    catalogVersion: CURRENT_CATALOG_VERSION,
+    ...overrides,
+  };
+}
+
+function envelope(overrides: Record<string, unknown> = {}) {
+  return {
+    schemaVersion: CURRENT_SHOPPING_STORAGE_SCHEMA_VERSION,
+    savedAt: '2026-07-13T10:30:00.000Z',
+    payload: payload(overrides),
+  };
+}
+
+describe('shopping storage adapter', () => {
+  it('returns empty state for empty storage and reads only once through adapter', () => {
+    const storage = new MemoryStorage();
+    const adapter = createShoppingStorageAdapter(storage);
+    expect(adapter.loadOnce(knownIds).status).toBe('empty');
+    expect(adapter.loadOnce(knownIds).status).toBe('empty');
+    expect(storage.readCount).toBe(1);
+  });
+
+  it('writes and reads a valid v1 envelope with persisted user fields', () => {
+    const storage = new MemoryStorage();
+    const written = writeShoppingStorage(
+      storage,
+      payload() as Parameters<typeof writeShoppingStorage>[1],
+      '2026-07-13T10:30:00.000Z',
+    );
+    expect(written.ok).toBe(true);
+    const loaded = readShoppingStorage(storage, knownIds);
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.savedAt).toBe('2026-07-13T10:30:00.000Z');
+    expect(loaded.envelope.payload.selectedRecipes).toEqual([selection()]);
+    expect(loaded.envelope.payload.includeOptionalIngredients).toBe(true);
+    expect(loaded.envelope.payload.itemMarks[validKey]).toEqual({
+      pantryExcluded: true,
+      purchased: false,
+    });
+    expect(
+      shoppingStorageEnvelopeV1Schema.safeParse(loaded.envelope).success,
+    ).toBe(true);
+  });
+
+  it('persists purchased marks without derived or transient data', () => {
+    const storage = new MemoryStorage();
+    const written = writeShoppingStorage(
+      storage,
+      payload({
+        itemMarks: {
+          [validKey]: { pantryExcluded: false, purchased: true },
+        },
+      }) as Parameters<typeof writeShoppingStorage>[1],
+    );
+    expect(written.ok).toBe(true);
+    const raw = storage.values.get(SHOPPING_STORAGE_KEY) ?? '';
+    expect(raw).toContain('purchased');
+    expect(raw).not.toContain('ingredients');
+    expect(raw).not.toContain('clipboard');
+    expect(raw).not.toContain('errorMessage');
+    expect(raw).not.toContain('recipeContributions');
+  });
+
+  it('handles invalid JSON and structurally invalid v1 data', () => {
+    const storage = new MemoryStorage();
+    storage.values.set(SHOPPING_STORAGE_KEY, '{broken');
+    expect(readShoppingStorage(storage, knownIds)).toMatchObject({
+      status: 'blocked',
+      error: { code: 'invalid_json' },
+    });
+    storage.values.set(
+      SHOPPING_STORAGE_KEY,
+      JSON.stringify(envelope({ includeOptionalIngredients: 'yes' })),
+    );
+    expect(readShoppingStorage(storage, knownIds)).toMatchObject({
+      status: 'blocked',
+      error: { code: 'invalid_envelope' },
+    });
+  });
+
+  it('blocks future and unsupported older versions without writing', () => {
+    const storage = new MemoryStorage();
+    storage.values.set(
+      SHOPPING_STORAGE_KEY,
+      JSON.stringify({ ...envelope(), schemaVersion: 2 }),
+    );
+    expect(readShoppingStorage(storage, knownIds)).toMatchObject({
+      status: 'blocked',
+      error: { code: 'future_version' },
+    });
+    expect(storage.writeCount).toBe(0);
+    storage.values.set(
+      SHOPPING_STORAGE_KEY,
+      JSON.stringify({ ...envelope(), schemaVersion: -1 }),
+    );
+    expect(readShoppingStorage(storage, knownIds)).toMatchObject({
+      status: 'blocked',
+      error: { code: 'unsupported_legacy_version' },
+    });
+  });
+
+  it('migrates v0 to v1 without mutating input and preserves compatible marks', () => {
+    const legacy = {
+      schemaVersion: 0,
+      savedAt: '2026-07-13T10:30:00.000Z',
+      payload: {
+        selectedRecipes: [selection()],
+        includeOptionalIngredients: true,
+        hasCalculated: false,
+        calculationSignature: null,
+        pantryKeys: [validKey],
+        purchasedKeys: [],
+        catalogVersion: CURRENT_CATALOG_VERSION,
+      },
+    };
+    const snapshot = structuredClone(legacy);
+    const migrated = migrateShoppingV0ToV1(legacy);
+    expect(legacy).toEqual(snapshot);
+    expect(migrated.envelope.schemaVersion).toBe(1);
+    expect(migrated.envelope.payload.selectedRecipes).toEqual([selection()]);
+    expect(migrated.envelope.payload.itemMarks[validKey]?.pantryExcluded).toBe(
+      true,
+    );
+
+    const storage = new MemoryStorage();
+    storage.values.set(SHOPPING_STORAGE_KEY, JSON.stringify(legacy));
+    expect(readShoppingStorage(storage, knownIds)).toMatchObject({
+      status: 'loaded',
+      migrated: true,
+    });
+  });
+
+  it('drops invalid servings, unknown and duplicate recipes with warnings', () => {
+    const storage = new MemoryStorage();
+    storage.values.set(
+      SHOPPING_STORAGE_KEY,
+      JSON.stringify(
+        envelope({
+          selectedRecipes: [
+            selection(),
+            selection(recipe.id, 5),
+            selection('removed-recipe'),
+            selection(secondRecipe.id, 0),
+          ],
+        }),
+      ),
+    );
+    const loaded = readShoppingStorage(storage, knownIds);
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.payload.selectedRecipes).toEqual([selection()]);
+    expect(loaded.warnings.join(' ')).toMatch(
+      /Дубльований|більше не існує|невалідну/,
+    );
+  });
+
+  it('drops invalid aggregation keys and resolves conflicting marks as purchased', () => {
+    const storage = new MemoryStorage();
+    storage.values.set(
+      SHOPPING_STORAGE_KEY,
+      JSON.stringify(
+        envelope({
+          itemMarks: {
+            bad: { pantryExcluded: true, purchased: false },
+            [validKey]: { pantryExcluded: true, purchased: true },
+          },
+        }),
+      ),
+    );
+    const loaded = readShoppingStorage(storage, knownIds);
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.payload.itemMarks).toEqual({
+      [validKey]: { pantryExcluded: false, purchased: true },
+    });
+    expect(loaded.warnings).toHaveLength(2);
+  });
+
+  it('handles read, write and clear errors', () => {
+    const storage = new MemoryStorage();
+    storage.failRead = true;
+    expect(readShoppingStorage(storage, knownIds)).toMatchObject({
+      status: 'blocked',
+      error: { code: 'read_failed' },
+    });
+    storage.failRead = false;
+    storage.failWrite = true;
+    expect(
+      writeShoppingStorage(
+        storage,
+        payload() as Parameters<typeof writeShoppingStorage>[1],
+      ),
+    ).toMatchObject({ ok: false, error: { code: 'write_failed' } });
+    storage.failWrite = false;
+    storage.failClear = true;
+    expect(clearShoppingStorage(storage)).toMatchObject({
+      ok: false,
+      error: { code: 'clear_failed' },
+    });
+    expect(readShoppingStorage(null, knownIds)).toMatchObject({
+      status: 'blocked',
+      error: { code: 'unavailable' },
+    });
+  });
+
+  it('reset removes only the namespaced DIETA26 key', () => {
+    const storage = new MemoryStorage();
+    storage.values.set(SHOPPING_STORAGE_KEY, JSON.stringify(envelope()));
+    storage.values.set('another.application', 'keep');
+    expect(clearShoppingStorage(storage)).toEqual({ ok: true });
+    expect(storage.values.has(SHOPPING_STORAGE_KEY)).toBe(false);
+    expect(storage.values.get('another.application')).toBe('keep');
+  });
+});
+
+describe('shopping calculation signature', () => {
+  const base = {
+    selectedRecipes: [selection(), selection(secondRecipe.id, 3)],
+    includeOptionalIngredients: false,
+    catalogVersion: CURRENT_CATALOG_VERSION,
+  };
+
+  it('is stable when selection order changes', () => {
+    expect(createShoppingCalculationSignature(base)).toBe(
+      createShoppingCalculationSignature({
+        ...base,
+        selectedRecipes: [...base.selectedRecipes].reverse(),
+      }),
+    );
+  });
+
+  it('changes with servings, optional policy and catalog version', () => {
+    const signature = createShoppingCalculationSignature(base);
+    expect(
+      createShoppingCalculationSignature({
+        ...base,
+        selectedRecipes: [
+          selection(recipe.id, 7),
+          selection(secondRecipe.id, 3),
+        ],
+      }),
+    ).not.toBe(signature);
+    expect(
+      createShoppingCalculationSignature({
+        ...base,
+        includeOptionalIngredients: true,
+      }),
+    ).not.toBe(signature);
+    expect(
+      createShoppingCalculationSignature({ ...base, catalogVersion: 'next' }),
+    ).not.toBe(signature);
+  });
+});

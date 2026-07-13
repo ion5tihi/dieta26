@@ -722,6 +722,92 @@ a {
   display: none;
 }
 
+.persistence-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 64rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-left: 3px solid #527660;
+  background: #edf5f0;
+  line-height: 1.45;
+}
+
+.persistence-notice a {
+  color: #174b34;
+  font-weight: 750;
+}
+
+.persistence-warning {
+  border-left-color: #c8891f;
+  background: #fff8e7;
+}
+
+.persistence-error {
+  border-left-color: #a83a2f;
+  background: #fff1ef;
+}
+
+.settings-page {
+  max-width: 48rem;
+}
+
+.settings-panel {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid #d8ddd8;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.settings-panel h2 {
+  margin-top: 0;
+}
+
+.settings-panel li {
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+.danger-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #9c342a;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #9c342a;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.danger-button:hover {
+  background: #7c2c24;
+}
+
+.danger-button:focus-visible {
+  outline: 3px solid #e29b26;
+  outline-offset: 2px;
+}
+
+.reset-confirmation {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  border: 1px solid #cda09b;
+  border-radius: 6px;
+  background: #fff8f6;
+}
+
+.reset-confirmation .secondary-button {
+  margin-left: 0.5rem;
+}
+
 .recipe-card-facts,
 .recipe-facts {
   display: grid;
@@ -852,7 +938,7 @@ a {
   left: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   min-height: 4.75rem;
   padding-bottom: env(safe-area-inset-bottom);
   border-top: 1px solid #d8ddd8;

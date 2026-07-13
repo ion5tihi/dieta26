@@ -304,3 +304,57 @@ aggregation key та переносяться на незмінні позиці
 
 Причина: результат ядра лишається детермінованим, а одна позиція не може
 одночасно вважатися і домашнім запасом, і вже придбаною покупкою.
+
+## 2026-07-13 — localStorage достатній для shopping state v1
+
+Статус: прийнято.
+
+Рішення: використовувати namespaced key `dieta26.shopping.v1`, strict envelope
+зі `schemaVersion: 1`, `savedAt` і payload. Поточний marker каталогу —
+`demo-catalog-2026-07-13-v1`. Жодної серверної або міжпристроєвої синхронізації
+немає.
+
+Причина: обсяг — кілька selection, boolean-політика, signature і компактні
+marks. IndexedDB чи сторонній state manager не дають виправданої користі для
+цього обсягу, а localStorage працює офлайн у статичному PWA.
+
+## 2026-07-13 — Persisted user input, derived calculation
+
+Статус: прийнято.
+
+Рішення: зберігати selection, optional policy, hasCalculated, signature та
+marks, але не Recipe/ProductDefinition/ShoppingItem або quantities. Актуальний
+розрахунок відтворюється через `calculateShoppingList`.
+
+Signature містить відсортовані `recipeId + servings`, optional policy і
+catalogVersion. Порядок selection і `selectedAt` не впливають. Якщо signature
+або catalogVersion відрізняється, selection відновлюється, а результат стає
+stale без старих quantities.
+
+Причина: persisted ShoppingItem став би другим джерелом істини й міг би
+виглядати актуальним після зміни каталогу або алгоритму.
+
+## 2026-07-13 — Міграції та захист пошкоджених даних
+
+Статус: прийнято.
+
+Рішення: migration runner підтримує чисту v0→v1 міграцію з warnings. Невідома
+старіша версія, corrupt JSON/envelope, помилка читання й future schema блокують
+автозапис до явного очищення. Future schema не downgrade-иться. Невідомі
+recipeId, невалідні servings, duplicates і keys відкидаються окремо з warning;
+перший валідний duplicate selection перемагає, заміна рецепта не вгадується.
+
+Причина: застосунок має продовжити роботу в пам’яті, але не руйнувати дані, які
+може прочитати інша або новіша версія.
+
+## 2026-07-13 — Конфлікт marks і двоетапне очищення
+
+Статус: прийнято.
+
+Рішення: якщо persisted mark одночасно pantry і purchased, purchased
+детерміновано перемагає й створюється warning. Очищення потребує послідовних
+кнопок «Очистити локальні дані» та «Так, очистити» і видаляє лише namespaced
+DIETA26 key.
+
+Причина: позиція не може мати два взаємовиключні статуси, а destructive reset
+повинен мати зрозумілий scope і явне підтвердження.

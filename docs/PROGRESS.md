@@ -4,85 +4,59 @@
 
 ## Поточний етап
 
-Етап 7. Інтерфейс закупівель.
+Етап 8. Локальне збереження і міграції.
 
 Статус: завершено.
 
 ## Стартова точка етапу
 
-- Робоче дерево перед початком було чистим.
-- Стартовий commit SHA: `a3b54db026abbfd3cea6d30f9593d973424551b8`.
-- Baseline перед змінами:
-  - `npm.cmd run format:check` — успішно;
-  - `npm.cmd run lint` — успішно без попереджень;
-  - `npm.cmd run test` — 8 test files passed, 110 tests passed;
-  - `npm.cmd run build` — успішно, PWA precache містив 10 записів.
+- Робоче дерево було чистим.
+- Стартовий commit SHA: `f5cea115aa873a5f1b7c4dfd1d4ecad2d9432fb4`.
+- Baseline: format і lint успішні; 11 test files / 126 tests; production build
+  успішний; PWA precache — 10 записів.
 
-## Що зроблено
+## Реалізовано
 
-- Додано in-memory `ShoppingProvider` і reducer без local storage.
-- Каталог дозволяє додати або прибрати кожен demo-рецепт, показує стан «У
-  закупах» і кількість вибраних рецептів у навігації.
-- Сторінка рецепта дозволяє задати цілу кількість порцій, додати рецепт, оновити
-  порції або прибрати його із закупів.
-- Маршрут `/shopping` містить:
-  - вибрані рецепти, редагування порцій і видалення;
-  - явні кнопки розрахунку та перерахунку через ядро Етапу 6;
-  - optional toggle й окремий перелік пропущених optional-інгредієнтів;
-  - stale-стан із видимим попереднім результатом;
-  - групування за закупівельними категоріями;
-  - точну потребу, окрему безпечну purchase suggestion, коли вона відрізняється,
-    і fractional-piece warnings;
-  - простежувані recipe contributions у нативному disclosure;
-  - взаємовиключні «Уже є вдома» та «Куплено»;
-  - окремі секції потрібного, придбаного й домашнього запасу;
-  - копіювання лише решти покупок з успішним і помилковим live-status.
-- Додано mobile-first стилі, touch targets, доступні labels, помилки вводу,
-  порожні стани й повідомлення про неактуальний результат.
-- Дієтичний контент, production-рецепти й зовнішні системи не змінювалися.
+- Незалежний від React localStorage adapter у `src/domain/persistence/`.
+- Namespaced key `dieta26.shopping.v1`, schemaVersion 1 і catalogVersion
+  `demo-catalog-2026-07-13-v1`.
+- Strict persisted envelope та tolerant hydration normalization через Zod.
+- Детермінована order-independent signature selection/servings/optional/catalog.
+- Чиста тестова міграція legacy v0→v1 без мутації input.
+- Hydration selected recipes, servings, optional policy, hasCalculated і marks.
+- Безпечне повторне створення calculation через ядро Етапу 6.
+- Stale-відновлення без старих quantities після зміни selection/catalogVersion.
+- Автоматичне збереження лише після зміни стійкого user state.
+- Захист від StrictMode duplicate read і початкового порожнього overwrite.
+- Контрольована обробка corrupt/future/unsupported/read/write/clear помилок.
+- Unknown recipes, invalid servings, duplicates і marks відкидаються з warnings.
+- Purchased перемагає persisted pantry/purchased conflict.
+- `/settings` із privacy-поясненням, savedAt та двоетапним namespaced reset.
+- Shopping state переживає reload і повторне відкриття вкладки в тому самому
+  браузері; повні Recipe, ProductDefinition і ShoppingItem не зберігаються.
 
-## Межі стану
-
-- Стан існує лише в пам’яті поточної вкладки та зникає після перезавантаження.
-- `calculateShoppingList` лишається єдиним джерелом розрахункових позицій.
-- Pantry/purchased зберігаються окремо від результату ядра за aggregation key.
-- Зміна входів не запускає прихований розрахунок: попередній результат стає
-  stale до явного перерахунку.
-- Package-aware rounding не додано.
-
-## Покриті тести
-
-- Додавання без дублікатів, видалення, оновлення й валідація порцій.
-- Розрахунок, stale після кожного типу зміни й очищення stale після перерахунку.
-- Optional toggle, пропущені optional ingredients і безпечна помилка ядра.
-- Точна потреба проти rounded purchase suggestion та fractional warning.
-- Contributions, category groups і повний сценарій з усіма 10 demo-рецептами.
-- Взаємовиключні pantry/purchased, збереження незмінних і очищення зниклих
-  позначок.
-- Чистий clipboard formatter, виключення позначених позицій, success і failure.
-
-## Виконані перевірки
+## Перевірки
 
 - `npm.cmd run format:check` — успішно.
-- `npm.cmd run lint` — успішно без попереджень.
-- `npm.cmd run test` — 11 test files passed, 126 tests passed.
+- `npm.cmd run lint` — успішно без warnings.
+- `npm.cmd run test` — 13 test files, 144 tests успішно.
 - `npm.cmd run build` — успішно; PWA precache містить 10 записів.
 - `git diff --check` — успішно.
-- Production preview на viewport 390×844 — повний сценарій із 10 demo-рецептами,
-  stale, optional, позначками й clipboard пройдено; горизонтального overflow та
-  console errors немає.
+- Production preview 390×844: selection, різні servings, calculate, optional,
+  pantry/purchased, reload, повторне відкриття, offline reload, settings і
+  двоетапний reset перевірені; console errors і horizontal overflow відсутні.
 
-## Відомі обмеження
+## Межі
 
-- Перезавантаження сторінки очищає вибір і позначки — це свідома межа Етапу 7.
-- Фасування магазинних товарів не моделюються.
-- Demo-каталог не є production-рецептурною базою.
-- Fractional-piece warning у UI підтриманий і протестований синтетичним item;
-  поточні 10 demo-рецептів не створюють такого warning на базових порціях.
+- Синхронізації між браузерами або пристроями немає.
+- Очищення browser storage видаляє shopping state; видалення PWA також може
+  видалити його залежно від ОС і браузера.
+- Corrupt/future дані не ремонтуються автоматично: autosave заблокований до
+  явного reset.
+- Package-aware rounding і production-рецепти не додавалися.
 
 ## Наступний рекомендований етап
 
-Етап 8. Локальне збереження і міграції.
+Етап 9. Пілотна партія реальних рецептів.
 
-Переходити до нього лише після наступного запуску або прямої команди
-користувача.
+Не переходити до нього без окремої прямої команди користувача.

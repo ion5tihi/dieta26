@@ -270,6 +270,42 @@ UI-позначки, групує лише те, що ще треба придб
 demo-джерела чи приховані метадані. Clipboard API викликає лише React-компонент,
 який показує окремий успішний або помилковий live-status.
 
+## Локальне збереження Етапу 8
+
+Незалежний від React persistence-шар лежить у `src/domain/persistence/`:
+
+- `shoppingStorageSchema.ts` — strict Zod-схеми v1 та tolerant candidate для
+  контрольованого відкидання невалідних selection/marks;
+- `shoppingSignature.ts` — детермінована signature розрахунку;
+- `migrations.ts` — чиста тестова міграція v0→v1;
+- `shoppingStorage.ts` — read/write/reset adapter над вузьким `StorageLike`;
+- `storageKeys.ts` — єдині константи key, schemaVersion і catalogVersion;
+- `storageErrors.ts` — контрольовані коди помилок без stack trace в UI.
+
+Стабільний ключ — `dieta26.shopping.v1`, schemaVersion — `1`, catalogVersion —
+`demo-catalog-2026-07-13-v1`. Envelope містить `schemaVersion`, `savedAt` і
+payload. Payload зберігає лише selectedRecipes, optional policy, hasCalculated,
+signature останнього розрахунку, pantry/purchased за aggregation key та
+catalogVersion. Recipe, ProductDefinition, ShoppingItem, clipboard/error status
+і derived quantities не серіалізуються.
+
+`ShoppingProvider` синхронно гідратується з adapter до першого UI-стану. Adapter
+кешує результат першого читання, тому React StrictMode не дублює фізичне
+читання. Autosave запускається ефектом лише коли JSON-fingerprint стійкого стану
+змінився; transient state не викликає запису. Corrupt, unreadable або future
+дані блокують autosave до явного reset.
+
+Signature будується з відсортованих `recipeId + servings`, optional policy та
+catalogVersion; `selectedAt` і порядок масиву її не змінюють. Якщо persisted
+signature актуальна, ShoppingItem повторно створюються через
+`calculateShoppingList`. Якщо selection/catalog змінився, вибір відновлюється,
+але розрахунок позначається stale без показу старих quantities. Marks
+відновлюються лише для aggregation keys нового результату; зниклі keys
+прибираються.
+
+Маршрут `/settings` пояснює межі приватності, показує `savedAt` і виконує
+двоетапне namespaced-очищення. Серверної синхронізації немає.
+
 ## PWA та GitHub Pages
 
 ### Реалізований PWA-каркас

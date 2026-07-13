@@ -30,8 +30,8 @@ export function ShoppingPage() {
         <p className="eyebrow">Локальний розрахунок</p>
         <h1 id="page-title">Закупи</h1>
         <p>
-          Виберіть рецепти та кількість порцій. Дані цього списку живуть лише в
-          поточній сесії вкладки.
+          Виберіть рецепти та кількість порцій. Вибір і позначки зберігаються
+          локально в цьому браузері.
         </p>
       </div>
 
@@ -79,9 +79,17 @@ export function ShoppingPage() {
               type="button"
               onClick={calculate}
             >
-              {result ? 'Перерахувати продукти' : 'Розрахувати продукти'}
+              {state.hasCalculated
+                ? 'Перерахувати продукти'
+                : 'Розрахувати продукти'}
             </button>
           </>
+        )}
+        {state.isStale && !result && (
+          <p className="stale-notice" role="status" aria-live="polite">
+            Збережений розрахунок не відповідає поточному каталогу або вибору.
+            Перерахуйте продукти, щоб отримати актуальний список.
+          </p>
         )}
         {state.errorMessage && (
           <p className="form-error" role="alert">

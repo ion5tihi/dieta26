@@ -11,6 +11,8 @@ export type CopyStatus = 'idle' | 'success' | 'error';
 export type ShoppingState = {
   selectedRecipes: SelectedRecipe[];
   includeOptionalIngredients: boolean;
+  hasCalculated: boolean;
+  lastCalculationSignature: string | null;
   calculationResult: ShoppingCalculationResult | null;
   isStale: boolean;
   itemMarks: Record<string, ItemMark>;
@@ -22,6 +24,8 @@ export type ShoppingState = {
 export const initialShoppingState: ShoppingState = {
   selectedRecipes: [],
   includeOptionalIngredients: false,
+  hasCalculated: false,
+  lastCalculationSignature: null,
   calculationResult: null,
   isStale: false,
   itemMarks: {},
@@ -40,9 +44,14 @@ export type ShoppingAction =
   | { type: 'updateServings'; recipeId: string; servings: number }
   | { type: 'removeRecipe'; recipeId: string }
   | { type: 'setIncludeOptional'; value: boolean }
-  | { type: 'calculationSucceeded'; result: ShoppingCalculationResult }
+  | {
+      type: 'calculationSucceeded';
+      result: ShoppingCalculationResult;
+      signature: string;
+    }
   | { type: 'calculationFailed'; message: string }
   | { type: 'clearCalculation' }
+  | { type: 'resetLocalState' }
   | {
       type: 'toggleItemMark';
       key: string;
@@ -118,6 +127,8 @@ export function shoppingReducer(
       return {
         ...state,
         calculationResult: action.result,
+        hasCalculated: true,
+        lastCalculationSignature: action.signature,
         itemMarks,
         isStale: false,
         errorMessage: null,
@@ -131,12 +142,16 @@ export function shoppingReducer(
       return {
         ...state,
         calculationResult: null,
+        hasCalculated: false,
+        lastCalculationSignature: null,
         isStale: false,
         itemMarks: {},
         errorMessage: null,
         copyStatus: 'idle',
         copyMessage: '',
       };
+    case 'resetLocalState':
+      return initialShoppingState;
     case 'toggleItemMark': {
       const previous = state.itemMarks[action.key] ?? {
         pantryExcluded: false,

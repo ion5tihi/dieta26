@@ -4,6 +4,7 @@ import {
   House,
   Info,
   ShoppingBasket,
+  Settings,
   type LucideIcon,
 } from 'lucide-react';
 import {
@@ -19,6 +20,8 @@ import { PwaPrompt } from './components/PwaPrompt';
 import { RecipeCatalogPage } from './components/recipes/RecipeCatalogPage';
 import { RecipeDetailPage } from './components/recipes/RecipeDetailPage';
 import { ShoppingPage } from './components/shopping/ShoppingPage';
+import { PersistenceNotice } from './components/settings/PersistenceNotice';
+import { SettingsPage } from './components/settings/SettingsPage';
 import {
   dietProfileSources,
   dietProfiles,
@@ -26,6 +29,7 @@ import {
   getSourcesForDietProfile,
 } from './data/production/dietProfiles';
 import type { DietProfile, RecipeSource } from './domain/types';
+import type { ShoppingStorageAdapter } from './domain/persistence';
 import { ShoppingProvider, useShopping } from './shopping/ShoppingContext';
 
 type NavigationItem = {
@@ -40,6 +44,7 @@ const navigationItems: NavigationItem[] = [
   { label: 'Рецепти', path: '/recipes', icon: BookOpenText },
   { label: 'Закупи', path: '/shopping', icon: ShoppingBasket },
   { label: 'Джерела', path: '/methodology', icon: Info },
+  { label: 'Дані', path: '/settings', icon: Settings },
 ];
 
 const pages = {
@@ -243,9 +248,13 @@ function MethodologyPage() {
   );
 }
 
-export function App() {
+export function App({
+  storageAdapter,
+}: {
+  storageAdapter?: ShoppingStorageAdapter;
+} = {}) {
   return (
-    <ShoppingProvider>
+    <ShoppingProvider storageAdapter={storageAdapter}>
       <AppContent />
     </ShoppingProvider>
   );
@@ -264,6 +273,7 @@ function AppContent() {
       </header>
 
       <main id="main-content" className="main-content">
+        <PersistenceNotice />
         <Routes>
           <Route path="/" element={<Page {...pages.home} />} />
           <Route path="/profiles" element={<ProfilesPage />} />
@@ -272,6 +282,7 @@ function AppContent() {
           <Route path="/recipes/:slug" element={<RecipeDetailPage />} />
           <Route path="/shopping" element={<ShoppingPage />} />
           <Route path="/methodology" element={<MethodologyPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
