@@ -4,10 +4,12 @@
 
 ## Поточний етап
 
-Етап 9F. Імпорт погоджених рецептів Batch 03.
+Підетап 9G. Аудит кандидатів рецептів Batch 04.
 
-Статус: завершено. Імпортовано рівно B03-03, B03-04, B03-11 і B03-12;
-production-каталог містить 12 рецептів. Push і deploy не виконувалися.
+Статус: завершено. Перевірено 12 дорослих кандидатів; 6 отримали
+`accept_for_decision`, 5 — `hold`, 1 — `reject`. Production-каталог досі
+містить 12 рецептів; `src/`, UI, shopping, persistence, PWA і routes не
+змінювалися. Push і deploy не виконувалися.
 
 ## Стартова точка
 
@@ -25,8 +27,29 @@ production-каталог містить 12 рецептів. Push і deploy н�
   tests, production-каталог — рівно 8 рецептів.
 - Старт 9F: чисте робоче дерево, commit `03c757e`; baseline — 14 test files / 156
   tests, production-каталог — рівно 8 рецептів.
+- Старт 9G: чисте робоче дерево, commit `32d3c82`; baseline — 14 test files / 160
+  tests, production-каталог — рівно 12 рецептів.
 
 ## Реалізовано
+
+### Підетап 9G — Batch 04 research audit
+
+- Перевірено 12 дорослих professional/institutional напрямів і фактично
+  відкрито 12 target URL; 11 recipe cards були readable, Cook for Your Life
+  повернув 403 і зафіксований як `hold_for_source_access` без домислів.
+- Створено `RECIPE_CANDIDATES_BATCH_04.md`, `RECIPE_SOURCE_AUDIT_BATCH_04.md`,
+  `RECIPE_COMPATIBILITY_AUDIT_BATCH_04.md` і
+  `RECIPE_FOOD_SAFETY_AUDIT_BATCH_04.md`.
+- Рішення: 6 `accept_for_decision`, 5 `hold`, 1 `reject`. Just One Cookbook
+  Okayu — найкращий plain rice candidate; The Kitchn — найкращий verified
+  chicken-safety method, але лишається metric/yield hold; Serious Eats лишається
+  food-safety hold через 150°F без documented core hold.
+- Mayo chicken sausage meatballs проходять safety audit з 165°F core endpoint;
+  Mayo egg bake і soufflé мають set/firm-centre criteria. American Heart
+  Association stuffed apples не перетворювалися на plain peeled fruit через
+  major rewrite.
+- Production source code, чинні 12 рецептів, demo fixtures, UI, shopping,
+  persistence, PWA і routes не змінено. Імпорт не виконувався.
 
 ### Етап 9F — третій production-batch
 
@@ -156,6 +179,16 @@ production-каталог містить 12 рецептів. Push і deploy н�
 
 ## Перевірки
 
+### Підетап 9G
+
+- `npm.cmd run format:check` — успішно.
+- `npm.cmd run lint` — успішно без warnings.
+- `npm.cmd test -- --run` — 14 test files / 160 tests успішно.
+- `npm.cmd run build` — успішно; PWA precache містить 10 записів (480,12 KiB).
+- `git diff --check` — успішно.
+- `git diff -- src` порожній; production integrity test підтверджує рівно 12
+  рецептів. UI і demo fixtures не змінені.
+
 ### Етап 9F
 
 - `npm.cmd run format:check` — успішно.
@@ -217,5 +250,5 @@ production-каталог містить 12 рецептів. Push і deploy н�
 
 ## Наступний крок
 
-Окремим наступним етапом підготувати Batch 04 за чинною source-first процедурою.
-Не переходити до deploy і не виконувати push без нової прямої команди.
+Наступний крок — окреме ручне погодження кандидатів Batch 04. Не імпортувати
+рецепти, не переходити до deploy і не виконувати push без нової прямої команди.
