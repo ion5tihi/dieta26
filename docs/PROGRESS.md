@@ -4,10 +4,10 @@
 
 ## Поточний етап
 
-Етап 9B. Перший production-batch рецептів.
+Підетап 9C. Аудит кандидатів рецептів Batch 02.
 
-Статус: завершено. Виконано лише 9B; до наступного batch або deploy не
-переходили.
+Статус: завершено. 9B лишається завершеним; виконано лише документальний 9C,
+без production-імпорту, push або deploy.
 
 ## Стартова точка
 
@@ -16,8 +16,32 @@
 - Baseline: 13 test files / 144 tests, успішні format, lint і production build.
 - `docs/CONTENT_POLICY.md`, названий у завданні, у repository відсутній;
   застосовано `SOURCES_POLICY`, `RECIPE_IMPORT_CHECKLIST`, AGENTS і чинні схеми.
+- Старт 9C: чисте робоче дерево, commit
+  `e71a60a` (`feat: add first production recipe batch`), production-каталог —
+  рівно 5 рецептів.
 
 ## Реалізовано
+
+### Підетап 9C — Batch 02 research audit
+
+- Перевірено 16 рецептурних напрямів і детально відкрито 15 сторінок; відібрано
+  14 реальних кандидатів B02-01…B02-14 з інституційних або професійних джерел.
+- Створено `RECIPE_CANDIDATES_BATCH_02.md`,
+  `RECIPE_SOURCE_AUDIT_BATCH_02.md` і
+  `RECIPE_COMPATIBILITY_AUDIT_BATCH_02.md`.
+- Рішення: 8 `accept_for_decision`, 4 `hold`, 2 `reject`. Усі 14 кандидатів
+  мають повну матрицю дев'яти профілів, concrete adaptation, medical source IDs,
+  confidence і tolerance notes.
+- C04: знайдено metric-first baked oatmeal B02-14, але replacement лишається
+  `hold` через 9–12 servings і необхідність major adaptation.
+- C07: B02-11 egg custard має exact metric, 4 servings, 200°C, 45 min / until
+  set і прийнятий як `accept_for_decision` для ручного рішення.
+- Universal cup→g не застосовано; непідтверджені gelatin sachet mass, oven
+  temperature та exact yields залишені блокерами `hold`.
+- Production-рецепти, demo fixtures, UI, shopping engine, persistence, PWA і
+  routes не змінювалися; production-рецептів досі 5.
+
+### Підетап 9B — перший production-batch
 
 - Зафіксовано ручне рішення: `approve_for_9b` original only для C01, C02, C03,
   C05, C06; `hold_for_metric_source` для C04 і C07.
@@ -64,6 +88,18 @@
 
 ## Перевірки
 
+### Підетап 9C
+
+- `npm.cmd run format:check` — успішно.
+- `npm.cmd run lint` — успішно без warnings.
+- `npm.cmd test -- --run` — 14 test files / 148 tests успішно.
+- `npm.cmd run build` — успішно; PWA precache містить 10 записів.
+- `git diff --check` — успішно; tracked diff поза `docs/` відсутній.
+- Production integrity test підтверджує рівно 5 рецептів; demo, UI, shopping,
+  persistence, PWA і routes не змінені.
+
+### Підетап 9B
+
 - `npm.cmd run format:check` — успішно.
 - `npm.cmd run lint` — успішно без warnings.
 - `npm.cmd test -- --run` — 14 test files / 148 tests успішно.
@@ -76,4 +112,5 @@
 
 ## Наступний крок
 
-Аудит другого batch рецептів окремою командою. Не deploy.
+Ручне погодження конкретних `accept_for_decision` перед окремим production-
+підетапом. Не імпортувати, не push і не deploy без нової прямої команди.
