@@ -36,11 +36,15 @@ export const testDietProfile: DietProfile = {
   titleUk: 'Тестовий дієтичний профіль',
   kind: 'clinical_mode',
   historicalStatus: 'contemporary',
+  statusLabelUk: 'Сучасний клінічний режим',
   summaryUk: 'Тестовий опис без медичних тверджень.',
+  whatIsUk: 'Тестовий опис режиму без production-змісту.',
+  whenUsedUk: 'Тестовий сценарій застосування без медичної поради.',
   principlesUk: ['Тестовий принцип без production-змісту.'],
   cookingMethodsUk: ['Тестовий спосіб приготування.'],
-  medicalSourceIds: [],
+  sourceIds: ['test-culinary-source'],
   warningsUk: ['Тестове попередження без медичної поради.'],
+  verifiedAt: '2026-07-13',
   reviewStatus: 'draft',
 };
 

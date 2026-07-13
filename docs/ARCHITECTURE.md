@@ -25,12 +25,17 @@
 - `slug`
 - `titleUk`
 - `kind`: `classic_table | clinical_mode`
-- `historicalStatus`
-- `summary`
-- `principles`
-- `cookingMethods`
-- `medicalSourceIds`
-- `warnings`
+- `historicalStatus`: `historical | contemporary | mixed_reference`
+- `statusLabelUk`
+- `summaryUk`
+- `whatIsUk`
+- `whenUsedUk`
+- `principlesUk`
+- `cookingMethodsUk`
+- `sourceIds`
+- `warningsUk`
+- `verifiedAt`
+- `reviewStatus`
 
 ### Recipe
 
@@ -67,13 +72,14 @@
 
 ### RecipeSource
 
+- `id`
 - `title`
 - `publisher`
-- `author`
+- `author` за наявності
 - `url`
 - `sourceType`: `medical | culinary | historical`
 - `accessedAt`
-- `originalOrAdapted`
+- `notesUk` за наявності
 
 ### SelectedRecipe
 
@@ -95,15 +101,15 @@
 
 Усі дані мають проходити runtime-валідацію. Рецепт без джерела, порцій, коректних інгредієнтів або статусу перевірки не може потрапити в production-каталог.
 
-### Реалізована модель Етапу 3
+### Реалізована модель Етапів 3–4
 
 Доменні схеми лежать у `src/domain/schemas/` і не залежать від React:
 
 - `primitives.ts` — контрольовані одиниці, стани продуктів, категорії закупівель, базові числові, текстові, URL і date/time-схеми;
 - `product.ts` — канонічний `ProductDefinition`, окремий від конкретного інгредієнта рецепта;
-- `source.ts` — `RecipeSource` з обов’язковим HTTPS URL;
+- `source.ts` — `RecipeSource` і колекція джерел з обов’язковим HTTPS URL;
 - `recipe.ts` — `Ingredient`, `RecipeAdaptation`, `DietCompatibility`, `Recipe` і колекція рецептів;
-- `dietProfile.ts` — тестова модель `DietProfile` і колекція профілів;
+- `dietProfile.ts` — модель `DietProfile`, історичні статуси, видима українська позначка статусу і колекція профілів;
 - `shopping.ts` — схеми `SelectedRecipe`, `RecipeContribution` і `ShoppingItem`;
 - `dataContainer.ts` — версійований контейнер даних із `schemaVersion`, `exportedAt` і `payload`.
 
@@ -117,6 +123,7 @@ TypeScript-типи виводяться зі схем через `z.infer` у `
 - `parseDietProfile`;
 - `parseProductDefinition`;
 - `parseRecipeSource`;
+- `parseRecipeSourceCollection`;
 - `parseRecipeCollection`;
 - `parseDietProfileCollection`;
 - `parseSelectedRecipe`;
@@ -136,6 +143,30 @@ TypeScript-типи виводяться зі схем через `z.infer` у `
 Початкова версія формату зафіксована константою `CURRENT_SCHEMA_VERSION`.
 Контейнер даних приймає лише цю версію, щоб Етап 8 міг додати безпечні міграції
 без припущення, що структура локальних даних ніколи не зміниться.
+
+### Production-дані Етапу 4
+
+Production-реєстр дієтичних профілів лежить у `src/data/production/dietProfiles.ts`.
+Він містить дев’ять профілів із `source_checked` статусом:
+
+- шість класичних історичних столів: №4, №5, №8, №9, №10, №12;
+- один змішаний профіль: стіл №5п / після гострого панкреатиту;
+- два сучасні клінічні режими НЯК: загострення і ремісія.
+
+Профілі посилаються на окремий реєстр із восьми джерел типів `medical` і
+`historical`. Production-модуль під час імпорту виконує runtime-валідацію
+профілів і джерел, перевіряє існування кожного `sourceId`, вимагає медичне
+джерело для contemporary та mixed профілів і блокує заборонені формулювання на
+кшталт обіцянок лікування або заміни медикаментозної терапії.
+
+Інтерфейс Етапу 4 використовує ці дані напряму:
+
+- `/profiles` показує список усіх профілів;
+- `/profiles/:slug` показує деталі профілю, попередження і джерела;
+- `/methodology` показує повний реєстр джерел.
+
+На Етапі 4 не додавалися рецепти, продукти, закупівельна логіка, local storage,
+GitHub Actions або деплой.
 
 ## PWA та GitHub Pages
 

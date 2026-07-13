@@ -6,14 +6,18 @@ import {
   testShoppingItem,
   validAdaptedTestRecipe,
   validAppDataContainer,
+  testDietProfile,
   validTestRecipe,
+  testRecipeSource,
 } from '../../data/fixtures/domainTestFixtures';
 import {
   parseAppDataContainer,
+  parseDietProfile,
   parseProductDefinition,
   parseRecipe,
   parseRecipeCollection,
   parseRecipeSource,
+  parseRecipeSourceCollection,
   parseSelectedRecipe,
   parseShoppingItem,
   safeParseRecipe,
@@ -181,5 +185,21 @@ describe('domain runtime validation', () => {
     expect(parseProductDefinition(testProductDefinition)).toEqual(
       testProductDefinition,
     );
+  });
+
+  it('accepts a valid diet profile and source collection', () => {
+    expect(parseDietProfile(testDietProfile)).toEqual(testDietProfile);
+    expect(parseRecipeSourceCollection([testRecipeSource])).toEqual([
+      testRecipeSource,
+    ]);
+  });
+
+  it('rejects a diet profile with a mismatched visible status label', () => {
+    expect(() =>
+      parseDietProfile({
+        ...testDietProfile,
+        statusLabelUk: 'Класична історична система',
+      }),
+    ).toThrow(/Позначка профілю/);
   });
 });

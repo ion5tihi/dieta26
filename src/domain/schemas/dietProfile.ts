@@ -3,6 +3,7 @@ import { z } from 'zod';
 import {
   addDuplicateStringIssues,
   idSchema,
+  isoDateSchema,
   nonEmptyTextSchema,
   reviewStatusSchema,
   slugSchema,
@@ -16,6 +17,12 @@ export const historicalStatuses = [
   'mixed_reference',
 ] as const;
 
+export const dietProfileStatusLabels = [
+  'Класична історична система',
+  'Сучасний клінічний режим',
+  'Історична назва + сучасні рекомендації',
+] as const;
+
 export const dietProfileSchema = z
   .object({
     id: idSchema,
@@ -23,22 +30,42 @@ export const dietProfileSchema = z
     titleUk: nonEmptyTextSchema,
     kind: z.enum(dietProfileKinds),
     historicalStatus: z.enum(historicalStatuses),
+    statusLabelUk: z.enum(dietProfileStatusLabels),
     summaryUk: nonEmptyTextSchema,
-    principlesUk: z.array(nonEmptyTextSchema),
-    cookingMethodsUk: z.array(nonEmptyTextSchema),
-    medicalSourceIds: z.array(idSchema),
-    warningsUk: z.array(nonEmptyTextSchema),
+    whatIsUk: nonEmptyTextSchema,
+    whenUsedUk: nonEmptyTextSchema,
+    principlesUk: z.array(nonEmptyTextSchema).min(1),
+    cookingMethodsUk: z.array(nonEmptyTextSchema).min(1),
+    sourceIds: z.array(idSchema).min(1),
+    warningsUk: z.array(nonEmptyTextSchema).min(1),
+    verifiedAt: isoDateSchema,
     reviewStatus: reviewStatusSchema,
   })
   .strict()
   .superRefine((profile, ctx) => {
-    addDuplicateStringIssues(profile.medicalSourceIds, (index) => {
+    addDuplicateStringIssues(profile.sourceIds, (index) => {
       ctx.addIssue({
         code: 'custom',
-        path: ['medicalSourceIds', index],
-        message: 'ID медичних джерел не мають дублюватися.',
+        path: ['sourceIds', index],
+        message: 'ID джерел не мають дублюватися.',
       });
     });
+
+    const expectedLabelByStatus = {
+      historical: 'Класична історична система',
+      contemporary: 'Сучасний клінічний режим',
+      mixed_reference: 'Історична назва + сучасні рекомендації',
+    } as const;
+
+    if (
+      profile.statusLabelUk !== expectedLabelByStatus[profile.historicalStatus]
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['statusLabelUk'],
+        message: 'Позначка профілю має відповідати історичному статусу.',
+      });
+    }
   });
 
 export const dietProfileCollectionSchema = z

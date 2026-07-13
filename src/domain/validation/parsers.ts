@@ -7,6 +7,7 @@ import {
   productDefinitionSchema,
   recipeCollectionSchema,
   recipeSchema,
+  recipeSourceCollectionSchema,
   recipeSourceSchema,
   selectedRecipeSchema,
   shoppingItemSchema,
@@ -19,6 +20,7 @@ import type {
   Recipe,
   RecipeCollection,
   RecipeSource,
+  RecipeSourceCollection,
   SelectedRecipe,
   ShoppingItem,
 } from '../types';
@@ -45,6 +47,16 @@ export function parseProductDefinition(input: unknown): ProductDefinition {
 
 export function parseRecipeSource(input: unknown): RecipeSource {
   return parseWithSchema(recipeSourceSchema, input, 'джерело рецепта');
+}
+
+export function parseRecipeSourceCollection(
+  input: unknown,
+): RecipeSourceCollection {
+  return parseWithSchema(
+    recipeSourceCollectionSchema,
+    input,
+    'колекцію джерел',
+  );
 }
 
 export function parseRecipeCollection(input: unknown): RecipeCollection {
