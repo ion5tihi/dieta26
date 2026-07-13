@@ -14,7 +14,14 @@ export const persistedItemMarkSchema = z
   })
   .strict();
 
-const unitFamilies = new Set(['mass', 'volume', 'piece', 'spoon']);
+const unitFamilies = new Set([
+  'mass',
+  'volume',
+  'piece',
+  'spoon',
+  'pinch',
+  'bunch',
+]);
 
 export const persistedAggregationKeySchema = z.string().refine((key) => {
   const parts = key.split('\u001f');

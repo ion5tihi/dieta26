@@ -22,6 +22,8 @@ export const ingredientUnits = [
   'ml',
   'l',
   'piece',
+  'pinch',
+  'bunch',
   'tsp',
   'tbsp',
 ] as const;

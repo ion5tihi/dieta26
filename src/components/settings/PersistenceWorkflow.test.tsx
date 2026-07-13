@@ -74,6 +74,39 @@ function persistedEnvelope(overrides: Record<string, unknown> = {}) {
 }
 
 describe('shopping persistence UI', () => {
+  it('відновлює adapted cod і точний shopping result після remount', async () => {
+    const storage = new TestStorage();
+    const user = userEvent.setup();
+    const firstRender = renderApp(storage);
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Додати «Пашотована тріска в нежирному молоці» в закупи',
+      }),
+    );
+    await user.click(screen.getByRole('link', { name: /Закупи/ }));
+    await user.click(
+      screen.getByRole('button', { name: 'Розрахувати продукти' }),
+    );
+    expect(screen.getByText('філе тріски').closest('li')).toHaveTextContent(
+      '300 г',
+    );
+    expect(screen.getByText('нежирне молоко').closest('li')).toHaveTextContent(
+      '500 мл',
+    );
+    expect(screen.queryByText(/^Сіль$/i)).not.toBeInTheDocument();
+    await waitFor(() => expect(storage.writeCount).toBeGreaterThan(0));
+    firstRender.unmount();
+
+    renderApp(storage, '/shopping');
+    expect(screen.getByText('Локальні дані відновлено.')).toBeInTheDocument();
+    expect(screen.getByText('філе тріски').closest('li')).toHaveTextContent(
+      '300 г',
+    );
+    expect(screen.getByText('нежирне молоко').closest('li')).toHaveTextContent(
+      '500 мл',
+    );
+  });
+
   it('restores selection, servings, optional policy, calculation and marks after remount', async () => {
     const storage = new TestStorage();
     const user = userEvent.setup();

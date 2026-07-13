@@ -78,6 +78,48 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
     notesUk: 'Production імпортує оригінальну версію без адаптацій.',
   },
+  {
+    id: 'dbth-simple-porridge',
+    title: 'Simple Recipes: Porridge',
+    publisher:
+      'Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust',
+    author: 'DBTH NHS Foundation Trust editorial team',
+    url: 'https://www.dbth.nhs.uk/wp-content/uploads/2021/08/WPR48070-Porridge.pdf',
+    sourceType: 'culinary',
+    accessedAt,
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Doncaster and Bassetlaw Teaching Hospitals NHS Foundation Trust.',
+    notesUk:
+      'Production імпортує базову варену на плиті версію без запропонованих варіацій подачі.',
+  },
+  {
+    id: 'nhs-easy-carrot-soup',
+    title: 'Easy carrot soup',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/easy-carrot-soup/',
+    sourceType: 'culinary',
+    accessedAt,
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production імпортує оригінальний суп; optional pepper і coriander збережені без зміни статусу original.',
+  },
+  {
+    id: 'gbc-how-to-poach-cod',
+    title: 'How to poach cod',
+    publisher: 'Great British Chefs',
+    author: 'Great British Chefs editorial team',
+    url: 'https://www.greatbritishchefs.com/how-to-cook/how-to-poach-cod',
+    sourceType: 'culinary',
+    accessedAt,
+    verificationStatus: 'professional_verified',
+    attribution:
+      'Оригінальна технологія і кількості: Great British Chefs; заміна молока є редакційною адаптацією DIETA26.',
+    notesUk:
+      'Автор джерела не схвалював адаптацію: DIETA26 замінила незбиране молоко на нежирне.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -109,8 +151,8 @@ export const productionProducts = parseProductDefinitionCollection([
     'філе тріски',
     'fish',
     'piece',
-    ['piece'],
-    'Одне філе важить приблизно 4–5 oz (113–142 г); діапазон не перетворюється на одну масу.',
+    ['piece', 'g'],
+    'Batch 01 використовує штуки з діапазоном 113–142 г; Batch 02 має точні 2 філе по 150 г і використовує загальну масу 300 г.',
   ),
   product('lemon', 'лимон', 'fruits', 'piece'),
   product('seafood-seasoning-blend', 'суміш приправ Old Bay', 'spices', 'tsp'),
@@ -139,6 +181,24 @@ export const productionProducts = parseProductDefinitionCollection([
     'tbsp',
   ),
   product('parsley-fresh', 'свіжа петрушка', 'herbs', 'tbsp'),
+  product('oats', 'вівсяні пластівці', 'grains', 'g'),
+  product('milk-unspecified', 'молоко (жирність не визначена)', 'dairy', 'ml'),
+  product('carrot', 'морква', 'vegetables', 'g', ['g', 'kg']),
+  product(
+    'vegetable-stock-reduced-salt',
+    'овочевий бульйон зі зниженим вмістом солі',
+    'other',
+    'ml',
+  ),
+  product(
+    'soft-cheese-lower-fat',
+    'м’який сир зі зниженим вмістом жиру',
+    'dairy',
+    'g',
+  ),
+  product('black-pepper-ground', 'мелений чорний перець', 'spices', 'pinch'),
+  product('coriander-fresh', 'свіжий коріандр', 'herbs', 'bunch'),
+  product('milk-low-fat', 'нежирне молоко', 'dairy', 'ml'),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -780,6 +840,361 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-simple-porridge-dbth',
+    slug: 'prosta-vivsyana-kasha',
+    titleUk: 'Проста вівсяна каша',
+    summaryUk:
+      'Оригінальна базова вівсяна каша DBTH NHS Foundation Trust із молоком, без добавок для подачі.',
+    category: 'breakfast',
+    baseServings: 1,
+    yieldAmount: 1,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '1 порція; масовий або об’ємний вихід готової каші джерелом не визначено.',
+    prepMinutes: 0,
+    cookMinutes: 5,
+    timeNotesUk:
+      'Джерело не відокремлює час підготовки; обрана варена на плиті гілка передбачає 5 хвилин слабкого кипіння.',
+    ingredients: [
+      ingredient('oats', 'Вівсяні пластівці', 40, 'g', 'grains', {
+        state: 'dry',
+        noteUk: 'Тип і розмір пластівців джерелом не уточнено.',
+      }),
+      ingredient(
+        'milk-unspecified',
+        'Молоко (жирність не визначена)',
+        275,
+        'ml',
+        'dairy',
+        { state: 'raw' },
+      ),
+    ],
+    stepsUk: [
+      'З’єднати вівсяні пластівці з молоком у каструлі та довести до кипіння.',
+      'Зменшити нагрівання й варити 5 хвилин, перемішуючи, після чого подати.',
+    ],
+    technologyNotesUk: [
+      'Фрукти, сухофрукти, спеції та горіхова паста наведені джерелом лише як варіації подачі й не входять до базового рецепта або закупівель.',
+      'Джерело також дозволяє воду замість молока, але production зберігає одну оригінальну гілку з точними 275 мл молока.',
+    ],
+    warningsUk: [
+      'Жирність молока й структура вівсяних пластівців не уточнені, тому сувора сумісність із профілями №4 і №5п не заявляється.',
+    ],
+    dietCompatibility: [
+      compatibility(
+        profiles.table4,
+        'individual_tolerance',
+        'Тип і структура вівсяних пластівців не підтверджені як механічно щадні; молоко також потребує індивідуальної оцінки.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table5,
+        'individual_tolerance',
+        'Каша вариться без обсмаження, але жирність молока джерелом не визначена.',
+        table5Sources,
+      ),
+      compatibility(
+        profiles.table5p,
+        'individual_tolerance',
+        'Вівсяні волокна, структура пластівців, молоко й момент розширення раціону індивідуальні.',
+        pancreatitisSources,
+      ),
+      compatibility(
+        profiles.table8,
+        'individual_tolerance',
+        'Базовий склад не має підсолоджувачів, але жирність молока не визначена.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table9,
+        'compatible',
+        'У базовій версії немає доданого цукру; застосунок не встановлює персональну вуглеводну норму.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table10,
+        'individual_tolerance',
+        'Страва не солиться, однак тип молока не дозволяє заявити безумовну сумісність.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table12,
+        'compatible',
+        'Проста варена каша без спецій, смаження та додаткових topping.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.ucFlare,
+        'individual_tolerance',
+        'Волокна вівса та молоко можуть переноситися по-різному під час активних симптомів.',
+        flareSources,
+      ),
+      compatibility(
+        profiles.ucRemission,
+        'individual_tolerance',
+        'Овес і молочні продукти повертаються до раціону відповідно до особистої переносимості.',
+        remissionSources,
+      ),
+    ],
+    allergens: ['молоко', 'овес'],
+    lactoseStatus: 'contains',
+    sourceIds: ['dbth-simple-porridge'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-easy-carrot-soup-nhs',
+    slug: 'morkvyanyi-krem-sup',
+    titleUk: 'Морквяний крем-суп',
+    summaryUk:
+      'Оригінальний морквяний суп NHS Healthier Families із цибулею, бульйоном зі зниженим вмістом солі та м’яким сиром.',
+    category: 'soup',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '4 порції; точний об’єм готового супу джерелом не визначено.',
+    prepMinutes: 15,
+    cookMinutes: 25,
+    timeNotesUk:
+      'Джерело вказує 15 хвилин підготовки та 25 хвилин приготування.',
+    ingredients: [
+      ingredient(
+        'onion-yellow',
+        'Велика ріпчаста цибуля',
+        1,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk: 'Очистити й нарізати.',
+        },
+      ),
+      ingredient('carrot', 'Морква', 500, 'g', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Приблизно 8 морквин; вимити й нарізати.',
+      }),
+      ingredient(
+        'vegetable-stock-reduced-salt',
+        'Овочевий бульйон зі зниженим вмістом солі',
+        1200,
+        'ml',
+        'other',
+      ),
+      ingredient(
+        'soft-cheese-lower-fat',
+        'М’який сир зі зниженим вмістом жиру',
+        100,
+        'g',
+        'dairy',
+      ),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        1,
+        'pinch',
+        'spices',
+        {
+          state: 'dry',
+          optional: true,
+          noteUk: 'Необов’язково, для подачі.',
+        },
+      ),
+      ingredient('coriander-fresh', 'Свіжий коріандр', 1, 'bunch', 'herbs', {
+        state: 'raw',
+        optional: true,
+        noteUk: 'Невеликий пучок; нарізати, необов’язково для подачі.',
+      }),
+    ],
+    stepsUk: [
+      'Покласти цибулю й моркву в каструлю, залити бульйоном і довести до кипіння.',
+      'Зменшити нагрівання та варити під частково накритою кришкою 20–25 хвилин, доки овочі не стануть м’якими.',
+      'Подрібнити суп до однорідного пюре, додати більшу частину м’якого сиру й знову перемішати блендером.',
+      'Обережно прогріти без інтенсивного кипіння; за бажанням подати з рештою сиру, pepper і coriander.',
+    ],
+    technologyNotesUk: [
+      'Запропонований джерелом хліб не є частиною базового рецепта й не входить до закупівель.',
+      'Black pepper і coriander є точними optional serving ingredients та виключені із закупівель за замовчуванням.',
+    ],
+    warningsUk: [
+      'Оригінал зберігає цибулю й м’який сир; це не суворо щадна переробка.',
+      'Харчова й калорійна інформація сторінки не використовувалась як доказ профільної сумісності.',
+    ],
+    dietCompatibility: [
+      compatibility(
+        profiles.table4,
+        'not_compatible',
+        'Оригінал містить цибулю та м’який сир і не є суворо механічно щадною версією.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table5,
+        'individual_tolerance',
+        'Суп не обсмажується й використовує lower-fat cheese, але цибуля та молочний продукт потребують оцінки.',
+        table5Sources,
+      ),
+      compatibility(
+        profiles.table5p,
+        'not_compatible',
+        'Оригінальна цибуля й soft cheese не дають підстав для універсальної ранньої сумісності.',
+        pancreatitisSources,
+      ),
+      compatibility(
+        profiles.table8,
+        'compatible',
+        'Суп готується без смаження, з lower-fat cheese та контрольованими порціями без персональної цілі схуднення.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table9,
+        'individual_tolerance',
+        'Доданого цукру немає, але морква й порція оцінюються індивідуально без вуглеводного призначення.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table10,
+        'compatible',
+        'Використано reduced-salt stock і lower-fat cheese; optional pepper за замовчуванням виключений.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table12,
+        'individual_tolerance',
+        'Пюреподібна текстура м’яка, але цибуля й молочний компонент можуть переноситися по-різному.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.ucFlare,
+        'not_compatible',
+        'Оригінал із цибулею та soft cheese не позиціонується як нейтральна тимчасова low-fibre страва.',
+        flareSources,
+      ),
+      compatibility(
+        profiles.ucRemission,
+        'individual_tolerance',
+        'Цибуля, морква й soft cheese оцінюються за особистою переносимістю.',
+        remissionSources,
+      ),
+    ],
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['nhs-easy-carrot-soup'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-poached-cod-low-fat-milk-gbc',
+    slug: 'pashotovana-triska-v-nezhyrnomu-molotsi',
+    titleUk: 'Пашотована тріска в нежирному молоці',
+    summaryUk:
+      'Редакційно адаптована DIETA26 версія техніки Great British Chefs: тріска пашотується в нежирному замість незбираного молока.',
+    category: 'main',
+    baseServings: 2,
+    yieldAmount: 2,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '2 порції: по одному філе тріски масою 150 г.',
+    prepMinutes: 0,
+    cookMinutes: 5,
+    timeNotesUk:
+      'Джерело не відокремлює час підготовки; пашотування триває 5–8 хвилин залежно від товщини філе.',
+    ingredients: [
+      ingredient('cod-fillet', 'Філе тріски', 300, 'g', 'fish', {
+        state: 'fillet',
+        noteUk: '2 філе по 150 г.',
+      }),
+      ingredient('milk-low-fat', 'Нежирне молоко', 500, 'ml', 'dairy', {
+        state: 'raw',
+        noteUk: 'Середовище для пашотування; заміна незбираного молока.',
+      }),
+    ],
+    stepsUk: [
+      'Налити нежирне молоко в широку каструлю й нагріти на малому вогні до легкого кипіння.',
+      'Покласти філе тріски в молоко та готувати 5–8 хвилин залежно від товщини.',
+      'Перевірити найтовстішу частину шпажкою: готове філе не повинно чинити опору; обережно вийняти рибу.',
+    ],
+    technologyNotesUk: [
+      'Джерело дозволяє щіпку солі, але не дає вимірюваної кількості. Сіль є необов’язковою process note, не масштабується й не входить до закупівель.',
+      'Молоко є середовищем для пашотування; використаний об’єм 500 мл входить до закупівель навіть якщо частина не подається.',
+    ],
+    warningsUk: [
+      'Це редакційна адаптація DIETA26. Great British Chefs не схвалювали заміну незбираного молока на нежирне.',
+      'Кулінарне джерело підтверджує технологію, але не медичну сумісність.',
+    ],
+    dietCompatibility: [
+      compatibility(
+        profiles.table4,
+        'compatible',
+        'Поточна версія має порційне нежирне філе, gentle poaching і нежирне молоко без спецій.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table5,
+        'compatible',
+        'Нежирна риба пашотується без смаження; production-версія вже використовує нежирне молоко.',
+        table5Sources,
+      ),
+      compatibility(
+        profiles.table5p,
+        'individual_tolerance',
+        'Нежирне філе має м’яку текстуру, але момент введення їжі й переносимість молока індивідуальні.',
+        pancreatitisSources,
+      ),
+      compatibility(
+        profiles.table8,
+        'compatible',
+        'Порційна нежирна риба готується без доданого жиру; персональна energy goal не задається.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table9,
+        'compatible',
+        'Страва не містить доданого цукру або крохмального гарніру; персональна порція не призначається.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table10,
+        'compatible',
+        'Нежирне молоко й відсутність вимірюваної солі відповідають простій low-sodium технології.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table12,
+        'compatible',
+        'М’яка риба готується без смаження, спецій або ароматичних гарнірів.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.ucFlare,
+        'individual_tolerance',
+        'Flaky low-fibre fish може переноситися, але молоко й розмір порції оцінюються індивідуально.',
+        flareSources,
+      ),
+      compatibility(
+        profiles.ucRemission,
+        'individual_tolerance',
+        'Риба й молочні продукти можуть входити до різноманітного раціону за особистою переносимістю.',
+        remissionSources,
+      ),
+    ],
+    allergens: ['риба', 'молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['gbc-how-to-poach-cod'],
+    originStatus: 'adapted',
+    adaptations: [
+      {
+        id: 'dieta26-low-fat-poaching-milk',
+        descriptionUk:
+          'Оригінальний інгредієнт: незбиране молоко. Заміна DIETA26: нежирне молоко. Вплив: молоко лишається середовищем для пашотування.',
+        reasonUk:
+          'Причина: профільна сумісність. Рівень адаптації: minor. Це редакційне рішення DIETA26, не схвалення автора джерела.',
+        relatedDietIds: Object.values(profiles),
+      },
+    ],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -800,9 +1215,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 5) {
+  if (productionRecipes.length !== 8) {
     throw new Error(
-      'Production-каталог batch 01 має містити рівно 5 рецептів.',
+      'Production-каталог після batch 02 має містити рівно 8 рецептів.',
     );
   }
 
@@ -827,9 +1242,15 @@ export function assertProductionRecipeIntegrity() {
   for (const recipe of productionRecipes) {
     if (recipe.reviewStatus === 'draft' || recipe.id.startsWith('demo-'))
       throw new Error(`Production-рецепт ${recipe.id} має demo/draft статус.`);
-    if (recipe.originStatus !== 'original' || recipe.adaptations.length)
+    const isApprovedAdaptedCod =
+      recipe.id === 'recipe-poached-cod-low-fat-milk-gbc' &&
+      recipe.originStatus === 'adapted' &&
+      recipe.adaptations.length === 1;
+    const isOriginalWithoutAdaptations =
+      recipe.originStatus === 'original' && recipe.adaptations.length === 0;
+    if (!isApprovedAdaptedCod && !isOriginalWithoutAdaptations)
       throw new Error(
-        `Batch 01 містить лише оригінальні рецепти без адаптацій: ${recipe.id}.`,
+        `Production-рецепт має непогоджений adaptation status: ${recipe.id}.`,
       );
     if (recipe.dietCompatibility.length !== dietProfiles.length)
       throw new Error(`Рецепт ${recipe.id} не має повної матриці сумісності.`);

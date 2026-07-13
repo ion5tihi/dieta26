@@ -44,3 +44,17 @@ metric availability і придатність до безпечного пере
 - B02-05 і B02-14: exact `baseServings` не підтверджено.
 - Process water, grease/spray, seasoning `to taste` і conditional liquid не
   трактуються як shopping ingredients.
+
+## Рішення 9D щодо джерел
+
+- B02-03 і B02-04 використані як основні джерела оригінальних production-
+  рецептів.
+- B02-08 використане як джерело оригінальної технології; заміна whole milk на
+  low-fat milk є окремою редакційною адаптацією DIETA26, не авторським
+  схваленням Great British Chefs.
+- B02-01/B02-02/B02-06 мають статус `hold_for_adult_source`. Їхні дитячі та
+  weaning-видавці не відкинуті як неякісні; обмеження стосується придатності
+  сторінки як основного provenance для дорослого production-каталогу.
+- B02-07 — `hold_for_simpler_source`; B02-11 —
+  `hold_for_gentle_egg_source`; B02-05/B02-12/B02-13/B02-14 — `hold`;
+  B02-09/B02-10 — `reject`.

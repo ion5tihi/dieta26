@@ -15,12 +15,13 @@ function renderRoute(route = '/recipes') {
 }
 
 describe('production recipe catalog UI', () => {
-  it('показує рівно п’ять production-рецептів без demo fixtures', () => {
+  it('показує рівно вісім production-рецептів без demo fixtures', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(5);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(5);
+    ).toHaveLength(8);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(8);
+    expect(screen.getByText('8 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(
@@ -71,6 +72,28 @@ describe('production recipe catalog UI', () => {
 });
 
 describe('production recipe detail UI', () => {
+  it('скидає базову кількість порцій під час переходу між рецептами', async () => {
+    const user = userEvent.setup();
+    renderRoute('/recipes/prosta-vivsyana-kasha');
+    expect(
+      screen.getByRole('spinbutton', { name: 'Кількість порцій' }),
+    ).toHaveValue(1);
+
+    await user.click(screen.getByRole('link', { name: 'Назад до каталогу' }));
+    const codCard = screen
+      .getByRole('heading', {
+        name: 'Пашотована тріска в нежирному молоці',
+      })
+      .closest('article');
+    await user.click(
+      within(codCard!).getByRole('link', { name: 'Відкрити рецепт' }),
+    );
+
+    expect(
+      screen.getByRole('spinbutton', { name: 'Кількість порцій' }),
+    ).toHaveValue(2);
+  });
+
   it('показує масштабовані кількості, технологічні примітки, сумісність і пряме джерело', async () => {
     const user = userEvent.setup();
     renderRoute('/recipes/rysovyi-pudynh');
@@ -106,5 +129,55 @@ describe('production recipe detail UI', () => {
     expect(
       screen.getByRole('link', { name: 'Повернутися до каталогу' }),
     ).toHaveAttribute('href', '/recipes');
+  });
+
+  it('показує повне редакційне disclosure adapted cod без технічних ID', () => {
+    renderRoute('/recipes/pashotovana-triska-v-nezhyrnomu-molotsi');
+    expect(screen.getByText('Адаптований')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Оригінальний інгредієнт: незбиране молоко/),
+    ).toHaveTextContent(/Заміна DIETA26: нежирне молоко/);
+    expect(screen.getByText(/Рівень адаптації: minor/)).toHaveTextContent(
+      /не схвалення автора джерела/,
+    );
+    expect(
+      screen.getByText(/Great British Chefs не схвалювали заміну/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'How to poach cod' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.greatbritishchefs.com/how-to-cook/how-to-poach-cod',
+    );
+    expect(
+      screen.queryByText(/recipe-poached|dieta26-low-fat|gbc-how-to-poach/i),
+    ).not.toBeInTheDocument();
+  });
+
+  it('показує точні batch 02 ingredients, optional policy і source links', () => {
+    const porridge = renderRoute('/recipes/prosta-vivsyana-kasha');
+    expect(
+      screen.getByText('Вівсяні пластівці').closest('li'),
+    ).toHaveTextContent('40 г');
+    expect(screen.queryByText(/дрібні пластівці/i)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Simple Recipes: Porridge' }),
+    ).toHaveAttribute('href', expect.stringContaining('WPR48070-Porridge.pdf'));
+    porridge.unmount();
+
+    renderRoute('/recipes/morkvyanyi-krem-sup');
+    expect(screen.getByText('Морква').closest('li')).toHaveTextContent('500 г');
+    expect(
+      screen.getByText('Мелений чорний перець').closest('li'),
+    ).toHaveTextContent('1 щіпка (необов’язковий гарнір)');
+    expect(screen.getByText('Свіжий коріандр').closest('li')).toHaveTextContent(
+      '1 пучок (необов’язковий гарнір)',
+    );
+    expect(
+      screen.getByRole('link', { name: 'Easy carrot soup' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.nhs.uk/healthier-families/recipes/easy-carrot-soup/',
+    );
   });
 });

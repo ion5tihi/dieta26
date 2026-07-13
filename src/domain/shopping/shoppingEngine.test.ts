@@ -373,6 +373,26 @@ describe('contributions та optional ingredients', () => {
   });
 });
 
+describe('source-native optional units', () => {
+  it('зберігає pinch і bunch без вигаданої spoon/piece конверсії', () => {
+    expect(normalizeUnit(1, 'pinch')).toEqual({
+      amount: 1,
+      unit: 'pinch',
+      family: 'pinch',
+    });
+    expect(normalizeUnit(1, 'bunch')).toEqual({
+      amount: 1,
+      unit: 'bunch',
+      family: 'bunch',
+    });
+    expect(formatQuantity(1, 'pinch', 'pinch')).toMatchObject({
+      displayAmount: 1,
+      displayUnit: 'pinch',
+      purchaseSuggestionKind: 'exact_only',
+    });
+  });
+});
+
 describe('exact, display і suggested purchase amounts', () => {
   it('17. дробова piece зберігає exactAmount', () => {
     const eggs = product('eggs', ['piece']);

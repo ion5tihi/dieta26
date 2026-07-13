@@ -84,12 +84,12 @@ describe('shopping workflow', () => {
     const addButtons = screen.getAllByRole('button', {
       name: /Додати .* в закупи/,
     });
-    expect(addButtons).toHaveLength(5);
+    expect(addButtons).toHaveLength(8);
     for (const button of addButtons) await user.click(button);
 
     await user.click(screen.getByRole('link', { name: /Закупи/ }));
     expect(
-      screen.getByText('5', { selector: '.count-badge' }),
+      screen.getByText('8', { selector: '.count-badge' }),
     ).toBeInTheDocument();
     const appleServings = screen.getByRole('spinbutton', {
       name: /Порції для «Яблучне пюре»/,

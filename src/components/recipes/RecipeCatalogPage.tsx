@@ -21,7 +21,9 @@ export function RecipeCatalogPage() {
   return (
     <section className="page recipes-page" aria-labelledby="page-title">
       <div className="page-heading">
-        <p className="eyebrow">5 перевірених рецептів</p>
+        <p className="eyebrow">
+          {productionRecipes.length} перевірених рецептів
+        </p>
         <h1 id="page-title">Каталог рецептів</h1>
         <p>Шукайте рецепти та перевіряйте сумісність із вибраними профілями.</p>
       </div>

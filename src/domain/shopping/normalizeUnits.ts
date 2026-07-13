@@ -1,7 +1,14 @@
 import type { Ingredient } from '../types';
 import { toControlledPrecision } from './precision';
 
-export const unitFamilies = ['mass', 'volume', 'piece', 'spoon'] as const;
+export const unitFamilies = [
+  'mass',
+  'volume',
+  'piece',
+  'spoon',
+  'pinch',
+  'bunch',
+] as const;
 export type UnitFamily = (typeof unitFamilies)[number];
 export type IngredientUnit = Ingredient['unit'];
 
@@ -14,6 +21,8 @@ const unitDefinitions: Record<
   ml: { family: 'volume', canonicalUnit: 'ml', multiplier: 1 },
   l: { family: 'volume', canonicalUnit: 'ml', multiplier: 1000 },
   piece: { family: 'piece', canonicalUnit: 'piece', multiplier: 1 },
+  pinch: { family: 'pinch', canonicalUnit: 'pinch', multiplier: 1 },
+  bunch: { family: 'bunch', canonicalUnit: 'bunch', multiplier: 1 },
   tsp: { family: 'spoon', canonicalUnit: 'tsp', multiplier: 1 },
   tbsp: { family: 'spoon', canonicalUnit: 'tsp', multiplier: 3 },
 };

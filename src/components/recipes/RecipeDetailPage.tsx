@@ -27,7 +27,9 @@ export function RecipeDetailPage() {
   if (!recipe) return <RecipeNotFoundState />;
 
   const sources = getProductionSourcesForRecipe(recipe);
-  return <ProductionRecipeDetail recipe={recipe} sources={sources} />;
+  return (
+    <ProductionRecipeDetail key={recipe.id} recipe={recipe} sources={sources} />
+  );
 }
 
 function ProductionRecipeDetail({
@@ -182,7 +184,7 @@ function ProductionRecipeDetail({
             ))}
           </ul>
         ) : (
-          <p>Це погоджена оригінальна версія; адаптацій у batch 01 немає.</p>
+          <p>Це погоджена оригінальна версія без редакційних адаптацій.</p>
         )}
       </section>
       <section className="detail-section compatibility-section">

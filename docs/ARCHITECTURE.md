@@ -347,21 +347,24 @@ signature актуальна, ShoppingItem повторно створюютьс
   build.
 - Не публікувати до окремої команди користувача.
 
-## Production-рецепти Етапу 9B
+## Production-рецепти Етапів 9B–9D
 
 `src/data/production/recipeCatalog.ts` є єдиною production-колекцією рецептів.
 Вона експортує валідовані `productionProducts`, `productionRecipeSources`,
 `productionRecipes` і повний `productionRecipeDataContainer`. Модуль не
 імпортує `src/data/demo/`; demo-fixtures лишаються ізольованими.
 
-Integrity guard вимагає рівно 5 рецептів, унікальні ID/slug, 9 клітинок
+Integrity guard вимагає рівно 8 рецептів, унікальні ID/slug, 9 клітинок
 сумісності, чинні medical source IDs, HTTPS, attribution і verification,
 узгоджені ProductDefinition та відсутність `draft`, demo й непідкріплених
-`compatible_with_adaptation`. У batch імпортовано лише оригінали без адаптацій.
+`compatible_with_adaptation`. У Batch 01 імпортовано п'ять оригіналів; у Batch
+02 — original B02-03/B02-04 та adapted B02-08. Єдина production-адаптація
+замінює незбиране молоко на нежирне для пашотування тріски, має severity
+`minor` і видиме редакційне disclosure DIETA26.
 
 Shopping UI, hydration і calculation використовують production recipes та
 products. Catalog marker змінено на
-`production-catalog-2026-07-13-batch-01`, тому похідний старий розрахунок не
+`production-catalog-2026-07-13-batch-02`, тому похідний старий розрахунок не
 вважається актуальним після переходу з demo-каталогу; валідні selection
 відновлюються лише для наявних production ID.
 
@@ -369,3 +372,8 @@ RecipeSource підтримує `verificationStatus` і `attribution`; Recipe �
 `yieldDescriptionUk`, `timeNotesUk`, `technologyNotesUk` і `warningsUk`.
 Невиміряні process materials зберігаються лише в технологічних примітках, а не
 як shopping ingredients.
+
+Source-native optional quantities `pinch` і `bunch` підтримуються окремими
+контрольованими unit families без конверсії в tsp/g. Вони потрібні для optional
+pepper/coriander B02-04 і за замовчуванням не входять до shopping result. Щіпка
+солі B02-08 лишається невимірюваною process note й не є Ingredient.

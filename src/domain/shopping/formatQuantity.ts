@@ -61,6 +61,16 @@ export function formatQuantity(
     };
   }
 
+  if (family === 'pinch' || family === 'bunch') {
+    return {
+      displayAmount: controlledExactAmount,
+      displayUnit: exactUnit,
+      suggestedPurchaseAmount: controlledExactAmount,
+      suggestedPurchaseUnit: exactUnit,
+      purchaseSuggestionKind: 'exact_only',
+    };
+  }
+
   return exactSuggestion(controlledExactAmount, exactUnit);
 }
 

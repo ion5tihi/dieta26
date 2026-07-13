@@ -62,31 +62,37 @@ recipe-level tolerance trigger у межах історичного зістав
 
 ## B02-03 — проста вівсяна каша
 
+Production-рішення 9D: `original`, без уточнення типу пластівців і без
+адаптації. Матриця імпортованої версії:
+
 | Профіль | Status | Rationale | Medical IDs | Conf. | Adaptation | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- |
-| №4 | I | Навіть fine oats лишають більше волокон, ніж rice/semolina. | M,N | M | OAT-FINE | oat fibre |
-| №5 | A | Hob-варіння без topping придатне з low-fat milk/water. | M,N,O | M | OAT-FINE | milk, fibre |
-| №5п | I | Oat fibre і момент розширення раціону індивідуальні. | P,Z,M | M | OAT-FINE | fibre, timing |
-| №8 | C | Простий контрольований склад без підсолоджувачів. | M,N | H | — | — |
+| №4 | I | Тип і структура пластівців не підтверджені як механічно щадні; milk індивідуальне. | M,N | M | — | oat fibre, milk |
+| №5 | I | Hob-варіння без topping доречне, але жирність milk не визначена. | M,N,O | M | — | milk, fibre |
+| №5п | I | Oat fibre, структура пластівців, milk і timing індивідуальні. | P,Z,M | M | — | fibre, timing |
+| №8 | I | Без підсолоджувачів, але жирність milk не визначена. | M,N | M | — | milk |
 | №9 | C | Exact oats/liquid дозволяють масштабування без carb target. | M,N | M | — | glucose response |
-| №10 | A | Без солі/topping, на воді або low-fat milk. | M,N | M | OAT-FINE | milk |
-| №12 | A | М'яка варена текстура після вибору fine oats. | M,N | M | OAT-FINE | oat fibre |
-| НЯК загострення | I | Волокна вівса можуть не переноситися під час симптомів. | E,C,S | H | OAT-FINE | stool frequency/bloating |
-| НЯК ремісія | I | Oats повертаються поступово за переносимістю. | E,C | H | OAT-FINE | oat fibre |
+| №10 | I | Без солі/topping, але тип milk не дозволяє безумовний статус. | M,N | M | — | milk |
+| №12 | C | Проста варена каша без spices, frying і topping. | M,N | M | — | oat fibre |
+| НЯК загострення | I | Волокна вівса та milk можуть не переноситися під час симптомів. | E,C,S | H | — | stool frequency/bloating |
+| НЯК ремісія | I | Oats і milk повертаються поступово за переносимістю. | E,C | H | — | oat fibre, milk |
 
 ## B02-04 — морквяний крем-суп без обсмаження
 
+Production-рішення 9D: `original`; onion і lower-fat soft cheese збережено,
+pepper/coriander є optional serving ingredients. Матриця імпортованої версії:
+
 | Профіль | Status | Rationale | Medical IDs | Conf. | Adaptation | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- |
-| №4 | A | Blend texture придатна, але onion/pepper/coriander прибираються. | M,N | H | CARROT-GENTLE | soft cheese/lactose |
-| №5 | A | Немає обсмаження; reduced-salt stock і low-fat cheese. | M,N,O | H | CARROT-GENTLE | lactose |
-| №5п | A | Fat control і smooth texture перспективні після дозволу на їжу. | P,Z,M | M | CARROT-GENTLE | carrot/cheese timing |
-| №8 | A | Порції точні; сир і stock контролюються без weight-loss goal. | M,N | M | CARROT-GENTLE | dairy |
-| №9 | A | Без цукру, але порція моркви не є персональною carb-нормою. | M,N | M | CARROT-GENTLE | glucose response |
-| №10 | A | Reduced-salt stock та відсутність pepper потрібні. | M,N | H | CARROT-GENTLE | sodium in stock |
-| №12 | A | Пюре-суп придатний після усунення ароматичних подразників. | M,N | M | CARROT-GENTLE | dairy |
-| НЯК загострення | I | Smooth soup може переноситися, але onion/dairy і порція індивідуальні. | E,C,S | M | CARROT-GENTLE | dairy, carrot amount |
-| НЯК ремісія | I | Компоненти повертаються за переносимістю. | E,C | M | CARROT-GENTLE | onion/dairy |
+| №4 | N | Оригінал містить onion і soft cheese та не є суворо щадною версією. | M,N | H | — | — |
+| №5 | I | Без frying і з lower-fat cheese, але onion/dairy потребують оцінки. | M,N,O | M | — | onion, lactose |
+| №5п | N | Onion і soft cheese не дають універсальної ранньої сумісності. | P,Z,M | H | — | — |
+| №8 | C | Без frying, lower-fat cheese, exact servings; без персональної weight goal. | M,N | M | — | dairy |
+| №9 | I | Без sugar, але carrot portion не є персональною carb-нормою. | M,N | M | — | glucose response |
+| №10 | C | Reduced-salt stock; optional pepper виключений за замовчуванням. | M,N | H | — | stock sodium |
+| №12 | I | Smooth texture м'яка, але onion/dairy індивідуальні. | M,N | M | — | onion, dairy |
+| НЯК загострення | N | Original onion/soft cheese не є neutral temporary low-fibre base. | E,C,S | H | — | — |
+| НЯК ремісія | I | Onion, carrot і soft cheese оцінюються за переносимістю. | E,C | M | — | onion/dairy |
 
 ## B02-05 — пюре з кабачка та горошку
 
@@ -132,15 +138,18 @@ recipe-level tolerance trigger у межах історичного зістав
 
 ## B02-08 — тріска, пашотована в молоці
 
+Production-рішення 9D: оцінюється вже створена `adapted` версія з low-fat
+milk. Тому `compatible_with_adaptation` не використовується:
+
 | Профіль | Status | Rationale | Medical IDs | Conf. | Adaptation | Tolerance |
 | --- | --- | --- | --- | --- | --- | --- |
-| №4 | A | Нежирне філе й gentle poaching придатні з адаптованим молоком. | M,N | H | COD-MILK | lactose/milk protein |
-| №5 | A | Нежирна риба без смаження відповідає напряму. | M,N,O | H | COD-MILK | lactose |
-| №5п | A | Порційне філе можливе після дозволу на їжу. | P,Z,M | M | COD-MILK | timing, milk |
-| №8 | A | Точна 150 g portion; low-fat milk і no salt. | M,N | H | COD-MILK | milk |
-| №9 | A | Немає starch/sugar; застосунок не задає білкову порцію. | M,N | M | COD-MILK | milk |
-| №10 | A | No added salt і low-fat milk потрібні. | M,N | H | COD-MILK | sodium, lactose |
-| №12 | A | М'яка риба без spice відповідає щадній технології. | M,N | H | COD-MILK | milk |
+| №4 | C | Current version має lean fillet, gentle poaching і low-fat milk без spices. | M,N | H | COD-MILK | lactose/milk protein |
+| №5 | C | Lean fish без frying; current version уже використовує low-fat milk. | M,N,O | H | COD-MILK | lactose |
+| №5п | I | Texture м'яка, але timing і milk індивідуальні. | P,Z,M | M | COD-MILK | timing, milk |
+| №8 | C | Точна 150 g portion, low-fat milk, без added fat. | M,N | H | COD-MILK | milk |
+| №9 | C | Немає starch/sugar; застосунок не задає білкову порцію. | M,N | M | COD-MILK | milk |
+| №10 | C | Salt не є ingredient; current version має low-fat milk. | M,N | H | COD-MILK | lactose |
+| №12 | C | М'яка риба без spice/frying відповідає простій технології. | M,N | H | COD-MILK | milk |
 | НЯК загострення | I | Flaky low-fibre fish перспективна, але milk/portion індивідуальні. | E,C,S | M | COD-MILK | milk, portion |
 | НЯК ремісія | I | Fish і dairy оцінюються за переносимістю. | E,C | M | COD-MILK | dairy |
 

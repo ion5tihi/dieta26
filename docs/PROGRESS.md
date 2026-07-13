@@ -4,10 +4,10 @@
 
 ## Поточний етап
 
-Підетап 9C. Аудит кандидатів рецептів Batch 02.
+Етап 9D. Імпорт трьох погоджених рецептів Batch 02.
 
-Статус: завершено. 9B лишається завершеним; виконано лише документальний 9C,
-без production-імпорту, push або deploy.
+Статус: завершено. Імпортовано рівно B02-03, B02-04 і B02-08; push і deploy не
+виконувалися.
 
 ## Стартова точка
 
@@ -19,8 +19,32 @@
 - Старт 9C: чисте робоче дерево, commit
   `e71a60a` (`feat: add first production recipe batch`), production-каталог —
   рівно 5 рецептів.
+- Старт 9D: чисте робоче дерево, commit `6322f32`; baseline — 14 test files / 148
+  tests, production-каталог — рівно 5 рецептів.
 
 ## Реалізовано
+
+### Етап 9D — другий production-batch
+
+- Ручне рішення: B02-03/B02-04 `approve_for_9d`, `original`; B02-08
+  `approve_for_9d`, `adapted`. Інші кандидати Batch 02 не імпортовано.
+- Production-каталог розширено з 5 до 8 рецептів у тому самому container:
+  проста вівсяна каша, оригінальний морквяний крем-суп і пашотована тріска в
+  нежирному молоці.
+- B02-08 містить 300 g cod (2 × 150 g), 500 ml low-fat milk і видиму редакційну
+  DIETA26 adaptation `whole milk → low-fat milk`, severity `minor`. Salt лишено
+  optional process note без shopping quantity.
+- B02-03 зберігає загальну назву oats, 40 g + 275 ml milk і hob 5 min; serving
+  variations не імпортовано. B02-04 зберігає onion, 500 g carrots, 1.2 l
+  reduced-salt stock, 100 g lower-fat soft cheese; pepper/coriander optional.
+- Додано 8 ProductDefinition: oats, unspecified-fat milk, carrot, reduced-salt
+  vegetable stock, lower-fat soft cheese, pepper, coriander, low-fat milk.
+  Повторно використано `cod-fillet` і `onion-yellow`; cod підтримує source-native
+  piece і g без хибної конверсії між unit families.
+- Контрольовані units `pinch` і `bunch` зберігають exact optional quantities без
+  universal conversion. Catalog marker — `production-catalog-2026-07-13-batch-02`.
+- Дитячі/weaning B02-01/B02-02/B02-06 лишаються якісними institutional audit-
+  джерелами, але мають `hold_for_adult_source` і не показуються у production UI.
 
 ### Підетап 9C — Batch 02 research audit
 
@@ -88,6 +112,20 @@
 
 ## Перевірки
 
+### Етап 9D
+
+- `npm.cmd run format:check` — успішно.
+- `npm.cmd run lint` — успішно без warnings.
+- `npm.cmd test -- --run` — 14 test files / 156 tests успішно.
+- `npm.cmd run build` — успішно; PWA precache містить 10 записів.
+- `git diff --check` — успішно.
+- Production preview перевірено на 390×844: рівно 8 production cards і правильний
+  заголовок; три нові detail-сторінки, source links і повні матриці 9/9;
+  адаптаційне розкриття B02-08; незалежне базове масштабування після переходів між
+  рецептами; shopping 300 g cod + 500 ml low-fat milk без salt; optional pepper і
+  coriander виключені за замовчуванням та включаються явним перемикачем; reload
+  відновлює вибір і розрахунок; horizontal overflow і console errors відсутні.
+
 ### Підетап 9C
 
 - `npm.cmd run format:check` — успішно.
@@ -112,5 +150,6 @@
 
 ## Наступний крок
 
-Ручне погодження конкретних `accept_for_decision` перед окремим production-
-підетапом. Не імпортувати, не push і не deploy без нової прямої команди.
+Окремим наступним етапом шукати дорослі metric-рецепти рисової/манної каші,
+простої курки та щадної яєчної страви. Не переходити до нього, push або deploy
+без нової прямої команди.

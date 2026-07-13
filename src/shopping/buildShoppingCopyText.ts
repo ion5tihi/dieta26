@@ -94,6 +94,8 @@ export function formatUnit(unit: ShoppingItem['suggestedPurchaseUnit']) {
     ml: 'мл',
     l: 'л',
     piece: 'шт.',
+    pinch: 'щіпка',
+    bunch: 'пучок',
     tsp: 'ч. л.',
     tbsp: 'ст. л.',
   };
