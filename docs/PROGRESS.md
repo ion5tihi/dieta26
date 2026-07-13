@@ -4,10 +4,10 @@
 
 ## Поточний етап
 
-Етап 9D. Імпорт трьох погоджених рецептів Batch 02.
+Підетап 9E. Дослідницький аудит дорослих рецептів Batch 03.
 
-Статус: завершено. Імпортовано рівно B02-03, B02-04 і B02-08; push і deploy не
-виконувалися.
+Статус: завершено. Перевірено 14 дорослих кандидатів; імпорт, зміни production-коду,
+push і deploy не виконувалися.
 
 ## Стартова точка
 
@@ -21,8 +21,26 @@
   рівно 5 рецептів.
 - Старт 9D: чисте робоче дерево, commit `6322f32`; baseline — 14 test files / 148
   tests, production-каталог — рівно 5 рецептів.
+- Старт 9E: чисте робоче дерево, commit `883c7ca`; baseline — 14 test files / 156
+  tests, production-каталог — рівно 8 рецептів.
 
 ## Реалізовано
+
+### Підетап 9E — Batch 03 research audit
+
+- Фактично відкрито й перевірено 14 дорослих/general-population сторінок: 6
+  обов'язкових напрямів і 8 додаткових кандидатів; дитячих, baby-food та
+  weaning-джерел у shortlist немає.
+- Створено `RECIPE_CANDIDATES_BATCH_03.md`, `RECIPE_SOURCE_AUDIT_BATCH_03.md`,
+  `RECIPE_COMPATIBILITY_AUDIT_BATCH_03.md` і
+  `RECIPE_FOOD_SAFETY_AUDIT_BATCH_03.md`.
+- Рішення: 4 `accept_for_decision`, 9 `hold`, 1 `reject`. Ціль 6–9 accept не
+  досягалася ціною послаблення metric, adaptation або food-safety правил.
+- За суворими комбінаціями FSA B03-01, B03-02, B03-07 і B03-13 мають
+  `hold_for_food_safety`; B03-10/B03-14 також не можуть бути імпортовані без
+  окремого safety-рішення. B03-04 має придатний опис готовності fully set.
+- Production-рецепти, `src/`, demo fixtures, UI, shopping, persistence, PWA і
+  routes не змінювалися; production-каталог лишився на 8 рецептах.
 
 ### Етап 9D — другий production-batch
 
@@ -112,6 +130,15 @@
 
 ## Перевірки
 
+### Підетап 9E
+
+- `npm.cmd run format:check` — успішно.
+- `npm.cmd run lint` — успішно без warnings.
+- `npm.cmd test -- --run` — 14 test files / 156 tests успішно.
+- `npm.cmd run build` — успішно; PWA precache містить 10 записів.
+- `git diff --check` — успішно; tracked diff поза `docs/` відсутній.
+- Production integrity test підтверджує рівно 8 рецептів; `git diff -- src` порожній.
+
 ### Етап 9D
 
 - `npm.cmd run format:check` — успішно.
@@ -150,6 +177,6 @@
 
 ## Наступний крок
 
-Окремим наступним етапом шукати дорослі metric-рецепти рисової/манної каші,
-простої курки та щадної яєчної страви. Не переходити до нього, push або deploy
-без нової прямої команди.
+Провести ручне рішення щодо чотирьох кандидатів Batch 03 зі статусом
+`accept_for_decision` і окремо визначити долю hold-кандидатів. Не імпортувати
+Batch 03, не виконувати push або deploy без нової прямої команди.
