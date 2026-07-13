@@ -4,10 +4,10 @@
 
 ## Поточний етап
 
-Підетап 9E. Дослідницький аудит дорослих рецептів Batch 03.
+Етап 9F. Імпорт погоджених рецептів Batch 03.
 
-Статус: завершено. Перевірено 14 дорослих кандидатів; імпорт, зміни production-коду,
-push і deploy не виконувалися.
+Статус: завершено. Імпортовано рівно B03-03, B03-04, B03-11 і B03-12;
+production-каталог містить 12 рецептів. Push і deploy не виконувалися.
 
 ## Стартова точка
 
@@ -23,8 +23,34 @@ push і deploy не виконувалися.
   tests, production-каталог — рівно 5 рецептів.
 - Старт 9E: чисте робоче дерево, commit `883c7ca`; baseline — 14 test files / 156
   tests, production-каталог — рівно 8 рецептів.
+- Старт 9F: чисте робоче дерево, commit `03c757e`; baseline — 14 test files / 156
+  tests, production-каталог — рівно 8 рецептів.
 
 ## Реалізовано
+
+### Етап 9F — третій production-batch
+
+- Ручне рішення зафіксовано як `approve_for_9f`: B03-03, B03-04, B03-11 і
+  B03-12 імпортовано як `original` без adaptations. Решту Batch 03 не
+  імпортовано.
+- Production-каталог розширено з 8 до 12 рецептів: манна каша, паровий яєчний
+  кастард, літній овочевий суп і картопляно-фенхелевий суп.
+- B03-04 має `baseServings: 2` як editorial serving normalization діапазону 1–4;
+  базові 2 eggs, 125 ml water і 1/2 tsp salt не змінено. Невиміряні serving
+  suggestions зберігаються окремо й не входять до shopping ingredients.
+- Додано 19 необхідних ProductDefinition. Повторно використано
+  `milk-unspecified`, `water`, `onion-yellow`, `garlic-clove`,
+  `vegetable-broth-unsalted`, `carrot`, `coriander-fresh`,
+  `black-pepper-ground`, `potato-russet` і `milk-fat-free`; для п'яти чинних
+  продуктів лише розширено дозволені source-native units.
+- US cup volumes B03-11/B03-12 нормалізовано за чинним NIST-підходом без cup→g.
+  Фенхель і картопля B03-12 лишилися у `piece`, оскільки надійної точної маси
+  джерело не задає. Catalog marker — `production-catalog-2026-07-13-batch-03`.
+- Кожен новий рецепт має повну матрицю 9/9 із чинними medical source IDs;
+  попередні 8 рецептів та їх compatibility не змінено.
+- B03-01, B03-02, B03-07 і B03-13 лишаються food-safety hold. Курячих рецептів
+  Batch 03 та решти кандидатів у production UI немає; B03-05 лишається lead,
+  B03-09 — reject.
 
 ### Підетап 9E — Batch 03 research audit
 
@@ -130,6 +156,20 @@ push і deploy не виконувалися.
 
 ## Перевірки
 
+### Етап 9F
+
+- `npm.cmd run format:check` — успішно.
+- `npm.cmd run lint` — успішно без warnings.
+- `npm.cmd test -- --run` — 14 test files / 160 tests успішно.
+- `npm.cmd run build` — успішно; PWA precache містить 10 записів (480,12 KiB).
+- `git diff --check` — успішно.
+- Production preview перевірено на 390×844: рівно 12 production cards; усі чотири
+  нові detail-сторінки та source links; окремі невиміряні serving suggestions
+  B03-04; масштабування B03-12 з 8 до 4 порцій; shopping-розрахунок із точними
+  кількостями та округленням 0,5 цибулини фенхелю до придбання 1 шт.; reload
+  відновлює вибір, 4 порції та розрахований список. Horizontal overflow,
+  console warnings і console errors відсутні.
+
 ### Підетап 9E
 
 - `npm.cmd run format:check` — успішно.
@@ -177,6 +217,5 @@ push і deploy не виконувалися.
 
 ## Наступний крок
 
-Провести ручне рішення щодо чотирьох кандидатів Batch 03 зі статусом
-`accept_for_decision` і окремо визначити долю hold-кандидатів. Не імпортувати
-Batch 03, не виконувати push або deploy без нової прямої команди.
+Окремим наступним етапом підготувати Batch 04 за чинною source-first процедурою.
+Не переходити до deploy і не виконувати push без нової прямої команди.

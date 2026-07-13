@@ -15,13 +15,13 @@ function renderRoute(route = '/recipes') {
 }
 
 describe('production recipe catalog UI', () => {
-  it('показує рівно вісім production-рецептів без demo fixtures', () => {
+  it('показує рівно дванадцять production-рецептів без demo fixtures', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(8);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(8);
-    expect(screen.getByText('8 перевірених рецептів')).toBeInTheDocument();
+    ).toHaveLength(12);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(12);
+    expect(screen.getByText('12 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(
@@ -179,5 +179,66 @@ describe('production recipe detail UI', () => {
       'href',
       'https://www.nhs.uk/healthier-families/recipes/easy-carrot-soup/',
     );
+  });
+
+  it('показує чотири detail pages batch 03, джерела й редакційну примітку custard', () => {
+    const semolina = renderRoute('/recipes/manna-kasha');
+    expect(
+      screen.getByText('Манна крупа з твердої пшениці').closest('li'),
+    ).toHaveTextContent('120 г');
+    expect(
+      screen.getByRole('link', { name: 'Semolina Porridge (Semulegrynsgrøt)' }),
+    ).toHaveAttribute(
+      'href',
+      'https://northwildkitchen.com/semolina-porridge/',
+    );
+    semolina.unmount();
+
+    const custard = renderRoute('/recipes/parovyi-yaiechnyi-kastard');
+    expect(
+      screen.getByRole('spinbutton', { name: 'Кількість порцій' }),
+    ).toHaveValue(2);
+    expect(screen.getByText('Куряче яйце').closest('li')).toHaveTextContent(
+      '2 шт.',
+    );
+    expect(
+      screen.getByRole('heading', { name: 'Варіанти подачі' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/редакційна нормалізація.*1–4/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Steamed “Water Egg” Custard' }),
+    ).toHaveAttribute(
+      'href',
+      'https://food52.com/recipes/85413-steamed-egg-custard-recipe',
+    );
+    custard.unmount();
+
+    const summerSoup = renderRoute('/recipes/litnii-ovochevyi-sup');
+    expect(screen.getByText('Кабачок цукіні').closest('li')).toHaveTextContent(
+      '1 шт.',
+    );
+    expect(
+      screen.getByRole('link', { name: 'Summer vegetable soup' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/summer-vegetable-soup/rcp-20049896',
+    );
+    summerSoup.unmount();
+
+    renderRoute('/recipes/kartopliano-fenkhelevyi-sup');
+    expect(
+      screen.getByText('Велика цибулина фенхелю').closest('li'),
+    ).toHaveTextContent('1 шт.');
+    expect(
+      screen.getByRole('link', { name: 'Potato-fennel soup' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/potatofennel-soup/rcp-20049814',
+    );
+    expect(
+      screen.queryByText(/B03-|recipe-|mayo-potato/i),
+    ).not.toBeInTheDocument();
   });
 });

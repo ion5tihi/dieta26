@@ -84,12 +84,14 @@ describe('shopping workflow', () => {
     const addButtons = screen.getAllByRole('button', {
       name: /Додати .* в закупи/,
     });
-    expect(addButtons).toHaveLength(8);
+    expect(addButtons).toHaveLength(productionRecipes.length);
     for (const button of addButtons) await user.click(button);
 
     await user.click(screen.getByRole('link', { name: /Закупи/ }));
     expect(
-      screen.getByText('8', { selector: '.count-badge' }),
+      screen.getByText(String(productionRecipes.length), {
+        selector: '.count-badge',
+      }),
     ).toBeInTheDocument();
     const appleServings = screen.getByRole('spinbutton', {
       name: /Порції для «Яблучне пюре»/,
@@ -158,7 +160,7 @@ describe('shopping workflow', () => {
     expect(
       within(purchasedItem!).getByRole('checkbox', { name: 'Куплено' }),
     ).toBeChecked();
-  });
+  }, 10_000);
 
   it('copies only remaining products and reports success and failure', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);

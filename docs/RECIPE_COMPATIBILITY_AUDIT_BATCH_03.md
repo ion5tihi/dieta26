@@ -97,3 +97,10 @@ management або diabetes-friendly не використовувалися як
 Moderate adaptations: B03-03 sugar/butter, B03-04 salt, B03-06 sweet topping
 system, B03-07 seasoned liquid. Major adaptations: B03-02, B03-05, B03-08,
 B03-09, B03-10, B03-11, B03-12, B03-13, B03-14.
+
+## Рішення підетапу 9F
+
+Імпортовано оригінальні B03-03, B03-04, B03-11 і B03-12 з матрицями, наведеними
+вище. Жодна клітинка не отримала `compatible_with_adaptation`: фактичні
+sugar/butter, salt, sauté/aromatics і fennel збережені, тому статуси з аудиту не
+розширювалися. Матриці попередніх восьми production-рецептів не змінювалися.

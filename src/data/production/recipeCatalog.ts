@@ -120,6 +120,60 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Автор джерела не схвалював адаптацію: DIETA26 замінила незбиране молоко на нежирне.',
   },
+  {
+    id: 'north-wild-kitchen-semolina-porridge',
+    title: 'Semolina Porridge (Semulegrynsgrøt)',
+    publisher: 'North Wild Kitchen',
+    author: 'Nevada Berg',
+    url: 'https://northwildkitchen.com/semolina-porridge/',
+    sourceType: 'culinary',
+    accessedAt,
+    verificationStatus: 'professional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Nevada Berg, North Wild Kitchen.',
+    notesUk:
+      'Production імпортує оригінальну базову кашу без варіантів подачі.',
+  },
+  {
+    id: 'food52-steamed-water-egg-custard',
+    title: 'Steamed “Water Egg” Custard',
+    publisher: 'Food52',
+    author: 'Hetty Lui McKinnon',
+    url: 'https://food52.com/recipes/85413-steamed-egg-custard-recipe',
+    sourceType: 'culinary',
+    accessedAt,
+    verificationStatus: 'professional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Hetty Lui McKinnon; Food52 Test Kitchen-Approved.',
+    notesUk:
+      'Production зберігає оригінальну яєчно-водяну суміш; 2 порції — редакційна нормалізація діапазону 1–4, не адаптація.',
+  },
+  {
+    id: 'mayo-summer-vegetable-soup',
+    title: 'Summer vegetable soup',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/summer-vegetable-soup/rcp-20049896',
+    sourceType: 'culinary',
+    accessedAt,
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production імпортує оригінальний овочевий суп без перетворення на пюре.',
+  },
+  {
+    id: 'mayo-potato-fennel-soup',
+    title: 'Potato-fennel soup',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/potatofennel-soup/rcp-20049814',
+    sourceType: 'culinary',
+    accessedAt,
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production зберігає фенхель, обсмажування й усі структурні компоненти оригіналу.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -172,7 +226,11 @@ export const productionProducts = parseProductDefinitionCollection([
   ),
   product('milk-fat-free', 'знежирене молоко', 'dairy', 'ml'),
   product('green-onion-top', 'зелена цибуля', 'herbs', 'piece'),
-  product('potato-russet', 'картопля Russet', 'vegetables', 'g', ['g', 'kg']),
+  product('potato-russet', 'картопля Russet', 'vegetables', 'g', [
+    'g',
+    'kg',
+    'piece',
+  ]),
   product('garlic-clove', 'зубчик часнику', 'vegetables', 'piece'),
   product(
     'margarine-trans-fat-free',
@@ -182,8 +240,11 @@ export const productionProducts = parseProductDefinitionCollection([
   ),
   product('parsley-fresh', 'свіжа петрушка', 'herbs', 'tbsp'),
   product('oats', 'вівсяні пластівці', 'grains', 'g'),
-  product('milk-unspecified', 'молоко (жирність не визначена)', 'dairy', 'ml'),
-  product('carrot', 'морква', 'vegetables', 'g', ['g', 'kg']),
+  product('milk-unspecified', 'молоко (жирність не визначена)', 'dairy', 'ml', [
+    'ml',
+    'l',
+  ]),
+  product('carrot', 'морква', 'vegetables', 'g', ['g', 'kg', 'piece']),
   product(
     'vegetable-stock-reduced-salt',
     'овочевий бульйон зі зниженим вмістом солі',
@@ -196,9 +257,44 @@ export const productionProducts = parseProductDefinitionCollection([
     'dairy',
     'g',
   ),
-  product('black-pepper-ground', 'мелений чорний перець', 'spices', 'pinch'),
-  product('coriander-fresh', 'свіжий коріандр', 'herbs', 'bunch'),
+  product('black-pepper-ground', 'мелений чорний перець', 'spices', 'pinch', [
+    'pinch',
+    'tsp',
+  ]),
+  product('coriander-fresh', 'свіжий коріандр', 'herbs', 'bunch', [
+    'bunch',
+    'tbsp',
+  ]),
   product('milk-low-fat', 'нежирне молоко', 'dairy', 'ml'),
+  product('semolina-durum', 'манна крупа з твердої пшениці', 'grains', 'g'),
+  product('sugar-granulated', 'цукор-пісок', 'other', 'tbsp'),
+  product('butter', 'вершкове масло', 'oils', 'tbsp'),
+  product('salt', 'сіль', 'spices', 'tsp'),
+  product('egg', 'куряче яйце', 'eggs', 'piece'),
+  product('olive-oil', 'оливкова олія', 'oils', 'tsp', ['tsp', 'tbsp']),
+  product('tomato-roma', 'помідор Roma', 'vegetables', 'piece'),
+  product('oregano-fresh', 'свіжий орегано', 'herbs', 'tbsp'),
+  product('cumin-ground', 'мелений кумин', 'spices', 'tsp'),
+  product('bay-leaf', 'лавровий лист', 'spices', 'piece'),
+  product(
+    'bell-pepper-yellow',
+    'жовтий солодкий перець',
+    'vegetables',
+    'piece',
+  ),
+  product('zucchini', 'кабачок цукіні', 'vegetables', 'piece'),
+  product('lemon-zest', 'лимонна цедра', 'fruits', 'tbsp'),
+  product('kosher-salt', 'кошерна сіль', 'spices', 'tsp'),
+  product('fennel-bulb', 'цибулина фенхелю', 'vegetables', 'piece'),
+  product('onion-red-chopped', 'нарізана червона цибуля', 'vegetables', 'ml'),
+  product(
+    'chicken-broth-reduced-sodium',
+    'курячий бульйон зі зниженим вмістом натрію',
+    'other',
+    'ml',
+  ),
+  product('lemon-juice', 'лимонний сік', 'fruits', 'tsp'),
+  product('fennel-seeds', 'насіння фенхелю', 'spices', 'tsp'),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -1195,6 +1291,543 @@ const rawRecipes = [
     ],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-semolina-porridge-nwk',
+    slug: 'manna-kasha',
+    titleUk: 'Манна каша',
+    summaryUk:
+      'Оригінальна манна каша Nevada Berg на молоці з цукром, вершковим маслом і сіллю.',
+    category: 'breakfast',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '4 порції; точний масовий або об’ємний вихід джерелом не визначено.',
+    prepMinutes: 0,
+    cookMinutes: 10,
+    timeNotesUk:
+      'Джерело вказує 10 хвилин слабкого кипіння або до загущення; окремий час підготовки не наведено.',
+    ingredients: [
+      ingredient(
+        'milk-unspecified',
+        'Молоко (жирність не визначена)',
+        1,
+        'l',
+        'dairy',
+        { state: 'raw', noteUk: 'Джерело дозволяє будь-який тип молока.' },
+      ),
+      ingredient(
+        'semolina-durum',
+        'Манна крупа з твердої пшениці',
+        120,
+        'g',
+        'grains',
+        {
+          state: 'dry',
+        },
+      ),
+      ingredient('sugar-granulated', 'Цукор-пісок', 3, 'tbsp', 'other', {
+        state: 'dry',
+      }),
+      ingredient('butter', 'Вершкове масло', 2, 'tbsp', 'oils'),
+      ingredient('salt', 'Сіль', 0.25, 'tsp', 'spices', { state: 'dry' }),
+    ],
+    stepsUk: [
+      'Нагріти молоко в середній каструлі на середньому вогні.',
+      'Поступово ввести манну крупу вінчиком, зменшити нагрівання й готувати приблизно 10 хвилин, часто перемішуючи, до загущення.',
+      'Зняти з вогню, ретельно вмішати цукор, вершкове масло й сіль та одразу розподілити на порції.',
+    ],
+    servingSuggestionsUk: [
+      'Кориця, додатковий цукор і масло, компот, горіхи або мед наведені джерелом лише як варіанти подачі без єдиної виміряної конфігурації й не входять до закупівель.',
+    ],
+    warningsUk: [
+      'Оригінал містить молоко, 3 столові ложки цукру та 2 столові ложки масла; ці компоненти не вилучалися.',
+    ],
+    dietCompatibility: [
+      compatibility(
+        profiles.table4,
+        'individual_tolerance',
+        'М’яка текстура можлива, але молоко, цукор і масло потребують індивідуальної оцінки.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table5,
+        'individual_tolerance',
+        'Каша вариться без обсмажування, але фактичні молоко, цукор і масло не дають безумовної сумісності.',
+        table5Sources,
+      ),
+      compatibility(
+        profiles.table5p,
+        'individual_tolerance',
+        'Момент введення молочної каші після гострого панкреатиту визначає фахівець; рецепт не адаптований.',
+        pancreatitisSources,
+      ),
+      compatibility(
+        profiles.table8,
+        'not_compatible',
+        'Оригінал містить цукор і вершкове масло; версії без них немає.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table9,
+        'not_compatible',
+        'Оригінал містить 3 столові ложки доданого цукру.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table10,
+        'individual_tolerance',
+        'Сіль виміряна, але молоко, цукор і масло лишаються в оригіналі.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table12,
+        'individual_tolerance',
+        'М’яка каша може переноситися по-різному через молоко, цукор і жир.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.ucFlare,
+        'individual_tolerance',
+        'Молоко, пшениця, цукор і масло оцінюються за особистою переносимістю під час активних симптомів.',
+        flareSources,
+      ),
+      compatibility(
+        profiles.ucRemission,
+        'individual_tolerance',
+        'Повернення молочних продуктів і пшениці залежить від особистої переносимості.',
+        remissionSources,
+      ),
+    ],
+    allergens: ['молоко', 'пшениця'],
+    lactoseStatus: 'contains',
+    sourceIds: ['north-wild-kitchen-semolina-porridge'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-steamed-water-egg-custard-food52',
+    slug: 'parovyi-yaiechnyi-kastard',
+    titleUk: 'Паровий яєчний кастард',
+    summaryUk:
+      'Оригінальна парова страва Hetty Lui McKinnon з двох яєць, води й солі, приготована до повністю схопленого центру.',
+    category: 'breakfast',
+    baseServings: 2,
+    yieldAmount: 2,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '2 редакційно нормалізовані порції — по одному яйцю на порцію; джерело наводить діапазон 1–4.',
+    prepMinutes: 0,
+    cookMinutes: 10,
+    timeNotesUk:
+      'Джерело вказує приблизно 10 хвилин на парі, за потреби ще 1 хвилину до схоплення центру, а потім 5 хвилин відпочинку під кришкою.',
+    ingredients: [
+      ingredient('egg', 'Куряче яйце', 2, 'piece', 'eggs', { state: 'raw' }),
+      ingredient('water', 'Вода', 125, 'ml', 'other'),
+      ingredient('salt', 'Сіль', 0.5, 'tsp', 'spices', { state: 'dry' }),
+    ],
+    stepsUk: [
+      'Збити яйця з водою та сіллю до однорідності й перелити суміш у жаростійкий посуд.',
+      'Поставити посуд у підготовлену пароварку, накрити й готувати на найменшому нагріванні приблизно 10 хвилин.',
+      'Перевірити центр: він має повністю схопитися без рідкої середини; за потреби готувати ще 1 хвилину.',
+      'Вимкнути нагрівання й залишити кастард під кришкою ще на 5 хвилин.',
+    ],
+    servingSuggestionsUk: [
+      'Рис та інші невиміряні додатки, запропоновані джерелом для подачі, не є частиною базового кастарду й не входять до закупівель.',
+    ],
+    technologyNotesUk: [
+      'Дві порції — редакційна нормалізація опублікованого діапазону 1–4, а не зміна складу чи технології.',
+      'Невелике коливання всього кастарду допустиме лише за умови, що центр повністю схопився й не лишився рідким.',
+    ],
+    warningsUk: [
+      'Оригінальні 1/2 чайної ложки солі збережено; безсольної адаптації не створено.',
+    ],
+    dietCompatibility: [
+      compatibility(
+        profiles.table4,
+        'compatible',
+        'Повністю приготована парова яєчна страва без смаження; базовий склад збережено.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table5,
+        'compatible',
+        'Страва готується на парі до повного схоплення без доданого жиру.',
+        table5Sources,
+      ),
+      compatibility(
+        profiles.table5p,
+        'individual_tolerance',
+        'Яйця вводять відповідно до етапу розширення раціону й особистої переносимості.',
+        pancreatitisSources,
+      ),
+      compatibility(
+        profiles.table8,
+        'compatible',
+        'Порційна парова страва без доданого жиру чи цукру; персональна енергетична ціль не задається.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table9,
+        'compatible',
+        'Базова суміш не містить доданого цукру або крохмалистого гарніру.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table10,
+        'individual_tolerance',
+        'Оригінал містить 1/2 чайної ложки солі, тому безумовний low-sodium статус не заявляється.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table12,
+        'compatible',
+        'М’яка повністю приготована яєчна страва без смаження та гострих добавок.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.ucFlare,
+        'individual_tolerance',
+        'Яйця та момент їх введення під час активних симптомів оцінюються індивідуально.',
+        flareSources,
+      ),
+      compatibility(
+        profiles.ucRemission,
+        'individual_tolerance',
+        'Яйця можуть повертатися до раціону відповідно до особистої переносимості.',
+        remissionSources,
+      ),
+    ],
+    allergens: ['яйця'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['food52-steamed-water-egg-custard'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-summer-vegetable-soup-mayo',
+    slug: 'litnii-ovochevyi-sup',
+    titleUk: 'Літній овочевий суп',
+    summaryUk:
+      'Оригінальний літній суп Mayo Clinic зі шматочками томатів, моркви, перцю й цукіні, обсмаженими ароматичними компонентами та зеленню.',
+    category: 'soup',
+    baseServings: 8,
+    yieldAmount: 8,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '8 порцій приблизно по 3/4 cup; точний загальний об’єм джерелом не наведено.',
+    prepMinutes: 0,
+    cookMinutes: 14,
+    timeNotesUk:
+      'Джерело не наводить загального часу: окремі етапи тривають приблизно 4 хв, 30 с, 4 хв, 2 хв і 3 хв.',
+    ingredients: [
+      ingredient('olive-oil', 'Оливкова олія', 1, 'tbsp', 'oils'),
+      ingredient(
+        'onion-yellow',
+        'Жовта ріпчаста цибуля',
+        1,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk: 'Нарізати; джерело також описує об’єм як приблизно 1 cup.',
+        },
+      ),
+      ingredient('garlic-clove', 'Зубчик часнику', 3, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Нарізати.',
+      }),
+      ingredient('tomato-roma', 'Помідор Roma', 4, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Очистити від шкірки й насіння та нарізати кубиками.',
+      }),
+      ingredient('oregano-fresh', 'Свіжий орегано', 1, 'tbsp', 'herbs', {
+        state: 'raw',
+        noteUk: 'Джерело дозволяє альтернативу: 1 tsp сушеного орегано.',
+      }),
+      ingredient('cumin-ground', 'Мелений кумин', 1, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'vegetable-broth-unsalted',
+        'Овочевий бульйон без доданої солі',
+        946.3528,
+        'ml',
+        'other',
+        { noteUk: '4 US cups, нормалізовано за підтвердженим NIST-підходом.' },
+      ),
+      ingredient('bay-leaf', 'Лавровий лист', 1, 'piece', 'spices', {
+        state: 'whole',
+      }),
+      ingredient('carrot', 'Морква', 1, 'piece', 'vegetables', {
+        state: 'peeled',
+        noteUk:
+          'Розрізати вздовж і тонко нарізати; джерело також дає приблизно 1 cup.',
+      }),
+      ingredient(
+        'bell-pepper-yellow',
+        'Жовтий солодкий перець',
+        1,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk: 'Видалити насіння й нарізати кубиками.',
+        },
+      ),
+      ingredient('zucchini', 'Кабачок цукіні', 1, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Розрізати вздовж і тонко нарізати.',
+      }),
+      ingredient('lemon-zest', 'Лимонна цедра', 1, 'tbsp', 'fruits'),
+      ingredient('coriander-fresh', 'Свіжий коріандр', 2, 'tbsp', 'herbs', {
+        state: 'raw',
+      }),
+      ingredient('kosher-salt', 'Кошерна сіль', 0.25, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        0.25,
+        'tsp',
+        'spices',
+        {
+          state: 'dry',
+        },
+      ),
+    ],
+    stepsUk: [
+      'Нагріти оливкову олію в великій каструлі, додати цибулю й пасерувати приблизно 4 хвилини до м’якості та прозорості.',
+      'Додати часник і готувати 30 секунд, не допускаючи підрум’янення.',
+      'Додати томати, орегано й кумин та пасерувати приблизно 4 хвилини до розм’якшення томатів.',
+      'Влити бульйон, додати лавровий лист, довести до кипіння, зменшити нагрівання й перейти до слабкого кипіння.',
+      'Додати моркву та солодкий перець, готувати 2 хвилини; додати цукіні й готувати ще приблизно 3 хвилини до м’якості овочів.',
+      'Вмішати лимонну цедру, коріандр, сіль і перець, видалити лавровий лист та подати суп шматочками, не подрібнюючи в пюре.',
+    ],
+    warningsUk: [
+      'Оригінал містить пасерування, цибулю, часник, томати, кумин, перець і лимонну цедру; щадну версію-пюре не створено.',
+    ],
+    dietCompatibility: [
+      compatibility(
+        profiles.table4,
+        'not_compatible',
+        'Оригінал містить пасерування, цибулю, часник, томати, кумин, перець і шматочки овочів.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table5,
+        'individual_tolerance',
+        'Овочевий склад і відсутність м’яса можливі лише з урахуванням пасерування, часнику, спецій і текстури.',
+        table5Sources,
+      ),
+      compatibility(
+        profiles.table5p,
+        'not_compatible',
+        'Оригінальний суп не є механічно щадною ранньою стравою та містить пасерування й ароматичні компоненти.',
+        pancreatitisSources,
+      ),
+      compatibility(
+        profiles.table8,
+        'compatible',
+        'Овочевий суп має контрольовані порції; профіль №8 лишається довідковим без цілі схуднення.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table9,
+        'compatible',
+        'У складі немає доданого цукру; персональна вуглеводна норма не призначається.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table10,
+        'compatible',
+        'Використано бульйон без доданої солі та виміряну кількість солі; склад оцінено як оригінал.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table12,
+        'not_compatible',
+        'Пасерування, томати, часник, кумин, перець і лимонна цедра не відповідають суворій історичній версії.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.ucFlare,
+        'not_compatible',
+        'Шматочки овочів, часник, перець, томати й спеції не позиціонуються як тимчасова low-fibre страва.',
+        flareSources,
+      ),
+      compatibility(
+        profiles.ucRemission,
+        'individual_tolerance',
+        'Овочі, часник, томати й спеції повертають відповідно до особистої переносимості.',
+        remissionSources,
+      ),
+    ],
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-summer-vegetable-soup'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-potato-fennel-soup-mayo',
+    slug: 'kartopliano-fenkhelevyi-sup',
+    titleUk: 'Картопляно-фенхелевий суп',
+    summaryUk:
+      'Оригінальний суп-пюре Mayo Clinic з великою цибулиною фенхелю, картоплею Russet, червоною цибулею, молоком і підсмаженим насінням фенхелю.',
+    category: 'soup',
+    baseServings: 8,
+    yieldAmount: 8,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '8 порцій приблизно по 3/4 cup; точний загальний об’єм джерелом не наведено.',
+    prepMinutes: 0,
+    cookMinutes: 20,
+    timeNotesUk:
+      'Фенхель і цибулю пасерують приблизно 5 хвилин, картоплю тушкують приблизно 15 хвилин; фінальне прогрівання не має окремого часу.',
+    ingredients: [
+      ingredient('olive-oil', 'Оливкова олія', 1, 'tsp', 'oils'),
+      ingredient(
+        'fennel-bulb',
+        'Велика цибулина фенхелю',
+        1,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk:
+            'Нарізати; джерело дає орієнтир маси приблизно 2 lb, але shopping unit лишено piece.',
+        },
+      ),
+      ingredient(
+        'onion-red-chopped',
+        'Нарізана червона цибуля',
+        236.5882,
+        'ml',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk:
+            '1 US cup, нормалізовано як об’єм за підтвердженим NIST-підходом; у грами не перераховано.',
+        },
+      ),
+      ingredient(
+        'potato-russet',
+        'Велика картоплина Russet',
+        2,
+        'piece',
+        'vegetables',
+        {
+          state: 'peeled',
+          noteUk: 'Очистити й нарізати скибками; масу джерело не визначає.',
+        },
+      ),
+      ingredient(
+        'chicken-broth-reduced-sodium',
+        'Курячий бульйон зі зниженим вмістом натрію',
+        709.7646,
+        'ml',
+        'other',
+        { noteUk: '3 US cups, нормалізовано за підтвердженим NIST-підходом.' },
+      ),
+      ingredient('milk-fat-free', 'Знежирене молоко', 236.5882, 'ml', 'dairy', {
+        state: 'raw',
+        noteUk: '1 US cup, нормалізовано за підтвердженим NIST-підходом.',
+      }),
+      ingredient('lemon-juice', 'Лимонний сік', 2, 'tsp', 'fruits'),
+      ingredient(
+        'fennel-seeds',
+        'Підсмажене насіння фенхелю',
+        2,
+        'tsp',
+        'spices',
+        {
+          state: 'dry',
+          noteUk:
+            'Для завершення й подачі; точна кількість є частиною оригіналу.',
+        },
+      ),
+    ],
+    stepsUk: [
+      'Нагріти оливкову олію в великій суповій каструлі, додати фенхель і червону цибулю та пасерувати приблизно 5 хвилин до м’якості.',
+      'Додати картоплю, курячий бульйон, молоко й лимонний сік, накрити, зменшити нагрівання та варити приблизно 15 хвилин до м’якості картоплі.',
+      'Обережно подрібнити гарячий суп порціями до однорідності, не наповнюючи чашу блендера більш ніж на третину.',
+      'Повернути суп у каструлю, прогріти, розлити на порції та завершити підсмаженим насінням фенхелю.',
+    ],
+    technologyNotesUk: [
+      'Фенхель є структурним компонентом і збережений у назві, складі, описі та закупівлях.',
+      'Червону цибулю збережено у вихідному об’ємі; універсальне cup→g перетворення не застосовувалося.',
+    ],
+    warningsUk: [
+      'Оригінал містить фенхель, червону цибулю, пасерування, молоко, лимонний сік і насіння фенхелю; просту картопляну версію не створено.',
+    ],
+    dietCompatibility: [
+      compatibility(
+        profiles.table4,
+        'not_compatible',
+        'Оригінал містить пасерування, червону цибулю, фенхель, молоко, лимон і насіння фенхелю.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table5,
+        'individual_tolerance',
+        'Пюреподібна текстура м’яка, але фенхель, цибуля, молоко й пасерування потребують індивідуальної оцінки.',
+        table5Sources,
+      ),
+      compatibility(
+        profiles.table5p,
+        'not_compatible',
+        'Фенхель, цибуля, молоко, лимон і пасерування не дають підстав для ранньої універсальної сумісності.',
+        pancreatitisSources,
+      ),
+      compatibility(
+        profiles.table8,
+        'individual_tolerance',
+        'Порційний суп містить молоко й крохмалисту картоплю; профіль №8 не задає персональну ціль.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table9,
+        'individual_tolerance',
+        'Картопля й молоко потребують індивідуального врахування без персональної вуглеводної норми.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table10,
+        'compatible',
+        'Оригінал використовує reduced-sodium broth і fat-free milk та не містить доданої солі.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.table12,
+        'individual_tolerance',
+        'Пюреподібна текстура м’яка, але фенхель, цибуля, молоко й лимон можуть переноситися по-різному.',
+        historicalSources,
+      ),
+      compatibility(
+        profiles.ucFlare,
+        'not_compatible',
+        'Фенхель, цибуля й молоко не позиціонуються як нейтральна тимчасова low-fibre страва.',
+        flareSources,
+      ),
+      compatibility(
+        profiles.ucRemission,
+        'individual_tolerance',
+        'Фенхель, цибуля, картопля й молоко повертають відповідно до особистої переносимості.',
+        remissionSources,
+      ),
+    ],
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['mayo-potato-fennel-soup'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -1215,9 +1848,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 8) {
+  if (productionRecipes.length !== 12) {
     throw new Error(
-      'Production-каталог після batch 02 має містити рівно 8 рецептів.',
+      'Production-каталог після batch 03 має містити рівно 12 рецептів.',
     );
   }
 

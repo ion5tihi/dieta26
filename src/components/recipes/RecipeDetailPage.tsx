@@ -137,6 +137,16 @@ function ProductionRecipeDetail({
         </ul>
         <p>Кількості показано для {displayServings} порц.</p>
       </section>
+      {recipe.servingSuggestionsUk?.length ? (
+        <section className="detail-section">
+          <h2>Варіанти подачі</h2>
+          <ul>
+            {recipe.servingSuggestionsUk.map((suggestion) => (
+              <li key={suggestion}>{suggestion}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <section className="detail-section">
         <h2>Послідовність приготування</h2>
         <ol>

@@ -10,18 +10,18 @@ import {
   productionRecipeSources,
 } from './recipeCatalog';
 
-describe('production recipe batches 01–02', () => {
+describe('production recipe batches 01–03', () => {
   it('валідує container та integrity guards', () => {
     expect(parseAppDataContainer(productionRecipeDataContainer)).toEqual(
       productionRecipeDataContainer,
     );
     expect(assertProductionRecipeIntegrity()).toBeUndefined();
-    expect(productionRecipes).toHaveLength(8);
+    expect(productionRecipes).toHaveLength(12);
   });
 
   it('має унікальні ID/slug, HTTPS-джерела, attribution і verification без demo-ознак', () => {
-    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(8);
-    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(8);
+    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(12);
+    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(12);
     expect(new Set(productionProducts.map(({ id }) => id)).size).toBe(
       productionProducts.length,
     );
@@ -84,6 +84,33 @@ describe('production recipe batches 01–02', () => {
         }),
       ]),
     );
+
+    const batch03 = productionRecipes.filter(({ id }) =>
+      [
+        'recipe-semolina-porridge-nwk',
+        'recipe-steamed-water-egg-custard-food52',
+        'recipe-summer-vegetable-soup-mayo',
+        'recipe-potato-fennel-soup-mayo',
+      ].includes(id),
+    );
+    expect(batch03).toHaveLength(4);
+    expect(batch03.map(({ slug }) => slug).sort()).toEqual([
+      'kartopliano-fenkhelevyi-sup',
+      'litnii-ovochevyi-sup',
+      'manna-kasha',
+      'parovyi-yaiechnyi-kastard',
+    ]);
+    expect(batch03).toEqual(
+      expect.arrayContaining(
+        batch03.map(({ id }) =>
+          expect.objectContaining({
+            id,
+            originStatus: 'original',
+            adaptations: [],
+          }),
+        ),
+      ),
+    );
   });
 
   it('масштабує кожний рецепт без втрати базової точності', () => {
@@ -96,11 +123,11 @@ describe('production recipe batches 01–02', () => {
     }
   });
 
-  it('розраховує закупівлі для всіх восьми й виключає optional за замовчуванням', () => {
+  it('розраховує закупівлі для всіх дванадцяти й виключає optional за замовчуванням', () => {
     const selectedRecipes = productionRecipes.map((recipe, index) => ({
       recipeId: recipe.id,
       servings: recipe.baseServings,
-      selectedAt: `2026-07-13T10:0${index}:00.000Z`,
+      selectedAt: `2026-07-13T10:${String(index).padStart(2, '0')}:00.000Z`,
     }));
     const result = calculateShoppingList({
       selectedRecipes,
@@ -148,12 +175,13 @@ describe('production recipe batches 01–02', () => {
   it('не перетворює process notes або невиміряні матеріали на закупівельні продукти', () => {
     const productIds = new Set(productionProducts.map(({ id }) => id));
     expect(productIds.has('cooking-spray')).toBe(false);
-    expect(productIds.has('salt')).toBe(false);
+    expect(productIds.has('salt')).toBe(true);
     const recipesWithShoppingWater = productionRecipes.filter((recipe) =>
       recipe.ingredients.some(({ productId }) => productId === 'water'),
     );
-    expect(recipesWithShoppingWater.map(({ slug }) => slug)).toEqual([
+    expect(recipesWithShoppingWater.map(({ slug }) => slug).sort()).toEqual([
       'harbuzovyi-sup',
+      'parovyi-yaiechnyi-kastard',
     ]);
     expect(
       productionRecipes
@@ -296,5 +324,110 @@ describe('production recipe batches 01–02', () => {
         }),
       ]),
     );
+  });
+
+  it('масштабує точні основи чотирьох рецептів batch 03', () => {
+    const semolina = productionRecipes.find(
+      ({ id }) => id === 'recipe-semolina-porridge-nwk',
+    )!;
+    const custard = productionRecipes.find(
+      ({ id }) => id === 'recipe-steamed-water-egg-custard-food52',
+    )!;
+    const summerSoup = productionRecipes.find(
+      ({ id }) => id === 'recipe-summer-vegetable-soup-mayo',
+    )!;
+    const fennelSoup = productionRecipes.find(
+      ({ id }) => id === 'recipe-potato-fennel-soup-mayo',
+    )!;
+
+    expect(scaleRecipe(semolina, 8).ingredients).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ scaledAmount: 2 }),
+        expect.objectContaining({ scaledAmount: 240 }),
+        expect.objectContaining({ scaledAmount: 6 }),
+        expect.objectContaining({ scaledAmount: 4 }),
+        expect.objectContaining({ scaledAmount: 0.5 }),
+      ]),
+    );
+    expect(scaleRecipe(custard, 4).ingredients).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ scaledAmount: 4 }),
+        expect.objectContaining({ scaledAmount: 250 }),
+        expect.objectContaining({ scaledAmount: 1 }),
+      ]),
+    );
+    expect(
+      scaleRecipe(summerSoup, 16).ingredients.find(
+        ({ ingredient }) => ingredient.productId === 'vegetable-broth-unsalted',
+      )?.scaledAmount,
+    ).toBe(1892.7056);
+    expect(
+      scaleRecipe(fennelSoup, 16).ingredients.find(
+        ({ ingredient }) => ingredient.productId === 'fennel-bulb',
+      )?.scaledAmount,
+    ).toBe(2);
+  });
+
+  it('розраховує shopping batch 03 без serving suggestions і не губить фенхель', () => {
+    const batch03 = productionRecipes.filter(({ id }) =>
+      [
+        'recipe-semolina-porridge-nwk',
+        'recipe-steamed-water-egg-custard-food52',
+        'recipe-summer-vegetable-soup-mayo',
+        'recipe-potato-fennel-soup-mayo',
+      ].includes(id),
+    );
+    const result = calculateShoppingList({
+      selectedRecipes: batch03.map((recipe, index) => ({
+        recipeId: recipe.id,
+        servings: recipe.baseServings,
+        selectedAt: `2026-07-13T13:0${index}:00.000Z`,
+      })),
+      recipes: productionRecipes,
+      products: productionProducts,
+    });
+
+    expect(result.items).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          productId: 'semolina-durum',
+          exactAmount: 120,
+        }),
+        expect.objectContaining({ productId: 'egg', exactAmount: 2 }),
+        expect.objectContaining({ productId: 'fennel-bulb', exactAmount: 1 }),
+        expect.objectContaining({ productId: 'fennel-seeds', exactAmount: 2 }),
+      ]),
+    );
+    const custard = batch03.find(
+      ({ id }) => id === 'recipe-steamed-water-egg-custard-food52',
+    )!;
+    expect(custard.baseServings).toBe(2);
+    expect(custard.ingredients.map(({ productId }) => productId)).toEqual([
+      'egg',
+      'water',
+      'salt',
+    ]);
+    expect(custard.servingSuggestionsUk).toHaveLength(1);
+  });
+
+  it('не імпортує курку або решту Batch 03', () => {
+    const sourceUrls = productionRecipeSources.map(({ url }) => url);
+    expect(sourceUrls).not.toEqual(
+      expect.arrayContaining([
+        'https://www.recipetineats.com/poached-chicken/',
+        'https://www.seriouseats.com/how-to-poach-chicken-recipe-8641609',
+        'https://www.thekitchn.com/how-to-make-congee-226778',
+        'https://www.washingtonpost.com/recipes/poached-chicken-breasts/',
+        'https://www.bbcgoodfood.com/recipes/chicken-meatballs-0',
+      ]),
+    );
+    const batch03 = productionRecipes.slice(8);
+    expect(
+      batch03.some((recipe) =>
+        recipe.ingredients.some(
+          ({ shoppingCategory }) => shoppingCategory === 'poultry',
+        ),
+      ),
+    ).toBe(false);
   });
 });

@@ -116,6 +116,7 @@ export const recipeSchema = z
     stepsUk: z
       .array(nonEmptyTextSchema)
       .nonempty('Рецепт має містити хоча б один крок.'),
+    servingSuggestionsUk: z.array(nonEmptyTextSchema).optional(),
     technologyNotesUk: z.array(nonEmptyTextSchema).optional(),
     warningsUk: z.array(nonEmptyTextSchema).optional(),
     dietCompatibility: z

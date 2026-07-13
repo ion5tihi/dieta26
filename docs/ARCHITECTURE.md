@@ -347,29 +347,33 @@ signature актуальна, ShoppingItem повторно створюютьс
   build.
 - Не публікувати до окремої команди користувача.
 
-## Production-рецепти Етапів 9B–9D
+## Production-рецепти Етапів 9B–9F
 
 `src/data/production/recipeCatalog.ts` є єдиною production-колекцією рецептів.
 Вона експортує валідовані `productionProducts`, `productionRecipeSources`,
 `productionRecipes` і повний `productionRecipeDataContainer`. Модуль не
 імпортує `src/data/demo/`; demo-fixtures лишаються ізольованими.
 
-Integrity guard вимагає рівно 8 рецептів, унікальні ID/slug, 9 клітинок
+Integrity guard вимагає рівно 12 рецептів, унікальні ID/slug, 9 клітинок
 сумісності, чинні medical source IDs, HTTPS, attribution і verification,
 узгоджені ProductDefinition та відсутність `draft`, demo й непідкріплених
 `compatible_with_adaptation`. У Batch 01 імпортовано п'ять оригіналів; у Batch
-02 — original B02-03/B02-04 та adapted B02-08. Єдина production-адаптація
+02 — original B02-03/B02-04 та adapted B02-08; у Batch 03 — original
+B03-03/B03-04/B03-11/B03-12. Єдина production-адаптація
 замінює незбиране молоко на нежирне для пашотування тріски, має severity
 `minor` і видиме редакційне disclosure DIETA26.
 
 Shopping UI, hydration і calculation використовують production recipes та
 products. Catalog marker змінено на
-`production-catalog-2026-07-13-batch-02`, тому похідний старий розрахунок не
+`production-catalog-2026-07-13-batch-03`, тому похідний старий розрахунок не
 вважається актуальним після переходу з demo-каталогу; валідні selection
 відновлюються лише для наявних production ID.
 
 RecipeSource підтримує `verificationStatus` і `attribution`; Recipe — видимі
-`yieldDescriptionUk`, `timeNotesUk`, `technologyNotesUk` і `warningsUk`.
+`yieldDescriptionUk`, `timeNotesUk`, `servingSuggestionsUk`, `technologyNotesUk`
+і `warningsUk`. `servingSuggestionsUk` відділяє невиміряні рекомендації подачі
+від базових інгредієнтів і shopping calculation; у Batch 03 це застосовано до
+B03-03 і B03-04.
 Невиміряні process materials зберігаються лише в технологічних примітках, а не
 як shopping ingredients.
 

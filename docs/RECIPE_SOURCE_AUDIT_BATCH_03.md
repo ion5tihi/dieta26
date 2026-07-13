@@ -49,3 +49,11 @@
 
 No new unit is proposed. Cups are not converted by a universal factor; only
 plain liquid volume may later use the already documented NIST volume conversion.
+
+## Рішення підетапу 9F
+
+B03-03, B03-04, B03-11 і B03-12 мають `approve_for_9f` та імпортовані як
+`original` із прямими HTTPS attribution і датою перевірки 2026-07-13. Для
+B03-11/B03-12 US cup volumes нормалізовані лише як об'єм за чинним NIST-підходом;
+універсальне cup→g перетворення не застосовувалося. Інші джерела Batch 03 не
+додані до production container.
