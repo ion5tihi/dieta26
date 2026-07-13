@@ -93,6 +93,13 @@
 - `displayNameUk`
 - `normalizedAmount`
 - `normalizedUnit`
+- `exactAmount`
+- `exactUnit`
+- `displayAmount`
+- `displayUnit`
+- `suggestedPurchaseAmount`
+- `suggestedPurchaseUnit`
+- `purchaseSuggestionKind`
 - `state`
 - `shoppingCategory`
 - `recipeContributions`
@@ -190,6 +197,60 @@ schemas, існування кожного diet/source/product ID, дозвол�
 компоненти каталогу, фільтрів, картки, детальної сторінки, badge, demo-notice і
 not-found state. Масштабування порцій, закупівельні дії, local storage і
 production recipe collection навмисно не реалізовані на Етапі 5.
+
+### Розрахункове ядро Етапу 6
+
+Чисте ядро лежить у `src/domain/shopping/` і не імпортує React, browser API або
+local storage. Основний entry point — `calculateShoppingList`, а допоміжні
+модулі відповідають за масштабування, нормалізацію одиниць, aggregation key,
+форматування кількостей, контрольовану точність, видалення selection і
+структуровані помилки.
+
+Вхідні recipes, products і selectedRecipes проходять runtime-валідацію до
+розрахунку. Невідомі ID, дублікати selection/product ID, невалідні порції й
+кількості, недозволені одиниці та несумісні категорії дають
+`ShoppingCalculationError`, а не частковий мовчазний результат.
+
+Масштабування використовує пряму формулу
+`ingredient.amount × selectedServings / baseServings`. Кінцева кількість
+нормалізується до 12 десяткових знаків; множення не використовує попередньо
+округлений `scaleFactor`, щоб не накопичувати похибку.
+
+Контрольовані сімейства одиниць:
+
+- mass: `g`, `kg` → канонічна `g`;
+- volume: `ml`, `l` → канонічна `ml`;
+- piece: лише `piece`;
+- spoon: `tsp`, `tbsp` → канонічна `tsp`, де `1 tbsp = 3 tsp`.
+
+Ложкове співвідношення є лише кулінарною нормалізацією всередині сімейства, а
+не перерахунком густини. Ядро не перетворює `ml` на `g`, ложки на масу або
+`piece` на масу.
+
+Aggregation key складається з `productId`, нормалізованого `state` і unit
+family. `displayNameUk` не є ідентифікатором. Два входження одного продукту в
+одному рецепті агрегуються в ShoppingItem, але лишаються двома окремими
+простежуваними contributions.
+
+`RecipeContribution` зберігає recipe ID/title, вибрані порції, original,
+scaled і normalized amounts/units та ознаку optional. Runtime-схема
+`ShoppingItem` перевіряє канонічну одиницю і рівність суми contributions
+агрегованій кількості.
+
+За замовчуванням optional-інгредієнти не входять до items, а повертаються в
+`omittedOptionalIngredients` із warning. Опція `includeOptionalIngredients`
+додає їх як звичайні contributions, не вирішуючи за користувача необхідність
+покупки.
+
+`exactAmount/exactUnit` завжди зберігають точну потребу в канонічній одиниці.
+`displayAmount/displayUnit` можуть показати 1500 g як 1,5 kg. Для mass/volume
+suggested purchase поки дорівнює точній потребі без округлення до фасування.
+Дробовий `piece` зберігається точно, suggested purchase округлюється вгору і
+створює warning. Spoon має `exact_only`.
+
+Видалення рецепта виконується чистим `removeSelectedRecipe`, після чого список
+повністю перераховується. ShoppingItem не мутується вручну. UI закупівель і
+local storage на Етапі 6 не створювалися.
 
 ## PWA та GitHub Pages
 
