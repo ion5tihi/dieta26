@@ -4,12 +4,12 @@
 
 ## Поточний етап
 
-Підетап 9H. Погоджений імпорт Batch 04.
+Підетап 9I. Research/audit Batch 05.
 
-Статус: завершено. Імпортовано рівно B04-01, B04-10, B04-11 і B04-12 як
-`original`; production-каталог містить 16 рецептів. B04-08 лишився
-`hold_duplicate_and_metric`, B04-09 — `hold_for_metric_data`; обидва не
-імпортовано. Push і deploy не виконувалися.
+Статус: завершено. Фактично відкрито й задокументовано рівно 12 нових Mayo
+Clinic recipe cards B05-01…B05-12. До shortlist майбутнього 9J увійшли B05-05,
+B05-08 і B05-10; 9 кандидатів лишилися на hold. Production-каталог не
+змінювався й містить 16 рецептів. Push і deploy не виконувалися.
 
 ## Стартова точка
 
@@ -31,8 +31,36 @@
   tests, production-каталог — рівно 12 рецептів.
 - Старт 9H: чисте робоче дерево, гілка `master`, commit `09c459c`; baseline —
   production-каталог із рівно 12 рецептів.
+- Старт 9I: чисте робоче дерево, гілка `master`, commit
+  `84bd1334a4efcdd854b7e3f320addde8f6a49333`; production-каталог — рівно 16
+  рецептів.
 
 ## Реалізовано
+
+### Підетап 9I — Batch 05 research audit
+
+- Перевірено рівно 12 нових institutional Mayo Clinic candidates: по 2 м'які
+  сніданки, супи, овочеві гарніри/пюре, страви з курятини, страви з нежирної
+  білої риби та м'які фруктові десерти/запіканки.
+- Усі 12 direct target URL фактично відкрито як повні recipe cards. B05-05 і
+  B05-11 після першого timeout успішно відкрито повторно; snippets не
+  використовувалися як доказ ingredients, yield або method.
+- Створено `RECIPE_CANDIDATES_BATCH_05.md`,
+  `RECIPE_SOURCE_AUDIT_BATCH_05.md` і
+  `RECIPE_COMPATIBILITY_AUDIT_BATCH_05.md` із повними source-native quantities,
+  methods, yields, safety endpoints, duplicate registry, implementation notes і
+  матрицею 12×9.
+- Рішення: B05-05, B05-08 і B05-10 — `accept_for_9j`; B05-01/02/03/04/06/07/11/12
+  — `hold_for_metric_data`; B05-09 — `hold_for_safety_endpoint`. Rejects і
+  duplicates відсутні.
+- B05-07 і B05-08 мають published chicken endpoint 165°F; B05-10 має fish
+  endpoint 145°F. B05-09 має лише fork-flake criterion, тому numeric endpoint не
+  вигадано.
+- Production source code, чинні 16 рецептів, ProductDefinition, UI, shopping,
+  persistence, PWA і routes не змінено. 9J, push і deploy не починалися.
+
+Наступний крок не розпочато: окреме ручне рішення та команда на етап 9J. Не
+імпортувати й не deploy без такої команди.
 
 ### Підетап 9H — четвертий production-batch
 

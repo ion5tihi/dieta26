@@ -140,6 +140,16 @@ B04-08 має рішення `hold_duplicate_and_metric`, бо дублює C07;
 `hold_for_metric_data`. Обидва не імпортовано. Наступні batch, push і deploy не
 виконувалися.
 
+### Підетап 9I. Аудит кандидатів Batch 05
+
+Статус: завершено 2026-07-21. Фактично відкрито й перевірено рівно 12 нових
+institutional Mayo Clinic recipe cards B05-01…B05-12. Створено candidate,
+source та повний compatibility audit 12×9. Рішення: 3 `accept_for_9j`, 8
+`hold_for_metric_data`, 1 `hold_for_safety_endpoint`, без rejects і duplicate
+holds. Production-каталог лишився на 16 рецептах; код, ProductDefinition, UI та
+persistence не змінювалися. Наступний крок — лише окремо санкціонований 9J, не
+автоматичний імпорт, push або deploy.
+
 Етап 9 готовий, коли погоджені джерела відкриваються, production-дані валідні,
 адаптації видимі, а розрахунки та критичні сценарії протестовані.
 
