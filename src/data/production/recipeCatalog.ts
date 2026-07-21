@@ -174,6 +174,60 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає фенхель, обсмажування й усі структурні компоненти оригіналу.',
   },
+  {
+    id: 'joc-japanese-rice-porridge-okayu',
+    title: 'Japanese Rice Porridge (Okayu)',
+    publisher: 'Just One Cookbook',
+    author: 'Namiko Hirasawa Chen',
+    url: 'https://www.justonecookbook.com/rice-porridge-okayu/',
+    sourceType: 'culinary',
+    accessedAt,
+    verificationStatus: 'professional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Namiko Hirasawa Chen, Just One Cookbook.',
+    notesUk:
+      'Production імпортує лише plain okayu; запропоновані toppings не входять до базового складу.',
+  },
+  {
+    id: 'mayo-chicken-sausage-meatballs',
+    title: 'Chicken sausage meatballs',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Healthy Living Program',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/chicken-sausage-meatballs/rcp-20197692',
+    sourceType: 'culinary',
+    accessedAt,
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: executive wellness chef та registered dietitians Mayo Clinic Healthy Living Program.',
+    notesUk:
+      'Production зберігає повний склад, точну mass conversion і endpoint 165°F.',
+  },
+  {
+    id: 'mayo-cod-lemon-capers',
+    title: 'Baked cod with lemon and capers',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/cod-with-lemon-and-capers/rcp-20049653',
+    sourceType: 'culinary',
+    accessedAt,
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production зберігає повний bouillon-butter-flour-caper sauce і source-defined fish endpoint.',
+  },
+  {
+    id: 'mayo-carrot-soup',
+    title: 'Carrot soup',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/carrot-soup/rcp-20049649',
+    sourceType: 'culinary',
+    accessedAt,
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Reserved cooking liquid походить із уже виміряних 2 cups water і не є другою закупівельною позицією.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -231,7 +285,10 @@ export const productionProducts = parseProductDefinitionCollection([
     'kg',
     'piece',
   ]),
-  product('garlic-clove', 'зубчик часнику', 'vegetables', 'piece'),
+  product('garlic-clove', 'зубчик часнику', 'vegetables', 'piece', [
+    'piece',
+    'tsp',
+  ]),
   product(
     'margarine-trans-fat-free',
     'маргарин без трансжирів',
@@ -295,6 +352,28 @@ export const productionProducts = parseProductDefinitionCollection([
   ),
   product('lemon-juice', 'лимонний сік', 'fruits', 'tsp'),
   product('fennel-seeds', 'насіння фенхелю', 'spices', 'tsp'),
+  product(
+    'rice-short-grain-japanese',
+    'короткозернистий японський рис',
+    'grains',
+    'g',
+  ),
+  product('chicken-breast-ground', 'фарш із курячої грудки', 'poultry', 'g'),
+  product('parmesan-grated', 'тертий пармезан', 'dairy', 'tbsp'),
+  product('italian-seasoning', 'італійська суміш трав', 'spices', 'tsp'),
+  product(
+    'chicken-bouillon-low-sodium-granules',
+    'гранули курячого бульйону зі зниженим вмістом натрію',
+    'other',
+    'tsp',
+  ),
+  product(
+    'all-purpose-flour',
+    'пшеничне борошно загального призначення',
+    'grains',
+    'tbsp',
+  ),
+  product('capers', 'каперси', 'vegetables', 'tsp'),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -356,6 +435,29 @@ function ingredient(
     optional: options.optional ?? false,
     ...(options.noteUk ? { noteUk: options.noteUk } : {}),
   };
+}
+
+function batch04Compatibility(
+  entries: readonly [DietCompatibility['status'], string][],
+): DietCompatibility[] {
+  const profileEvidence = [
+    [profiles.table4, historicalSources],
+    [profiles.table5, table5Sources],
+    [profiles.table5p, pancreatitisSources],
+    [profiles.table8, historicalSources],
+    [profiles.table9, historicalSources],
+    [profiles.table10, historicalSources],
+    [profiles.table12, historicalSources],
+    [profiles.ucFlare, flareSources],
+    [profiles.ucRemission, remissionSources],
+  ] as const;
+
+  return profileEvidence.map(([dietId, sourceIds], index) => {
+    const entry = entries[index];
+    if (!entry)
+      throw new Error('Batch 04 compatibility має містити 9 клітинок.');
+    return compatibility(dietId, entry[0], entry[1], [...sourceIds]);
+  });
 }
 
 const rawRecipes = [
@@ -1828,6 +1930,450 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-japanese-rice-porridge-okayu-joc',
+    slug: 'yaponska-rysova-kasha-okayu',
+    titleUk: 'Японська рисова каша окаю',
+    summaryUk:
+      'Оригінальна plain okayu з короткозернистого японського рису та води без toppings.',
+    category: 'breakfast',
+    baseServings: 1,
+    yieldAmount: 1,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '1 порція м’якої густої рисової каші.',
+    prepMinutes: 30,
+    cookMinutes: 40,
+    timeNotesUk:
+      '30 хв замочування, приблизно 30 хв тихого варіння та 10 хв відпочинку під кришкою.',
+    ingredients: [
+      ingredient(
+        'rice-short-grain-japanese',
+        'Короткозернистий японський рис',
+        50,
+        'g',
+        'grains',
+        { state: 'dry' },
+      ),
+      ingredient('water', 'Вода', 250, 'ml', 'other'),
+    ],
+    stepsUk: [
+      'Промити рис чистою водою; воду для промивання не вимірювати та не включати до закупівель.',
+      'Залити рис відміряними 250 мл води й замочувати 30 хвилин.',
+      'Накрити, довести до кипіння, трохи відсунути кришку та варити на тихому вогні приблизно 30 хвилин.',
+      'Зняти з вогню, щільно накрити й залишити під кришкою на 10 хвилин.',
+    ],
+    servingSuggestionsUk: [
+      'Джерело перелічує toppings окремо; вони не входять до базового рецепта й закупівель.',
+    ],
+    technologyNotesUk: [
+      'Вода для промивання є process water; єдина shopping-кількість води — 250 мл.',
+    ],
+    warningsUk: [
+      'Статуси сумісності описують історичні профілі й не є персональною медичною рекомендацією.',
+    ],
+    dietCompatibility: batch04Compatibility([
+      [
+        'compatible',
+        'Plain розварені рис і вода відповідають м’якій протертій основі профілю №4.',
+      ],
+      [
+        'compatible',
+        'Plain варена каша без жиру, молока й приправ відповідає базовим принципам №5.',
+      ],
+      [
+        'individual_tolerance',
+        'За панкреатиту обсяг і етап харчування визначають індивідуально, навіть для plain каші.',
+      ],
+      [
+        'compatible',
+        'Страва не містить доданого цукру чи жиру; профіль №8 не задає персональну калорійність.',
+      ],
+      [
+        'compatible',
+        'У складі немає доданого цукру; порцію вуглеводів усе одно враховують індивідуально.',
+      ],
+      ['compatible', 'Plain каша не містить доданої солі та насичених жирів.'],
+      [
+        'compatible',
+        'М’яка варена текстура без смаження й гострих добавок відповідає №12.',
+      ],
+      [
+        'individual_tolerance',
+        'Під час загострення НЯК навіть low-fibre рис вводять за симптомами й переносимістю.',
+      ],
+      [
+        'compatible',
+        'Plain добре розварений рис є простим low-fibre варіантом у ремісії.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['joc-japanese-rice-porridge-okayu'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-chicken-sausage-meatballs-mayo',
+    slug: 'kuriachi-tefteli-z-fenkhelem-i-parmezanom',
+    titleUk: 'Курячі тефтелі з фенхелем і пармезаном',
+    summaryUk:
+      'Оригінальні тефтелі Mayo Clinic з фаршу курячої грудки, пармезану, фенхелю та ароматичних приправ.',
+    category: 'main',
+    baseServings: 5,
+    yieldAmount: 5,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '5 порцій по 3 oz; тефтелі формують приблизно по 3/4 oz.',
+    prepMinutes: 7,
+    cookMinutes: 15,
+    timeNotesUk:
+      'Цибулю й часник готують 5–7 хв; сформовані тефтелі запікають приблизно 15 хв до 165°F усередині.',
+    temperatureC: 176.666666667,
+    ingredients: [
+      ingredient(
+        'onion-yellow',
+        'Велика ріпчаста цибуля',
+        0.25,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk:
+            'Нарізати; точна потреба 0,25 шт., suggested purchase округлюється до 1 шт.',
+        },
+      ),
+      ingredient(
+        'garlic-clove',
+        'Подрібнений часник',
+        1.75,
+        'tsp',
+        'vegetables',
+        { state: 'raw' },
+      ),
+      ingredient('parmesan-grated', 'Тертий пармезан', 4, 'tbsp', 'dairy'),
+      ingredient(
+        'italian-seasoning',
+        'Італійська суміш трав',
+        0.75,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+      ingredient('fennel-seeds', 'Мелений фенхель', 0.75, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('kosher-salt', 'Кошерна сіль', 0.25, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        0.125,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+      ingredient(
+        'chicken-breast-ground',
+        'Фарш із курячої грудки',
+        453.59237,
+        'g',
+        'poultry',
+        { state: 'raw', noteUk: 'Точне перетворення вихідного 1 lb.' },
+      ),
+    ],
+    stepsUk: [
+      'Нагріти духовку до 350°F. Деко змастити cooking spray; spray без кількості не включати до закупівель.',
+      'У невеликій каструлі готувати цибулю й часник до м’якості 5–7 хвилин, потім перекласти в миску.',
+      'Додати пармезан, італійські трави, мелений фенхель, сіль і перець та добре перемішати.',
+      'Додати курячий фарш і обережно перемішати руками лише до поєднання.',
+      'Сформувати тефтелі діаметром 1 inch, приблизно по 3/4 oz, і запікати близько 15 хвилин.',
+      'Завершити приготування лише коли внутрішня температура тефтель досягне 165°F (приблизно 74°C).',
+    ],
+    technologyNotesUk: [
+      '1/4 cup Parmesan нормалізовано як 4 tbsp без вигаданої маси в грамах.',
+      'Cooking spray не має source quantity і не є shopping-інгредієнтом.',
+    ],
+    warningsUk: [
+      'Для сирого курячого фаршу обов’язковий температурний endpoint 165°F (приблизно 74°C).',
+      'Дробова потреба цибулі 0,25 шт. у shopping дає попередження та suggested purchase 1 шт.',
+    ],
+    dietCompatibility: batch04Compatibility([
+      [
+        'not_compatible',
+        'Цибуля, часник, сир, фенхель і запікання не відповідають щадній основі №4.',
+      ],
+      [
+        'individual_tolerance',
+        'Нежирна куряча основа можлива, але цибуля, часник, пармезан і фенхель оцінюються індивідуально.',
+      ],
+      [
+        'not_compatible',
+        'Повний оригінал із сиром, ароматичними овочами й спеціями не є універсальним для №5п.',
+      ],
+      [
+        'individual_tolerance',
+        'Фарш із грудки нежирний, але пармезан і порція залежать від індивідуального плану №8.',
+      ],
+      [
+        'individual_tolerance',
+        'Доданого цукру немає, однак сир і порцію білкової страви враховують індивідуально.',
+      ],
+      [
+        'individual_tolerance',
+        'Є кошерна сіль і пармезан; натрієве навантаження залежить від порції.',
+      ],
+      [
+        'individual_tolerance',
+        'Запечена нежирна птиця можлива, але часник, цибуля та спеції переносяться по-різному.',
+      ],
+      [
+        'not_compatible',
+        'Цибуля, часник, сир і спеції не є нейтральною low-fibre стравою для загострення НЯК.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії курятину, сир та ароматичні приправи повертають за особистою переносимістю.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['mayo-chicken-sausage-meatballs'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-cod-lemon-capers-mayo',
+    slug: 'zapechena-triska-z-lymonom-i-kapersamy',
+    titleUk: 'Запечена тріска з лимоном і каперсами',
+    summaryUk:
+      'Оригінальна запечена тріска Mayo Clinic з лимоном і повним соусом із bouillon, масла, борошна та каперсів.',
+    category: 'main',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції: по одному філе 6 oz на порцію.',
+    prepMinutes: 0,
+    cookMinutes: 20,
+    timeNotesUk:
+      'Джерело задає приблизно 20 хв запікання; окремий час загущення соусу не визначено.',
+    temperatureC: 176.666666667,
+    ingredients: [
+      ingredient(
+        'cod-fillet',
+        'Філе тріски (4 × 6 oz)',
+        680.38848,
+        'g',
+        'fish',
+        {
+          state: 'fillet',
+          noteUk:
+            'Точна нормалізація 24 oz за чинним коефіцієнтом 28.34952 g/oz.',
+        },
+      ),
+      ingredient('lemon', 'Лимон', 1, 'piece', 'fruits', { state: 'whole' }),
+      ingredient(
+        'chicken-bouillon-low-sodium-granules',
+        'Гранули курячого бульйону зі зниженим вмістом натрію',
+        1,
+        'tsp',
+        'other',
+        { state: 'dry' },
+      ),
+      ingredient('water', 'Гаряча вода', 236.5882, 'ml', 'other'),
+      ingredient('butter', 'Розм’якшене вершкове масло', 1, 'tbsp', 'oils'),
+      ingredient('all-purpose-flour', 'Пшеничне борошно', 1, 'tbsp', 'grains', {
+        state: 'dry',
+      }),
+      ingredient(
+        'capers',
+        'Промиті й обсушені каперси',
+        4,
+        'tsp',
+        'vegetables',
+        { state: 'drained' },
+      ),
+    ],
+    stepsUk: [
+      'Нагріти духовку до 350°F. Чотири квадрати фольги змастити cooking spray; spray без кількості не включати до закупівель.',
+      'Покласти по філе на кожен квадрат. Половиною лимона полити рибу, другу половину нарізати й викласти зверху; запечатати фольгу.',
+      'Запікати приблизно 20 хвилин, доки риба стане непрозорою по всій товщині й легко розділятиметься; сторінка також наводить 145°F (приблизно 63°C).',
+      'Розчинити bouillon granules у гарячій воді.',
+      'Змішати масло з борошном, розтопити суміш у важкій каструлі на помірному вогні, додати бульйон і мішати до загущення.',
+      'Додати каперси, зняти соус із вогню, полити ним рибу й подати.',
+    ],
+    technologyNotesUk: [
+      '4 × 6 oz нормалізовано як 680.38848 г без довільного округлення вихідної маси.',
+      'Cooking spray без кількості не є shopping-інгредієнтом.',
+    ],
+    warningsUk: [
+      'Source endpoint: 145°F (приблизно 63°C) або непрозора риба, що легко розділяється.',
+    ],
+    dietCompatibility: batch04Compatibility([
+      [
+        'not_compatible',
+        'Лимон, каперси та bouillon-butter-flour sauce не відповідають щадній основі №4.',
+      ],
+      [
+        'individual_tolerance',
+        'Нежирна запечена риба можлива, але лимон, каперси й соус оцінюються індивідуально.',
+      ],
+      [
+        'not_compatible',
+        'Масло, борошняний соус, каперси й bouillon не дають універсальної сумісності з №5п.',
+      ],
+      [
+        'individual_tolerance',
+        'Тріска нежирна, але масло й соус потребують індивідуального врахування порції.',
+      ],
+      [
+        'individual_tolerance',
+        'Доданого цукру немає; борошняний соус і порцію визначають індивідуально.',
+      ],
+      [
+        'not_compatible',
+        'Bouillon і каперси є солоними компонентами повного оригіналу.',
+      ],
+      [
+        'individual_tolerance',
+        'Запікання без смаження прийнятне, але лимон, каперси й соус можуть подразнювати.',
+      ],
+      [
+        'not_compatible',
+        'Каперси, лимон і повний соус не є нейтральною стравою для загострення НЯК.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії нежирну рибу та компоненти соусу повертають за переносимістю.',
+      ],
+    ]),
+    allergens: ['риба', 'молоко', 'глютен'],
+    lactoseStatus: 'contains',
+    sourceIds: ['mayo-cod-lemon-capers'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-carrot-soup-mayo',
+    slug: 'morkvianyi-sup-piure-na-molotsi',
+    titleUk: 'Морквяний суп-пюре на молоці',
+    summaryUk:
+      'Оригінальний морквяний суп Mayo Clinic із молочним білим соусом, цукром, перцем, мускатним горіхом і петрушкою.',
+    category: 'soup',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '6 порцій приблизно по 1 1/2 cups.',
+    prepMinutes: 0,
+    cookMinutes: 20,
+    timeNotesUk:
+      'Моркву тушкують приблизно 20 хв; джерело не задає окремий час загущення білого соусу.',
+    ingredients: [
+      ingredient('carrot', 'Морква', 10, 'piece', 'vegetables', {
+        state: 'peeled',
+        noteUk: 'Очистити й нарізати.',
+      }),
+      ingredient('sugar-granulated', 'Цукор-пісок', 1.5, 'tbsp', 'other', {
+        state: 'dry',
+      }),
+      ingredient('water', 'Вода', 473.1764, 'ml', 'other', {
+        noteUk: '2 cups; частину цієї ж рідини зарезервувати після варіння.',
+      }),
+      ingredient('all-purpose-flour', 'Пшеничне борошно', 3, 'tbsp', 'grains', {
+        state: 'dry',
+      }),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        0.25,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+      ingredient(
+        'nutmeg-ground',
+        'Мелений мускатний горіх',
+        0.25,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+      ingredient('milk-fat-free', 'Знежирене молоко', 946.3528, 'ml', 'dairy', {
+        state: 'raw',
+      }),
+      ingredient(
+        'parsley-fresh',
+        'Нарізана свіжа петрушка',
+        2,
+        'tbsp',
+        'herbs',
+        {
+          optional: true,
+          noteUk: 'Garnish; джерело задає по 1 tsp на порцію.',
+        },
+      ),
+    ],
+    stepsUk: [
+      'У великій каструлі з’єднати моркву, цукор і відміряні 2 cups води; накрити й тушкувати до м’якості приблизно 20 хвилин.',
+      'Злити моркву, зберігши частину тієї самої рідини; окрему воду не додавати.',
+      'В іншій каструлі на середньо-сильному вогні збити борошно, перець, мускатний горіх і молоко; постійно мішати до загущення білого соусу.',
+      'Подрібнити варену моркву з білим соусом до однорідності.',
+      'Додавати зарезервовану варильну рідину лише до бажаної консистенції, розлити по мисках і за бажанням прикрасити петрушкою.',
+    ],
+    technologyNotesUk: [
+      'Reserved liquid є частиною вже виміряних 473.1764 мл води й не дублюється у shopping.',
+    ],
+    warningsUk: [
+      'Оригінал містить молоко, цукор, борошно, перець і мускатний горіх; щадну адаптацію не створено.',
+    ],
+    dietCompatibility: batch04Compatibility([
+      [
+        'compatible',
+        'Пюреподібний суп без обсмажування відповідає механічно щадній основі №4.',
+      ],
+      [
+        'compatible',
+        'Знежирене молоко, варена морква й відсутність обсмажування відповідають базовим принципам №5.',
+      ],
+      [
+        'individual_tolerance',
+        'Молоко, цукор і спеції при панкреатиті потребують індивідуальної оцінки етапу харчування.',
+      ],
+      [
+        'individual_tolerance',
+        'Суп знежирений, але містить молоко, борошно й доданий цукор; порцію визначають індивідуально.',
+      ],
+      [
+        'individual_tolerance',
+        'Є доданий цукор і молочні вуглеводи, тому порція потребує індивідуального врахування.',
+      ],
+      [
+        'individual_tolerance',
+        'Доданої солі немає, але молоко й склад порції оцінюють у загальному раціоні.',
+      ],
+      [
+        'compatible',
+        'Пюреподібна варена страва без смаження та грубої текстури відповідає №12.',
+      ],
+      [
+        'individual_tolerance',
+        'Під час загострення НЯК молоко, цукор і спеції можуть переноситися по-різному.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії моркву, молоко та спеції повертають за особистою переносимістю.',
+      ],
+    ]),
+    allergens: ['молоко', 'глютен'],
+    lactoseStatus: 'contains',
+    sourceIds: ['mayo-carrot-soup'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -1848,9 +2394,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 12) {
+  if (productionRecipes.length !== 16) {
     throw new Error(
-      'Production-каталог після batch 03 має містити рівно 12 рецептів.',
+      'Production-каталог після batch 04 має містити рівно 16 рецептів.',
     );
   }
 
@@ -1859,6 +2405,28 @@ export function assertProductionRecipeIntegrity() {
   const recipeSourceIds = new Set(productionRecipeSources.map(({ id }) => id));
   const productById = new Map(
     productionProducts.map((item) => [item.id, item]),
+  );
+
+  assertUniqueIdentity(
+    productionProducts,
+    ({ canonicalNameUk }) => normalizeIdentity(canonicalNameUk),
+    'canonical product name',
+  );
+  assertUniqueIdentity(
+    productionRecipeSources,
+    ({ url }) => normalizeSourceUrl(url),
+    'source URL',
+  );
+  assertUniqueIdentity(
+    productionRecipeSources,
+    ({ title, publisher }) =>
+      `${normalizeIdentity(publisher)}::${normalizeIdentity(title)}`,
+    'source identity',
+  );
+  assertUniqueIdentity(
+    productionRecipes,
+    ({ titleUk }) => normalizeIdentity(titleUk),
+    'recipe identity',
   );
 
   for (const source of productionRecipeSources) {
@@ -1922,6 +2490,31 @@ export function assertProductionRecipeIntegrity() {
         );
     }
   }
+}
+
+function assertUniqueIdentity<T>(
+  items: readonly T[],
+  identify: (item: T) => string,
+  label: string,
+) {
+  const seen = new Set<string>();
+  for (const item of items) {
+    const identity = identify(item);
+    if (seen.has(identity))
+      throw new Error(`Production-каталог має повторну ${label}: ${identity}.`);
+    seen.add(identity);
+  }
+}
+
+function normalizeIdentity(value: string) {
+  return value.trim().toLocaleLowerCase('uk').replace(/\s+/g, ' ');
+}
+
+function normalizeSourceUrl(value: string) {
+  const url = new URL(value);
+  url.hash = '';
+  url.search = '';
+  return url.toString().replace(/\/$/, '');
 }
 
 export function findProductionRecipeBySlug(slug: string) {

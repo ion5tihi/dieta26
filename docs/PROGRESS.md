@@ -1,15 +1,15 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-07-13.
+Останнє оновлення: 2026-07-21.
 
 ## Поточний етап
 
-Підетап 9G. Аудит кандидатів рецептів Batch 04.
+Підетап 9H. Погоджений імпорт Batch 04.
 
-Статус: завершено. Перевірено 12 дорослих кандидатів; 6 отримали
-`accept_for_decision`, 5 — `hold`, 1 — `reject`. Production-каталог досі
-містить 12 рецептів; `src/`, UI, shopping, persistence, PWA і routes не
-змінювалися. Push і deploy не виконувалися.
+Статус: завершено. Імпортовано рівно B04-01, B04-10, B04-11 і B04-12 як
+`original`; production-каталог містить 16 рецептів. B04-08 лишився
+`hold_duplicate_and_metric`, B04-09 — `hold_for_metric_data`; обидва не
+імпортовано. Push і deploy не виконувалися.
 
 ## Стартова точка
 
@@ -29,8 +29,52 @@
   tests, production-каталог — рівно 8 рецептів.
 - Старт 9G: чисте робоче дерево, commit `32d3c82`; baseline — 14 test files / 160
   tests, production-каталог — рівно 12 рецептів.
+- Старт 9H: чисте робоче дерево, гілка `master`, commit `09c459c`; baseline —
+  production-каталог із рівно 12 рецептів.
 
 ## Реалізовано
+
+### Підетап 9H — четвертий production-batch
+
+- Імпортовано лише B04-01 «Японська рисова каша окаю», B04-10 «Курячі тефтелі
+  з фенхелем і пармезаном», B04-11 «Запечена тріска з лимоном і каперсами» та
+  B04-12 «Морквяний суп-пюре на молоці» як `original` без adaptations.
+- Каталог розширено з 12 до 16 рецептів. Кожен новий рецепт має 9/9
+  compatibility зі статусами аудиту Batch 04; compatibility попередніх 12
+  рецептів не змінювалася.
+- Збережено точні source quantities: 50 г + 250 мл для okayu; 453.59237 г
+  курячого фаршу; 0,25 цибулини з suggested purchase 1 шт. і fractional-piece
+  warning; 4 × 6 oz тріски як 680.38848 г; 2 cups води морквяного супу як одна
+  позиція 473.1764 мл.
+- Збережено endpoints B04-10 165°F / приблизно 74°C та B04-11 145°F /
+  приблизно 63°C або opaque/easily flakes. Невиміряний cooking spray і вода
+  для промивання не стали shopping ingredients.
+- Додано 7 ProductDefinition: `rice-short-grain-japanese`,
+  `chicken-breast-ground`, `parmesan-grated`, `italian-seasoning`,
+  `chicken-bouillon-low-sodium-granules`, `all-purpose-flour`, `capers`.
+  Повторно використано `water`, `onion-yellow`, `garlic-clove`, `fennel-seeds`,
+  `kosher-salt`, `black-pepper-ground`, `cod-fillet`, `lemon`, `butter`,
+  `carrot`, `sugar-granulated`, `nutmeg-ground`, `milk-fat-free` і
+  `parsley-fresh`; для `garlic-clove` додано source-native `tsp`.
+- Integrity guard тепер вимагає 16 рецептів і перевіряє duplicate recipe ID,
+  slug та identity, source ID/URL/identity і canonical product identity.
+  Catalog marker — `production-catalog-2026-07-21-batch-04`.
+- Автотести покривають Zod container, 16 recipes, uniqueness, повні матриці,
+  scaling, shopping aggregation, fractional purchase warning, reserved water,
+  food-safety endpoints, stale/recalculate, pantry/purchased і reload із новим
+  рецептом. Результат: 14 test files / 165 tests.
+- Перевірки `format:check`, `lint`, `test -- --run`, `build` і `git diff --check`
+  пройдено. Production preview запущено; app shell, catalog і всі чотири нові
+  detail routes повернули HTTP 200.
+- Візуальна перевірка viewport 390×844, horizontal overflow і browser console
+  лишилася неперевіреною: вбудований Browser не ініціалізувався через
+  `Cannot redefine property: process`. HTTP-smoke не видається за візуальну
+  перевірку.
+- B04-08 зафіксовано як duplicate C07 із рішенням
+  `hold_duplicate_and_metric`; B04-09 — `hold_for_metric_data`. Обидва URL та
+  рецепти відсутні у production container.
+
+Наступний крок не розпочато; потрібна окрема команда користувача. Не deploy.
 
 ### Підетап 9G — Batch 04 research audit
 

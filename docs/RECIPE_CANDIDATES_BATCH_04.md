@@ -1,7 +1,7 @@
 # DIETA26 — кандидати рецептів Batch 04
 
 Дата аудиту: 2026-07-13. Це дослідження, не імпорт і не медична рекомендація.
-Production-каталог не змінювався й містить 12 рецептів.
+Етап 9H завершив decision cycle: production-каталог містить 16 рецептів.
 
 ## Зведена таблиця
 
@@ -14,8 +14,8 @@ Production-каталог не змінювався й містить 12 рец�
 | B04-05 | Baked Apples and Pears with Almonds / fruit dessert | American Heart Association | так | 4 small apples; 4 servings | original; plain peeled version = major | n/a | №5, №8, №10, НЯК remission | `hold_for_adaptation_review` | peel, nuts, dried fruit і honey є структурною начинкою |
 | B04-06 | Quibebe Soup / vegetable purée soup | Mayo Clinic Healthy Living Program | так | exact cups/pieces; 8 × 1 cup | original; gentle version = major | n/a | №5, №10, НЯК remission | `reject` як neutral-purée replacement | sauté, chili, garlic, tomato і pepper не можна тихо вилучити |
 | B04-07 | Apple Cinnamon Baked Oatmeal / baked oatmeal | King Arthur Baking; Charlotte Rutledge | так | metric ingredients; yield 9–12 | original; simplification = major | reheat endpoint не задано | №5, №10, НЯК remission | `hold_for_servings` | range yield, wet-centre wording, nuts/sugar/spices |
-| B04-08 | Veggie Egg Bake / fully cooked egg dish | Mayo Clinic Staff | так | exact quantities; 6 servings | original | pass: eggs set + further bake | №5, №8, №9, №10, НЯК remission | `accept_for_decision` | bread, onion, pepper, cheese limit gentle profiles |
-| B04-09 | Spinach and Mushroom Soufflé / cheese-egg soufflé | Mayo Clinic Healthy Living Program | так | exact quantities; 4 ramekins | original | pass: centres firm | №5, №8, №9, №10, №12, remission | `accept_for_decision` | mushrooms, panko, milk і Gruyère are not a plain curd bake |
+| B04-08 | Veggie Egg Bake / fully cooked egg dish | Mayo Clinic Staff | так | exact quantities; 6 servings | original | pass: eggs set + further bake | №5, №8, №9, №10, НЯК remission | `hold_duplicate_and_metric` | recipe identity дублює раніше проаудитований C07; окремий повторний candidate ID заборонено |
+| B04-09 | Spinach and Mushroom Soufflé / cheese-egg soufflé | Mayo Clinic Healthy Living Program | так | exact source quantities; 4 ramekins | original | pass: centres firm | №5, №8, №9, №10, №12, remission | `hold_for_metric_data` | cup-based сир/молоко/panko не нормалізувати в масу без окремого погодженого metric packet |
 | B04-10 | Chicken Sausage Meatballs / minced poultry | Mayo Clinic Healthy Living Program | так | 454 g chicken; 5 servings | original | pass: 165°F core | №5, №8, №9, №10, №12, remission | `accept_for_decision` | onion, garlic, Parmesan, fennel and salt remain in original |
 | B04-11 | Baked Cod with Lemon and Capers / fish | Mayo Clinic Staff | так | 4 × 6 oz fillets; 4 servings | original | pass: 145°F/opaque | №5, №8, №9, НЯК remission | `accept_for_decision` | salty bouillon/capers and butter-flour sauce |
 | B04-12 | Carrot Soup / no-sauté purée soup | Mayo Clinic Staff | так | 10 carrots, exact liquid; 6 servings | original | n/a | №4, №5, №12, НЯК remission | `accept_for_decision` | milk, sugar, flour and variable reserved liquid |
@@ -35,9 +35,11 @@ Production-каталог не змінювався й містить 12 рец�
   Він контролює температуру, але не вимагає 10-хвилинної core hold, тому суворий
   FSA blocker лишається.
 
-## Підсумок рішень
+## Підсумок рішень після 9H
 
-- `accept_for_decision`: 6 — B04-01, B04-08, B04-09, B04-10, B04-11, B04-12.
-- `hold`: 5 — B04-02, B04-03, B04-04, B04-05, B04-07.
+- Імпортовано як `original`: B04-01, B04-10, B04-11, B04-12.
+- `hold`: 7 — B04-02, B04-03, B04-04, B04-05, B04-07, B04-08, B04-09.
 - `reject`: 1 — B04-06 як заміна нейтрального супу-пюре.
-- Жодне рішення не імпортує рецепт і не змінює чинні 12 production-рецептів.
+- B04-08 дублює recipe identity C07 (`Veggie Egg Bake`) і має фінальне рішення
+  `hold_duplicate_and_metric`; B04-09 — `hold_for_metric_data`. Обидва відсутні
+  у production-каталозі.

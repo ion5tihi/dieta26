@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { demoRecipeFixtures } from '../../data/demo/recipeFixtures';
+import { productionRecipes } from '../../data/production/recipeCatalog';
 import { migrateShoppingV0ToV1 } from './migrations';
 import { createShoppingCalculationSignature } from './shoppingSignature';
 import {
@@ -108,6 +109,41 @@ describe('shopping storage adapter', () => {
     expect(
       shoppingStorageEnvelopeV1Schema.safeParse(loaded.envelope).success,
     ).toBe(true);
+  });
+
+  it('restores a Batch 04 recipe and item mark after a simulated reload', () => {
+    const batch04Recipe = productionRecipes.find(
+      ({ id }) => id === 'recipe-chicken-sausage-meatballs-mayo',
+    )!;
+    const batch04Key = 'onion-yellow\u001fraw\u001fpiece';
+    const storage = new MemoryStorage();
+    const firstAdapter = createShoppingStorageAdapter(storage);
+    expect(
+      firstAdapter.save({
+        selectedRecipes: [selection(batch04Recipe.id, 5)],
+        includeOptionalIngredients: false,
+        hasCalculated: true,
+        lastCalculationSignature: 'batch-04-signature',
+        itemMarks: {
+          [batch04Key]: { pantryExcluded: false, purchased: true },
+        },
+        catalogVersion: CURRENT_CATALOG_VERSION,
+      }).ok,
+    ).toBe(true);
+
+    const reloadedAdapter = createShoppingStorageAdapter(storage);
+    const loaded = reloadedAdapter.loadOnce(
+      new Set(productionRecipes.map(({ id }) => id)),
+    );
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.payload.selectedRecipes).toEqual([
+      selection(batch04Recipe.id, 5),
+    ]);
+    expect(loaded.envelope.payload.itemMarks[batch04Key]).toEqual({
+      pantryExcluded: false,
+      purchased: true,
+    });
   });
 
   it('persists purchased marks without derived or transient data', () => {

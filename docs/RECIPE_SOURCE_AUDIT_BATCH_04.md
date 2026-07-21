@@ -41,3 +41,12 @@
 - B04-07: ingredients мають source weights, але yield 9–12 не є exact.
 - B04-12: `reserved liquid to desired consistency` — process liquid, не
   shopping quantity; решта бази точна.
+
+## Рішення імпорту 9H
+
+- Імпортовано лише B04-01, B04-10, B04-11 і B04-12 як `original`.
+- B04-08 має ту саму recipe identity і URL, що раніше проаудитований, але не
+  імпортований Batch 01 C07 `Veggie Egg Bake`; створювати другий candidate ID
+  було б дублюванням, а metric hold C07 не знято. Рішення:
+  `hold_duplicate_and_metric`.
+- B04-09 не імпортовано; рішення: `hold_for_metric_data`.

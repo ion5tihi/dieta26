@@ -1,7 +1,7 @@
 # DIETA26 — compatibility audit рецептів Batch 04
 
-Дата: 2026-07-13. Це кандидатська оцінка, не імпорт і не персональна медична
-рекомендація.
+Дата аудиту: 2026-07-13. У 9H матриці B04-01/B04-10/B04-11/B04-12 перенесено
+до production без зміни статусів. Це не персональна медична рекомендація.
 
 Позначення: `C` — `compatible`; `A` — `compatible_with_adaptation`; `I` —
 `individual_tolerance`; `N` — `not_compatible`. Позитивний статус не скасовує
@@ -73,3 +73,6 @@ source, metric або food-safety hold.
 Moderate adaptations: B04-02 salt, B04-10 aromatics/cheese/fennel, B04-11
 sauce. Major adaptations: B04-04, B04-05, B04-06, B04-07, B04-08, B04-09,
 B04-12. Жодну з них не реалізовано.
+
+У production імпортовані чотири рецепти мають рівно ці статуси; жодного
+`compatible_with_adaptation` не використано, adaptations не створено.

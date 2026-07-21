@@ -15,13 +15,13 @@ function renderRoute(route = '/recipes') {
 }
 
 describe('production recipe catalog UI', () => {
-  it('показує рівно дванадцять production-рецептів без demo fixtures', () => {
+  it('показує рівно шістнадцять production-рецептів без demo fixtures', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(12);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(12);
-    expect(screen.getByText('12 перевірених рецептів')).toBeInTheDocument();
+    ).toHaveLength(16);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(16);
+    expect(screen.getByText('16 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(
