@@ -228,6 +228,47 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Reserved cooking liquid походить із уже виміряних 2 cups water і не є другою закупівельною позицією.',
   },
+  {
+    id: 'mayo-cauliflower-mashed-potatoes',
+    title: "Cauliflower mashed 'potatoes'",
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/cauliflower-mashed-potatoes/rcp-20049924',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-21',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Mayo Clinic; recipe credited to Fix-It and Enjoy-It! Healthy Cookbook, Good Books.',
+    notesUk:
+      'Production зберігає цілі штуки овочів; невиміряна технологічна вода й pepper to taste не входять до shopping.',
+  },
+  {
+    id: 'mayo-orange-rosemary-roasted-chicken',
+    title: 'Orange-rosemary roasted chicken',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/orange-rosemary-roasted-chicken/rcp-20049687',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-21',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production використовує source-authored fresh rosemary branch; dried rosemary лишається взаємовиключною приміткою. Endpoint — 165°F.',
+  },
+  {
+    id: 'mayo-fish-tacos-tomatillo',
+    title: 'Fish tacos with tomatillo sauce',
+    publisher: 'Mayo Clinic',
+    author: "Mayo Clinic's Dan Abraham Healthy Living Center chefs",
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/fish-tacos-with-tomatillo-sauce/rcp-20049956',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-21',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      "Оригінальний рецепт і кількості: chefs at Mayo Clinic's Dan Abraham Healthy Living Center.",
+    notesUk:
+      'Production використовує source-authored cod option і baked branch до 145°F; cabbage fraction не дублюється cup equivalent.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -325,7 +366,7 @@ export const productionProducts = parseProductDefinitionCollection([
   product('milk-low-fat', 'нежирне молоко', 'dairy', 'ml'),
   product('semolina-durum', 'манна крупа з твердої пшениці', 'grains', 'g'),
   product('sugar-granulated', 'цукор-пісок', 'other', 'tbsp'),
-  product('butter', 'вершкове масло', 'oils', 'tbsp'),
+  product('butter', 'вершкове масло', 'oils', 'tbsp', ['tbsp', 'tsp']),
   product('salt', 'сіль', 'spices', 'tsp'),
   product('egg', 'куряче яйце', 'eggs', 'piece'),
   product('olive-oil', 'оливкова олія', 'oils', 'tsp', ['tsp', 'tbsp']),
@@ -374,6 +415,38 @@ export const productionProducts = parseProductDefinitionCollection([
     'tbsp',
   ),
   product('capers', 'каперси', 'vegetables', 'tsp'),
+  product('cauliflower-head', 'головка цвітної капусти', 'vegetables', 'piece'),
+  product('leek', 'цибуля-порей', 'vegetables', 'piece'),
+  product(
+    'chicken-breast-bone-in-skinless',
+    'куряча грудка без шкіри, на кістці',
+    'poultry',
+    'g',
+    ['g'],
+    'Source quantity: 3 грудки по 8 oz; shopping mass зберігає bone-in purchase identity.',
+  ),
+  product(
+    'chicken-leg-thigh-bone-in-skinless',
+    'куряча ніжка зі стегном без шкіри, на кістці',
+    'poultry',
+    'g',
+    ['g'],
+    'Source quantity: 3 ніжки зі стегном по 8 oz; не агрегувати з грудкою.',
+  ),
+  product('orange-juice', 'апельсиновий сік', 'fruits', 'ml'),
+  product('rosemary-fresh', 'свіжий розмарин', 'herbs', 'tsp'),
+  product('cabbage-napa', 'пекінська капуста Napa', 'vegetables', 'piece'),
+  product('paprika-ground', 'мелена паприка', 'spices', 'tsp'),
+  product('chili-powder', 'порошок чилі', 'spices', 'tsp'),
+  product('pepper-fresno-red', 'червоний перець Fresno', 'vegetables', 'piece'),
+  product('lime', 'лайм', 'fruits', 'piece'),
+  product('tomatillo-salsa', 'сальса з томатільйо', 'other', 'tbsp'),
+  product(
+    'wheat-tortilla-6-inch',
+    'пшенична тортилья 6 inch',
+    'bakery',
+    'piece',
+  ),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -437,7 +510,7 @@ function ingredient(
   };
 }
 
-function batch04Compatibility(
+function auditedCompatibility(
   entries: readonly [DietCompatibility['status'], string][],
 ): DietCompatibility[] {
   const profileEvidence = [
@@ -455,7 +528,7 @@ function batch04Compatibility(
   return profileEvidence.map(([dietId, sourceIds], index) => {
     const entry = entries[index];
     if (!entry)
-      throw new Error('Batch 04 compatibility має містити 9 клітинок.');
+      throw new Error('Audited compatibility має містити 9 клітинок.');
     return compatibility(dietId, entry[0], entry[1], [...sourceIds]);
   });
 }
@@ -1971,7 +2044,7 @@ const rawRecipes = [
     warningsUk: [
       'Статуси сумісності описують історичні профілі й не є персональною медичною рекомендацією.',
     ],
-    dietCompatibility: batch04Compatibility([
+    dietCompatibility: auditedCompatibility([
       [
         'compatible',
         'Plain розварені рис і вода відповідають м’якій протертій основі профілю №4.',
@@ -2099,7 +2172,7 @@ const rawRecipes = [
       'Для сирого курячого фаршу обов’язковий температурний endpoint 165°F (приблизно 74°C).',
       'Дробова потреба цибулі 0,25 шт. у shopping дає попередження та suggested purchase 1 шт.',
     ],
-    dietCompatibility: batch04Compatibility([
+    dietCompatibility: auditedCompatibility([
       [
         'not_compatible',
         'Цибуля, часник, сир, фенхель і запікання не відповідають щадній основі №4.',
@@ -2211,7 +2284,7 @@ const rawRecipes = [
     warningsUk: [
       'Source endpoint: 145°F (приблизно 63°C) або непрозора риба, що легко розділяється.',
     ],
-    dietCompatibility: batch04Compatibility([
+    dietCompatibility: auditedCompatibility([
       [
         'not_compatible',
         'Лимон, каперси та bouillon-butter-flour sauce не відповідають щадній основі №4.',
@@ -2329,7 +2402,7 @@ const rawRecipes = [
     warningsUk: [
       'Оригінал містить молоко, цукор, борошно, перець і мускатний горіх; щадну адаптацію не створено.',
     ],
-    dietCompatibility: batch04Compatibility([
+    dietCompatibility: auditedCompatibility([
       [
         'compatible',
         'Пюреподібний суп без обсмажування відповідає механічно щадній основі №4.',
@@ -2374,13 +2447,398 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-cauliflower-mash-mayo',
+    slug: 'piure-z-tsvitnoi-kapusty',
+    titleUk: 'Пюре з цвітної капусти',
+    summaryUk:
+      'Оригінальне пюре Mayo Clinic із цвітної капусти, порею, часнику, вершкового масла та оливкової олії.',
+    category: 'side',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції приблизно по 1 cup.',
+    prepMinutes: 0,
+    cookMinutes: 30,
+    timeNotesUk:
+      'Овочі готують на парі приблизно 20–30 хвилин до повної м’якості.',
+    ingredients: [
+      ingredient(
+        'cauliflower-head',
+        'Головка цвітної капусти',
+        1,
+        'piece',
+        'vegetables',
+        { state: 'whole', noteUk: 'Розібрати на невеликі шматочки.' },
+      ),
+      ingredient('garlic-clove', 'Зубчик часнику', 1, 'piece', 'vegetables', {
+        state: 'whole',
+      }),
+      ingredient(
+        'leek',
+        'Цибуля-порей, лише біла частина',
+        1,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk: 'Розрізати на 4 частини.',
+        },
+      ),
+      ingredient('butter', 'Вершкове масло', 1, 'tsp', 'oils'),
+      ingredient('olive-oil', 'Оливкова олія', 2, 'tsp', 'oils'),
+    ],
+    stepsUk: [
+      'Розібрати цвітну капусту на невеликі шматочки, а білу частину порею розрізати на чотири частини.',
+      'Готувати цвітну капусту, часник і порей на парі у воді до повної м’якості приблизно 20–30 хвилин.',
+      'Пюрирувати овочі невеликими порціями в кухонному комбайні до консистенції картопляного пюре; для більш гладкої текстури можна використати блендер.',
+      'Якщо овочі сухі, додати трохи гарячої води; кількість джерелом не визначена й у shopping не входить.',
+      'Вмішати вершкове масло й оливкову олію. Pepper to taste лишається невиміряною source note.',
+    ],
+    technologyNotesUk: [
+      'Вода для steaming і optional hot water є невиміряними process materials, а не shopping ingredients.',
+      'Маса однієї головки цвітної капусти або одного порею не вигадується: обидва продукти збережено у piece.',
+    ],
+    warningsUk: [
+      'Дробове масштабування головки капусти або порею зберігає exact piece amount і дає rounded-up purchase warning.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Порей, часник і цвітна капуста можуть подразнювати; визначальні компоненти — alliums і cauliflower.',
+      ],
+      [
+        'individual_tolerance',
+        'Пюре м’яке, але переносимість порею й часнику індивідуальна; визначальні компоненти — leek і garlic.',
+      ],
+      [
+        'not_compatible',
+        'Газоутворювальні овочі й додана олія не дають універсальної сумісності; визначальні компоненти — cauliflower і leek.',
+      ],
+      [
+        'individual_tolerance',
+        'Овочеве пюре містить мало жиру, але cauliflower та oil оцінюються індивідуально.',
+      ],
+      [
+        'individual_tolerance',
+        'Метод м’який, однак переносимість cauliflower і alliums індивідуальна.',
+      ],
+      [
+        'compatible',
+        'Доданої солі немає, а pepper optional; визначальний компонент — відсутність base salt.',
+      ],
+      [
+        'individual_tolerance',
+        'Пюреподібна texture м’яка, але leek і garlic потребують індивідуальної оцінки.',
+      ],
+      [
+        'not_compatible',
+        'Цвітна капуста, порей і часник не є нейтральними під час загострення; визначальні компоненти — fermentable vegetables.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії пюре можливе за переносимістю cauliflower й alliums.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['mayo-cauliflower-mashed-potatoes'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-orange-rosemary-roasted-chicken-mayo',
+    slug: 'zapechena-kurka-z-apelsynom-i-rozmarynom',
+    titleUk: 'Запечена курка з апельсином і розмарином',
+    summaryUk:
+      'Оригінальна запечена курка Mayo Clinic з двома окремими bone-in cuts, апельсиновим соком, часником і свіжим розмарином.',
+    category: 'main',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '6 порцій: 3 грудки й 3 ніжки зі стегном, кожна source piece по 8 oz.',
+    prepMinutes: 0,
+    cookMinutes: 45,
+    timeNotesUk:
+      '30 хвилин під кришкою, потім приблизно 10–15 хвилин без кришки до 165°F.',
+    temperatureC: 232.222222222,
+    ingredients: [
+      ingredient(
+        'chicken-breast-bone-in-skinless',
+        'Курячі грудки без шкіри, на кістці (3 × 8 oz)',
+        680.38872,
+        'g',
+        'poultry',
+        {
+          state: 'raw',
+          noteUk: '3 source pieces × 226.79624 г; bone-in purchase mass.',
+        },
+      ),
+      ingredient(
+        'chicken-leg-thigh-bone-in-skinless',
+        'Курячі ніжки зі стегном без шкіри, на кістці (3 × 8 oz)',
+        680.38872,
+        'g',
+        'poultry',
+        {
+          state: 'raw',
+          noteUk: '3 source pieces × 226.79624 г; не агрегувати з грудкою.',
+        },
+      ),
+      ingredient('garlic-clove', 'Зубчики часнику', 2, 'piece', 'vegetables', {
+        state: 'raw',
+      }),
+      ingredient('olive-oil', 'Оливкова олія extra-virgin', 1.5, 'tsp', 'oils'),
+      ingredient(
+        'rosemary-fresh',
+        'Свіжий подрібнений розмарин',
+        3,
+        'tsp',
+        'herbs',
+        {
+          state: 'raw',
+          noteUk:
+            'Source alternative — 1 tsp dried rosemary; production використовує fresh branch, не обидві форми.',
+        },
+      ),
+      ingredient(
+        'black-pepper-ground',
+        'Свіжомелений чорний перець',
+        0.125,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+      ingredient(
+        'orange-juice',
+        'Апельсиновий сік',
+        78.862733,
+        'ml',
+        'fruits',
+        {
+          state: 'raw',
+          noteUk: '1/3 US cup.',
+        },
+      ),
+    ],
+    stepsUk: [
+      'Нагріти духовку до 450°F. Форму легко вкрити cooking spray; невиміряний spray не включати до shopping.',
+      'Натерти курячі шматки часником, легко вкрити оливковою олією, рівномірно посипати свіжим розмарином і перцем.',
+      'Викласти курку у форму, полити апельсиновим соком, накрити й запікати 30 хвилин.',
+      'Перевернути щипцями й запікати без кришки ще приблизно 10–15 хвилин до підрум’янення та внутрішньої температури 165°F (приблизно 74°C).',
+      'Під час завершення поливати соком із форми; подати одразу з цим соком.',
+    ],
+    technologyNotesUk: [
+      'Кожний 8 oz source piece нормалізовано як 226.79624 г; три pieces кожного cut — 680.38872 г.',
+      'Fresh rosemary 3 tsp і dried rosemary 1 tsp є взаємовиключними source alternatives; імпортовано fresh branch.',
+      'Cooking spray без source quantity не є shopping ingredient.',
+    ],
+    warningsUk: [
+      'Для обох chicken cuts обов’язковий source endpoint 165°F (приблизно 74°C).',
+      'Bone-in breast і leg-with-thigh мають різну identity й не агрегуються.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Часник, pepper, citrus і roasting не відповідають щадній основі; визначальні — aromatics і high heat.',
+      ],
+      [
+        'individual_tolerance',
+        'Курятина допустима, але mixed bone-in cuts і rosemary оцінюються індивідуально.',
+      ],
+      [
+        'not_compatible',
+        'Roasted seasoned bone-in pieces не є універсально сумісними; визначальні — roast, garlic і pepper.',
+      ],
+      [
+        'individual_tolerance',
+        'Курка без шкіри, але orange juice і rosemary потребують індивідуальної оцінки.',
+      ],
+      [
+        'individual_tolerance',
+        'Lean protein прийнятний, але mixed cuts і seasoning оцінюються індивідуально.',
+      ],
+      [
+        'individual_tolerance',
+        'Доданої солі немає, однак orange juice і garlic можуть переноситися по-різному.',
+      ],
+      [
+        'individual_tolerance',
+        'Запікання зберігає chicken skinless, але bone-in cuts і aromatics потребують індивідуальної оцінки.',
+      ],
+      [
+        'not_compatible',
+        'Garlic, pepper, citrus і roast не є нейтральними під час загострення НЯК.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії orange-rosemary chicken можлива за переносимістю citrus та aromatics.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-orange-rosemary-roasted-chicken'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-fish-tacos-tomatillo-mayo',
+    slug: 'tako-z-biloiu-ryboiu-i-tomatilio',
+    titleUk: 'Тако з білою рибою та томатільйо',
+    summaryUk:
+      'Оригінальні Mayo Clinic tacos із запеченою тріскою, Napa cabbage, гострими спеціями, Fresno pepper, lime і tomatillo salsa.',
+    category: 'main',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції: по одній наповненій 6-inch tortilla.',
+    prepMinutes: 0,
+    cookMinutes: 20,
+    timeNotesUk: 'Рибу запікають приблизно 20 хвилин до 145°F.',
+    temperatureC: 190.555555556,
+    ingredients: [
+      ingredient(
+        'cod-fillet',
+        'Філе тріски (source option whitefish)',
+        340.19424,
+        'g',
+        'fish',
+        {
+          state: 'fillet',
+          noteUk:
+            '12 oz; source також дозволяє tilapia, production обирає cod.',
+        },
+      ),
+      ingredient(
+        'cabbage-napa',
+        'Головка пекінської капусти Napa',
+        0.25,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk:
+            '1/4 head; 1 1/2 cups у джерелі — описовий еквівалент, не друга quantity.',
+        },
+      ),
+      ingredient('cumin-ground', 'Мелений кумин', 1, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('paprika-ground', 'Мелена паприка', 2, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('chili-powder', 'Порошок чилі', 0.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'onion-yellow',
+        'Мала жовта цибулина',
+        0.5,
+        'piece',
+        'vegetables',
+        { state: 'raw', noteUk: '1/2 small onion; source equivalent 1/4 cup.' },
+      ),
+      ingredient(
+        'coriander-fresh',
+        'Подрібнений свіжий коріандр',
+        2,
+        'tbsp',
+        'herbs',
+        { state: 'raw' },
+      ),
+      ingredient(
+        'pepper-fresno-red',
+        'Червоний перець Fresno',
+        2,
+        'piece',
+        'vegetables',
+        { state: 'raw', noteUk: 'Нарізати кубиками.' },
+      ),
+      ingredient('lime', 'Лайм: цедра та сік', 1, 'piece', 'fruits', {
+        state: 'whole',
+        noteUk:
+          'Source equivalent: 1/2 tsp zest і 1 tbsp juice з того самого lime.',
+      }),
+      ingredient('tomatillo-salsa', 'Сальса з томатільйо', 4, 'tbsp', 'other'),
+      ingredient(
+        'wheat-tortilla-6-inch',
+        'Пшеничні тортильї діаметром 6 inch',
+        4,
+        'piece',
+        'bakery',
+        { noteUk: 'Злегка підсмажити на грилі або підрум’янити.' },
+      ),
+    ],
+    stepsUk: [
+      'За бажанням приправити рибу salt і pepper to taste; кількості не визначені, тому вони не є shopping ingredients.',
+      'Запікати тріску при 375°F приблизно 20 хвилин, доки внутрішня температура не досягне 145°F (приблизно 63°C).',
+      'Змішати Napa cabbage, кумин, паприку, chili powder, жовту цибулю, коріандр, Fresno peppers, цедру й сік lime та tomatillo salsa.',
+      'Розділити рибу на шматочки, викласти на чотири злегка grilled або toasted tortillas, додати cabbage-salsa mixture й подати одразу.',
+    ],
+    technologyNotesUk: [
+      '12 oz fish нормалізовано як 340.19424 г за погодженим коефіцієнтом.',
+      '1/4 Napa cabbage є єдиною shopping quantity; 1 1/2 cups не дублюється.',
+      'Salt і pepper to taste не мають source amount і лишаються видимою process note.',
+    ],
+    warningsUk: [
+      'Source endpoint для риби — 145°F (приблизно 63°C).',
+      'Оригінал містить raw cabbage, chili powder, Fresno peppers, lime і salsa; це не щадна страва.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Raw cabbage, chili, Fresno pepper і tomatillo salsa не відповідають №4; визначальний компонент — spicy fibrous topping.',
+      ],
+      [
+        'not_compatible',
+        'Гострі spices і toasted tortilla не відповідають щадній основі №5; визначальні — chili, paprika й tortilla.',
+      ],
+      [
+        'not_compatible',
+        'Raw cabbage, peppers і spices не є універсально сумісними з №5п; визначальний компонент — topping.',
+      ],
+      [
+        'individual_tolerance',
+        'Lean baked fish допустима, але tortilla, cabbage й salsa оцінюються індивідуально.',
+      ],
+      [
+        'individual_tolerance',
+        'Білок допустимий, однак chili і cabbage залежать від індивідуальної переносимості.',
+      ],
+      [
+        'individual_tolerance',
+        'Salt optional, але sodium у salsa й tortilla залежить від продукту; визначальні — processed components.',
+      ],
+      [
+        'not_compatible',
+        'Toasted tortilla й raw cabbage не утворюють просту м’яку fish dish; визначальні — texture і topping.',
+      ],
+      [
+        'not_compatible',
+        'Raw cabbage, hot peppers і lime не є нейтральними під час загострення НЯК.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії taco topping можливий лише за переносимістю гострого й сирого.',
+      ],
+    ]),
+    allergens: ['риба', 'глютен'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-fish-tacos-tomatillo'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
 
 export const productionRecipeDataContainer = parseAppDataContainer({
   schemaVersion: 1,
-  exportedAt: '2026-07-13T00:00:00.000Z',
+  exportedAt: '2026-07-22T00:00:00.000Z',
   payload: {
     productDefinitions: productionProducts,
     sources: [...dietProfileSources, ...productionRecipeSources],
@@ -2394,9 +2852,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 16) {
+  if (productionRecipes.length !== 19) {
     throw new Error(
-      'Production-каталог після batch 04 має містити рівно 16 рецептів.',
+      'Production-каталог після batch 05 має містити рівно 19 рецептів.',
     );
   }
 

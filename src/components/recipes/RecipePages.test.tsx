@@ -15,13 +15,13 @@ function renderRoute(route = '/recipes') {
 }
 
 describe('production recipe catalog UI', () => {
-  it('показує рівно шістнадцять production-рецептів без demo fixtures', () => {
+  it('показує рівно дев’ятнадцять production-рецептів без demo fixtures', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(16);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(16);
-    expect(screen.getByText('16 перевірених рецептів')).toBeInTheDocument();
+    ).toHaveLength(19);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(19);
+    expect(screen.getByText('19 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(
@@ -240,5 +240,50 @@ describe('production recipe detail UI', () => {
     expect(
       screen.queryByText(/B03-|recipe-|mayo-potato/i),
     ).not.toBeInTheDocument();
+  });
+
+  it('показує три detail pages Batch 05, exact quantities, sources і safety endpoints', () => {
+    const mash = renderRoute('/recipes/piure-z-tsvitnoi-kapusty');
+    expect(
+      screen.getByText('Головка цвітної капусти').closest('li'),
+    ).toHaveTextContent('1 шт.');
+    expect(screen.queryByText(/^Вода$/)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: "Cauliflower mashed 'potatoes'" }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/cauliflower-mashed-potatoes/rcp-20049924',
+    );
+    mash.unmount();
+
+    const chicken = renderRoute(
+      '/recipes/zapechena-kurka-z-apelsynom-i-rozmarynom',
+    );
+    expect(
+      screen.getByText(/Курячі грудки без шкіри/).closest('li'),
+    ).toHaveTextContent('680.38872 г');
+    expect(screen.getAllByText(/165°F/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('link', { name: 'Orange-rosemary roasted chicken' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/orange-rosemary-roasted-chicken/rcp-20049687',
+    );
+    chicken.unmount();
+
+    renderRoute('/recipes/tako-z-biloiu-ryboiu-i-tomatilio');
+    expect(
+      screen.getByText('Головка пекінської капусти Napa').closest('li'),
+    ).toHaveTextContent('0.25 шт.');
+    expect(screen.getAllByText(/145°F/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('link', { name: 'Fish tacos with tomatillo sauce' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/fish-tacos-with-tomatillo-sauce/rcp-20049956',
+    );
+    expect(
+      screen.getByRole('table', { name: 'Таблиця сумісності' }),
+    ).toBeInTheDocument();
   });
 });

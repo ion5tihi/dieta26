@@ -77,5 +77,13 @@ implementation while preserving the source Fahrenheit endpoint.
 - `hold_for_safety_endpoint`: B05-09.
 - `hold_for_yield`, `hold_for_source_access`, `hold_duplicate`, rejects: none.
 
-These are research decisions only. They neither approve publication nor alter
-the 16-recipe production container.
+На завершення 9I це були research decisions, які не змінювали 16-recipe
+production container; окремий результат ручного рішення зафіксовано нижче.
+
+## Production result 9J
+
+2026-07-22 B05-05, B05-08 і B05-10 імпортовано як `original` без adaptations.
+Їхні direct URL, yields, source-native quantities та endpoints перенесено до
+production container. Решта дев’ять рішень hold не змінені. Каталог розширено з
+16 до 19 рецептів; catalog marker —
+`production-catalog-2026-07-22-batch-05`.

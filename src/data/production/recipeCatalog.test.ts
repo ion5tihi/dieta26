@@ -15,18 +15,18 @@ import {
   productionRecipeSources,
 } from './recipeCatalog';
 
-describe('production recipe batches 01–04', () => {
+describe('production recipe batches 01–05', () => {
   it('валідує container та integrity guards', () => {
     expect(parseAppDataContainer(productionRecipeDataContainer)).toEqual(
       productionRecipeDataContainer,
     );
     expect(assertProductionRecipeIntegrity()).toBeUndefined();
-    expect(productionRecipes).toHaveLength(16);
+    expect(productionRecipes).toHaveLength(19);
   });
 
   it('має унікальні ID/slug, HTTPS-джерела, attribution і verification без demo-ознак', () => {
-    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(16);
-    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(16);
+    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(19);
+    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(19);
     expect(new Set(productionProducts.map(({ id }) => id)).size).toBe(
       productionProducts.length,
     );
@@ -179,7 +179,7 @@ describe('production recipe batches 01–04', () => {
     }
   });
 
-  it('розраховує закупівлі для всіх шістнадцяти й виключає optional за замовчуванням', () => {
+  it('розраховує закупівлі для всіх дев’ятнадцяти й виключає optional за замовчуванням', () => {
     const selectedRecipes = productionRecipes.map((recipe, index) => ({
       recipeId: recipe.id,
       servings: recipe.baseServings,
@@ -200,7 +200,7 @@ describe('production recipe batches 01–04', () => {
         productId === 'cod-fillet' && exactUnit === 'g',
     );
     expect(originalCod?.exactAmount).toBe(4);
-    expect(adaptedCod?.exactAmount).toBe(980.38848);
+    expect(adaptedCod?.exactAmount).toBe(1320.58272);
     expect(adaptedCod?.recipeContributions).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -210,6 +210,10 @@ describe('production recipe batches 01–04', () => {
         expect.objectContaining({
           recipeId: 'recipe-cod-lemon-capers-mayo',
           scaledAmount: 680.38848,
+        }),
+        expect.objectContaining({
+          recipeId: 'recipe-fish-tacos-tomatillo-mayo',
+          scaledAmount: 340.19424,
         }),
       ]),
     );
@@ -590,7 +594,7 @@ describe('production recipe batches 01–04', () => {
   });
 
   it('агрегує shopping batch 04 й не імпортує B04-08/B04-09', () => {
-    const batch04 = productionRecipes.slice(12);
+    const batch04 = productionRecipes.slice(12, 16);
     const result = calculateShoppingList({
       selectedRecipes: batch04.map((recipe, index) => ({
         recipeId: recipe.id,
@@ -688,5 +692,403 @@ describe('production recipe batches 01–04', () => {
         ({ productId }) => productId === 'carrot',
       )?.exactAmount,
     ).toBe(20);
+  });
+
+  it('імпортує рівно три погоджені original recipes Batch 05 і не змінює склад попередніх 16', () => {
+    const previousIds = [
+      'recipe-rice-pudding-gbc',
+      'recipe-seasoned-baked-cod-mayo',
+      'recipe-golden-applesauce-umass',
+      'recipe-pumpkin-soup-mayo',
+      'recipe-garlic-mashed-potatoes-mayo',
+      'recipe-simple-porridge-dbth',
+      'recipe-easy-carrot-soup-nhs',
+      'recipe-poached-cod-low-fat-milk-gbc',
+      'recipe-semolina-porridge-nwk',
+      'recipe-steamed-water-egg-custard-food52',
+      'recipe-summer-vegetable-soup-mayo',
+      'recipe-potato-fennel-soup-mayo',
+      'recipe-japanese-rice-porridge-okayu-joc',
+      'recipe-chicken-sausage-meatballs-mayo',
+      'recipe-cod-lemon-capers-mayo',
+      'recipe-carrot-soup-mayo',
+    ];
+    expect(productionRecipes.slice(0, 16).map(({ id }) => id)).toEqual(
+      previousIds,
+    );
+
+    const batch05 = productionRecipes.slice(16);
+    expect(batch05.map(({ id, slug }) => ({ id, slug }))).toEqual([
+      {
+        id: 'recipe-cauliflower-mash-mayo',
+        slug: 'piure-z-tsvitnoi-kapusty',
+      },
+      {
+        id: 'recipe-orange-rosemary-roasted-chicken-mayo',
+        slug: 'zapechena-kurka-z-apelsynom-i-rozmarynom',
+      },
+      {
+        id: 'recipe-fish-tacos-tomatillo-mayo',
+        slug: 'tako-z-biloiu-ryboiu-i-tomatilio',
+      },
+    ]);
+    for (const recipe of batch05) {
+      expect(recipe).toMatchObject({
+        originStatus: 'original',
+        adaptations: [],
+        reviewStatus: 'medically_checked',
+      });
+      expect(recipe.dietCompatibility).toHaveLength(9);
+    }
+
+    const newProductIds = [
+      'cauliflower-head',
+      'leek',
+      'chicken-breast-bone-in-skinless',
+      'chicken-leg-thigh-bone-in-skinless',
+      'orange-juice',
+      'rosemary-fresh',
+      'cabbage-napa',
+      'paprika-ground',
+      'chili-powder',
+      'pepper-fresno-red',
+      'lime',
+      'tomatillo-salsa',
+      'wheat-tortilla-6-inch',
+    ];
+    expect(productionProducts).toHaveLength(69);
+    expect(
+      productionProducts
+        .filter(({ id }) => newProductIds.includes(id))
+        .map(({ id }) => id),
+    ).toEqual(newProductIds);
+    expect(
+      productionProducts.find(({ id }) => id === 'butter')?.allowedUnits,
+    ).toEqual(['tbsp', 'tsp']);
+  });
+
+  it('зберігає source, yield і повні audited compatibility matrices Batch 05', () => {
+    const byId = new Map(
+      productionRecipes.map((recipe) => [recipe.id, recipe]),
+    );
+    const expectations = [
+      {
+        id: 'recipe-cauliflower-mash-mayo',
+        sourceId: 'mayo-cauliflower-mashed-potatoes',
+        servings: 4,
+        statuses: [
+          'not_compatible',
+          'individual_tolerance',
+          'not_compatible',
+          'individual_tolerance',
+          'individual_tolerance',
+          'compatible',
+          'individual_tolerance',
+          'not_compatible',
+          'individual_tolerance',
+        ],
+      },
+      {
+        id: 'recipe-orange-rosemary-roasted-chicken-mayo',
+        sourceId: 'mayo-orange-rosemary-roasted-chicken',
+        servings: 6,
+        statuses: [
+          'not_compatible',
+          'individual_tolerance',
+          'not_compatible',
+          'individual_tolerance',
+          'individual_tolerance',
+          'individual_tolerance',
+          'individual_tolerance',
+          'not_compatible',
+          'individual_tolerance',
+        ],
+      },
+      {
+        id: 'recipe-fish-tacos-tomatillo-mayo',
+        sourceId: 'mayo-fish-tacos-tomatillo',
+        servings: 4,
+        statuses: [
+          'not_compatible',
+          'not_compatible',
+          'not_compatible',
+          'individual_tolerance',
+          'individual_tolerance',
+          'individual_tolerance',
+          'not_compatible',
+          'not_compatible',
+          'individual_tolerance',
+        ],
+      },
+    ] as const;
+
+    for (const expected of expectations) {
+      const recipe = byId.get(expected.id)!;
+      expect(recipe.baseServings).toBe(expected.servings);
+      expect(recipe.yieldAmount).toBe(expected.servings);
+      expect(recipe.sourceIds).toEqual([expected.sourceId]);
+      expect(recipe.dietCompatibility.map(({ status }) => status)).toEqual(
+        expected.statuses,
+      );
+      expect(
+        recipe.dietCompatibility.every(
+          ({ rationaleUk }) => rationaleUk.length > 30,
+        ),
+      ).toBe(true);
+    }
+
+    expect(
+      productionRecipeSources.find(
+        ({ id }) => id === 'mayo-cauliflower-mashed-potatoes',
+      )?.url,
+    ).toBe(
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/cauliflower-mashed-potatoes/rcp-20049924',
+    );
+    expect(
+      productionRecipeSources.find(
+        ({ id }) => id === 'mayo-orange-rosemary-roasted-chicken',
+      )?.url,
+    ).toBe(
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/orange-rosemary-roasted-chicken/rcp-20049687',
+    );
+    expect(
+      productionRecipeSources.find(
+        ({ id }) => id === 'mayo-fish-tacos-tomatillo',
+      )?.url,
+    ).toBe(
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/fish-tacos-with-tomatillo-sauce/rcp-20049956',
+    );
+  });
+
+  it('не імпортує дев’ять hold candidates Batch 05', () => {
+    expect(productionRecipeSources.map(({ url }) => url)).not.toEqual(
+      expect.arrayContaining([
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/overnight-refrigerator-oatmeal/rcp-20197730',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/6-grain-hot-cereal/rcp-20197750',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/creamy-asparagus-soup/rcp-20049771',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/creamy-butternut-squash-soup/rcp-20197685',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/garlic-cauliflower-potato-mash/rcp-20197719',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/stuffed-chicken-breasts/rcp-20049834',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/fish-veracruz/rcp-20125128',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/creamy-fruit-dessert/rcp-20049657',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/summer-fruit-gratin/rcp-20049623',
+      ]),
+    );
+  });
+
+  it('масштабує Batch 05 на 0,5×, 1× і 2× та зберігає точні conversions', () => {
+    const mash = productionRecipes.find(
+      ({ id }) => id === 'recipe-cauliflower-mash-mayo',
+    )!;
+    const chicken = productionRecipes.find(
+      ({ id }) => id === 'recipe-orange-rosemary-roasted-chicken-mayo',
+    )!;
+    const tacos = productionRecipes.find(
+      ({ id }) => id === 'recipe-fish-tacos-tomatillo-mayo',
+    )!;
+
+    for (const recipe of [mash, chicken, tacos]) {
+      for (const factor of [0.5, 1, 2]) {
+        const scaled = scaleRecipe(recipe, recipe.baseServings * factor);
+        expect(
+          scaled.ingredients.every(
+            ({ originalAmount, scaledAmount }) =>
+              scaledAmount === originalAmount * factor,
+          ),
+        ).toBe(true);
+      }
+    }
+
+    expect(
+      chicken.ingredients.find(
+        ({ productId }) => productId === 'chicken-breast-bone-in-skinless',
+      )?.amount,
+    ).toBe(3 * 226.79624);
+    expect(
+      chicken.ingredients.find(({ productId }) => productId === 'orange-juice')
+        ?.amount,
+    ).toBe(78.862733);
+    expect(
+      tacos.ingredients.find(({ productId }) => productId === 'cod-fillet')
+        ?.amount,
+    ).toBe(340.19424);
+    expect(chicken.stepsUk.join(' ')).toMatch(/165°F.*74°C/);
+    expect(tacos.stepsUk.join(' ')).toMatch(/145°F.*63°C/);
+  });
+
+  it('не дублює Napa cabbage або process water і не змішує різні product identities', () => {
+    const mash = productionRecipes.find(
+      ({ id }) => id === 'recipe-cauliflower-mash-mayo',
+    )!;
+    const chicken = productionRecipes.find(
+      ({ id }) => id === 'recipe-orange-rosemary-roasted-chicken-mayo',
+    )!;
+    const tacos = productionRecipes.find(
+      ({ id }) => id === 'recipe-fish-tacos-tomatillo-mayo',
+    )!;
+    expect(
+      mash.ingredients.some(({ productId }) => productId === 'water'),
+    ).toBe(false);
+    expect(
+      tacos.ingredients.filter(({ productId }) => productId === 'cabbage-napa'),
+    ).toEqual([expect.objectContaining({ amount: 0.25, unit: 'piece' })]);
+
+    const result = calculateShoppingList({
+      selectedRecipes: [mash, chicken, tacos].map((recipe, index) => ({
+        recipeId: recipe.id,
+        servings: recipe.baseServings,
+        selectedAt: `2026-07-22T10:0${index}:00.000Z`,
+      })),
+      recipes: productionRecipes,
+      products: productionProducts,
+    });
+    expect(
+      result.items.filter(({ productId }) => productId === 'cabbage-napa'),
+    ).toEqual([
+      expect.objectContaining({
+        exactAmount: 0.25,
+        suggestedPurchaseAmount: 1,
+        purchaseSuggestionKind: 'rounded_up_piece',
+      }),
+    ]);
+    expect(result.items).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          productId: 'chicken-breast-bone-in-skinless',
+          exactAmount: 680.38872,
+        }),
+        expect.objectContaining({
+          productId: 'chicken-leg-thigh-bone-in-skinless',
+          exactAmount: 680.38872,
+        }),
+        expect.objectContaining({
+          productId: 'rosemary-fresh',
+          exactAmount: 3,
+        }),
+        expect.objectContaining({
+          productId: 'paprika-ground',
+          exactAmount: 2,
+        }),
+        expect.objectContaining({
+          productId: 'chili-powder',
+          exactAmount: 0.5,
+        }),
+        expect.objectContaining({
+          productId: 'pepper-fresno-red',
+          exactAmount: 2,
+        }),
+        expect.objectContaining({
+          productId: 'tomatillo-salsa',
+          exactAmount: 12,
+        }),
+      ]),
+    );
+    expect(
+      result.items.some(({ productId }) => productId === 'rosemary-dried'),
+    ).toBe(false);
+    expect(result.warnings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: 'fractional_piece',
+          productId: 'cabbage-napa',
+        }),
+        expect.objectContaining({
+          code: 'fractional_piece',
+          productId: 'onion-yellow',
+        }),
+      ]),
+    );
+
+    const halfMash = calculateShoppingList({
+      selectedRecipes: [
+        {
+          recipeId: mash.id,
+          servings: 2,
+          selectedAt: '2026-07-22T10:30:00.000Z',
+        },
+      ],
+      recipes: productionRecipes,
+      products: productionProducts,
+    });
+    expect(
+      halfMash.items.find(({ productId }) => productId === 'cauliflower-head'),
+    ).toMatchObject({
+      exactAmount: 0.5,
+      suggestedPurchaseAmount: 1,
+      purchaseSuggestionKind: 'rounded_up_piece',
+    });
+    expect(
+      halfMash.items.find(({ productId }) => productId === 'leek'),
+    ).toMatchObject({
+      exactAmount: 0.5,
+      suggestedPurchaseAmount: 1,
+      purchaseSuggestionKind: 'rounded_up_piece',
+    });
+    expect(
+      halfMash.warnings
+        .filter(({ code }) => code === 'fractional_piece')
+        .map(({ productId }) => productId)
+        .sort(),
+    ).toEqual(['cauliflower-head', 'garlic-clove', 'leek']);
+  });
+
+  it('підтримує pantry, purchased, stale і recalculate з Batch 05', () => {
+    const recipe = productionRecipes.find(
+      ({ id }) => id === 'recipe-fish-tacos-tomatillo-mayo',
+    )!;
+    const selection = {
+      recipeId: recipe.id,
+      servings: recipe.baseServings,
+      selectedAt: '2026-07-22T11:00:00.000Z',
+    };
+    const result = calculateShoppingList({
+      selectedRecipes: [selection],
+      recipes: productionRecipes,
+      products: productionProducts,
+    });
+    const cabbage = result.items.find(
+      ({ productId }) => productId === 'cabbage-napa',
+    )!;
+    const key = getShoppingItemKey(cabbage);
+    const calculated = shoppingReducer(
+      { ...initialShoppingState, selectedRecipes: [selection] },
+      { type: 'calculationSucceeded', result, signature: 'batch-05' },
+    );
+    const pantry = shoppingReducer(calculated, {
+      type: 'toggleItemMark',
+      key,
+      mark: 'pantryExcluded',
+    });
+    const purchased = shoppingReducer(pantry, {
+      type: 'toggleItemMark',
+      key,
+      mark: 'purchased',
+    });
+    expect(purchased.itemMarks[key]).toEqual({
+      pantryExcluded: false,
+      purchased: true,
+    });
+    const stale = shoppingReducer(purchased, {
+      type: 'updateServings',
+      recipeId: recipe.id,
+      servings: 8,
+    });
+    expect(stale.isStale).toBe(true);
+    const recalculatedResult = calculateShoppingList({
+      selectedRecipes: stale.selectedRecipes,
+      recipes: productionRecipes,
+      products: productionProducts,
+    });
+    const recalculated = shoppingReducer(stale, {
+      type: 'calculationSucceeded',
+      result: recalculatedResult,
+      signature: 'batch-05-scaled',
+    });
+    expect(recalculated.isStale).toBe(false);
+    expect(
+      recalculated.calculationResult?.items.find(
+        ({ productId }) => productId === 'cabbage-napa',
+      )?.exactAmount,
+    ).toBe(0.5);
   });
 });

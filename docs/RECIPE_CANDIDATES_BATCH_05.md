@@ -20,6 +20,20 @@ production-каталог, `ProductDefinition`, UI та persistence не змі�
 | B05-11 | м'який фруктовий десерт | Cool and creamy fruit dessert / Кремовий десерт із консервованих фруктів | [Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/recipes/creamy-fruit-dessert/rcp-20049657) | 4 порції, ≈1 cup | недостатня: yogurt 1/2 cup і coconut 4 tbsp без маси | n/a | `hold_for_metric_data` |
 | B05-12 | фруктова запіканка | Summer fruit gratin / Запечені літні фрукти з вівсяно-мигдальною крихтою | [Mayo Clinic](https://www.mayoclinic.org/healthy-lifestyle/recipes/summer-fruit-gratin/rcp-20049623) | 6 порцій, ≈3/4 cup | недостатня: mixed fruit, oats і almonds задані cups без мас | n/a | `hold_for_metric_data` |
 
+## Результат production-рішення 9J
+
+2026-07-22 імпортовано лише три погоджені оригінали:
+
+- B05-05 → `recipe-cauliflower-mash-mayo` / `piure-z-tsvitnoi-kapusty`;
+- B05-08 → `recipe-orange-rosemary-roasted-chicken-mayo` /
+  `zapechena-kurka-z-apelsynom-i-rozmarynom`;
+- B05-10 → `recipe-fish-tacos-tomatillo-mayo` /
+  `tako-z-biloiu-ryboiu-i-tomatilio`.
+
+B05-01/02/03/04/06/07/11/12 лишилися `hold_for_metric_data`, B05-09 —
+`hold_for_safety_endpoint`. Batch 05 не імпортовано повністю; production-каталог
+містить рівно 19 рецептів.
+
 ## Повні source-native дані
 
 Усі сторінки нижче відкрито повністю 2026-07-21. Організація — Mayo Clinic;
@@ -200,16 +214,17 @@ No normalized URL or recipe identity duplicate was found; no `hold_duplicate`
 decision is required. Similarity is recorded to prevent later title-based false
 matches.
 
-## Shortlist for 9J and implementation notes
+## Результат 9J та implementation notes
 
-Only B05-05, B05-08 and B05-10 are shortlisted. Stage 9J is not started.
+Only B05-05, B05-08 and B05-10 imported as `original`; adaptations відсутні.
 
 ### B05-05
 
 - `baseServings`: 4.
-- New ProductDefinition candidates: cauliflower head, leek.
-- Reuse canonical: garlic clove, butter, olive oil, black pepper, process water;
-  `butter` needs source-native `tsp` added to allowed units.
+- New ProductDefinition: `cauliflower-head`, `leek`.
+- Reuse canonical: `garlic-clove`, `butter`, `olive-oil`; `butter` отримав
+  source-native `tsp`. Black pepper to taste і process water не стали
+  Ingredients через відсутність source quantities.
 - Source units/conversions: `piece`, `tsp`; no product-specific conversion.
 - Optional/non-shopping: pepper to taste; steaming/adjustment water.
 - Expected tests: exact 4-serving scaling, piece rounding/warnings, optional
@@ -219,10 +234,10 @@ Only B05-05, B05-08 and B05-10 are shortlisted. Stage 9J is not started.
 ### B05-08
 
 - `baseServings`: 6.
-- New ProductDefinition candidates: skinless bone-in chicken breast half,
-  skinless bone-in chicken leg with thigh, orange juice, rosemary.
-- Reuse canonical: garlic clove, olive oil, black pepper; cooking spray stays
-  non-shopping.
+- New ProductDefinition: `chicken-breast-bone-in-skinless`,
+  `chicken-leg-thigh-bone-in-skinless`, `orange-juice`, `rosemary-fresh`.
+- Reuse canonical: `garlic-clove`, `olive-oil`, `black-pepper-ground`; cooking
+  spray stays non-shopping.
 - Source units/conversions: 8 oz each → 226.79624 g each; 1/3 US cup juice →
   78.862733 ml; tsp remains source-native. Fresh/dried rosemary must be one
   source-authored choice, never aggregated together.
@@ -234,11 +249,11 @@ Only B05-05, B05-08 and B05-10 are shortlisted. Stage 9J is not started.
 ### B05-10
 
 - `baseServings`: 4.
-- New ProductDefinition candidates: Napa cabbage, paprika, chili powder, red
-  Fresno pepper, lime, tomatillo salsa, 6-inch wheat tortilla.
-- Reuse canonical: cod fillet or another single approved whitefish product,
-  yellow onion, ground cumin, fresh coriander/cilantro, salt and black pepper;
-  `coriander-fresh` already supports source-native `tbsp`.
+- New ProductDefinition: `cabbage-napa`, `paprika-ground`, `chili-powder`,
+  `pepper-fresno-red`, `lime`, `tomatillo-salsa`, `wheat-tortilla-6-inch`.
+- Reuse canonical: `cod-fillet`, `onion-yellow`, `cumin-ground`,
+  `coriander-fresh`; останній already supports source-native `tbsp`. Salt і
+  black pepper to taste лишилися невиміряними notes, не Ingredients.
 - Source units/conversions: 12 oz fish → 340.19424 g; source `piece`, `tsp`,
   `tbsp`; 1/4 cabbage head is canonical quantity, 1 1/2 cups is not additive.
 - Optional/non-shopping: salt/pepper to taste; no grill branch in initial tests.

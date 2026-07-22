@@ -150,6 +150,16 @@ holds. Production-каталог лишився на 16 рецептах; код
 persistence не змінювалися. Наступний крок — лише окремо санкціонований 9J, не
 автоматичний імпорт, push або deploy.
 
+### Підетап 9J. Погоджений імпорт Batch 05
+
+Статус: завершено 2026-07-22 за окремим ручним рішенням. Імпортовано рівно
+B05-05, B05-08 і B05-10 як `original` без adaptations; каталог містить 19
+рецептів. Дев’ять інших кандидатів Batch 05 лишилися на попередніх hold.
+Перевірено source attribution, compatibility 9/9, exact conversions, scaling,
+shopping aggregation, persistence і detail routes. Catalog marker —
+`production-catalog-2026-07-22-batch-05`. Batch 06, push і deploy не
+виконувалися.
+
 Етап 9 готовий, коли погоджені джерела відкриваються, production-дані валідні,
 адаптації видимі, а розрахунки та критичні сценарії протестовані.
 

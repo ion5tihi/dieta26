@@ -38,5 +38,6 @@ sourced profiles проєкту, а не персональна медична �
   fibrous vegetables, spicy/acidic sauce, frying/browning, skin/fat або
   неоднорідна texture. Жоден рецепт не був штучно «зроблений сумісним».
 
-Production compatibility records не змінювалися; ця матриця існує лише як
-research artifact для можливого ручного рішення на етапі 9J.
+У 9J рівно рядки B05-05, B05-08 і B05-10 перенесено до production без зміни
+статусів або rationale й без adaptations. Compatibility попередніх 16 рецептів
+не змінювалася; решта дев’ять рядків Batch 05 лишилися research-only.

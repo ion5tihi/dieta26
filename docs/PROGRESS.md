@@ -4,12 +4,11 @@
 
 ## Поточний етап
 
-Підетап 9I. Research/audit Batch 05.
+Підетап 9J. Погоджений production-імпорт Batch 05.
 
-Статус: завершено. Фактично відкрито й задокументовано рівно 12 нових Mayo
-Clinic recipe cards B05-01…B05-12. До shortlist майбутнього 9J увійшли B05-05,
-B05-08 і B05-10; 9 кандидатів лишилися на hold. Production-каталог не
-змінювався й містить 16 рецептів. Push і deploy не виконувалися.
+Статус: завершено. Імпортовано рівно B05-05, B05-08 і B05-10 як `original` без
+adaptations; production-каталог містить 19 рецептів. Решта дев’ять кандидатів
+Batch 05 лишилися на hold. Push і deploy не виконувалися.
 
 ## Стартова точка
 
@@ -34,8 +33,50 @@ B05-08 і B05-10; 9 кандидатів лишилися на hold. Production-
 - Старт 9I: чисте робоче дерево, гілка `master`, commit
   `84bd1334a4efcdd854b7e3f320addde8f6a49333`; production-каталог — рівно 16
   рецептів.
+- Старт 9J: чисте робоче дерево, гілка `master`, commit
+  `b883129a922ec6f97a481fe065f0d6743ae6da3a`; production-каталог — рівно 16
+  рецептів.
 
 ## Реалізовано
+
+### Підетап 9J — п’ятий production-batch
+
+- Імпортовано лише B05-05 «Пюре з цвітної капусти», B05-08 «Запечена курка з
+  апельсином і розмарином» та B05-10 «Тако з білою рибою та томатільйо» як
+  `original` без adaptations. Каталог розширено з 16 до 19 рецептів.
+- Додано 13 ProductDefinition: `cauliflower-head`, `leek`,
+  `chicken-breast-bone-in-skinless`, `chicken-leg-thigh-bone-in-skinless`,
+  `orange-juice`, `rosemary-fresh`, `cabbage-napa`, `paprika-ground`,
+  `chili-powder`, `pepper-fresno-red`, `lime`, `tomatillo-salsa` і
+  `wheat-tortilla-6-inch`. Для чинного `butter` лише додано source unit `tsp`.
+- Повторно використано `garlic-clove`, `butter`, `olive-oil`,
+  `black-pepper-ground`, `cod-fillet`, `onion-yellow`, `cumin-ground` і
+  `coriander-fresh`. Невиміряні pepper/salt to taste та process water/cooking
+  spray не стали shopping ingredients.
+- B05-08 зберігає два окремі bone-in chicken cuts по 680.38872 г кожний
+  (3 × 8 oz), 78.862733 мл orange juice, fresh rosemary branch і endpoint
+  165°F. B05-10 зберігає 340.19424 г cod і endpoint 145°F.
+- Napa cabbage представлено один раз як 0.25 piece; source equivalent 1 1/2
+  cups є note, не другою quantity. Tortillas лишилися у `piece`; mass для head,
+  tortilla або chicken piece не вигадувалася.
+- Усі три recipes мають повні audited compatibility matrices 9/9. Статуси та
+  конкретні rationale попередніх 16 recipes не редагувалися.
+- Catalog marker оновлено до `production-catalog-2026-07-22-batch-05`; tests
+  покривають container/invariants, exact conversions, 0.5×/1×/2× scaling,
+  shopping separation, fractional-piece warning, pantry/purchased,
+  stale/recalculate, persistence reload і detail routes.
+- B05-01/02/03/04/06/07/11/12 лишилися `hold_for_metric_data`, B05-09 —
+  `hold_for_safety_endpoint`; їхніх URL та recipes у production container немає.
+- Перевірки `format:check`, `lint`, повний `test -- --run` (14 files / 173
+  tests), production `build` і `git diff --check` пройдено. Vite build залишив
+  неблокувальне попередження про minified chunk понад 500 kB; build успішний.
+- Production preview повернув HTTP 200 для app shell і трьох нових detail
+  routes. Фактична visual перевірка 390×844, horizontal overflow і browser
+  console не виконана: вбудований Browser не ініціалізувався через
+  `Cannot redefine property: process`. HTTP-smoke не видається за visual QA.
+
+Наступний крок не розпочато. Не починати Batch 06, новий research, push або
+deploy без окремої прямої команди.
 
 ### Підетап 9I — Batch 05 research audit
 
@@ -59,8 +100,8 @@ B05-08 і B05-10; 9 кандидатів лишилися на hold. Production-
 - Production source code, чинні 16 рецептів, ProductDefinition, UI, shopping,
   persistence, PWA і routes не змінено. 9J, push і deploy не починалися.
 
-Наступний крок не розпочато: окреме ручне рішення та команда на етап 9J. Не
-імпортувати й не deploy без такої команди.
+На завершення 9I наступним кроком було окреме ручне рішення 9J; його фактичний
+результат зафіксовано вище. Сам research-аудит production-код не змінював.
 
 ### Підетап 9H — четвертий production-batch
 
@@ -322,5 +363,5 @@ B05-08 і B05-10; 9 кандидатів лишилися на hold. Production-
 
 ## Наступний крок
 
-Наступний крок — окреме ручне погодження кандидатів Batch 04. Не імпортувати
-рецепти, не переходити до deploy і не виконувати push без нової прямої команди.
+Наступний крок не визначено. Batch 06, новий research, push і deploy не
+починати без нової прямої команди користувача.

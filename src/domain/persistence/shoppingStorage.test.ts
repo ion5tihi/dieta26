@@ -146,6 +146,45 @@ describe('shopping storage adapter', () => {
     });
   });
 
+  it('restores every Batch 05 recipe and a new product mark after reload', () => {
+    const batch05 = productionRecipes.slice(16);
+    expect(batch05).toHaveLength(3);
+    const batch05Key = 'cabbage-napa\u001fraw\u001fpiece';
+    const storage = new MemoryStorage();
+    const firstAdapter = createShoppingStorageAdapter(storage);
+    const selections = batch05.map((item, index) => ({
+      recipeId: item.id,
+      servings: item.baseServings * 2,
+      selectedAt: `2026-07-22T10:0${index}:00.000Z`,
+    }));
+    expect(
+      firstAdapter.save({
+        selectedRecipes: selections,
+        includeOptionalIngredients: false,
+        hasCalculated: true,
+        lastCalculationSignature: 'batch-05-signature',
+        itemMarks: {
+          [batch05Key]: { pantryExcluded: true, purchased: false },
+        },
+        catalogVersion: CURRENT_CATALOG_VERSION,
+      }).ok,
+    ).toBe(true);
+
+    const loaded = createShoppingStorageAdapter(storage).loadOnce(
+      new Set(productionRecipes.map(({ id }) => id)),
+    );
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
+    expect(loaded.envelope.payload.itemMarks[batch05Key]).toEqual({
+      pantryExcluded: true,
+      purchased: false,
+    });
+    expect(loaded.envelope.payload.catalogVersion).toBe(
+      'production-catalog-2026-07-22-batch-05',
+    );
+  });
+
   it('persists purchased marks without derived or transient data', () => {
     const storage = new MemoryStorage();
     const written = writeShoppingStorage(

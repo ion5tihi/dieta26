@@ -455,3 +455,22 @@ C07, рішення —
 
 Причина: ручне погодження обмежує 9H чотирма відтворюваними оригіналами й
 забороняє duplicate recipe identity, непогоджені metric припущення та adaptations.
+
+## 2026-07-22 — П’ятий production-batch: три оригінали
+
+Статус: прийнято.
+
+Рішення: імпортувати рівно B05-05, B05-08 і B05-10 як `original` без
+adaptations. B05-08 зберігати як два окремі bone-in chicken cuts за source mass,
+використати source-authored fresh rosemary branch і не додавати dried rosemary
+як другу покупку. B05-10 використовує дозволену джерелом cod option; 1/4 Napa
+cabbage є єдиною shopping quantity, а 1 1/2 cups — описовим еквівалентом.
+
+Невиміряні process water, cooking spray, salt і pepper to taste не перетворювати
+на Ingredients. Зберегти endpoints 165°F для chicken і 145°F для fish. Інші
+дев’ять кандидатів Batch 05 не імпортувати. Catalog marker змінити на
+`production-catalog-2026-07-22-batch-05`.
+
+Причина: ручне погодження обмежує 9J трьома відтворюваними рецептами й не
+дозволяє дублювати source alternatives, cabbage equivalent або вигадувати
+piece→mass та невиміряні quantities.
