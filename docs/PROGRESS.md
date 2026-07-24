@@ -587,5 +587,16 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Наступний крок — лише окремо санкціоноване завдання після 9P. Не починати
-Batch 09, не робити push або deploy без окремої прямої команди користувача.
+Етап 9Q завершено 2026-07-24. Виконано gap analysis 29 production-рецептів,
+безпосередньо перевірено 12 canonical cards B09-01…B09-12, створено candidate,
+source та compatibility audits Batch 09 з покриттям 108/108. Рішення:
+B09-01, B09-02, B09-04, B09-12 — `accept_for_9r`; решта 8 —
+`hold_for_metric_data`; duplicates і rejects відсутні.
+
+Production лишився на 29 рецептах, marker —
+`production-catalog-2026-07-24-batch-08`, persistence schema — v1. Production
+catalog, ProductDefinition, source registry, calculation, shopping, UI,
+routes і PWA не змінювалися.
+
+Наступний крок — лише окремо санкціонований 9R. Не починати production-імпорт,
+Batch 10, push або deploy без окремої прямої команди користувача.

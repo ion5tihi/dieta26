@@ -234,6 +234,20 @@ stale. Calculation core, shopping logic, UI, routes, PWA і service worker не
 Етап 9 готовий, коли погоджені джерела відкриваються, production-дані валідні,
 адаптації видимі, а розрахунки та критичні сценарії протестовані.
 
+### Підетап 9Q. Документальне дослідження Batch 09
+
+Статус: завершено 2026-07-24. Для каталогу з 29 production-рецептів виконано
+gap analysis і безпосередньо відкрито рівно 12 нових canonical recipe cards
+B09-01…B09-12 від NHS Healthier Families і Mayo Clinic. Створено candidate і
+source audits та повну compatibility-матрицю 12×9 (108/108).
+
+Рішення: B09-01, B09-02, B09-04 і B09-12 — `accept_for_9r`; вісім кандидатів —
+`hold_for_metric_data`; duplicate candidates і rejects відсутні.
+Production-каталог лишився на 29 рецептах, marker —
+`production-catalog-2026-07-24-batch-08`, persistence schema — v1. Code,
+ProductDefinition, source registry, calculation, shopping, UI, routes, PWA,
+push і deploy не змінювалися. Наступний крок — лише окремо санкціонований 9R.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
