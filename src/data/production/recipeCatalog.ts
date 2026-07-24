@@ -269,6 +269,60 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production використовує source-authored cod option і baked branch до 145°F; cabbage fraction не дублюється cup equivalent.',
   },
+  {
+    id: 'nhs-banana-raspberry-porridge',
+    title: 'Creamy banana porridge with mish-mash raspberries',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/banana-and-raspberry-porridge/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production зберігає авторські штуки бананів і tablespoons yoghurt; вода лишається виміряним process material без закупівельної позиції.',
+  },
+  {
+    id: 'mayo-cold-potato-leek-soup',
+    title: 'Cold potato-leek soup (vichyssoise)',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/cold-potatoleek-soup-vichyssoise/rcp-20049767',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production зберігає холодну подачу vichyssoise, exact liquid conversions і pepper to taste як невиміряну примітку.',
+  },
+  {
+    id: 'mayo-balsamic-feta-chicken',
+    title: 'Balsamic feta chicken',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/balsamic-feta-chicken/rcp-20197661',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Mayo Clinic Healthy Living Program.',
+    notesUk:
+      'Production зберігає повний marinade composition, feta finish і endpoint 165°F; невиміряне покриття форми не входить до shopping.',
+  },
+  {
+    id: 'mayo-blackened-sole',
+    title: 'Blackened sole',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/blackened-sole/rcp-20197679',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Mayo Clinic Healthy Living Program.',
+    notesUk:
+      'Production зберігає повний authored 16 tsp spice batch у технології, а shopping рахує лише фактично використані 2 tsp; endpoint — 145°F.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -365,11 +419,11 @@ export const productionProducts = parseProductDefinitionCollection([
   ]),
   product('milk-low-fat', 'нежирне молоко', 'dairy', 'ml'),
   product('semolina-durum', 'манна крупа з твердої пшениці', 'grains', 'g'),
-  product('sugar-granulated', 'цукор-пісок', 'other', 'tbsp'),
+  product('sugar-granulated', 'цукор-пісок', 'other', 'tbsp', ['tbsp', 'tsp']),
   product('butter', 'вершкове масло', 'oils', 'tbsp', ['tbsp', 'tsp']),
   product('salt', 'сіль', 'spices', 'tsp'),
   product('egg', 'куряче яйце', 'eggs', 'piece'),
-  product('olive-oil', 'оливкова олія', 'oils', 'tsp', ['tsp', 'tbsp']),
+  product('olive-oil', 'оливкова олія', 'oils', 'tsp', ['tsp', 'tbsp', 'ml']),
   product('tomato-roma', 'помідор Roma', 'vegetables', 'piece'),
   product('oregano-fresh', 'свіжий орегано', 'herbs', 'tbsp'),
   product('cumin-ground', 'мелений кумин', 'spices', 'tsp'),
@@ -436,7 +490,7 @@ export const productionProducts = parseProductDefinitionCollection([
   product('orange-juice', 'апельсиновий сік', 'fruits', 'ml'),
   product('rosemary-fresh', 'свіжий розмарин', 'herbs', 'tsp'),
   product('cabbage-napa', 'пекінська капуста Napa', 'vegetables', 'piece'),
-  product('paprika-ground', 'мелена паприка', 'spices', 'tsp'),
+  product('paprika-ground', 'мелена паприка', 'spices', 'tsp', ['tsp', 'tbsp']),
   product('chili-powder', 'порошок чилі', 'spices', 'tsp'),
   product('pepper-fresno-red', 'червоний перець Fresno', 'vegetables', 'piece'),
   product('lime', 'лайм', 'fruits', 'piece'),
@@ -447,6 +501,41 @@ export const productionProducts = parseProductDefinitionCollection([
     'bakery',
     'piece',
   ),
+  product('banana-large-ripe', 'великий стиглий банан', 'fruits', 'piece'),
+  product('raspberry', 'малина', 'fruits', 'g'),
+  product(
+    'greek-yoghurt-fat-free',
+    'грецький йогурт 0% жирності',
+    'dairy',
+    'tbsp',
+  ),
+  product('chicken-broth-unsalted', 'несолоний курячий бульйон', 'other', 'ml'),
+  product(
+    'evaporated-skim-milk',
+    'концентроване знежирене молоко',
+    'dairy',
+    'ml',
+  ),
+  product('mace-ground', 'мелений мацис', 'spices', 'tsp'),
+  product('chives-fresh', 'свіжа шніт-цибуля', 'herbs', 'tbsp'),
+  product('potato-medium', 'середня картоплина', 'vegetables', 'piece'),
+  product(
+    'chicken-breast-boneless-skinless',
+    'куряча грудка без кістки та шкіри',
+    'poultry',
+    'g',
+  ),
+  product('balsamic-vinegar', 'бальзамічний оцет', 'other', 'ml'),
+  product('brown-sugar', 'коричневий цукор', 'other', 'tbsp'),
+  product('thyme-fresh', 'свіжий чебрець', 'herbs', 'tsp'),
+  product('mustard-dry', 'суха гірчиця', 'spices', 'tsp'),
+  product('feta-crumbled', 'кришена фета', 'dairy', 'tbsp'),
+  product('sole-fillet', 'філе камбали sole', 'fish', 'g'),
+  product('onion-powder', 'цибулевий порошок', 'spices', 'tsp'),
+  product('garlic-powder', 'часниковий порошок', 'spices', 'tsp'),
+  product('thyme-dried', 'сушений чебрець', 'herbs', 'tsp'),
+  product('oregano-dried', 'сушений орегано', 'herbs', 'tsp'),
+  product('cayenne-pepper', 'кайєнський перець', 'spices', 'tsp'),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -2832,13 +2921,491 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-banana-raspberry-porridge-nhs',
+    slug: 'vivsiana-kasha-z-bananom-i-malynoiu',
+    titleUk: 'Вівсяна каша з бананом і малиною',
+    summaryUk:
+      'Оригінальна каша NHS зі знежиреним молоком, бананом, малиною та грецьким йогуртом 0%.',
+    category: 'breakfast',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '6 теплих мисок.',
+    prepMinutes: 10,
+    cookMinutes: 10,
+    timeNotesUk:
+      'Після загущення каша готується на слабкому вогні ще 3–4 хвилини.',
+    ingredients: [
+      ingredient('oats', 'Вівсяні пластівці', 200, 'g', 'grains', {
+        state: 'dry',
+      }),
+      ingredient('milk-fat-free', 'Знежирене молоко', 300, 'ml', 'dairy', {
+        state: 'raw',
+      }),
+      ingredient(
+        'banana-large-ripe',
+        'Великі стиглі банани',
+        2,
+        'piece',
+        'fruits',
+        { state: 'whole' },
+      ),
+      ingredient('raspberry', 'Малина', 200, 'g', 'fruits', {
+        state: 'raw',
+        noteUk: 'Заморожену малину попередньо розморозити.',
+      }),
+      ingredient(
+        'greek-yoghurt-fat-free',
+        'Грецький йогурт 0% жирності',
+        4,
+        'tbsp',
+        'dairy',
+        { state: 'raw' },
+      ),
+    ],
+    stepsUk: [
+      'З’єднати вівсяні пластівці, молоко та 750 мл води, нагрівати з постійним помішуванням до загущення.',
+      'Зменшити вогонь і готувати 3–4 хвилини, продовжуючи помішувати.',
+      'Розім’яти банани; половину вмішати в кашу, а решту змішати з трохи розчавленою малиною.',
+      'Розділити кашу на 6 теплих мисок, додати йогурт і суміш банана з малиною.',
+    ],
+    technologyNotesUk: [
+      '750 мл води — точна source quantity, доступна в методі як process material; окремої закупівельної позиції для води немає.',
+      'Банани збережено у штуках, а йогурт — у столових ложках: source не дає маси для цих кількостей.',
+    ],
+    warningsUk: [
+      'Малина з насінням, вівсяні пластівці та кисломолочний topping можуть підходити не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Raspberry seeds, oats і кисломолочний topping не є суворо щадною однорідною кашею; determinants — berries, oats і yoghurt.',
+      ],
+      [
+        'individual_tolerance',
+        'Каша нежирна, але berry acidity, seed fiber і yoghurt індивідуальні; determinants — berries і lactose.',
+      ],
+      [
+        'not_compatible',
+        'Непротерті oats, berry seeds і cold yoghurt не відповідають №5п; determinants — texture і fiber.',
+      ],
+      [
+        'individual_tolerance',
+        'Skim dairy має мало жиру, але banana, oats і розмір порції оцінюються індивідуально.',
+      ],
+      [
+        'individual_tolerance',
+        'Два банани й oats визначають carbohydrate load; determinants — banana і cereal.',
+      ],
+      [
+        'compatible',
+        'Доданої солі немає, а жирність молочних компонентів мінімальна; determinants — no salt і skim dairy.',
+      ],
+      [
+        'individual_tolerance',
+        'Каша м’яка, але кислі berries і холодний topping індивідуальні; determinants — acidity і temperature.',
+      ],
+      [
+        'not_compatible',
+        'Berry seeds, oats і lactose під час flare не є нейтральними; determinants — insoluble fiber і lactose.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії oats, berries і yoghurt можливі лише за особистою переносимістю fiber і lactose.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['nhs-banana-raspberry-porridge'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-cold-potato-leek-soup-mayo',
+    slug: 'kholodnyi-kartopliano-poreievyi-sup',
+    titleUk: 'Холодний картопляно-порейний суп-пюре',
+    summaryUk:
+      'Оригінальний vichyssoise Mayo Clinic із пореєм, картоплею, несолоним бульйоном і концентрованим знежиреним молоком.',
+    category: 'soup',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '6 порцій, приблизно по 1 cup.',
+    prepMinutes: 0,
+    cookMinutes: 0,
+    timeNotesUk:
+      'Джерело задає 5–7 хвилин для порею й цибулі, але не публікує повний час варіння картоплі та охолодження.',
+    ingredients: [
+      ingredient('leek', 'Цибуля-порей', 4, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Біла частина та трохи зеленої.',
+      }),
+      ingredient(
+        'onion-yellow',
+        'Середня ріпчаста цибулина',
+        1,
+        'piece',
+        'vegetables',
+        { state: 'raw' },
+      ),
+      ingredient('olive-oil', 'Оливкова олія', 14.7868, 'ml', 'oils'),
+      ingredient(
+        'potato-medium',
+        'Середні картоплини',
+        4,
+        'piece',
+        'vegetables',
+        { state: 'raw', noteUk: 'Очистити й тонко нарізати.' },
+      ),
+      ingredient(
+        'chicken-broth-unsalted',
+        'Несолоний курячий бульйон',
+        946.3528,
+        'ml',
+        'other',
+      ),
+      ingredient('mace-ground', 'Мелений мацис', 0.25, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'evaporated-skim-milk',
+        'Охолоджене концентроване знежирене молоко',
+        473.1764,
+        'ml',
+        'dairy',
+        { state: 'raw' },
+      ),
+      ingredient(
+        'chives-fresh',
+        'Подрібнена свіжа шніт-цибуля',
+        6,
+        'tbsp',
+        'herbs',
+        { state: 'raw' },
+      ),
+    ],
+    stepsUk: [
+      'Подрібнити порей і цибулю в кухонному комбайні.',
+      'Нагріти олію на середньому вогні й готувати порей із цибулею 5–7 хвилин до м’якості та прозорості, не підрум’янюючи.',
+      'Додати картоплю, несолоний курячий бульйон і мацис; варити, доки картопля не стане м’якою.',
+      'Збити суп до однорідності, перелити в ємність і охолодити в холодильнику.',
+      'Перед подачею вмішати охолоджене концентроване молоко; розділити на 6 порцій, додати по 1 ст. л. шніт-цибулі та мелений чорний перець до смаку.',
+    ],
+    technologyNotesUk: [
+      '4 US cups broth точно нормалізовано як 946.3528 мл, 2 cups milk — як 473.1764 мл, 1 tbsp oil — як 14.7868 мл.',
+      'Ground black pepper to taste не має source amount і не входить до shopping.',
+      'Суп залишається холодним vichyssoise; тривалість охолодження джерелом не визначена.',
+    ],
+    warningsUk: [
+      'Холодна подача, порей, цибуля, молочний компонент і мацис суттєво обмежують сумісність.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Cold serving, leek, onion, pepper і sauté суперечать щадному напряму; determinants — temperature, alliums і sauté.',
+      ],
+      [
+        'individual_tolerance',
+        'Soup low-fat, але alliums, oil і dairy індивідуальні; determinants — leek, onion і milk.',
+      ],
+      [
+        'not_compatible',
+        'Cold dairy soup з alliums, oil і mace не відповідає №5п; determinants — temperature, fat і spice.',
+      ],
+      [
+        'individual_tolerance',
+        'Skim dairy й moderate oil, але creamy starch portion індивідуальна; determinants — potato і milk.',
+      ],
+      [
+        'individual_tolerance',
+        'Potato й evaporated milk визначають carbohydrate load; determinants — starch і milk.',
+      ],
+      [
+        'compatible',
+        'Unsalted broth, skim milk і лише 1 tbsp oil на 6 підтримують low-sodium low-fat profile.',
+      ],
+      [
+        'individual_tolerance',
+        'Texture smooth, але cold serving, alliums і mace індивідуальні; determinants — temperature й aromatics.',
+      ],
+      [
+        'not_compatible',
+        'Leek, onion, lactose і cold serving під час flare не є нейтральними; determinants — alliums і lactose.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії smooth soup можлива лише за переносимістю alliums і dairy.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['mayo-cold-potato-leek-soup'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-balsamic-feta-chicken-mayo',
+    slug: 'zapechena-kuriacha-hrudka-z-balzamikom-i-fetoiu',
+    titleUk: 'Запечена куряча грудка з бальзаміком і фетою',
+    summaryUk:
+      'Оригінальні курячі грудки Mayo Clinic у бальзамічному marinade з паприкою, чебрецем, гірчицею та фетою.',
+    category: 'main',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '6 порцій: по одній курячій грудці 4 oz.',
+    prepMinutes: 20,
+    cookMinutes: 15,
+    timeNotesUk:
+      'Маринувати в холодильнику щонайменше 20 хвилин; випікати приблизно 15 хвилин або до 165°F.',
+    temperatureC: 190.555555556,
+    ingredients: [
+      ingredient(
+        'chicken-breast-boneless-skinless',
+        'Курячі грудки без кістки та шкіри (6 × 4 oz)',
+        680.38848,
+        'g',
+        'poultry',
+        { state: 'raw', noteUk: '24 oz точно нормалізовано як 680.38848 г.' },
+      ),
+      ingredient(
+        'balsamic-vinegar',
+        'Бальзамічний оцет',
+        118.2941,
+        'ml',
+        'other',
+      ),
+      ingredient('brown-sugar', 'Коричневий цукор', 2, 'tbsp', 'other', {
+        state: 'dry',
+      }),
+      ingredient('olive-oil', 'Оливкова олія', 14.7868, 'ml', 'oils'),
+      ingredient('paprika-ground', 'Мелена паприка', 1, 'tbsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'thyme-fresh',
+        'Подрібнений свіжий чебрець',
+        1,
+        'tsp',
+        'herbs',
+        {
+          state: 'raw',
+        },
+      ),
+      ingredient('kosher-salt', 'Кошерна сіль', 0.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('mustard-dry', 'Суха гірчиця', 0.25, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('feta-crumbled', 'Кришена фета', 6, 'tbsp', 'dairy'),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 375°F (приблизно 191°C). Легко покрити деко cooking spray або оливковою олією; source quantity для покриття не визначена.',
+      'Змішати курячі грудки з оцтом, коричневим цукром, відміряною олією, паприкою, чебрецем, сіллю та сухою гірчицею; щипцями рівномірно покрити курку.',
+      'Маринувати в холодильнику щонайменше 20 хвилин.',
+      'Перекласти курку на деко й випікати приблизно 15 хвилин або до 165°F (приблизно 74°C) у найтовстішій частині.',
+      'Посипати кожну грудку 1 ст. л. кришеної фети й подати.',
+    ],
+    technologyNotesUk: [
+      '1/2 US cup vinegar точно нормалізовано як 118.2941 мл, а 1 tbsp oil — як 14.7868 мл.',
+      'Cooking spray або oil для легкого покриття форми є невиміряним process alternative й не входить до shopping.',
+      'Маринад не обліковується як окремий соус і не отримує вигаданої retained quantity.',
+    ],
+    warningsUk: [
+      'Безпечний endpoint курки — 165°F (приблизно 74°C) у найтовстішій частині.',
+      'Оригінал містить оцет, паприку, гірчицю, сіль і фету.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Balsamic acid, paprika, mustard і feta не є щадними; determinants — acid, spices і cheese.',
+      ],
+      [
+        'individual_tolerance',
+        'Lean baked breast, але feta, oil і marinade індивідуальні; determinants — cheese і vinegar.',
+      ],
+      [
+        'not_compatible',
+        'Vinegar, paprika, mustard, feta, salt і oil не відповідають №5п; determinants — acid, spices і fat.',
+      ],
+      [
+        'individual_tolerance',
+        'Lean protein, але oil, feta й energy portion потребують контролю; determinants — feta і oil.',
+      ],
+      [
+        'individual_tolerance',
+        'Brown sugar і balsamic marinade створюють carbohydrate variability; determinants — sugar і vinegar.',
+      ],
+      [
+        'not_compatible',
+        'Kosher salt, feta й mustard формують sodium load; determinants — salt і feta.',
+      ],
+      [
+        'not_compatible',
+        'Vinegar, paprika й dry mustard мають виразну стимулювальну дію; determinants — acid і spices.',
+      ],
+      [
+        'not_compatible',
+        'Acidic marinade, spices і dairy під час flare не є нейтральними; determinants — vinegar, paprika й feta.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії lean chicken можлива лише за переносимістю acid, spice і dairy.',
+      ],
+    ]),
+    allergens: ['молоко', 'гірчиця'],
+    lactoseStatus: 'contains',
+    sourceIds: ['mayo-balsamic-feta-chicken'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-blackened-sole-mayo',
+    slug: 'priana-kambala-na-patelni',
+    titleUk: 'Пряна камбала на пательні',
+    summaryUk:
+      'Оригінальна blackened sole Mayo Clinic з авторською сумішшю спецій; на дві порції використовується рівно 2 ч. л. суміші.',
+    category: 'main',
+    baseServings: 2,
+    yieldAmount: 2,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '2 порції: по одному філе 4 oz.',
+    prepMinutes: 0,
+    cookMinutes: 4,
+    timeNotesUk:
+      'Приблизно 1 хвилина зі сторони спецій і 2–3 хвилини під кришкою після перевертання.',
+    ingredients: [
+      ingredient('paprika-ground', 'Мелена паприка', 0.25, 'tsp', 'spices', {
+        state: 'dry',
+        noteUk: '1/8 від 2 tsp у повному spice batch.',
+      }),
+      ingredient('onion-powder', 'Цибулевий порошок', 0.25, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('salt', 'Сіль', 0.25, 'tsp', 'spices', { state: 'dry' }),
+      ingredient('thyme-dried', 'Сушений чебрець', 0.125, 'tsp', 'herbs', {
+        state: 'dry',
+      }),
+      ingredient(
+        'garlic-powder',
+        'Часниковий порошок',
+        0.375,
+        'tsp',
+        'spices',
+        {
+          state: 'dry',
+        },
+      ),
+      ingredient('sugar-granulated', 'Цукор-пісок', 0.375, 'tsp', 'other', {
+        state: 'dry',
+      }),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        0.125,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+      ingredient('oregano-dried', 'Сушений орегано', 0.125, 'tsp', 'herbs', {
+        state: 'dry',
+      }),
+      ingredient('cumin-ground', 'Мелений кумин', 0.0625, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'cayenne-pepper',
+        'Кайєнський перець',
+        0.0625,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+      ingredient('olive-oil', 'Оливкова олія', 1, 'tsp', 'oils'),
+      ingredient(
+        'sole-fillet',
+        'Філе камбали sole (2 × 4 oz)',
+        226.79616,
+        'g',
+        'fish',
+        {
+          state: 'fillet',
+          noteUk: '8 oz точно нормалізовано як 226.79616 г.',
+        },
+      ),
+    ],
+    stepsUk: [
+      'Для повного authored spice batch змішати 2 ч. л. паприки, 2 ч. л. цибулевого порошку, 2 ч. л. солі, 1 ч. л. чебрецю, по 1 ст. л. часникового порошку й цукру, по 1 ч. л. перцю й орегано та по 1/2 ч. л. кумину й кайєнського перцю — разом 16 ч. л.',
+      'На верхню, не шкірну сторону кожного філе нанести по 1 ч. л. суміші: для двох філе фактично використати рівно 2 ч. л.; решту суміші source пропонує зберегти для інших страв.',
+      'Розігріти велику пательню на середньо-сильному вогні, додати оливкову олію й готувати філе приправленою стороною вниз приблизно 1 хвилину.',
+      'Перевернути, зменшити вогонь до середнього, накрити й готувати 2–3 хвилини, доки риба легко розшаровується і внутрішня температура досягне 145°F (приблизно 63°C).',
+    ],
+    technologyNotesUk: [
+      'Повний authored blend становить 16 tsp, але recipe використовує 2 tsp. Кожен spice ingredient у shopping має точну частку 2/16 = 1/8; сума десяти позицій дорівнює 2 tsp.',
+      'Невикористані 14 tsp суміші не включаються до закупівель цього рецепта й не масштабуються як спожита кількість.',
+      '8 oz sole точно нормалізовано як 226.79616 г.',
+    ],
+    warningsUk: [
+      'Безпечний endpoint риби — 145°F (приблизно 63°C).',
+      'Суміш містить сіль, кайєнський і чорний перець, garlic/onion powders та інші виразні спеції.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Cayenne, pepper, garlic, pan sear і salty blend несумісні зі щадним столом; determinants — hot spices і sear.',
+      ],
+      [
+        'not_compatible',
+        'Blackened spice blend і pan cooking з oil не відповідають №5; determinants — spices і pan sear.',
+      ],
+      [
+        'not_compatible',
+        'Cayenne, pepper, garlic/onion powders, salt, sugar і sear не відповідають №5п.',
+      ],
+      [
+        'individual_tolerance',
+        'Lean fish і 1 tsp oil, але spice intensity індивідуальна; determinants — fish і spices.',
+      ],
+      [
+        'individual_tolerance',
+        'Sugar у використаній частці невеликий, але coating оцінюється індивідуально; determinant — spice batch.',
+      ],
+      [
+        'not_compatible',
+        'Авторський blend є salt-heavy; determinants — salt і published sodium.',
+      ],
+      [
+        'not_compatible',
+        'Cayenne, pepper, garlic/onion powders і cumin виразно стимулювальні; determinants — hot spices.',
+      ],
+      [
+        'not_compatible',
+        'Hot spices, pan sear і concentrated salt під час flare не є нейтральними.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії fish можлива лише за переносимістю very spicy coating.',
+      ],
+    ]),
+    allergens: ['риба'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-blackened-sole'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
 
 export const productionRecipeDataContainer = parseAppDataContainer({
   schemaVersion: 1,
-  exportedAt: '2026-07-22T00:00:00.000Z',
+  exportedAt: '2026-07-24T00:00:00.000Z',
   payload: {
     productDefinitions: productionProducts,
     sources: [...dietProfileSources, ...productionRecipeSources],
@@ -2852,9 +3419,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 19) {
+  if (productionRecipes.length !== 23) {
     throw new Error(
-      'Production-каталог після batch 05 має містити рівно 19 рецептів.',
+      'Production-каталог після batch 06 має містити рівно 23 рецепти.',
     );
   }
 

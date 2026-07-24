@@ -15,13 +15,13 @@ function renderRoute(route = '/recipes') {
 }
 
 describe('production recipe catalog UI', () => {
-  it('показує рівно дев’ятнадцять production-рецептів без demo fixtures', () => {
+  it('показує рівно двадцять три production-рецепти без demo fixtures', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(19);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(19);
-    expect(screen.getByText('19 перевірених рецептів')).toBeInTheDocument();
+    ).toHaveLength(23);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(23);
+    expect(screen.getByText('23 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(
@@ -68,7 +68,7 @@ describe('production recipe catalog UI', () => {
       ).toBeInTheDocument();
       view.unmount();
     }
-  });
+  }, 10_000);
 });
 
 describe('production recipe detail UI', () => {
@@ -281,6 +281,75 @@ describe('production recipe detail UI', () => {
     ).toHaveAttribute(
       'href',
       'https://www.mayoclinic.org/healthy-lifestyle/recipes/fish-tacos-with-tomatillo-sauce/rcp-20049956',
+    );
+    expect(
+      screen.getByRole('table', { name: 'Таблиця сумісності' }),
+    ).toBeInTheDocument();
+  });
+
+  it('показує чотири detail pages Batch 06, sources, endpoints і authored spice display', () => {
+    const porridge = renderRoute(
+      '/recipes/vivsiana-kasha-z-bananom-i-malynoiu',
+    );
+    expect(
+      screen.getByText('Великі стиглі банани').closest('li'),
+    ).toHaveTextContent('2 шт.');
+    expect(
+      screen.getByText(/750 мл води.*process material/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', {
+        name: 'Creamy banana porridge with mish-mash raspberries',
+      }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.nhs.uk/healthier-families/recipes/banana-and-raspberry-porridge/',
+    );
+    porridge.unmount();
+
+    const soup = renderRoute('/recipes/kholodnyi-kartopliano-poreievyi-sup');
+    expect(
+      screen.getByText('Несолоний курячий бульйон').closest('li'),
+    ).toHaveTextContent('946.3528 мл');
+    expect(screen.getAllByText(/охолод/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('link', {
+        name: 'Cold potato-leek soup (vichyssoise)',
+      }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/cold-potatoleek-soup-vichyssoise/rcp-20049767',
+    );
+    soup.unmount();
+
+    const chicken = renderRoute(
+      '/recipes/zapechena-kuriacha-hrudka-z-balzamikom-i-fetoiu',
+    );
+    expect(
+      screen.getByText(/Курячі грудки без кістки та шкіри/).closest('li'),
+    ).toHaveTextContent('680.38848 г');
+    expect(screen.getAllByText(/165°F.*74°C/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('link', { name: 'Balsamic feta chicken' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/balsamic-feta-chicken/rcp-20197661',
+    );
+    chicken.unmount();
+
+    renderRoute('/recipes/priana-kambala-na-patelni');
+    expect(screen.getByText(/повного authored spice batch/i)).toHaveTextContent(
+      'разом 16 ч. л.',
+    );
+    expect(screen.getAllByText(/145°F.*63°C/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(/сума десяти позицій дорівнює 2 tsp/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Blackened sole' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/blackened-sole/rcp-20197679',
     );
     expect(
       screen.getByRole('table', { name: 'Таблиця сумісності' }),

@@ -4,13 +4,11 @@
 
 ## Поточний етап
 
-Підетап 9K. Документальне дослідження Batch 06.
+Підетап 9L. Шостий production-batch.
 
-Статус: завершено. Фактично відкрито й перевірено рівно 12 нових recipe cards
-B06-01…B06-12; створено candidate/source audit і compatibility-матрицю 12×9.
-Рішення: 4 `accept_for_9l`, 4 `hold_for_metric_data`, 4
-`hold_for_safety_endpoint`, без rejects або duplicates. Production-каталог
-лишився на 19 рецептах; імпорт, push і deploy не виконувалися.
+Статус: завершено. Імпортовано лише погоджені B06-01, B06-04, B06-07 і B06-10
+як `original` без adaptations. Production-каталог містить рівно 23 рецепти;
+вісім hold-кандидатів не імпортовано. Batch 07, push і deploy не виконувалися.
 
 ## Стартова точка
 
@@ -41,8 +39,60 @@ B06-01…B06-12; створено candidate/source audit і compatibility-мат
 - Старт 9K: чисте робоче дерево, гілка `master`, commit
   `70acae422fd9fc257ca7ecf9d32fb3fc075a52c9`; production-каталог — рівно 19
   рецептів.
+- Старт 9L: чисте робоче дерево, гілка `master`, commit
+  `c0c871bfe4739e4bdd9390b6096ffdbf9e5921d7`; production-каталог — рівно 19
+  рецептів.
 
 ## Реалізовано
+
+### Підетап 9L — шостий production-batch
+
+- Імпортовано лише B06-01 «Вівсяна каша з бананом і малиною», B06-04 «Холодний
+  картопляно-порейний суп-пюре», B06-07 «Запечена куряча грудка з бальзаміком і
+  фетою» та B06-10 «Пряна камбала на пательні» як `original` без adaptations.
+  Каталог розширено з 19 до 23 рецептів; попередні 19 ID і порядок не змінено.
+- Додано 20 ProductDefinition. Повторно використано, зокрема, `oats`,
+  `milk-fat-free`, `water`, `leek`, `onion-yellow`, `olive-oil`,
+  `paprika-ground`, `kosher-salt`, `salt`, `sugar-granulated`,
+  `black-pepper-ground` і `cumin-ground`; для чинних product definitions лише
+  додано потрібні source units.
+- B06-01 зберігає 200 г oats, 300 мл milk, 2 банани, 200 г raspberries і 4 tbsp
+  yoghurt. Точні 750 мл води лишаються доступними в методі як process material,
+  але не утворюють безглуздої shopping-позиції.
+- B06-04 зберігає холодну подачу, 4 leeks, 1 onion, 4 potatoes, 946.3528 мл
+  unsalted broth, 473.1764 мл evaporated skim milk, 14.7868 мл oil, mace і
+  chives. Pepper to taste не отримав вигаданої кількості.
+- B06-07 зберігає 680.38848 г chicken, 118.2941 мл balsamic vinegar,
+  14.7868 мл oil, повний marinade composition, feta finish і endpoint 165°F
+  (≈74°C). Невиміряне coating та вигадана retained marinade quantity у shopping
+  не додані.
+- B06-10 зберігає 226.79616 г sole і endpoint 145°F (≈63°C). Повний авторський
+  spice batch 16 tsp видимий у кроках; shopping рахує лише використані 2 tsp:
+  кожна з 10 спецій має точну частку 1/8, тому scaling дає 1/2/4 tsp на
+  0.5×/1×/2× без overcount залишку.
+- Усі чотири recipes мають погоджені audited compatibility matrices 9/9 без
+  `compatible_with_adaptation`. Вісім hold URL мають негативні registry tests і
+  не входять до production sources.
+- Catalog marker послідовно оновлено до
+  `production-catalog-2026-07-24-batch-06`; persistence schema version лишилася
+  1. Тести покривають integrity, exact quantities, scaling, shopping warnings,
+  pantry/purchased, stale/recalculate, reload та чотири detail routes.
+- Цільовий прогін пройшов 3 files / 53 tests. Перший full run дав 178/180 через
+  timeout двох наскрізних UI-тестів; обов’язковий незмінений повтор — 179/180,
+  знову лише timeout обходу всіх recipe cards. Після пропорційного збільшення
+  timeout цього тесту з 5 до 10 s повний прогін пройшов 14 files / 180 tests.
+  `format:check`, `lint`, production `build` і `git diff --check` пройдено.
+  Build залишив неблокувальне попередження про chunk 530.38 kB.
+- HTTP-smoke production preview повернув 200 для app shell і чотирьох нових
+  hash routes; актуальний bundle містить marker Batch 06 і нові назви. Повна
+  visual QA актуального build на 390×844 лишилася непідтвердженою: доступний
+  browser origin на port 4173 віддав stale service-worker каталог із 12
+  рецептів, а нові чисті origins 4174/4175 повернули браузеру
+  `net::ERR_CONNECTION_REFUSED`, хоча shell HTTP-check був успішним. На stale
+  shell перевірено viewport 390×844 і відсутність horizontal overflow, але це
+  не видається за перевірку актуальних 23 рецептів.
+- B06-02/03/05/06 лишилися `hold_for_metric_data`, B06-08/09/11/12 —
+  `hold_for_safety_endpoint`. Batch 07, push і deploy не починалися.
 
 ### Підетап 9K — Batch 06 research audit
 

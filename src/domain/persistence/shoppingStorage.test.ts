@@ -147,7 +147,7 @@ describe('shopping storage adapter', () => {
   });
 
   it('restores every Batch 05 recipe and a new product mark after reload', () => {
-    const batch05 = productionRecipes.slice(16);
+    const batch05 = productionRecipes.slice(16, 19);
     expect(batch05).toHaveLength(3);
     const batch05Key = 'cabbage-napa\u001fraw\u001fpiece';
     const storage = new MemoryStorage();
@@ -181,7 +181,45 @@ describe('shopping storage adapter', () => {
       purchased: false,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-22-batch-05',
+      'production-catalog-2026-07-24-batch-06',
+    );
+  });
+
+  it('restores every Batch 06 recipe and an exact spice mark after reload', () => {
+    const batch06 = productionRecipes.slice(19);
+    expect(batch06).toHaveLength(4);
+    const spiceKey = 'cayenne-pepper\u001fdry\u001fspoon';
+    const storage = new MemoryStorage();
+    const selections = batch06.map((item, index) => ({
+      recipeId: item.id,
+      servings: item.baseServings * 2,
+      selectedAt: `2026-07-24T10:0${index}:00.000Z`,
+    }));
+    expect(
+      createShoppingStorageAdapter(storage).save({
+        selectedRecipes: selections,
+        includeOptionalIngredients: false,
+        hasCalculated: true,
+        lastCalculationSignature: 'batch-06-signature',
+        itemMarks: {
+          [spiceKey]: { pantryExcluded: false, purchased: true },
+        },
+        catalogVersion: CURRENT_CATALOG_VERSION,
+      }).ok,
+    ).toBe(true);
+
+    const loaded = createShoppingStorageAdapter(storage).loadOnce(
+      new Set(productionRecipes.map(({ id }) => id)),
+    );
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
+    expect(loaded.envelope.payload.itemMarks[spiceKey]).toEqual({
+      pantryExcluded: false,
+      purchased: true,
+    });
+    expect(loaded.envelope.payload.catalogVersion).toBe(
+      'production-catalog-2026-07-24-batch-06',
     );
   });
 

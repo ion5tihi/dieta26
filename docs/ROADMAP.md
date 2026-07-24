@@ -172,9 +172,12 @@ ProductDefinition, UI, shopping, persistence і tests не змінювалис�
 
 ### Підетап 9L. Ручне рішення щодо Batch 06
 
-Статус: не розпочато. Можливий лише за окремою прямою командою користувача.
-Research-статус `accept_for_9l` не є автоматичним дозволом на production-імпорт.
-Hold-кандидати не імпортувати; Batch 07, push і deploy не починати.
+Статус: завершено 2026-07-24 за окремим ручним рішенням. Імпортовано лише
+B06-01, B06-04, B06-07 і B06-10 як `original` без adaptations; каталог містить
+23 рецепти. Вісім hold-кандидатів не імпортовано. Перевірено canonical sources,
+compatibility 9/9, exact conversions, scaling, shopping, persistence і detail
+routes. Catalog marker — `production-catalog-2026-07-24-batch-06`. Batch 07,
+push і deploy не виконувалися.
 
 Етап 9 готовий, коли погоджені джерела відкриваються, production-дані валідні,
 адаптації видимі, а розрахунки та критичні сценарії протестовані.
