@@ -4,11 +4,13 @@
 
 ## Поточний етап
 
-Підетап 9L. Шостий production-batch.
+Підетап 9M. Документальне дослідження Batch 07.
 
-Статус: завершено. Імпортовано лише погоджені B06-01, B06-04, B06-07 і B06-10
-як `original` без adaptations. Production-каталог містить рівно 23 рецепти;
-вісім hold-кандидатів не імпортовано. Batch 07, push і deploy не виконувалися.
+Статус: завершено. Досліджено рівно 12 canonical recipe cards B07-01…B07-12,
+створено candidate/source/compatibility audits і матрицю 12×9. До майбутнього
+ручного рішення 9N рекомендовано лише B07-07, B07-08 і B07-09. Production-каталог
+лишився на 23 рецептах; code, products, registry, marker, UI, PWA, push і deploy
+не змінювалися.
 
 ## Стартова точка
 
@@ -44,6 +46,30 @@
   рецептів.
 
 ## Реалізовано
+
+### Підетап 9M — Batch 07 research audit
+
+- Виконано gap analysis усіх 23 production-рецептів: категорія, основа,
+  консистенція, метод, найприродніші профілі та duplicate proximity.
+- Відкрито й перевірено рівно 12 canonical Mayo Clinic recipe pages; snippets не
+  використано як evidence. Створено `RECIPE_CANDIDATES_BATCH_07.md`,
+  `RECIPE_SOURCE_AUDIT_BATCH_07.md` і `RECIPE_COMPATIBILITY_AUDIT_BATCH_07.md`.
+- `accept_for_9n`: B07-07, B07-08, B07-09. `hold_for_metric_data`: B07-02,
+  B07-03, B07-04, B07-05, B07-10, B07-11, B07-12. B07-01 —
+  `reject_duplicate` через точний збіг з C04; B07-06 — `reject` через integral
+  white-wine sauce.
+- Зафіксовано всі source-native quantities, дозволені exact conversions,
+  endpoint/yield/source gaps, potential ProductDefinition без їх створення,
+  duplicate audit проти production і Batch 01–06 та 108 окремих compatibility
+  rationale.
+- Production count 23 і catalog marker
+  `production-catalog-2026-07-24-batch-06` не змінено. Візуальна перевірка не
+  запускалася, бо етап змінює лише Markdown-документацію.
+- Static audit підтвердив 12 candidate rows, 12 унікальних canonical URL,
+  12 matrix rows / 108 profile cells і незмінні 23 production recipes.
+  `format:check`, `lint`, 14 test files / 180 tests, production `build` та
+  `git diff --check` пройшли; build лишив попереднє неблокувальне попередження
+  про chunk 530.38 kB.
 
 ### Підетап 9L — шостий production-batch
 
@@ -445,6 +471,6 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Наступний крок — лише окремо санкціоноване ручне рішення 9L щодо B06-01,
-B06-04, B06-07 і B06-10. Не імпортувати hold-кандидатів, не починати Batch 07,
+Наступний крок — лише окремо санкціоноване ручне рішення 9N щодо B07-07,
+B07-08 і B07-09. Не імпортувати hold/reject-кандидатів, не починати Batch 08,
 push або deploy без окремої прямої команди користувача.

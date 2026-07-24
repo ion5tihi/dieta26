@@ -179,6 +179,18 @@ compatibility 9/9, exact conversions, scaling, shopping, persistence і detail
 routes. Catalog marker — `production-catalog-2026-07-24-batch-06`. Batch 07,
 push і deploy не виконувалися.
 
+### Підетап 9M. Документальне дослідження Batch 07
+
+Статус: завершено 2026-07-24. Виконано gap analysis чинних 23 production-рецептів
+і перевірено рівно 12 canonical candidates B07-01…B07-12. Створено три
+документи Batch 07 з source-native quantities, metric/yield/safety audit,
+duplicate review, potential products і compatibility-матрицею 12×9.
+
+Рішення: B07-07, B07-08 і B07-09 — `accept_for_9n`; сім кандидатів —
+`hold_for_metric_data`; B07-01 — `reject_duplicate`; B07-06 — `reject`.
+Production-каталог лишився на 23 рецептах, marker не змінено. 9N, Batch 08,
+code, ProductDefinition, registry, UI, PWA, push і deploy не виконувалися.
+
 Етап 9 готовий, коли погоджені джерела відкриваються, production-дані валідні,
 адаптації видимі, а розрахунки та критичні сценарії протестовані.
 
