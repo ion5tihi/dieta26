@@ -1,14 +1,16 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-07-21.
+Останнє оновлення: 2026-07-24.
 
 ## Поточний етап
 
-Підетап 9J. Погоджений production-імпорт Batch 05.
+Підетап 9K. Документальне дослідження Batch 06.
 
-Статус: завершено. Імпортовано рівно B05-05, B05-08 і B05-10 як `original` без
-adaptations; production-каталог містить 19 рецептів. Решта дев’ять кандидатів
-Batch 05 лишилися на hold. Push і deploy не виконувалися.
+Статус: завершено. Фактично відкрито й перевірено рівно 12 нових recipe cards
+B06-01…B06-12; створено candidate/source audit і compatibility-матрицю 12×9.
+Рішення: 4 `accept_for_9l`, 4 `hold_for_metric_data`, 4
+`hold_for_safety_endpoint`, без rejects або duplicates. Production-каталог
+лишився на 19 рецептах; імпорт, push і deploy не виконувалися.
 
 ## Стартова точка
 
@@ -36,8 +38,38 @@ Batch 05 лишилися на hold. Push і deploy не виконувалис�
 - Старт 9J: чисте робоче дерево, гілка `master`, commit
   `b883129a922ec6f97a481fe065f0d6743ae6da3a`; production-каталог — рівно 16
   рецептів.
+- Старт 9K: чисте робоче дерево, гілка `master`, commit
+  `70acae422fd9fc257ca7ecf9d32fb3fc075a52c9`; production-каталог — рівно 19
+  рецептів.
 
 ## Реалізовано
+
+### Підетап 9K — Batch 06 research audit
+
+- Перевірено рівно 12 нових candidates: NHS каша й fish pie; Mayo sweet-potato
+  soufflé, carrot side, vichyssoise, corn pudding, poached peaches, три chicken
+  cards і дві white-fish cards.
+- Усі 12 canonical target URL фактично відкрито як повні recipe cards з
+  ingredients, yield і method. Timeout, retry, inaccessible page, print fallback
+  або snippet substitution не було.
+- Створено `RECIPE_CANDIDATES_BATCH_06.md`,
+  `RECIPE_SOURCE_AUDIT_BATCH_06.md` і
+  `RECIPE_COMPATIBILITY_AUDIT_BATCH_06.md` із повними source-native quantities,
+  metric/yield/safety gaps, duplicate registry, potential products і матрицею
+  12×9.
+- B06-01, B06-04, B06-07 і B06-10 отримали `accept_for_9l`; B06-02/03/05/06 —
+  `hold_for_metric_data`; B06-08/09/11/12 — `hold_for_safety_endpoint`.
+  Rejects і duplicate identities відсутні.
+- Exact conversions обмежено oz→g, liquid volume→ml і °F→°C. Solid cup→g,
+  piece→g, cooked→raw і package→drained conversions не вигадувалися.
+- `format:check`, `lint`, production `build` і `git diff --check` пройдено.
+  Перший незмінений full test run завершився 172/173: один UI-тест обходу 19
+  recipe cards перевищив 5 s. Повторний повний запуск без зміни timeout або коду
+  пройшов 14 files / 173 tests; обидва результати зафіксовано. Build лишив
+  неблокувальне попередження про minified chunk понад 500 kB.
+- Production-каталог, 19 чинних recipes, ProductDefinition, domain schemas,
+  application code, UI, shopping, persistence і tests не змінено. 9L, push і
+  deploy не починалися.
 
 ### Підетап 9J — п’ятий production-batch
 
@@ -75,8 +107,8 @@ Batch 05 лишилися на hold. Push і deploy не виконувалис�
   console не виконана: вбудований Browser не ініціалізувався через
   `Cannot redefine property: process`. HTTP-smoke не видається за visual QA.
 
-Наступний крок не розпочато. Не починати Batch 06, новий research, push або
-deploy без окремої прямої команди.
+Batch 06 production-імпорт не розпочато. Не починати 9L, push або deploy без
+окремої прямої команди.
 
 ### Підетап 9I — Batch 05 research audit
 
@@ -363,5 +395,6 @@ deploy без окремої прямої команди.
 
 ## Наступний крок
 
-Наступний крок не визначено. Batch 06, новий research, push і deploy не
-починати без нової прямої команди користувача.
+Наступний крок — лише окремо санкціоноване ручне рішення 9L щодо B06-01,
+B06-04, B06-07 і B06-10. Не імпортувати hold-кандидатів, не починати Batch 07,
+push або deploy без окремої прямої команди користувача.

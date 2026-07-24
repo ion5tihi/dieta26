@@ -160,6 +160,22 @@ shopping aggregation, persistence і detail routes. Catalog marker —
 `production-catalog-2026-07-22-batch-05`. Batch 06, push і deploy не
 виконувалися.
 
+### Підетап 9K. Документальне дослідження Batch 06
+
+Статус: завершено 2026-07-24. Фактично відкрито й перевірено рівно 12 нових
+recipe cards B06-01…B06-12 з NHS Healthier Families і Mayo Clinic. Створено
+candidate/source audits і повну compatibility-матрицю 12×9. Рішення: B06-01,
+B06-04, B06-07 і B06-10 — `accept_for_9l`; B06-02/03/05/06 —
+`hold_for_metric_data`; B06-08/09/11/12 — `hold_for_safety_endpoint`.
+Duplicates і rejects відсутні. Production-каталог лишився на 19 рецептах; code,
+ProductDefinition, UI, shopping, persistence і tests не змінювалися.
+
+### Підетап 9L. Ручне рішення щодо Batch 06
+
+Статус: не розпочато. Можливий лише за окремою прямою командою користувача.
+Research-статус `accept_for_9l` не є автоматичним дозволом на production-імпорт.
+Hold-кандидати не імпортувати; Batch 07, push і deploy не починати.
+
 Етап 9 готовий, коли погоджені джерела відкриваються, production-дані валідні,
 адаптації видимі, а розрахунки та критичні сценарії протестовані.
 
