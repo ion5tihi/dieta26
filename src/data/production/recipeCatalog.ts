@@ -323,6 +323,45 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає повний authored 16 tsp spice batch у технології, а shopping рахує лише фактично використані 2 tsp; endpoint — 145°F.',
   },
+  {
+    id: 'mayo-balsamic-roast-chicken',
+    title: 'Balsamic roast chicken',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/balsamic-roast-chicken/rcp-20049638',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production використовує source-authored fresh rosemary branch, зберігає whole-bird roast, 165°F endpoint і видалення шкіри перед подачею.',
+  },
+  {
+    id: 'mayo-halibut-tomato-basil-salsa',
+    title: 'Halibut with tomato basil salsa',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/halibut-with-tomato-basil-salsa/rcp-20049671',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production зберігає 4 halibut fillets, повний tomato-herb topping і source-authored endpoint opaque throughout.',
+  },
+  {
+    id: 'mayo-broiled-white-sea-bass',
+    title: 'Broiled white sea bass',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/broiled-white-sea-bass/rcp-20049750',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production використовує source-authored sea bass і broiler branch; cooking spray та pepper to taste лишаються невиміряними process notes.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -383,6 +422,7 @@ export const productionProducts = parseProductDefinitionCollection([
   product('garlic-clove', 'зубчик часнику', 'vegetables', 'piece', [
     'piece',
     'tsp',
+    'tbsp',
   ]),
   product(
     'margarine-trans-fat-free',
@@ -425,7 +465,7 @@ export const productionProducts = parseProductDefinitionCollection([
   product('egg', 'куряче яйце', 'eggs', 'piece'),
   product('olive-oil', 'оливкова олія', 'oils', 'tsp', ['tsp', 'tbsp', 'ml']),
   product('tomato-roma', 'помідор Roma', 'vegetables', 'piece'),
-  product('oregano-fresh', 'свіжий орегано', 'herbs', 'tbsp'),
+  product('oregano-fresh', 'свіжий орегано', 'herbs', 'tbsp', ['tbsp', 'tsp']),
   product('cumin-ground', 'мелений кумин', 'spices', 'tsp'),
   product('bay-leaf', 'лавровий лист', 'spices', 'piece'),
   product(
@@ -445,7 +485,7 @@ export const productionProducts = parseProductDefinitionCollection([
     'other',
     'ml',
   ),
-  product('lemon-juice', 'лимонний сік', 'fruits', 'tsp'),
+  product('lemon-juice', 'лимонний сік', 'fruits', 'tsp', ['tsp', 'tbsp']),
   product('fennel-seeds', 'насіння фенхелю', 'spices', 'tsp'),
   product(
     'rice-short-grain-japanese',
@@ -488,7 +528,11 @@ export const productionProducts = parseProductDefinitionCollection([
     'Source quantity: 3 ніжки зі стегном по 8 oz; не агрегувати з грудкою.',
   ),
   product('orange-juice', 'апельсиновий сік', 'fruits', 'ml'),
-  product('rosemary-fresh', 'свіжий розмарин', 'herbs', 'tsp'),
+  product('rosemary-fresh', 'свіжий розмарин', 'herbs', 'tsp', [
+    'tsp',
+    'tbsp',
+    'piece',
+  ]),
   product('cabbage-napa', 'пекінська капуста Napa', 'vegetables', 'piece'),
   product('paprika-ground', 'мелена паприка', 'spices', 'tsp', ['tsp', 'tbsp']),
   product('chili-powder', 'порошок чилі', 'spices', 'tsp'),
@@ -526,7 +570,7 @@ export const productionProducts = parseProductDefinitionCollection([
     'g',
   ),
   product('balsamic-vinegar', 'бальзамічний оцет', 'other', 'ml'),
-  product('brown-sugar', 'коричневий цукор', 'other', 'tbsp'),
+  product('brown-sugar', 'коричневий цукор', 'other', 'tbsp', ['tbsp', 'tsp']),
   product('thyme-fresh', 'свіжий чебрець', 'herbs', 'tsp'),
   product('mustard-dry', 'суха гірчиця', 'spices', 'tsp'),
   product('feta-crumbled', 'кришена фета', 'dairy', 'tbsp'),
@@ -536,6 +580,17 @@ export const productionProducts = parseProductDefinitionCollection([
   product('thyme-dried', 'сушений чебрець', 'herbs', 'tsp'),
   product('oregano-dried', 'сушений орегано', 'herbs', 'tsp'),
   product('cayenne-pepper', 'кайєнський перець', 'spices', 'tsp'),
+  product('chicken-whole', 'ціла курка', 'poultry', 'g'),
+  product('tomato-fresh', 'свіжий помідор', 'vegetables', 'piece'),
+  product('basil-fresh', 'свіжий базилік', 'herbs', 'tbsp'),
+  product('halibut-fillet', 'філе палтуса', 'fish', 'g'),
+  product('white-sea-bass-fillet', 'філе білого морського окуня', 'fish', 'g'),
+  product(
+    'salt-free-herb-seasoning-blend',
+    'безсольова суміш трав',
+    'spices',
+    'tsp',
+  ),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -3399,6 +3454,375 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-balsamic-roast-chicken-mayo',
+    slug: 'zapekena-kurka-z-balzamichnym-sousom',
+    titleUk: 'Запечена курка з бальзамічним соусом',
+    summaryUk:
+      'Оригінальна ціла курка Mayo Clinic зі свіжим розмарином і теплим бальзамічним соусом.',
+    category: 'main',
+    baseServings: 8,
+    yieldAmount: 8,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '8 порцій: по 1/8 цілої курки.',
+    prepMinutes: 0,
+    cookMinutes: 80,
+    timeNotesUk:
+      'Запікати 20–25 хвилин на фунт; для курки близько 4 lb це приблизно 1 година 20 хвилин.',
+    temperatureC: 176.666666667,
+    ingredients: [
+      ingredient(
+        'chicken-whole',
+        'Ціла курка, близько 4 lb',
+        1814.36948,
+        'g',
+        'poultry',
+        {
+          state: 'whole',
+          noteUk: '4 lb точно нормалізовано як 1814.36948 г.',
+        },
+      ),
+      ingredient(
+        'rosemary-fresh',
+        'Подрібнений свіжий розмарин',
+        1,
+        'tbsp',
+        'herbs',
+        {
+          state: 'raw',
+          noteUk:
+            'Обрано source-authored fresh branch; альтернативна 1 tsp dried rosemary не додається.',
+        },
+      ),
+      ingredient('garlic-clove', 'Зубчик часнику', 1, 'piece', 'vegetables', {
+        state: 'raw',
+      }),
+      ingredient('olive-oil', 'Оливкова олія', 1, 'tbsp', 'oils'),
+      ingredient(
+        'black-pepper-ground',
+        'Свіжомелений чорний перець',
+        0.125,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+      ingredient(
+        'rosemary-fresh',
+        'Гілочки свіжого розмарину',
+        8,
+        'piece',
+        'herbs',
+        {
+          state: 'raw',
+          noteUk:
+            'Дві гілочки покласти всередину курки, решту використати за методом і для подачі.',
+        },
+      ),
+      ingredient(
+        'balsamic-vinegar',
+        'Бальзамічний оцет',
+        118.294,
+        'ml',
+        'other',
+        { noteUk: '1/2 US cup точно нормалізовано як 118.294 мл.' },
+      ),
+      ingredient('brown-sugar', 'Коричневий цукор', 1, 'tsp', 'other', {
+        state: 'dry',
+      }),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 350°F (приблизно 177°C). Дрібно посікти 1 ст. л. свіжого розмарину разом із зубчиком часнику.',
+      'Обережно відділити шкіру курки від м’яса. Натерти м’ясо під шкірою оливковою олією, потім сумішшю розмарину й часнику; посипати чорним перцем.',
+      'Покласти 2 гілочки розмарину всередину курки та перев’язати її кулінарною ниткою.',
+      'Покласти курку у форму й запікати 20–25 хвилин на кожен фунт, приблизно 1 годину 20 хвилин, часто поливаючи соками з форми. Мінімальна внутрішня температура — 165°F (приблизно 74°C).',
+      'Коли курка підрум’яниться, соки стануть прозорими й буде досягнуто endpoint, перекласти її на таріль.',
+      'У невеликій каструлі з’єднати бальзамічний оцет із коричневим цукром. Прогріти до розчинення цукру, але не кип’ятити.',
+      'Розрізати курку на порції, зняти шкіру, полити теплим бальзамічним соусом, додати решту розмарину й одразу подати.',
+    ],
+    technologyNotesUk: [
+      'Використано лише fresh rosemary branch джерела: 1 tbsp подрібненого розмарину та 8 sprigs; dried alternative не є другою покупкою.',
+      'Вода або інші process liquids джерелом не задані.',
+      'Source-authored serving state: шкіру зняти після запікання, перед подачею.',
+    ],
+    warningsUk: [
+      'Безпечний endpoint цілої курки — щонайменше 165°F (приблизно 74°C).',
+      'Оригінал містить бальзамічний оцет, часник, розмарин, перець і цукор.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Бальзамічна кислота, часник, перець і запечена поверхня не є щадними; determinants — acid і aromatics.',
+      ],
+      [
+        'individual_tolerance',
+        'Шкіру знімають перед подачею, але олія, glaze і roast індивідуальні; determinants — fat і acid.',
+      ],
+      [
+        'not_compatible',
+        'Ціла запечена курка, оцет, часник і перець не відповідають strict bland purée; determinants — roast і acid.',
+      ],
+      [
+        'individual_tolerance',
+        'Після зняття шкіри м’ясо нежирніше, але portion і glaze потребують контролю; determinants — skin і sugar.',
+      ],
+      [
+        'individual_tolerance',
+        '1 tsp цукру невелика, але glaze і portion оцінюються індивідуально; determinant — sugar.',
+      ],
+      [
+        'individual_tolerance',
+        'Доданої солі немає, але whole-bird sodium і glaze не доводять strict pass; determinant — no-salt claim absent.',
+      ],
+      [
+        'not_compatible',
+        'Оцет, часник, розмарин і перець виразно стимулювальні; determinants — acid і herbs.',
+      ],
+      [
+        'not_compatible',
+        'Кислий glaze, aromatics і roast texture під час flare не є нейтральними; determinants — vinegar і garlic.',
+      ],
+      [
+        'individual_tolerance',
+        'Подача без шкіри можлива лише за переносимістю glaze і herbs; determinants — acid і rosemary.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-balsamic-roast-chicken'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-halibut-tomato-basil-salsa-mayo',
+    slug: 'paltus-iz-tomatno-bazylikovoiu-salsoiu',
+    titleUk: 'Палтус із томатно-базиліковою сальсою',
+    summaryUk:
+      'Оригінальний запечений палтус Mayo Clinic зі свіжими помідорами, базиліком, орегано й часником.',
+    category: 'main',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції: по одному філе палтуса 4 oz.',
+    prepMinutes: 0,
+    cookMinutes: 15,
+    timeNotesUk: 'Запікати приблизно 10–15 хвилин.',
+    temperatureC: 176.666666667,
+    ingredients: [
+      ingredient(
+        'tomato-fresh',
+        'Нарізані кубиками помідори',
+        2,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk:
+            'Source також описує це як about 1 1/2 cups; cup equivalent не є другою quantity.',
+        },
+      ),
+      ingredient(
+        'basil-fresh',
+        'Подрібнений свіжий базилік',
+        2,
+        'tbsp',
+        'herbs',
+        { state: 'raw' },
+      ),
+      ingredient(
+        'oregano-fresh',
+        'Подрібнений свіжий орегано',
+        1,
+        'tsp',
+        'herbs',
+        { state: 'raw' },
+      ),
+      ingredient(
+        'garlic-clove',
+        'Подрібнений часник',
+        1,
+        'tbsp',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk:
+            'Збережено source-authored tablespoon без перетворення на кількість зубчиків.',
+        },
+      ),
+      ingredient('olive-oil', 'Оливкова олія extra-virgin', 2, 'tsp', 'oils'),
+      ingredient(
+        'halibut-fillet',
+        'Філе палтуса (4 × 4 oz)',
+        453.59232,
+        'g',
+        'fish',
+        {
+          state: 'fillet',
+          noteUk: '16 oz точно нормалізовано як 453.59232 г.',
+        },
+      ),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 350°F (приблизно 177°C). Легко покрити форму 9 × 13 inch cooking spray; кількість spray джерелом не визначена.',
+      'У невеликій мисці змішати нарізані помідори, базилік, орегано й часник. Додати оливкову олію та добре перемішати.',
+      'Розкласти філе палтуса у формі й викласти зверху томатно-трав’яну суміш.',
+      'Запікати приблизно 10–15 хвилин, доки риба стане непрозорою по всій товщині при перевірці кінчиком ножа.',
+      'Перекласти на окремі тарілки й подати одразу.',
+    ],
+    technologyNotesUk: [
+      'Cooking spray є невиміряним process material і не входить до shopping.',
+      'Описовий equivalent 1 1/2 cups tomatoes не дублює source quantity 2 pieces.',
+      'Вода або process water у source card відсутні.',
+    ],
+    warningsUk: [
+      'Source-authored endpoint: риба непрозора по всій товщині при перевірці кінчиком ножа.',
+      'Оригінальний topping містить помідори, часник і ароматні трави.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Помідори, часник і орегано кислотні та ароматичні; determinants — acid і allium.',
+      ],
+      [
+        'compatible',
+        'Нежирна запечена риба, 2 tsp олії на 4 порції й відсутність frying; determinant — low fat.',
+      ],
+      [
+        'individual_tolerance',
+        'Риба м’яка, але tomato seeds, часник і herbs не є strict purée; determinant — toppings.',
+      ],
+      [
+        'compatible',
+        'Нежирний білок, мінімум олії та помірна порція; determinant — low energy.',
+      ],
+      [
+        'compatible',
+        'Немає концентрованого крохмалю або цукру; determinants — fish і vegetables.',
+      ],
+      [
+        'compatible',
+        'Доданої солі немає, fat мінімальний; determinant — low sodium.',
+      ],
+      [
+        'not_compatible',
+        'Томатна кислота, часник і орегано можуть стимулювати; determinants — acid і aromatics.',
+      ],
+      [
+        'not_compatible',
+        'Tomato seeds/skin і часник під час flare не є нейтральними; determinants — residue і allium.',
+      ],
+      [
+        'individual_tolerance',
+        'Нежирна риба доречна, але salsa лише за переносимістю; determinants — tomato і garlic.',
+      ],
+    ]),
+    allergens: ['риба'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-halibut-tomato-basil-salsa'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-broiled-white-sea-bass-mayo',
+    slug: 'bilyi-morskyi-okun-pid-hrylem',
+    titleUk: 'Білий морський окунь під грилем',
+    summaryUk:
+      'Оригінальне філе білого морського окуня Mayo Clinic з лимонним соком, часником і безсольовою сумішшю трав.',
+    category: 'main',
+    baseServings: 2,
+    yieldAmount: 2,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '2 порції: по одному філе 4 oz.',
+    prepMinutes: 0,
+    cookMinutes: 10,
+    timeNotesUk:
+      'Готувати під грилем приблизно 8–10 хвилин, розмістивши решітку за 4 inch від джерела тепла.',
+    ingredients: [
+      ingredient(
+        'white-sea-bass-fillet',
+        'Філе білого морського окуня (2 × 4 oz)',
+        226.79616,
+        'g',
+        'fish',
+        {
+          state: 'fillet',
+          noteUk: '8 oz точно нормалізовано як 226.79616 г.',
+        },
+      ),
+      ingredient('lemon-juice', 'Лимонний сік', 1, 'tbsp', 'fruits'),
+      ingredient('garlic-clove', 'Подрібнений часник', 1, 'tsp', 'vegetables', {
+        state: 'raw',
+        noteUk:
+          'Збережено source-authored teaspoon без перетворення на кількість зубчиків.',
+      }),
+      ingredient(
+        'salt-free-herb-seasoning-blend',
+        'Безсольова суміш трав',
+        0.25,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+    ],
+    stepsUk: [
+      'Увімкнути верхній гриль духовки та встановити решітку приблизно за 4 inch від джерела тепла.',
+      'Легко покрити форму cooking spray і покласти в неї філе; кількість spray джерелом не визначена.',
+      'Розподілити по філе лимонний сік, подрібнений часник, безсольову суміш трав і мелений чорний перець to taste.',
+      'Готувати під грилем приблизно 8–10 хвилин, доки риба стане непрозорою по всій товщині при перевірці кінчиком ножа.',
+      'Подати одразу.',
+    ],
+    technologyNotesUk: [
+      'Cooking spray і ground black pepper to taste є невиміряними технологічними компонентами та не входять до shopping.',
+      'Використано source-authored broiler branch; альтернативні види риби з serving tip не імпортовано.',
+      'Вода або process water у source card відсутні.',
+    ],
+    warningsUk: [
+      'Source-authored endpoint: риба непрозора по всій товщині при перевірці кінчиком ножа.',
+      'Лимон, часник і herb blend можуть бути неприйнятними для окремих профілів.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Нежирна м’яка риба, але broiling, часник і herb blend індивідуальні; determinants — dry heat і aromatics.',
+      ],
+      [
+        'compatible',
+        'Нежирна риба, немає виміряного fat, короткий broil; determinant — low fat.',
+      ],
+      [
+        'individual_tolerance',
+        'Текстура м’яка, але часник і herb blend не є strict neutral; determinant — seasoning.',
+      ],
+      [
+        'compatible',
+        'Порція 4 oz нежирної риби без energy-dense sauce; determinant — lean protein.',
+      ],
+      ['compatible', 'Практично немає вуглеводів; determinant — fish.'],
+      [
+        'compatible',
+        'Безсольова суміш і відсутність доданої солі та жиру; determinant — sodium.',
+      ],
+      [
+        'individual_tolerance',
+        'Лимон, часник і herbs можуть подразнювати; determinants — acid і allium.',
+      ],
+      [
+        'not_compatible',
+        'Часник, лимон і dry broil під час flare не є нейтральними; determinants — aromatics і method.',
+      ],
+      [
+        'individual_tolerance',
+        'Риба можлива лише за переносимістю лимона й часнику; determinant — seasoning.',
+      ],
+    ]),
+    allergens: ['риба'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-broiled-white-sea-bass'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -3419,9 +3843,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 23) {
+  if (productionRecipes.length !== 26) {
     throw new Error(
-      'Production-каталог після batch 06 має містити рівно 23 рецепти.',
+      'Production-каталог після batch 07 має містити рівно 26 рецептів.',
     );
   }
 

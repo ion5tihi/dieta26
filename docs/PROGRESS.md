@@ -4,13 +4,13 @@
 
 ## Поточний етап
 
-Підетап 9M. Документальне дослідження Batch 07.
+Підетап 9N. Сьомий production-batch.
 
-Статус: завершено. Досліджено рівно 12 canonical recipe cards B07-01…B07-12,
-створено candidate/source/compatibility audits і матрицю 12×9. До майбутнього
-ручного рішення 9N рекомендовано лише B07-07, B07-08 і B07-09. Production-каталог
-лишився на 23 рецептах; code, products, registry, marker, UI, PWA, push і deploy
-не змінювалися.
+Статус: завершено. За окремим ручним рішенням імпортовано лише B07-07, B07-08
+і B07-09 як `original` без adaptations. Production-каталог розширено з 23 до
+26 рецептів; marker оновлено до
+`production-catalog-2026-07-24-batch-07`, persistence schema лишилася v1.
+Наступний окремий етап — документальне дослідження Batch 08; його не розпочато.
 
 ## Стартова точка
 
@@ -46,6 +46,59 @@
   рецептів.
 
 ## Реалізовано
+
+### Підетап 9N — сьомий production-batch
+
+- Повторно відкрито canonical recipe cards Mayo Clinic; назви, yield, servings,
+  ingredients, quantities, method і endpoints не змінилися та не суперечать
+  Batch 07 research audits.
+- Імпортовано лише B07-07 «Запечена курка з бальзамічним соусом»
+  (`recipe-balsamic-roast-chicken-mayo`), B07-08 «Палтус із
+  томатно-базиліковою сальсою»
+  (`recipe-halibut-tomato-basil-salsa-mayo`) і B07-09 «Білий морський окунь під
+  грилем» (`recipe-broiled-white-sea-bass-mayo`). Canonical source URL усіх
+  трьох додано до production source registry.
+- Усі три recipes мають `originStatus: original`, порожні `adaptations` і
+  повні audited compatibility matrices 9/9, разом 27/27 cells без
+  переоцінювання.
+- Збережено source-native quantities: B07-07 — whole chicken 4 lb =
+  1814.36948 г, fresh rosemary branch 1 tbsp + 8 sprigs, vinegar 1/2 cup =
+  118.294 мл і endpoint 165°F; B07-08 — 4 × 4 oz halibut = 453.59232 г,
+  2 tomatoes, точні spoons і opaque endpoint; B07-09 — 2 × 4 oz sea bass =
+  226.79616 г, точні spoons, 4-inch broiler distance і opaque endpoint.
+- Cooking spray B07-08/B07-09 та pepper to taste B07-09 лишилися
+  невиміряними технологічними примітками й не створюють shopping items.
+  Process water у трьох recipe cards відсутня.
+- Додано 6 ProductDefinition: `chicken-whole`, `tomato-fresh`, `basil-fresh`,
+  `halibut-fillet`, `white-sea-bass-fillet` і
+  `salt-free-herb-seasoning-blend`. Для наявних garlic, rosemary, oregano,
+  lemon juice і brown sugar лише додано потрібні source-native units.
+- Негативний registry test підтверджує відсутність URL B07-01…B07-06 і
+  B07-10…B07-12. Integrity tests підтверджують 26 recipes, незмінні перші 23,
+  унікальні ID/slug/source URL/product identity, відсутність orphan products,
+  додатні quantities та повні ProductDefinition references.
+- Точкові regression tests перевіряють 0.5×/1×/2× scaling, mass/volume/spoon/
+  piece quantities, shopping aggregation, розділення unit families і
+  виключення process materials. Перший цільовий прогін мав 56/57 через стару
+  межу `slice(19)` у тесті Batch 06; після звуження незмінного Batch 06 до
+  `slice(19, 23)` повтор пройшов 3 files / 57 tests. Повний прогін пройшов
+  14 files / 184 tests.
+- `format:check`, `lint`, production `build` і `git diff --check` пройшли.
+  Build успішний; зберігається неблокувальне warning про minified chunk
+  546.94 kB.
+- HTTP smoke повернув 200 для app shell, catalog, трьох нових detail routes і
+  shopping route. Visual QA актуального build на 390×844 підтвердила 26 cards,
+  усі три нові detail pages, читабельні ingredients/quantities/source
+  attribution, повні compatibility tables, додавання трьох recipes і
+  розрахований shopping list. Horizontal overflow, перекритих основних кнопок,
+  console warnings або errors немає. UI показав актуальний offline-ready стан;
+  stale catalog не спостерігався. Screenshots збережено поза repository у
+  локальному каталозі visual QA.
+- Catalog marker — `production-catalog-2026-07-24-batch-07`; persistence schema
+  version лишилася 1. Calculation core, shopping logic, UI, routes, PWA,
+  service worker і Batch 07 research documents не змінювалися.
+- B07-01…B07-06 і B07-10…B07-12 не імпортовано. Batch 08, push і deploy не
+  виконувалися.
 
 ### Підетап 9M — Batch 07 research audit
 
@@ -471,6 +524,6 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Наступний крок — лише окремо санкціоноване ручне рішення 9N щодо B07-07,
-B07-08 і B07-09. Не імпортувати hold/reject-кандидатів, не починати Batch 08,
-push або deploy без окремої прямої команди користувача.
+Наступний крок — окремо санкціоноване документальне дослідження Batch 08.
+Не формувати кандидатів Batch 08, не робити push або deploy без окремої прямої
+команди користувача.

@@ -191,6 +191,17 @@ duplicate review, potential products і compatibility-матрицею 12×9.
 Production-каталог лишився на 23 рецептах, marker не змінено. 9N, Batch 08,
 code, ProductDefinition, registry, UI, PWA, push і deploy не виконувалися.
 
+### Підетап 9N. Погоджений імпорт Batch 07
+
+Статус: завершено 2026-07-24 за окремим ручним рішенням. Імпортовано лише
+B07-07, B07-08 і B07-09 як `original` без adaptations; каталог містить 26
+рецептів. Дев’ять hold/reject-кандидатів не імпортовано. Перевірено canonical
+sources, compatibility 9/9, exact conversions, scaling, shopping, source
+registry, persistence і detail routes. Catalog marker —
+`production-catalog-2026-07-24-batch-07`; persistence schema лишилася v1.
+Наступний окремий етап — документальне дослідження Batch 08. Його не розпочато;
+файли й candidates Batch 08 не створювалися, push і deploy не виконувалися.
+
 Етап 9 готовий, коли погоджені джерела відкриваються, production-дані валідні,
 адаптації видимі, а розрахунки та критичні сценарії протестовані.
 

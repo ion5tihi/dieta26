@@ -181,12 +181,12 @@ describe('shopping storage adapter', () => {
       purchased: false,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-24-batch-06',
+      'production-catalog-2026-07-24-batch-07',
     );
   });
 
   it('restores every Batch 06 recipe and an exact spice mark after reload', () => {
-    const batch06 = productionRecipes.slice(19);
+    const batch06 = productionRecipes.slice(19, 23);
     expect(batch06).toHaveLength(4);
     const spiceKey = 'cayenne-pepper\u001fdry\u001fspoon';
     const storage = new MemoryStorage();
@@ -219,7 +219,7 @@ describe('shopping storage adapter', () => {
       purchased: true,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-24-batch-06',
+      'production-catalog-2026-07-24-batch-07',
     );
   });
 

@@ -15,18 +15,18 @@ import {
   productionRecipeSources,
 } from './recipeCatalog';
 
-describe('production recipe batches 01–06', () => {
+describe('production recipe batches 01–07', () => {
   it('валідує container та integrity guards', () => {
     expect(parseAppDataContainer(productionRecipeDataContainer)).toEqual(
       productionRecipeDataContainer,
     );
     expect(assertProductionRecipeIntegrity()).toBeUndefined();
-    expect(productionRecipes).toHaveLength(23);
+    expect(productionRecipes).toHaveLength(26);
   });
 
   it('має унікальні ID/slug, HTTPS-джерела, attribution і verification без demo-ознак', () => {
-    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(23);
-    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(23);
+    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(26);
+    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(26);
     expect(new Set(productionProducts.map(({ id }) => id)).size).toBe(
       productionProducts.length,
     );
@@ -179,7 +179,7 @@ describe('production recipe batches 01–06', () => {
     }
   });
 
-  it('розраховує закупівлі для всіх дев’ятнадцяти й виключає optional за замовчуванням', () => {
+  it('розраховує закупівлі для всіх production-рецептів і виключає optional за замовчуванням', () => {
     const selectedRecipes = productionRecipes.map((recipe, index) => ({
       recipeId: recipe.id,
       servings: recipe.baseServings,
@@ -756,7 +756,7 @@ describe('production recipe batches 01–06', () => {
       'tomatillo-salsa',
       'wheat-tortilla-6-inch',
     ];
-    expect(productionProducts).toHaveLength(89);
+    expect(productionProducts).toHaveLength(95);
     expect(
       productionProducts
         .filter(({ id }) => newProductIds.includes(id))
@@ -1115,7 +1115,7 @@ describe('production recipe batches 01–06', () => {
       'recipe-fish-tacos-tomatillo-mayo',
     ]);
 
-    const batch06 = productionRecipes.slice(19);
+    const batch06 = productionRecipes.slice(19, 23);
     expect(batch06.map(({ id, slug }) => ({ id, slug }))).toEqual([
       {
         id: 'recipe-banana-raspberry-porridge-nhs',
@@ -1146,7 +1146,7 @@ describe('production recipe batches 01–06', () => {
 
   it('зберігає канонічні source URL і не імпортує вісім hold candidates Batch 06', () => {
     expect(
-      productionRecipeSources.slice(-4).map(({ id, url }) => ({ id, url })),
+      productionRecipeSources.slice(-7, -3).map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
         id: 'nhs-banana-raspberry-porridge',
@@ -1180,7 +1180,7 @@ describe('production recipe batches 01–06', () => {
   });
 
   it('зберігає quantities, conversions і повні audited matrices Batch 06', () => {
-    const batch06 = productionRecipes.slice(19);
+    const batch06 = productionRecipes.slice(19, 23);
     const expectedStatuses = [
       [
         'not_compatible',
@@ -1310,7 +1310,7 @@ describe('production recipe batches 01–06', () => {
   });
 
   it('масштабує Batch 06 на 0,5×, 1× і 2× без overcount process materials', () => {
-    const batch06 = productionRecipes.slice(19);
+    const batch06 = productionRecipes.slice(19, 23);
     for (const recipe of batch06) {
       for (const factor of [0.5, 1, 2]) {
         const scaled = scaleRecipe(recipe, recipe.baseServings * factor);
@@ -1427,5 +1427,241 @@ describe('production recipe batches 01–06', () => {
         ({ productId }) => productId === 'sole-fillet',
       )?.exactAmount,
     ).toBe(453.59232);
+  });
+
+  it('імпортує лише три погоджені original recipes Batch 07 після незмінених 23', () => {
+    expect(productionRecipes.slice(0, 23).map(({ id }) => id)).toEqual([
+      'recipe-rice-pudding-gbc',
+      'recipe-seasoned-baked-cod-mayo',
+      'recipe-golden-applesauce-umass',
+      'recipe-pumpkin-soup-mayo',
+      'recipe-garlic-mashed-potatoes-mayo',
+      'recipe-simple-porridge-dbth',
+      'recipe-easy-carrot-soup-nhs',
+      'recipe-poached-cod-low-fat-milk-gbc',
+      'recipe-semolina-porridge-nwk',
+      'recipe-steamed-water-egg-custard-food52',
+      'recipe-summer-vegetable-soup-mayo',
+      'recipe-potato-fennel-soup-mayo',
+      'recipe-japanese-rice-porridge-okayu-joc',
+      'recipe-chicken-sausage-meatballs-mayo',
+      'recipe-cod-lemon-capers-mayo',
+      'recipe-carrot-soup-mayo',
+      'recipe-cauliflower-mash-mayo',
+      'recipe-orange-rosemary-roasted-chicken-mayo',
+      'recipe-fish-tacos-tomatillo-mayo',
+      'recipe-banana-raspberry-porridge-nhs',
+      'recipe-cold-potato-leek-soup-mayo',
+      'recipe-balsamic-feta-chicken-mayo',
+      'recipe-blackened-sole-mayo',
+    ]);
+
+    const batch07 = productionRecipes.slice(23);
+    expect(batch07.map(({ id, slug }) => ({ id, slug }))).toEqual([
+      {
+        id: 'recipe-balsamic-roast-chicken-mayo',
+        slug: 'zapekena-kurka-z-balzamichnym-sousom',
+      },
+      {
+        id: 'recipe-halibut-tomato-basil-salsa-mayo',
+        slug: 'paltus-iz-tomatno-bazylikovoiu-salsoiu',
+      },
+      {
+        id: 'recipe-broiled-white-sea-bass-mayo',
+        slug: 'bilyi-morskyi-okun-pid-hrylem',
+      },
+    ]);
+    for (const recipe of batch07) {
+      expect(recipe).toMatchObject({
+        originStatus: 'original',
+        adaptations: [],
+        reviewStatus: 'medically_checked',
+      });
+      expect(recipe.dietCompatibility).toHaveLength(9);
+    }
+    expect(
+      batch07.reduce(
+        (count, recipe) => count + recipe.dietCompatibility.length,
+        0,
+      ),
+    ).toBe(27);
+  });
+
+  it('зберігає три accepted source URL Batch 07 і виключає всі hold/reject URL', () => {
+    expect(
+      productionRecipeSources.slice(-3).map(({ id, url }) => ({ id, url })),
+    ).toEqual([
+      {
+        id: 'mayo-balsamic-roast-chicken',
+        url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/balsamic-roast-chicken/rcp-20049638',
+      },
+      {
+        id: 'mayo-halibut-tomato-basil-salsa',
+        url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/halibut-with-tomato-basil-salsa/rcp-20049671',
+      },
+      {
+        id: 'mayo-broiled-white-sea-bass',
+        url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/broiled-white-sea-bass/rcp-20049750',
+      },
+    ]);
+    expect(productionRecipeSources.map(({ url }) => url)).not.toEqual(
+      expect.arrayContaining([
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/baked-oatmeal/rcp-20049931',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/banana-oatmeal-pancakes/rcp-20197673',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/broccoli-cheddar-bake/rcp-20049747',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/polenta-with-roasted-mediterranean-vegetables/rcp-20049695',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/hearty-chicken-bowl/rcp-20152940',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/french-country-chicken/rcp-20049778',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/mediterranean-fish-fillets/rcp-20125107',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/poached-pears/rcp-20049694',
+        'https://www.mayoclinic.org/healthy-lifestyle/recipes/lemon-pudding-cakes/rcp-20197725',
+      ]),
+    );
+    expect(
+      productionRecipes
+        .map(({ id }) => id)
+        .some((id) => /b07-(?:0[1-6]|1[0-2])/i.test(id)),
+    ).toBe(false);
+  });
+
+  it('зберігає exact quantities, endpoints і audited matrices Batch 07', () => {
+    const [chicken, halibut, seaBass] = productionRecipes.slice(23);
+    const expectedStatuses = [
+      [
+        'not_compatible',
+        'individual_tolerance',
+        'not_compatible',
+        'individual_tolerance',
+        'individual_tolerance',
+        'individual_tolerance',
+        'not_compatible',
+        'not_compatible',
+        'individual_tolerance',
+      ],
+      [
+        'not_compatible',
+        'compatible',
+        'individual_tolerance',
+        'compatible',
+        'compatible',
+        'compatible',
+        'not_compatible',
+        'not_compatible',
+        'individual_tolerance',
+      ],
+      [
+        'individual_tolerance',
+        'compatible',
+        'individual_tolerance',
+        'compatible',
+        'compatible',
+        'compatible',
+        'individual_tolerance',
+        'not_compatible',
+        'individual_tolerance',
+      ],
+    ];
+    [chicken, halibut, seaBass].forEach((recipe, index) => {
+      expect(recipe.dietCompatibility.map(({ status }) => status)).toEqual(
+        expectedStatuses[index],
+      );
+    });
+
+    expect(
+      chicken.ingredients.map(({ productId, amount, unit }) => ({
+        productId,
+        amount,
+        unit,
+      })),
+    ).toEqual([
+      { productId: 'chicken-whole', amount: 1814.36948, unit: 'g' },
+      { productId: 'rosemary-fresh', amount: 1, unit: 'tbsp' },
+      { productId: 'garlic-clove', amount: 1, unit: 'piece' },
+      { productId: 'olive-oil', amount: 1, unit: 'tbsp' },
+      { productId: 'black-pepper-ground', amount: 0.125, unit: 'tsp' },
+      { productId: 'rosemary-fresh', amount: 8, unit: 'piece' },
+      { productId: 'balsamic-vinegar', amount: 118.294, unit: 'ml' },
+      { productId: 'brown-sugar', amount: 1, unit: 'tsp' },
+    ]);
+    expect(chicken.stepsUk.join(' ')).toMatch(/165°F.*74°C/);
+    expect(chicken.stepsUk.join(' ')).toMatch(/зняти шкіру/i);
+
+    expect(
+      halibut.ingredients.find(
+        ({ productId }) => productId === 'halibut-fillet',
+      )?.amount,
+    ).toBe(453.59232);
+    expect(halibut.stepsUk.join(' ')).toMatch(/непрозорою по всій товщині/i);
+
+    expect(
+      seaBass.ingredients.find(
+        ({ productId }) => productId === 'white-sea-bass-fillet',
+      )?.amount,
+    ).toBe(226.79616);
+    expect(seaBass.stepsUk.join(' ')).toMatch(/4 inch.*8–10 хвилин/i);
+    expect(
+      seaBass.ingredients.some(
+        ({ productId }) => productId === 'black-pepper-ground',
+      ),
+    ).toBe(false);
+  });
+
+  it('масштабує й агрегує Batch 07 без process materials, orphan або duplicate products', () => {
+    const batch07 = productionRecipes.slice(23);
+    for (const recipe of batch07) {
+      for (const factor of [0.5, 1, 2]) {
+        const scaled = scaleRecipe(recipe, recipe.baseServings * factor);
+        expect(
+          scaled.ingredients.every(
+            ({ originalAmount, scaledAmount }) =>
+              scaledAmount === originalAmount * factor &&
+              Number.isFinite(scaledAmount) &&
+              scaledAmount > 0,
+          ),
+        ).toBe(true);
+      }
+    }
+
+    const result = calculateShoppingList({
+      selectedRecipes: batch07.map((recipe, index) => ({
+        recipeId: recipe.id,
+        servings: recipe.baseServings,
+        selectedAt: `2026-07-24T12:0${index}:00.000Z`,
+      })),
+      recipes: productionRecipes,
+      products: productionProducts,
+    });
+    expect(
+      result.items.find(({ productId }) => productId === 'balsamic-vinegar'),
+    ).toMatchObject({ exactAmount: 118.294, exactUnit: 'ml' });
+    expect(
+      result.items.find(({ productId }) => productId === 'halibut-fillet'),
+    ).toMatchObject({ exactAmount: 453.59232, exactUnit: 'g' });
+    expect(
+      result.items.find(
+        ({ productId }) => productId === 'white-sea-bass-fillet',
+      ),
+    ).toMatchObject({ exactAmount: 226.79616, exactUnit: 'g' });
+    expect(
+      result.items.some(({ displayNameUk }) =>
+        /spray|pepper to taste|process water/i.test(displayNameUk),
+      ),
+    ).toBe(false);
+
+    const referencedProductIds = new Set(
+      productionRecipes.flatMap((recipe) =>
+        recipe.ingredients.map(({ productId }) => productId),
+      ),
+    );
+    expect(
+      productionProducts.every(({ id }) => referencedProductIds.has(id)),
+    ).toBe(true);
+    expect(
+      new Set(
+        productionProducts.map(({ canonicalNameUk }) =>
+          canonicalNameUk.toLocaleLowerCase('uk'),
+        ),
+      ).size,
+    ).toBe(productionProducts.length);
   });
 });
