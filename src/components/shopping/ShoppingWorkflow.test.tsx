@@ -225,6 +225,43 @@ describe('shopping workflow', () => {
     );
   });
 
+  it('додає всі чотири recipes Batch 09 і розраховує їхні продукти', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    for (const title of [
+      'Чорничний смузі з бананом',
+      'Крампети з томатами та сиром',
+      'Теплі банани з йогуртом',
+      'Морквяно-кабачкові мафіни',
+    ]) {
+      const card = screen
+        .getByRole('heading', { name: title })
+        .closest('article');
+      await user.click(
+        within(card!).getByRole('button', {
+          name: new RegExp(`Додати «${title}» в закупи`),
+        }),
+      );
+    }
+    expect(screen.getByLabelText('4 вибраних рецептів')).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: /Закупи/ }));
+    for (const title of [
+      'Чорничний смузі з бананом',
+      'Крампети з томатами та сиром',
+      'Теплі банани з йогуртом',
+      'Морквяно-кабачкові мафіни',
+    ]) {
+      expect(screen.getByText(title)).toBeInTheDocument();
+    }
+    await user.click(
+      screen.getByRole('button', { name: 'Розрахувати продукти' }),
+    );
+    expect(screen.getByText('Список продуктів')).toBeInTheDocument();
+    expect(
+      screen.getByText('спред зі зниженим вмістом жиру').closest('li'),
+    ).toHaveTextContent('145 г');
+  });
+
   it('distinguishes exact need from a rounded suggestion and shows its warning', () => {
     const roundedItem = {
       ...testShoppingItem,

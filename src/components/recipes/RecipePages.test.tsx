@@ -15,13 +15,13 @@ function renderRoute(route = '/recipes') {
 }
 
 describe('production recipe catalog UI', () => {
-  it('показує рівно двадцять дев’ять production-рецептів без demo fixtures', () => {
+  it('показує рівно тридцять три production-рецепти без demo fixtures', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(29);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(29);
-    expect(screen.getByText('29 перевірених рецептів')).toBeInTheDocument();
+    ).toHaveLength(33);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(33);
+    expect(screen.getByText('33 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(
@@ -399,6 +399,100 @@ describe('production recipe detail UI', () => {
     ).toHaveAttribute(
       'href',
       'https://www.mayoclinic.org/healthy-lifestyle/recipes/orange-slices-with-citrus-syrup/rcp-20049616',
+    );
+    expect(
+      screen.getByRole('table', { name: 'Таблиця сумісності' }),
+    ).toBeInTheDocument();
+  });
+
+  it('знаходить Batch 09 за назвами й ключовими інгредієнтами', async () => {
+    const user = userEvent.setup();
+    renderRoute();
+    const search = screen.getByRole('searchbox', { name: /Пошук за назвою/i });
+
+    await user.type(search, 'чорничний смузі');
+    expect(
+      screen.getByRole('heading', { name: 'Чорничний смузі з бананом' }),
+    ).toBeInTheDocument();
+
+    await user.clear(search);
+    await user.type(search, 'крампети');
+    expect(
+      screen.getByRole('heading', { name: 'Крампети з томатами та сиром' }),
+    ).toBeInTheDocument();
+
+    await user.clear(search);
+    await user.type(search, 'грецький йогурт');
+    expect(
+      screen.getByRole('heading', { name: 'Теплі банани з йогуртом' }),
+    ).toBeInTheDocument();
+
+    await user.clear(search);
+    await user.type(search, 'самопідіймальне борошно');
+    expect(
+      screen.getByRole('heading', { name: 'Морквяно-кабачкові мафіни' }),
+    ).toBeInTheDocument();
+  });
+
+  it('показує чотири detail pages Batch 09, exact quantities, optional і sources', () => {
+    const smoothie = renderRoute('/recipes/chornychnyi-smuzi-z-bananom');
+    expect(
+      screen.getByText('Свіжа або заморожена чорниця').closest('li'),
+    ).toHaveTextContent('75 г');
+    expect(
+      screen.getByText('Ванільний екстракт').closest('li'),
+    ).toHaveTextContent('0.5 ч. л. (необов’язковий гарнір)');
+    expect(
+      screen.getByRole('link', {
+        name: 'Blueberry and banana smoothie recipe',
+      }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.nhs.uk/healthier-families/recipes/blueberry-and-banana-smoothie/',
+    );
+    smoothie.unmount();
+
+    const crumpets = renderRoute('/recipes/krampety-z-tomatamy-i-syrom');
+    expect(screen.getByText('Крампети').closest('li')).toHaveTextContent(
+      '4 шт.',
+    );
+    expect(
+      screen.getByRole('link', { name: 'Pizza crumpets recipe' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.nhs.uk/healthier-families/recipes/pizza-crumpets/',
+    );
+    crumpets.unmount();
+
+    const bananas = renderRoute('/recipes/tepli-banany-z-yohurtom');
+    expect(
+      screen
+        .getByText('Натуральний грецький йогурт зі зниженим вмістом жиру')
+        .closest('li'),
+    ).toHaveTextContent('4 ст. л.');
+    expect(
+      screen.getByRole('link', { name: 'Warm bananas and yoghurt recipe' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.nhs.uk/healthier-families/recipes/warm-bananas-and-yoghurt/',
+    );
+    bananas.unmount();
+
+    renderRoute('/recipes/morkviano-kabachkovi-mafiny');
+    expect(screen.getByText('Терта морква').closest('li')).toHaveTextContent(
+      '100 г',
+    );
+    expect(screen.getByText('Тертий кабачок').closest('li')).toHaveTextContent(
+      '100 г',
+    );
+    expect(screen.getAllByText(/25–30 хвилин/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('link', {
+        name: 'Carrot and courgette muffins recipe',
+      }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.nhs.uk/healthier-families/recipes/carrot-and-courgette-muffins/',
     );
     expect(
       screen.getByRole('table', { name: 'Таблиця сумісності' }),

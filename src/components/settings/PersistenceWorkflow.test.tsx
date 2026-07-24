@@ -200,10 +200,10 @@ describe('shopping persistence UI', () => {
     );
   });
 
-  it('shows Batch 07 as stale after the Batch 08 marker and warns for unknown recipes', () => {
+  it('shows Batch 08 as stale after the Batch 09 marker and warns for unknown recipes', () => {
     const storage = new TestStorage();
     const validSelection = persistedEnvelope().payload.selectedRecipes;
-    const previousCatalogVersion = 'production-catalog-2026-07-24-batch-07';
+    const previousCatalogVersion = 'production-catalog-2026-07-24-batch-08';
     const oldSignature = createShoppingCalculationSignature({
       selectedRecipes: validSelection,
       includeOptionalIngredients: false,

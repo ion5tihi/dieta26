@@ -248,6 +248,23 @@ Production-каталог лишився на 29 рецептах, marker —
 ProductDefinition, source registry, calculation, shopping, UI, routes, PWA,
 push і deploy не змінювалися. Наступний крок — лише окремо санкціонований 9R.
 
+### Підетап 9R. Production-імпорт Batch 09
+
+Статус: завершено 2026-07-24. Імпортовано лише погоджені B09-01, B09-02,
+B09-04 і B09-12 як `original` без adaptations; вісім
+`hold_for_metric_data` не імпортовано. Додано чотири canonical NHS source
+records, мінімальні ProductDefinition і повні compatibility matrices 36/36
+без переоцінювання.
+
+Production-каталог містить рівно 33 рецепти зі збереженим порядком попередніх
+29; marker — `production-catalog-2026-07-24-batch-09`, persistence schema —
+v1. Catalog/detail/search, scaling, shopping aggregation, optional policy,
+marker staleness і persistence/reload покрито тестами. Production build, lint,
+format, 14 files / 197 tests, HTTP smoke та mobile QA 390×844 успішні.
+Calculation core, UI implementation, routes, PWA, service worker і research
+documents не змінювалися. Push і deploy не виконувалися; Batch 10 не
+розпочато.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

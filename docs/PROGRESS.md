@@ -4,11 +4,11 @@
 
 ## Поточний етап
 
-Підетап 9P. Погоджений production-імпорт Batch 08.
+Підетап 9R. Погоджений production-імпорт Batch 09.
 
-Статус: завершено. Імпортовано лише B08-03, B08-10 і B08-11 як `original`
-без adaptations. Production-каталог містить 29 рецептів, marker —
-`production-catalog-2026-07-24-batch-08`, persistence schema — v1.
+Статус: завершено. Імпортовано лише B09-01, B09-02, B09-04 і B09-12 як
+`original` без adaptations. Production-каталог містить 33 рецепти, marker —
+`production-catalog-2026-07-24-batch-09`, persistence schema — v1.
 
 ## Стартова точка
 
@@ -42,8 +42,51 @@
 - Старт 9L: чисте робоче дерево, гілка `master`, commit
   `c0c871bfe4739e4bdd9390b6096ffdbf9e5921d7`; production-каталог — рівно 19
   рецептів.
+- Старт 9R: чисте робоче дерево, гілка `master`, commit
+  `cc19db9d4cab7a7cc790c60a93ea4b5a7bc770ed`
+  (`docs: research ninth recipe batch`); production-каталог — рівно 29
+  рецептів, marker — `production-catalog-2026-07-24-batch-08`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9R — дев’ятий production-batch
+
+- Повторно відкрито чотири canonical NHS Healthier Families cards і
+  підтверджено відповідність Batch 09 source audit без редакційного
+  переоцінювання.
+- Імпортовано лише B09-01 «Чорничний смузі з бананом»
+  (`recipe-blueberry-banana-smoothie-nhs`), B09-02 «Крампети з томатами та
+  сиром» (`recipe-pizza-crumpets-nhs`), B09-04 «Теплі банани з йогуртом»
+  (`recipe-warm-bananas-yoghurt-nhs`) і B09-12 «Морквяно-кабачкові мафіни»
+  (`recipe-carrot-courgette-muffins-nhs`).
+- Усі чотири recipes мають `originStatus: original`, порожні `adaptations` і
+  повні audited compatibility matrices 9/9; разом 36/36 entries перенесено
+  без переоцінювання. Вісім `hold_for_metric_data` не імпортовано.
+- Source fidelity зберігає source-native yields, quantities, method,
+  temperature та endpoints. Ванільний екстракт B09-01 позначено optional лише
+  за прямою source note; B09-02 не отримав необов’язкових toppings; апельсин
+  B09-04 лишився одним виміряним fruit для zest і juice; B09-12 зберігає
+  180°C, 25–30 хвилин, firm-and-golden endpoint і freezing note до 3 місяців.
+- Додано 12 мінімальних ProductDefinition і чотири per-recipe NHS source
+  records. Повторно використано дев’ять чинних products; `milk-fat-free`
+  розширено unit `tbsp`, `zucchini` — unit `g`. Duplicate й orphan products
+  відсутні.
+- Production count — 33; попередні 29 IDs і порядок незмінні. Catalog marker —
+  `production-catalog-2026-07-24-batch-09`; schema — v1. Marker Batch 08
+  перевірено як stale без зміни persistence алгоритму.
+- Targeted suite — 5 files / 84 tests; full suite — 14 files / 197 tests.
+  Formatter, `format:check`, lint без warnings і production build успішні.
+  Main chunk — 582.82 kB (gzip 157.66 kB), PWA precache — 10 entries /
+  591.18 KiB; лишився лише відомий Vite warning про chunk понад 500 kB.
+- HTTP smoke з production base `/dieta26/` повернув 200 для shell, catalog,
+  чотирьох detail routes і shopping. Mobile QA 390×844 підтвердила 33 cards,
+  чотири detail pages, canonical NHS links, compatibility, відсутність
+  horizontal overflow і чисту console. Shopping додав усі чотири recipes,
+  агрегував 145 г spread; optional vanilla виключена за замовчуванням і
+  включається явним перемикачем.
+- Calculation core, shopping algorithm, UI implementation, routes, PWA,
+  service worker і Batch 09 research documents не змінювалися. Push і deploy
+  не виконувалися; Batch 10 не розпочато.
 
 ### Підетап 9P — восьмий production-batch
 
@@ -587,16 +630,10 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Етап 9Q завершено 2026-07-24. Виконано gap analysis 29 production-рецептів,
-безпосередньо перевірено 12 canonical cards B09-01…B09-12, створено candidate,
-source та compatibility audits Batch 09 з покриттям 108/108. Рішення:
-B09-01, B09-02, B09-04, B09-12 — `accept_for_9r`; решта 8 —
-`hold_for_metric_data`; duplicates і rejects відсутні.
+Етап 9R завершено 2026-07-24. Production-каталог містить 33 рецепти, marker —
+`production-catalog-2026-07-24-batch-09`, persistence schema — v1. Імпортовано
+лише погоджені B09-01, B09-02, B09-04 і B09-12; вісім hold-кандидатів не
+імпортовано.
 
-Production лишився на 29 рецептах, marker —
-`production-catalog-2026-07-24-batch-08`, persistence schema — v1. Production
-catalog, ProductDefinition, source registry, calculation, shopping, UI,
-routes і PWA не змінювалися.
-
-Наступний крок — лише окремо санкціонований 9R. Не починати production-імпорт,
-Batch 10, push або deploy без окремої прямої команди користувача.
+Наступний крок не розпочато й потребує окремої прямої команди користувача. Не
+починати Batch 10, push або deploy.

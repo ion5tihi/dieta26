@@ -403,6 +403,58 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає optional orange liqueur, citrus syrup і measured mint garnish; технологічна вода не входить до shopping.',
   },
+  {
+    id: 'nhs-blueberry-banana-smoothie',
+    title: 'Blueberry and banana smoothie recipe',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/blueberry-and-banana-smoothie/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production зберігає fresh-or-frozen blueberry branch і source note, що виміряний vanilla extract можна не додавати.',
+  },
+  {
+    id: 'nhs-pizza-crumpets',
+    title: 'Pizza crumpets recipe',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/pizza-crumpets/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production імпортує лише base crumpet recipe; substitution і додаткові toppings з information notes не входять до складу.',
+  },
+  {
+    id: 'nhs-warm-bananas-yoghurt',
+    title: 'Warm bananas and yoghurt recipe',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/warm-bananas-and-yoghurt/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production зберігає чотири цілі банани, zest і juice з одного виміряного апельсина та yoghurt topping.',
+  },
+  {
+    id: 'nhs-carrot-courgette-muffins',
+    title: 'Carrot and courgette muffins recipe',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/carrot-and-courgette-muffins/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production зберігає source-authored wholemeal flour, vegetable masses, 180°C oven і visual endpoint firm and golden.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -453,7 +505,7 @@ export const productionProducts = parseProductDefinitionCollection([
     'other',
     'ml',
   ),
-  product('milk-fat-free', 'знежирене молоко', 'dairy', 'ml'),
+  product('milk-fat-free', 'знежирене молоко', 'dairy', 'ml', ['ml', 'tbsp']),
   product('green-onion-top', 'зелена цибуля', 'herbs', 'piece'),
   product('potato-russet', 'картопля Russet', 'vegetables', 'g', [
     'g',
@@ -515,7 +567,7 @@ export const productionProducts = parseProductDefinitionCollection([
     'vegetables',
     'piece',
   ),
-  product('zucchini', 'кабачок цукіні', 'vegetables', 'piece'),
+  product('zucchini', 'кабачок цукіні', 'vegetables', 'piece', ['piece', 'g']),
   product('lemon-zest', 'лимонна цедра', 'fruits', 'tbsp'),
   product('kosher-salt', 'кошерна сіль', 'spices', 'tsp'),
   product('fennel-bulb', 'цибулина фенхелю', 'vegetables', 'piece'),
@@ -643,6 +695,38 @@ export const productionProducts = parseProductDefinitionCollection([
   product('honey-dark', 'темний мед', 'other', 'tbsp'),
   product('orange-liqueur', 'апельсиновий лікер', 'other', 'tbsp'),
   product('mint-fresh', 'свіжа м’ята', 'herbs', 'piece'),
+  product(
+    'blueberry-fresh-or-frozen',
+    'чорниця свіжа або заморожена',
+    'fruits',
+    'g',
+  ),
+  product('banana-small-ripe', 'малий стиглий банан', 'fruits', 'piece'),
+  product('vanilla-extract', 'ванільний екстракт', 'spices', 'tsp'),
+  product('crumpet', 'крампет', 'bakery', 'piece'),
+  product('tomato-puree', 'томатне пюре', 'vegetables', 'tbsp'),
+  product('mixed-herbs-dried', 'суміш сушених трав', 'herbs', 'tsp'),
+  product(
+    'hard-cheese-reduced-fat',
+    'твердий сир зі зниженим вмістом жиру',
+    'dairy',
+    'g',
+  ),
+  product('spread-lower-fat', 'спред зі зниженим вмістом жиру', 'oils', 'g'),
+  product('banana-ripe', 'стиглий банан', 'fruits', 'piece'),
+  product(
+    'greek-yoghurt-low-fat-natural',
+    'натуральний грецький йогурт зі зниженим вмістом жиру',
+    'dairy',
+    'tbsp',
+  ),
+  product(
+    'wholemeal-self-raising-flour',
+    'цільнозернове самопідіймальне борошно',
+    'grains',
+    'g',
+  ),
+  product('baking-powder', 'розпушувач', 'other', 'tsp'),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -4214,6 +4298,425 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-blueberry-banana-smoothie-nhs',
+    slug: 'chornychnyi-smuzi-z-bananom',
+    titleUk: 'Чорничний смузі з бананом',
+    summaryUk:
+      'Оригінальний смузі NHS зі свіжою або замороженою чорницею, малими стиглими бананами та напівзнежиреним молоком.',
+    category: 'drink',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 склянки смузі.',
+    prepMinutes: 5,
+    cookMinutes: 0,
+    timeNotesUk: 'Збити кілька секунд і подати одразу.',
+    ingredients: [
+      ingredient(
+        'blueberry-fresh-or-frozen',
+        'Свіжа або заморожена чорниця',
+        75,
+        'g',
+        'fruits',
+        {
+          state: 'unspecified',
+          noteUk:
+            'Збережено source-authored branch: fresh or frozen blueberries.',
+        },
+      ),
+      ingredient(
+        'banana-small-ripe',
+        'Малі стиглі банани',
+        2,
+        'piece',
+        'fruits',
+        { state: 'whole' },
+      ),
+      ingredient('milk-low-fat', 'Напівзнежирене молоко', 400, 'ml', 'dairy'),
+      ingredient(
+        'vanilla-extract',
+        'Ванільний екстракт',
+        0.5,
+        'tsp',
+        'spices',
+        {
+          optional: true,
+          noteUk:
+            'Картка вимірює 0.5 tsp, а information note прямо дозволяє не додавати vanilla extract.',
+        },
+      ),
+    ],
+    stepsUk: [
+      'Покласти чорницю в блендер і нарізати туди банани.',
+      'Додати молоко та, за бажанням, ванільний екстракт. Збивати кілька секунд до однорідності, розлити у 4 склянки й подати одразу.',
+    ],
+    technologyNotesUk: [
+      'Fresh-or-frozen branch чорниці збережено без вибору одного стану та без зміни 75 г.',
+      'Vanilla extract має source-authored 0.5 tsp, але є optional за прямою information note й за замовчуванням не входить до shopping.',
+      'Process water, garnish, температура й safety endpoint для цього холодного напою не застосовні.',
+    ],
+    warningsUk: [
+      'Сирі ягоди, молочний продукт і ваніль можуть підходити не всім профілям; compatibility не є персональною рекомендацією.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Напій blended, але raw berries і milk залежать від переносимості; determinants — berry seeds і dairy.',
+      ],
+      [
+        'compatible',
+        'Low-fat blended fruit/dairy відповідає профілю без доданого жиру; determinants — semi-skimmed milk і smooth texture.',
+      ],
+      [
+        'individual_tolerance',
+        'Текстура smooth, але raw berry seeds і dairy індивідуальні; determinants — seeds і lactose.',
+      ],
+      [
+        'compatible',
+        '102 kcal на порцію і відсутність доданого цукру підтримують помірну energy density.',
+      ],
+      [
+        'individual_tolerance',
+        '15 г source sugars на порцію потребують контролю порції; determinant — fruit sugars.',
+      ],
+      [
+        'compatible',
+        '0.1 г salt і помірний жир на порцію підтримують low-sodium determinant.',
+      ],
+      [
+        'individual_tolerance',
+        'Vanilla і raw berries можуть стимулювати; determinants — aroma і berry acidity.',
+      ],
+      [
+        'not_compatible',
+        'Berry skins/seeds і dairy під час flare не є нейтральними; determinants — insoluble fiber і lactose.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії smooth drink можливий лише за переносимістю berries і dairy.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['nhs-blueberry-banana-smoothie'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-pizza-crumpets-nhs',
+    slug: 'krampety-z-tomatamy-i-syrom',
+    titleUk: 'Крампети з томатами та сиром',
+    summaryUk:
+      'Оригінальна швидка закуска NHS із крампетів, томатного пюре, свіжих помідорів, сушених трав і сиру.',
+    category: 'snack',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 крампети, по одному на порцію.',
+    prepMinutes: 5,
+    cookMinutes: 5,
+    timeNotesUk:
+      'Підсмажити нижній бік приблизно 2 хвилини, начинений бік — 2 хвилини, потім сир — ще приблизно 1 хвилину.',
+    ingredients: [
+      ingredient('crumpet', 'Крампети', 4, 'piece', 'bakery'),
+      ingredient('tomato-puree', 'Томатне пюре', 4, 'tbsp', 'vegetables'),
+      ingredient('tomato-fresh', 'Свіжі помідори', 4, 'piece', 'vegetables', {
+        state: 'raw',
+      }),
+      ingredient('mixed-herbs-dried', 'Суміш сушених трав', 2, 'tsp', 'herbs', {
+        state: 'dry',
+      }),
+      ingredient(
+        'hard-cheese-reduced-fat',
+        'Твердий сир зі зниженим вмістом жиру',
+        40,
+        'g',
+        'dairy',
+      ),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        1,
+        'pinch',
+        'spices',
+        {
+          state: 'dry',
+          noteUk:
+            'Ingredient list задає 1 pinch; method формулює seasoning як to taste без додаткової кількості.',
+        },
+      ),
+    ],
+    stepsUk: [
+      'Розігріти гриль. Підсмажити нижній бік крампетів до хрусткості приблизно 2 хвилини.',
+      'Вийняти, перевернути й намастити кожен крампет 1 tablespoon томатного пюре. Розкласти зверху нарізані помідори та готувати під грилем 2 хвилини.',
+      'Рівномірно посипати травами, сиром і виміряною щіпкою перцю. Готувати під грилем ще приблизно 1 хвилину, доки сир розплавиться й почне пузиритися. Подати одразу.',
+    ],
+    technologyNotesUk: [
+      'Information notes про wholemeal pitta, ham, chicken або додаткові овочі є substitutions/add-ons і не входять до base recipe.',
+      'Збережено source-authored grill stages і visual endpoint melted and bubbling.',
+      'Process water і cooking spray відсутні.',
+    ],
+    warningsUk: [
+      'Крампети, томати, сушені трави та сир можуть не відповідати щадним профілям; source повідомляє 1.2 г salt на порцію.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Toasted crumpet, tomato acid і grill не відповідають щадній основі; determinants — crust, acid і method.',
+      ],
+      [
+        'individual_tolerance',
+        'Low-fat cheese, tomato і grilled bread потребують індивідуальної оцінки.',
+      ],
+      [
+        'not_compatible',
+        'Toasted coarse bread і tomato не відповідають №5п; determinants — texture і acid.',
+      ],
+      [
+        'compatible',
+        '138 kcal і 2.8 г fat на порцію підтримують помірну energy density.',
+      ],
+      [
+        'individual_tolerance',
+        'Crumpet starch потребує контролю порції; determinant — refined bread.',
+      ],
+      [
+        'not_compatible',
+        'Source reports 1.2 г salt на порцію, що не підтримує low-sodium profile.',
+      ],
+      [
+        'not_compatible',
+        'Tomato, herbs і grill можуть стимулювати; determinants — acid, herbs і crust.',
+      ],
+      [
+        'not_compatible',
+        'Bread crust, tomato і herbs під час flare не є нейтральними.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії bread і tomato можливі лише за особистою переносимістю.',
+      ],
+    ]),
+    allergens: ['глютен', 'молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['nhs-pizza-crumpets'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-warm-bananas-yoghurt-nhs',
+    slug: 'tepli-banany-z-yohurtom',
+    titleUk: 'Теплі банани з йогуртом',
+    summaryUk:
+      'Оригінальний десерт NHS зі стиглих бананів, апельсинової цедри й соку та натурального грецького йогурту.',
+    category: 'dessert',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції, по одному банану з йогуртом.',
+    prepMinutes: 5,
+    cookMinutes: 3,
+    timeNotesUk:
+      'Банани смажити 2 хвилини, після додавання апельсинового соку — ще 30–40 секунд.',
+    ingredients: [
+      ingredient(
+        'spread-lower-fat',
+        'Спред зі зниженим вмістом жиру',
+        20,
+        'g',
+        'oils',
+      ),
+      ingredient('banana-ripe', 'Стиглі банани', 4, 'piece', 'fruits', {
+        state: 'peeled',
+      }),
+      ingredient(
+        'orange-fresh',
+        'Апельсин для цедри та соку',
+        1,
+        'piece',
+        'fruits',
+        {
+          state: 'whole',
+          noteUk:
+            'Zest і juice походять з одного виміряного апельсина та не створюють окремих shopping positions.',
+        },
+      ),
+      ingredient(
+        'greek-yoghurt-low-fat-natural',
+        'Натуральний грецький йогурт зі зниженим вмістом жиру',
+        4,
+        'tbsp',
+        'dairy',
+      ),
+    ],
+    stepsUk: [
+      'Розігріти антипригарну пательню на середньо-низькому вогні та додати спред зі зниженим вмістом жиру.',
+      'Додати нарізані навскіс банани й обережно смажити 2 хвилини. Додати апельсиновий сік і готувати ще 30–40 секунд. Посипати натертою апельсиновою цедрою, не допускаючи надмірного розм’якшення бананів.',
+      'Розділити на 4 миски та додати до кожної порції 1 tablespoon натурального грецького йогурту.',
+    ],
+    technologyNotesUk: [
+      'Source-authored zest and juice of 1 orange представлені одним цілим апельсином без вигадування об’єму соку або маси цедри.',
+      'Process water, garnish і окремий safety endpoint не застосовні.',
+    ],
+    warningsUk: [
+      'Смаження, стиглі фрукти, цитрус і молочний topping можуть підходити не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Soft banana, але frying і citrus залежать від переносимості; determinants — method і acid.',
+      ],
+      [
+        'individual_tolerance',
+        'Fruit soft, але spread і orange залишаються індивідуальними.',
+      ],
+      ['not_compatible', 'Frying, citrus і intact chunks не відповідають №5п.'],
+      [
+        'individual_tolerance',
+        '172 kcal із concentrated ripe fruit потребують контролю порції.',
+      ],
+      [
+        'not_compatible',
+        '24 г sugars на порцію створюють пряме цукрове навантаження.',
+      ],
+      [
+        'compatible',
+        '0.1 г salt і помірна порція підтримують low-sodium determinant.',
+      ],
+      ['not_compatible', 'Orange zest/juice і frying можуть стимулювати.'],
+      [
+        'not_compatible',
+        'Citrus і fried fruit під час flare не є нейтральними.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії soft banana можливий лише за переносимістю citrus і dairy.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['nhs-warm-bananas-yoghurt'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-carrot-courgette-muffins-nhs',
+    slug: 'morkviano-kabachkovi-mafiny',
+    titleUk: 'Морквяно-кабачкові мафіни',
+    summaryUk:
+      'Оригінальні солоні мафіни NHS із морквою, кабачком, цільнозерновим самопідіймальним борошном і вівсяними пластівцями.',
+    category: 'bakery',
+    baseServings: 8,
+    yieldAmount: 8,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '8 мафінів, по одному на порцію.',
+    prepMinutes: 15,
+    cookMinutes: 30,
+    timeNotesUk:
+      'Картка вказує cook 30 хвилин; method задає bake 25–30 хвилин, потім охолодження на решітці.',
+    temperatureC: 180,
+    ingredients: [
+      ingredient(
+        'spread-lower-fat',
+        'Спред зі зниженим вмістом жиру',
+        125,
+        'g',
+        'oils',
+        { noteUk: 'Розтопити й трохи охолодити.' },
+      ),
+      ingredient('milk-fat-free', 'Знежирене молоко', 2, 'tbsp', 'dairy'),
+      ingredient('egg', 'Великі курячі яйця', 2, 'piece', 'eggs', {
+        state: 'raw',
+        noteUk: 'Збити перед змішуванням.',
+      }),
+      ingredient('carrot', 'Терта морква', 100, 'g', 'vegetables', {
+        state: 'raw',
+      }),
+      ingredient('zucchini', 'Тертий кабачок', 100, 'g', 'vegetables', {
+        state: 'raw',
+      }),
+      ingredient(
+        'wholemeal-self-raising-flour',
+        'Цільнозернове самопідіймальне борошно',
+        100,
+        'g',
+        'grains',
+        { state: 'dry' },
+      ),
+      ingredient('baking-powder', 'Розпушувач', 1, 'tsp', 'other', {
+        state: 'dry',
+      }),
+      ingredient('mixed-herbs-dried', 'Суміш сушених трав', 1, 'tsp', 'herbs', {
+        state: 'dry',
+      }),
+      ingredient('oats', 'Вівсяні пластівці', 75, 'g', 'grains', {
+        state: 'dry',
+      }),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 180°C (160°C із вентилятором, gas mark 4). Вистелити 8 комірок форми паперовими формочками або квадратами паперу для випічки.',
+      'Змішати розтоплений і трохи охолоджений спред, молоко та збиті яйця. Додати терті моркву й кабачок.',
+      'В окремій великій мисці змішати цільнозернове самопідіймальне борошно, розпушувач, сушені трави та вівсяні пластівці.',
+      'Обережно вмішати вологу суміш у суху, не перемішуючи надмірно. Розподілити у 8 формочок і випікати 25–30 хвилин, доки мафіни стануть пружними й золотистими. Охолодити на решітці.',
+    ],
+    technologyNotesUk: [
+      'Source-authored oven variants 180°C conventional / 160°C fan збережені; temperatureC використовує основну 180°C.',
+      'Food-safety endpoint для egg-containing baked matrix є source visual endpoint firm and golden; numeric core temperature не додано.',
+      'Source дозволяє заморожувати охолоджені мафіни у пакеті або контейнері до 3 місяців.',
+      'Process water, optional ingredients і garnish відсутні.',
+    ],
+    warningsUk: [
+      'Цільнозернове борошно, oats, herbs і baked crust можуть підходити не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Wholemeal flour, oats, herbs і crust не відповідають щадній текстурі.',
+      ],
+      [
+        'individual_tolerance',
+        'Baked vegetable snack, але spread і oats потребують індивідуальної оцінки.',
+      ],
+      [
+        'not_compatible',
+        'Coarse whole grain і baked crust не відповідають №5п.',
+      ],
+      [
+        'individual_tolerance',
+        '200 kcal і 12 г fat на мафін потребують контролю порції.',
+      ],
+      [
+        'individual_tolerance',
+        'Whole grains мають структуру, але starch portion залишається determinant.',
+      ],
+      [
+        'individual_tolerance',
+        'Source reports 0.6 г salt на порцію; determinant — sodium.',
+      ],
+      [
+        'not_compatible',
+        'Mixed herbs і baked coarse texture можуть стимулювати.',
+      ],
+      [
+        'not_compatible',
+        'Whole grains, vegetable fiber і crust під час flare не є нейтральними.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії grain/vegetable muffin можливий лише за особистою переносимістю.',
+      ],
+    ]),
+    allergens: ['глютен', 'молоко', 'яйця'],
+    lactoseStatus: 'contains',
+    sourceIds: ['nhs-carrot-courgette-muffins'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -4234,9 +4737,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 29) {
+  if (productionRecipes.length !== 33) {
     throw new Error(
-      'Production-каталог після batch 08 має містити рівно 29 рецептів.',
+      'Production-каталог після batch 09 має містити рівно 33 рецепти.',
     );
   }
 
