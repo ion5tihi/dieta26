@@ -15,13 +15,13 @@ function renderRoute(route = '/recipes') {
 }
 
 describe('production recipe catalog UI', () => {
-  it('показує рівно двадцять шість production-рецептів без demo fixtures', () => {
+  it('показує рівно двадцять дев’ять production-рецептів без demo fixtures', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(26);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(26);
-    expect(screen.getByText('26 перевірених рецептів')).toBeInTheDocument();
+    ).toHaveLength(29);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(29);
+    expect(screen.getByText('29 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(
@@ -350,6 +350,55 @@ describe('production recipe detail UI', () => {
     ).toHaveAttribute(
       'href',
       'https://www.mayoclinic.org/healthy-lifestyle/recipes/blackened-sole/rcp-20197679',
+    );
+    expect(
+      screen.getByRole('table', { name: 'Таблиця сумісності' }),
+    ).toBeInTheDocument();
+  });
+
+  it('показує три detail pages Batch 08, exact quantities, optional і source links', () => {
+    const hen = renderRoute('/recipes/zapechena-kornishska-kurka');
+    expect(
+      screen.getByText('Ціла корнішська курка (2 lb)').closest('li'),
+    ).toHaveTextContent('907.18464 г');
+    expect(screen.getAllByText(/160°F/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/165°F/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('link', { name: 'Roasted Cornish hen' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/roasted-cornish-hen/rcp-20197741',
+    );
+    hen.unmount();
+
+    const beets = renderRoute('/recipes/zapekanyi-buriak-z-chebretsem');
+    expect(
+      screen.getByText('Середні золотисті або червоні буряки').closest('li'),
+    ).toHaveTextContent('2 шт.');
+    expect(screen.getByText(/golden or red/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Thyme roasted beets' }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/thyme-roasted-beets/rcp-20197766',
+    );
+    beets.unmount();
+
+    renderRoute('/recipes/apelsynovi-skibochky-z-tsytrusovym-syropom');
+    expect(
+      screen.getByText('Свіжий апельсиновий сік').closest('li'),
+    ).toHaveTextContent('354.882 мл');
+    expect(
+      screen.getByText('Апельсиновий лікер').closest('li'),
+    ).toHaveTextContent('2 ст. л. (необов’язковий гарнір)');
+    expect(screen.queryByText(/^Вода$/)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('link', {
+        name: 'Orange slices with citrus syrup',
+      }),
+    ).toHaveAttribute(
+      'href',
+      'https://www.mayoclinic.org/healthy-lifestyle/recipes/orange-slices-with-citrus-syrup/rcp-20049616',
     );
     expect(
       screen.getByRole('table', { name: 'Таблиця сумісності' }),

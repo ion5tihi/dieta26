@@ -362,6 +362,47 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production використовує source-authored sea bass і broiler branch; cooking spray та pepper to taste лишаються невиміряними process notes.',
   },
+  {
+    id: 'mayo-roasted-cornish-hen',
+    title: 'Roasted Cornish hen',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/roasted-cornish-hen/rcp-20197741',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Mayo Clinic Healthy Living Program.',
+    notesUk:
+      'Production зберігає whole-bird roast, проміжний endpoint 160°F, відпочинок до 165°F і видалення шкіри перед подачею.',
+  },
+  {
+    id: 'mayo-thyme-roasted-beets',
+    title: 'Thyme roasted beets',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/thyme-roasted-beets/rcp-20197766',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Mayo Clinic Healthy Living Program.',
+    notesUk:
+      'Production зберігає source-authored branch golden or red beets, два етапи запікання та точні ложки приправ.',
+  },
+  {
+    id: 'mayo-orange-slices-citrus-syrup',
+    title: 'Orange slices with citrus syrup',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/orange-slices-with-citrus-syrup/rcp-20049616',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-24',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production зберігає optional orange liqueur, citrus syrup і measured mint garnish; технологічна вода не входить до shopping.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -591,6 +632,17 @@ export const productionProducts = parseProductDefinitionCollection([
     'spices',
     'tsp',
   ),
+  product('cornish-hen-whole', 'ціла корнішська курка', 'poultry', 'g'),
+  product('orange-fresh', 'свіжий апельсин', 'fruits', 'piece'),
+  product(
+    'beet-medium',
+    'середній буряк (золотистий або червоний)',
+    'vegetables',
+    'piece',
+  ),
+  product('honey-dark', 'темний мед', 'other', 'tbsp'),
+  product('orange-liqueur', 'апельсиновий лікер', 'other', 'tbsp'),
+  product('mint-fresh', 'свіжа м’ята', 'herbs', 'piece'),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -3823,6 +3875,345 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-roasted-cornish-hen-mayo',
+    slug: 'zapechena-kornishska-kurka',
+    titleUk: 'Запечена корнішська курка',
+    summaryUk:
+      'Оригінальна корнішська курка Mayo Clinic, запечена з апельсином, часником, чебрецем і розмарином.',
+    category: 'main',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції, приблизно по 4 oz готового м’яса.',
+    prepMinutes: 0,
+    cookMinutes: 45,
+    timeNotesUk:
+      'Запікати 30–45 хвилин до 160°F, потім дати відпочити під фольгою 10–15 хвилин до 165°F.',
+    temperatureC: 190.555555556,
+    ingredients: [
+      ingredient(
+        'cornish-hen-whole',
+        'Ціла корнішська курка (2 lb)',
+        907.18464,
+        'g',
+        'poultry',
+        {
+          state: 'whole',
+          noteUk:
+            '2 lb точно нормалізовано як 907.18464 г за затвердженим у Batch 08 коефіцієнтом 453.59232 г/lb.',
+        },
+      ),
+      ingredient('orange-fresh', 'Апельсин', 1, 'piece', 'fruits', {
+        state: 'whole',
+        noteUk: 'Розрізати на четвертинки.',
+      }),
+      ingredient('garlic-clove', 'Зубчики часнику', 2, 'piece', 'vegetables', {
+        state: 'raw',
+      }),
+      ingredient(
+        'thyme-fresh',
+        'Подрібнений свіжий чебрець',
+        1,
+        'tsp',
+        'herbs',
+        { state: 'raw' },
+      ),
+      ingredient(
+        'rosemary-fresh',
+        'Подрібнений свіжий розмарин',
+        1,
+        'tsp',
+        'herbs',
+        { state: 'raw' },
+      ),
+      ingredient('kosher-salt', 'Кошерна сіль', 0.75, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        0.25,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 375°F (приблизно 191°C).',
+      'Покласти четвертинки апельсина та зубчики часнику в порожнину курки.',
+      'Змішати чебрець, розмарин, кошерну сіль і чорний перець та рівномірно натерти сумішшю курку.',
+      'Покласти курку грудкою догори у форму й запікати 30–45 хвилин, доки термометр у найтовстішій частині стегна покаже 160°F (приблизно 71°C).',
+      'Накрити фольгою й залишити на 10–15 хвилин; температура має піднятися щонайменше до 165°F (приблизно 74°C).',
+      'Зняти та викинути шкіру, розділити курку на четвертини й подати.',
+    ],
+    technologyNotesUk: [
+      'Production використовує затверджене в research точне перетворення 2 lb = 907.18464 г без зміни source quantity.',
+      'Апельсин і часник є виміряними складниками для порожнини птиці та входять до shopping.',
+      'Збережено обидва source-authored safety endpoints: 160°F перед відпочинком і щонайменше 165°F після нього.',
+    ],
+    warningsUk: [
+      'Безпечний кінцевий endpoint після відпочинку — щонайменше 165°F (приблизно 74°C).',
+      'Перед подачею шкіру потрібно зняти; апельсин, часник, перець і трави можуть підходити не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Часник, перець і цитрусове запікання не відповідають щадному напряму; determinants — garlic, pepper і citrus roast.',
+      ],
+      [
+        'individual_tolerance',
+        'Шкіру знімають, але whole-bird roast і сіль потребують індивідуальної оцінки; determinants — roast і sodium.',
+      ],
+      [
+        'not_compatible',
+        'Ціла запечена птиця й aromatics не мають суворо щадної текстури №5п; determinants — texture і seasoning.',
+      ],
+      [
+        'individual_tolerance',
+        'Порція м’яса без шкіри відносно нежирна, але птиця готується зі шкірою; determinant — skin-on cooking.',
+      ],
+      [
+        'compatible',
+        'Рецепт не містить концентрованого крохмалю або цукру; determinants — poultry і measured orange.',
+      ],
+      [
+        'not_compatible',
+        '3/4 tsp солі для невеликої птиці не підтримує low-sodium profile; determinant — added salt.',
+      ],
+      [
+        'not_compatible',
+        'Часник, цитрус і перець можуть стимулювати; determinants — aromatics, acid і pepper.',
+      ],
+      [
+        'not_compatible',
+        'Aromatics і roast texture під час flare не є нейтральними; determinants — garlic, citrus і method.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії м’ясо без шкіри можливе лише за переносимістю citrus і garlic; determinants — acid і allium.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-roasted-cornish-hen'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-thyme-roasted-beets-mayo',
+    slug: 'zapekanyi-buriak-z-chebretsem',
+    titleUk: 'Запечений буряк із чебрецем',
+    summaryUk:
+      'Оригінальний гарнір Mayo Clinic із золотистого або червоного буряка, оливкової олії та свіжого чебрецю.',
+    category: 'side',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції, приблизно по 1/2 cup.',
+    prepMinutes: 0,
+    cookMinutes: 50,
+    timeNotesUk:
+      'Запікати загорнуті буряки 40 хвилин до м’якості, а після очищення та приправлення — ще 5–10 хвилин.',
+    temperatureC: 204.444444444,
+    ingredients: [
+      ingredient(
+        'beet-medium',
+        'Середні золотисті або червоні буряки',
+        2,
+        'piece',
+        'vegetables',
+        {
+          state: 'whole',
+          noteUk:
+            'Збережено source-authored взаємозамінну branch: golden or red.',
+        },
+      ),
+      ingredient('olive-oil', 'Оливкова олія', 1, 'tbsp', 'oils'),
+      ingredient(
+        'thyme-fresh',
+        'Подрібнений свіжий чебрець',
+        1,
+        'tsp',
+        'herbs',
+        { state: 'raw' },
+      ),
+      ingredient('salt', 'Сіль', 0.25, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        0.25,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 400°F (приблизно 204°C).',
+      'Зрізати стебла й листя буряків, залишивши приблизно 1 inch стебла; кожен буряк окремо загорнути у фольгу.',
+      'Запікати приблизно 40 хвилин або доки буряки стануть м’якими; вийняти з духовки, охолодити й очистити.',
+      'Нарізати буряки шматочками, змішати з оливковою олією, чебрецем, сіллю та чорним перцем.',
+      'Повернути у форму й запікати ще 5–10 хвилин, доки буряк повністю прогріється.',
+    ],
+    technologyNotesUk: [
+      'Source дозволяє golden або red beets без переваги одного варіанта; production не підмінює цю branch.',
+      'Вода та інші process materials у source card відсутні.',
+    ],
+    warningsUk: [
+      'Буряк подається шматочками з перцем і чебрецем, тому текстура та приправи підходять не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Перець і запечені шматочки не є м’яким протертим варіантом; determinants — pepper і roast chunks.',
+      ],
+      [
+        'compatible',
+        'Помірна кількість олії та ніжний запечений овоч відповідають low-fat determinant.',
+      ],
+      [
+        'individual_tolerance',
+        'Буряк ніжний, але волокнисті шматочки й перець індивідуальні; determinants — fiber, chunks і pepper.',
+      ],
+      [
+        'compatible',
+        'Овочевий гарнір містить лише 1 tbsp олії на 4 порції; determinant — modest oil.',
+      ],
+      [
+        'compatible',
+        'Немає концентрованого вуглеводу або доданого цукру; determinant — whole vegetable.',
+      ],
+      [
+        'individual_tolerance',
+        'Є додана сіль, хоча решта складу проста; determinant — sodium.',
+      ],
+      [
+        'individual_tolerance',
+        'Чебрець і перець можуть стимулювати; determinants — herbs і pepper.',
+      ],
+      [
+        'not_compatible',
+        'Клітковина й шматочки буряка під час flare не є нейтральними; determinants — fiber і texture.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії буряк можливий лише за особистою переносимістю; determinant — beet fiber.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-thyme-roasted-beets'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-orange-slices-citrus-syrup-mayo',
+    slug: 'apelsynovi-skibochky-z-tsytrusovym-syropom',
+    titleUk: 'Апельсинові скибочки з цитрусовим сиропом',
+    summaryUk:
+      'Оригінальний десерт Mayo Clinic зі свіжих апельсинів, апельсинового соку, темного меду та м’яти.',
+    category: 'dessert',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '4 порції: приблизно по одному нарізаному апельсину із сиропом.',
+    prepMinutes: 0,
+    cookMinutes: 10,
+    timeNotesUk:
+      'Сироп simmer приблизно 5 хвилин, потім вариться з цедрою ще 3–5 хвилин; десерт можна охолоджувати до 3 годин.',
+    ingredients: [
+      ingredient('orange-fresh', 'Апельсини', 4, 'piece', 'fruits', {
+        state: 'whole',
+        noteUk:
+          'Цедру зняти з одного з цих чотирьох апельсинів; це не додаткова закупівельна кількість.',
+      }),
+      ingredient(
+        'orange-juice',
+        'Свіжий апельсиновий сік',
+        354.882,
+        'ml',
+        'fruits',
+        {
+          noteUk: '1 1/2 US cups точно нормалізовано як 354.882 мл.',
+        },
+      ),
+      ingredient('honey-dark', 'Темний мед', 2, 'tbsp', 'other'),
+      ingredient('orange-liqueur', 'Апельсиновий лікер', 2, 'tbsp', 'other', {
+        optional: true,
+        noteUk: 'Source-authored optional ingredient; по 1 1/2 tsp на порцію.',
+      }),
+      ingredient('mint-fresh', 'Гілочки свіжої м’яти', 4, 'piece', 'herbs', {
+        state: 'raw',
+        noteUk: 'По одній гілочці для garnish кожної порції.',
+      }),
+    ],
+    stepsUk: [
+      'Зняти цедру з одного апельсина тонкими смужками. Зрізати верх і низ кожного апельсина, видалити шкірку та білу частину, нарізати плоди тонкими кружальцями й розкласти на 4 тарілки.',
+      'Покласти смужки цедри в невелику каструлю, залити водою, довести до кипіння й кип’ятити 1 хвилину; відцідити та занурити цедру в холодну воду.',
+      'В іншій каструлі з’єднати апельсиновий сік і темний мед, довести до кипіння, зменшити вогонь і simmer приблизно 5 хвилин.',
+      'Відцідити цедру, додати її до сиропу й варити ще 3–5 хвилин, доки цедра стане прозорою. Зняти з вогню та охолодити.',
+      'Полити апельсинові скибочки сиропом і охолоджувати до 3 годин.',
+      'За бажанням додати до кожної порції по 1 1/2 tsp апельсинового лікеру; прикрасити гілочкою м’яти.',
+    ],
+    technologyNotesUk: [
+      'Вода для короткого варіння й холодного занурення цедри є невиміряним process material і не входить до shopping.',
+      'Цедра походить з одного з чотирьох виміряних апельсинів і не створює окремої shopping position.',
+      'Optional orange liqueur збережено як 2 tbsp total та виключено з shopping за замовчуванням.',
+    ],
+    warningsUk: [
+      'Цитрусова кислота, цедра й концентрований медово-соковий сироп можуть підходити не всім профілям.',
+      'Апельсиновий лікер необов’язковий і містить алкоголь.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Цитрусова кислота, цедра й сироп не відповідають щадному напряму; determinants — citrus acid, zest і syrup.',
+      ],
+      [
+        'individual_tolerance',
+        'Десерт без жиру, але концентровані citrus і honey індивідуальні; determinants — juice і honey.',
+      ],
+      [
+        'not_compatible',
+        'Кислота, сироп та цілі скибочки фруктів не відповідають №5п; determinants — acid, syrup і intact fruit.',
+      ],
+      [
+        'not_compatible',
+        'Медово-соковий сироп є energy-dense; determinants — honey і concentrated juice.',
+      ],
+      [
+        'not_compatible',
+        'Сік із медом створюють концентроване цукрове навантаження; determinants — juice і honey.',
+      ],
+      [
+        'compatible',
+        'Натрій і жир практично відсутні, якщо optional liqueur не додавати; determinants — no salt і no fat.',
+      ],
+      [
+        'not_compatible',
+        'Цитрус і цедра можуть виражено стимулювати; determinants — acid і zest.',
+      ],
+      [
+        'not_compatible',
+        'Кислота й концентрований сік під час flare не є нейтральними; determinants — citrus і syrup.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії очищений цитрус усе одно залежить від особистої переносимості; determinant — citrus acid.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-orange-slices-citrus-syrup'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -3843,9 +4234,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 26) {
+  if (productionRecipes.length !== 29) {
     throw new Error(
-      'Production-каталог після batch 07 має містити рівно 26 рецептів.',
+      'Production-каталог після batch 08 має містити рівно 29 рецептів.',
     );
   }
 

@@ -217,6 +217,20 @@ quantities, yield, process materials, metric/safety blockers та одним р�
 ProductDefinition, source registry, UI, routes, PWA, push і deploy не
 змінювалися. Наступний крок — лише окремо санкціонований 9P.
 
+### Підетап 9P. Погоджений імпорт Batch 08
+
+Статус: завершено 2026-07-24 за окремим ручним рішенням. Імпортовано лише
+B08-03, B08-10 і B08-11 як `original` без adaptations; каталог містить 29
+рецептів. Дев’ять hold/reject-кандидатів не імпортовано. Перевірено canonical
+sources, source-native quantities, два poultry safety endpoints, explicit beet
+branch, process water, measured optional liqueur, scaling, shopping і повні
+compatibility matrices 27/27.
+
+Catalog marker — `production-catalog-2026-07-24-batch-08`; persistence schema
+лишилася v1, а збережений marker Batch 07 визначається чинним механізмом як
+stale. Calculation core, shopping logic, UI, routes, PWA і service worker не
+змінювалися. Push і deploy не виконувалися; Batch 09 не розпочато.
+
 Етап 9 готовий, коли погоджені джерела відкриваються, production-дані валідні,
 адаптації видимі, а розрахунки та критичні сценарії протестовані.
 

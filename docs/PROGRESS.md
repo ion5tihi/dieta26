@@ -4,13 +4,11 @@
 
 ## Поточний етап
 
-Підетап 9O. Документальне дослідження Batch 08.
+Підетап 9P. Погоджений production-імпорт Batch 08.
 
-Статус: завершено. Відкрито й перевірено 12 нових canonical cards
-B08-01…B08-12; створено candidate, source та compatibility audits 12×9.
-Рішення: 3 `accept_for_9p`, 7 `hold_for_metric_data`, 0 `reject_duplicate`,
-2 `reject`. Production-каталог лишився на 26 рецептах, marker —
-`production-catalog-2026-07-24-batch-07`, persistence schema — v1.
+Статус: завершено. Імпортовано лише B08-03, B08-10 і B08-11 як `original`
+без adaptations. Production-каталог містить 29 рецептів, marker —
+`production-catalog-2026-07-24-batch-08`, persistence schema — v1.
 
 ## Стартова точка
 
@@ -46,6 +44,52 @@ B08-01…B08-12; створено candidate, source та compatibility audits 12
   рецептів.
 
 ## Реалізовано
+
+### Підетап 9P — восьмий production-batch
+
+- Повторно відкрито canonical recipe cards Mayo Clinic; source title, publisher,
+  author, yield, servings, ingredients, quantities, method, temperatures і
+  endpoints не суперечать Batch 08 research audits.
+- Імпортовано лише B08-03 «Запечена корнішська курка»
+  (`recipe-roasted-cornish-hen-mayo`,
+  `zapechena-kornishska-kurka`), B08-10 «Запечений буряк із чебрецем»
+  (`recipe-thyme-roasted-beets-mayo`, `zapekanyi-buriak-z-chebretsem`) і
+  B08-11 «Апельсинові скибочки з цитрусовим сиропом»
+  (`recipe-orange-slices-citrus-syrup-mayo`,
+  `apelsynovi-skibochky-z-tsytrusovym-syropom`).
+- Усі три recipes мають `originStatus: original`, порожні `adaptations` і
+  повні audited compatibility matrices 9/9; разом 27/27 entries перенесено без
+  переоцінювання.
+- Source fidelity: B08-03 зберігає 2 lb = 907.18464 г за затвердженою
+  Batch 08 conversion, 375°F, endpoint 160°F та rest до 165°F і видалення
+  шкіри; B08-10 зберігає explicit golden-or-red branch і два етапи 40 +
+  5–10 хвилин при 400°F; B08-11 зберігає 1 1/2 cup = 354.882 мл соку,
+  measured optional 2 tbsp liqueur, measured mint garnish і process water
+  лише у видимій технологічній примітці.
+- Додано мінімальні ProductDefinition: `cornish-hen-whole`, `orange-fresh`,
+  `beet-medium`, `honey-dark`, `orange-liqueur`, `mint-fresh`. Повторно
+  використано `garlic-clove`, `thyme-fresh`, `rosemary-fresh`, `kosher-salt`,
+  `black-pepper-ground`, `olive-oil`, `salt`, `orange-juice`. Allowed units
+  чинних definitions не розширювалися; duplicate й orphan products відсутні.
+- Додано три per-recipe Mayo Clinic source records, оскільки чинний registry
+  зберігає canonical title/URL/attribution окремо для кожної recipe card.
+- Production count — 29; попередні 26 IDs і порядок незмінні. Catalog marker —
+  `production-catalog-2026-07-24-batch-08`; schema — v1. Marker Batch 07
+  перевірено як stale без зміни persistence алгоритму.
+- Formatter і `format:check` успішні; lint — без warnings; targeted catalog/UI —
+  2 files / 47 tests; targeted persistence — 2 files / 22 tests; full suite —
+  14 files / 189 tests.
+- Production build успішний: main chunk 563.63 kB, gzip 153.34 kB; PWA
+  precache — 10 entries. Є лише відомий Vite warning про chunk понад 500 kB.
+  `git diff --check` успішний.
+- HTTP smoke повернув 200 для shell, catalog, трьох detail routes і shopping.
+  Mobile QA 390×844 підтвердила 29 cards, три detail pages, читабельні
+  quantities, canonical attribution/links, compatibility і додавання до
+  shopping; horizontal overflow, stale warning після актуального стану та
+  console warnings/errors відсутні.
+- Calculation core, shopping logic, UI implementation, routes, PWA, service
+  worker і research documents не змінювалися. Push і deploy не виконувалися;
+  Batch 09 не розпочато.
 
 ### Підетап 9O — документальне дослідження Batch 08
 
@@ -543,6 +587,5 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Наступний крок — лише окремо санкціонований production-імпорт 9P. Не
-імпортувати Batch 08, не робити push або deploy без окремої прямої команди
-користувача.
+Наступний крок — лише окремо санкціоноване завдання після 9P. Не починати
+Batch 09, не робити push або deploy без окремої прямої команди користувача.
