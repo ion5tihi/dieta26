@@ -4,13 +4,13 @@
 
 ## Поточний етап
 
-Підетап 9N. Сьомий production-batch.
+Підетап 9O. Документальне дослідження Batch 08.
 
-Статус: завершено. За окремим ручним рішенням імпортовано лише B07-07, B07-08
-і B07-09 як `original` без adaptations. Production-каталог розширено з 23 до
-26 рецептів; marker оновлено до
-`production-catalog-2026-07-24-batch-07`, persistence schema лишилася v1.
-Наступний окремий етап — документальне дослідження Batch 08; його не розпочато.
+Статус: завершено. Відкрито й перевірено 12 нових canonical cards
+B08-01…B08-12; створено candidate, source та compatibility audits 12×9.
+Рішення: 3 `accept_for_9p`, 7 `hold_for_metric_data`, 0 `reject_duplicate`,
+2 `reject`. Production-каталог лишився на 26 рецептах, marker —
+`production-catalog-2026-07-24-batch-07`, persistence schema — v1.
 
 ## Стартова точка
 
@@ -46,6 +46,25 @@
   рецептів.
 
 ## Реалізовано
+
+### Підетап 9O — документальне дослідження Batch 08
+
+- До нумерації відсіяно canonical cards, уже досліджені в Batch 01–07.
+- Безпосередньо відкрито 12 нових Mayo Clinic recipe cards; зафіксовано
+  publisher, byline, URL, yield, servings, повний склад, source-native
+  quantities, method, stage times, temperature, endpoint, process water,
+  unmeasured components і duplicate finding.
+- Рекомендовано для окремого 9P лише B08-03, B08-10 і B08-11.
+- B08-04…B08-09 і B08-12, крім B08-10/B08-11, лишено
+  `hold_for_metric_data`; B08-01/B08-02 відхилено через недостатній poultry
+  endpoint, а B08-01 також має integral wine.
+- Compatibility заповнена 108/108 із чинними determinants і profile-source
+  references. Original recipes не отримали автоматичних adaptations.
+- Production catalog, ProductDefinition, source registry, calculation,
+  shopping, UI, routes, PWA, marker і persistence schema не змінювалися.
+- Створено `RECIPE_CANDIDATES_BATCH_08.md`,
+  `RECIPE_SOURCE_AUDIT_BATCH_08.md` і
+  `RECIPE_COMPATIBILITY_AUDIT_BATCH_08.md`.
 
 ### Підетап 9N — сьомий production-batch
 
@@ -524,6 +543,6 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Наступний крок — окремо санкціоноване документальне дослідження Batch 08.
-Не формувати кандидатів Batch 08, не робити push або deploy без окремої прямої
-команди користувача.
+Наступний крок — лише окремо санкціонований production-імпорт 9P. Не
+імпортувати Batch 08, не робити push або deploy без окремої прямої команди
+користувача.

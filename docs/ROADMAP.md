@@ -202,6 +202,21 @@ registry, persistence і detail routes. Catalog marker —
 Наступний окремий етап — документальне дослідження Batch 08. Його не розпочато;
 файли й candidates Batch 08 не створювалися, push і deploy не виконувалися.
 
+### Підетап 9O. Документальне дослідження Batch 08
+
+Статус: завершено 2026-07-24. Після duplicate gate безпосередньо відкрито й
+перевірено рівно 12 нових Mayo Clinic canonical cards B08-01…B08-12. Створено
+candidate/source audits і повну compatibility-матрицю 12×9 із source-native
+quantities, yield, process materials, metric/safety blockers та одним рішенням
+на кандидата.
+
+Рішення: B08-03, B08-10 і B08-11 — `accept_for_9p`; сім кандидатів —
+`hold_for_metric_data`; B08-01 і B08-02 — `reject`; duplicate candidates
+відсутні. Production-каталог лишився на 26 рецептах, marker —
+`production-catalog-2026-07-24-batch-07`, persistence schema — v1. Code,
+ProductDefinition, source registry, UI, routes, PWA, push і deploy не
+змінювалися. Наступний крок — лише окремо санкціонований 9P.
+
 Етап 9 готовий, коли погоджені джерела відкриваються, production-дані валідні,
 адаптації видимі, а розрахунки та критичні сценарії протестовані.
 
