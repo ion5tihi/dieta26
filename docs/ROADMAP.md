@@ -352,6 +352,31 @@ calculation/shopping semantics, storage key, UI implementation, routes, PWA
 Наступним може бути лише окремо санкціоноване документальне дослідження Batch
 12.
 
+### Підетап 9W. Документальне дослідження Recipe Batch 12
+
+Статус: завершено 2026-07-25. На чинних 40 production recipes перераховано
+gap analysis: 13 main, 8 breakfast, 6 soup, по 5 dessert/side і по 1
+snack/drink/bakery; vegetarian/chicken/fish = 28/5/7, але серед main лише 1
+vegetarian, а legume/tofu-led production відсутній. №5п і
+НЯК-загострення не мають жодного production `compatible`; coverage —
+360/360.
+
+Безпосередньо перевірено рівно 12 нових canonical cards B12-01…B12-12:
+11 MedlinePlus/NLM і 1 King Arthur Baking. Рішення: B12-06 — `accept`;
+решта 11 — `hold` із точними fidelity blockers; `reject` — 0. Shortlist
+містить лише B12-06. Duplicate audit проти 40 production recipes, source
+registry та Batch 01–11: 12 unique IDs/URLs/identities, 0 exact,
+redirect/mirror, prior-card або functional duplicates. Research
+compatibility — 108/108, C/I/N = 15/41/52.
+
+Production count лишився 40; marker —
+`production-catalog-2026-07-25-batch-11`, persistence schema — v1.
+Production catalog, ProductDefinition/source registry, schemas, diet
+profiles, code, tests, calculation/shopping, persistence, UI, routes, PWA,
+configuration і dependencies не змінювалися. Production-імпорт Batch 12,
+research Batch 13, push і deploy не виконувалися. Наступним може бути лише
+окремо санкціонований production-імпорт прийнятого кандидата Batch 12.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

@@ -4,21 +4,19 @@
 
 ## Поточний етап
 
-Підетап 9V. Production-імпорт Recipe Batch 11.
+Підетап 9W. Документальне дослідження Recipe Batch 12.
 
-Статус: завершено. Імпортовано лише B11-01, B11-02 і B11-03 як
-source-original без adaptations. Дев’ять `hold` B11-04…B11-12 не
-імпортовано. Три canonical MedlinePlus cards повторно відкрито 2026-07-25;
-title, yield, serving size, quantities, process, endpoints, cooling і storage
-збігаються з source audit 9U.
+Статус: завершено. Досліджено рівно 12 нових canonical source-original
+candidates B12-01…B12-12: 1 `accept`, 11 `hold`, 0 `reject`; shortlist —
+лише B12-06. Усі 12 pages безпосередньо відкрито, source fidelity,
+representability, duplicates і повний authored склад перевірено.
 
-Production-каталог містить рівно 40 recipes зі збереженим порядком попередніх
-37. Compatibility: Batch 11 — 27/27, загалом — 360/360. Додано три
-недубльовані ProductDefinition і три per-recipe source records. Marker —
-`production-catalog-2026-07-25-batch-11`, persistence schema лишилася v1.
-Calculation/shopping semantics, storage key, schemas, diet profiles, UI,
-routes і PWA implementation не змінювалися. Batch 12, push і deploy не
-розпочиналися.
+Research compatibility — 108/108 із rationale кожної клітинки. Production
+лишився на 40 recipes і 360/360; marker —
+`production-catalog-2026-07-25-batch-11`, persistence schema v1. Production
+catalog, ProductDefinition/source registries, schemas, code, tests, UI,
+persistence, configuration і dependencies не змінювалися. Production-імпорт
+Batch 12, Batch 13, push і deploy не розпочиналися.
 
 ## Стартова точка
 
@@ -71,8 +69,40 @@ routes і PWA implementation не змінювалися. Batch 12, push і depl
   recipes, marker — `production-catalog-2026-07-25-batch-10`, schema — v1.
   Етап 9U завершено; Batch 11 research мав 12 candidates, 3 `accept`, 9
   `hold`, 0 `reject`, shortlist B11-01/B11-02/B11-03 і compatibility 108/108.
+- Старт 9W: чисте робоче дерево, гілка `master`, commit
+  `2eae86fa96cd42a711c9f0f5e23657a565d6ad2e`
+  (`feat: add eleventh production recipe batch`); production — 40 recipes,
+  Batch 11 production = 3 recipes і 27/27, total compatibility = 360/360,
+  marker — `production-catalog-2026-07-25-batch-11`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9W — дослідження Recipe Batch 12
+
+- На поточних 40 recipes перераховано categories: 13 main, 8 breakfast, 6
+  soup, по 5 dessert/side і по 1 snack/drink/bakery. За основою:
+  vegetarian/chicken/fish = 28/5/7, але серед main лише 1 vegetarian проти 5
+  chicken і 7 fish; legume/tofu-led production = 0.
+- Production status counts перераховано для всіх дев’яти profiles; №5п і
+  НЯК-загострення мають 0 `compatible`. Structural coverage — 360/360.
+- Безпосередньо відкрито 11 MedlinePlus/NLM cards і 1 King Arthur Baking
+  test-kitchen formula. Рівно 12 unique IDs/URLs/identities; 5 candidates
+  спрямовані на vegetarian main/soup-main, окремо досліджено snack, drink,
+  bakery, grain/vegetable side та egg breakfast.
+- Рішення: B12-06 Apple Sandwiches — `accept`; решта 11 — `hold` через
+  конкретні solid-volume, range, branch або unmeasured-liquid blockers;
+  `reject` — 0. Shortlist точно дорівнює одному accept.
+- Duplicate audit проти 40 production recipes, source registry і Batch
+  01–11: exact URL/redirect/mirror/prior-card/functional duplicates — 0.
+- Compatibility matrix — 12 × 9 = 108/108, кожна клітинка має status і
+  rationale; C/I/N = 15/41/52. Adaptations не створено.
+- Створено `RECIPE_CANDIDATES_BATCH_12.md`,
+  `RECIPE_SOURCE_AUDIT_BATCH_12.md` і
+  `RECIPE_COMPATIBILITY_AUDIT_BATCH_12.md`. Production count — 40, marker —
+  Batch 11, schema — v1; code/schema/tests/UI/persistence/configuration diff
+  відсутній.
+- Production-імпорт Batch 12 і research Batch 13 не починалися. Push і deploy
+  не виконувалися.
 
 ### Підетап 9V — одинадцятий production-batch
 
@@ -808,11 +838,12 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Етап 9V завершено 2026-07-25. Імпортовано рівно B11-01, B11-02 і B11-03 як
-source-original; B11-04…B11-12 лишилися `hold` і відсутні в production.
-Production-каталог містить 40 recipes, compatibility — 360/360, marker —
-`production-catalog-2026-07-25-batch-11`, persistence schema — v1.
+Етап 9W завершено 2026-07-25. Research Batch 12: 12 candidates, 1 `accept`,
+11 `hold`, 0 `reject`; shortlist — лише B12-06; compatibility — 108/108.
+Production-каталог містить 40 recipes, production compatibility — 360/360,
+marker — `production-catalog-2026-07-25-batch-11`, persistence schema — v1.
 
 Наступний крок не розпочато й потребує окремої прямої команди користувача.
-Можливе лише окремо санкціоноване документальне дослідження Batch 12. Не
-починати Batch 12, push або deploy.
+Можливий лише окремо санкціонований production-імпорт прийнятого кандидата
+Batch 12. Не починати production Batch 12, research Batch 13, push або
+deploy.
