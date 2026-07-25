@@ -19,9 +19,9 @@ describe('production recipe catalog UI', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(33);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(33);
-    expect(screen.getByText('33 перевірених рецептів')).toBeInTheDocument();
+    ).toHaveLength(37);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(37);
+    expect(screen.getByText('37 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(

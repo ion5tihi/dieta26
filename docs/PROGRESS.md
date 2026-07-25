@@ -4,19 +4,18 @@
 
 ## Поточний етап
 
-Підетап 9S. Документальне дослідження Recipe Batch 10.
+Підетап 9T. Production-імпорт Recipe Batch 10.
 
-Статус: завершено. Для каталогу з 33 recipes виконано gap analysis і напряму
-перевірено 12 нових NHS canonical cards B10-01…B10-12. Рішення:
-4 `accept_for_9t`, 8 `hold_for_metric_data`, 0 `reject_duplicate`, 0 `reject`.
-Shortlist 9T: B10-01, B10-02, B10-03 і B10-07. Duplicate audit: 12 унікальних
-ID/URL, 0 exact і 0 functional matches. Compatibility: 108/108.
+Статус: завершено. Імпортовано рівно B10-01, B10-02, B10-03 і B10-07 як
+`original` без adaptations; вісім `hold_for_metric_data` не імпортовано.
+Production-каталог містить 37 recipes, marker —
+`production-catalog-2026-07-25-batch-10`, persistence schema — v1.
 
-Production-каталог лишився на 33 recipes, marker —
-`production-catalog-2026-07-24-batch-09`, persistence schema — v1. Production
-code, ProductDefinition, source registry, schema, calculation, shopping,
-persistence, tests, UI, routes і PWA не змінювалися. Push/deploy не
-виконувалися; 9T не розпочато.
+Додано чотири canonical NHS source entries, 10 мінімальних ProductDefinition і
+повні production compatibility matrices 36/36 без переоцінювання. Попередні 33
+recipes та їхній порядок незмінні. Calculation, shopping semantics, persistence
+schema, UI, routes, PWA і service worker не змінювалися. Push/deploy не
+виконувалися; Batch 11 не розпочато.
 
 ## Стартова точка
 
@@ -54,8 +53,71 @@ persistence, tests, UI, routes і PWA не змінювалися. Push/deploy �
   `cc19db9d4cab7a7cc790c60a93ea4b5a7bc770ed`
   (`docs: research ninth recipe batch`); production-каталог — рівно 29
   рецептів, marker — `production-catalog-2026-07-24-batch-08`, schema — v1.
+- Старт 9T: чисте робоче дерево, гілка `master`, commit
+  `ceb039e0cd68351dc35b35205e3b13459af81496`
+  (`docs: research tenth recipe batch`); production-каталог — рівно 33
+  recipes, marker — `production-catalog-2026-07-24-batch-09`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9T — десятий production-batch
+
+- Повторно відкрито чотири canonical NHS Healthier Families cards; title,
+  publisher, URL, yield, ingredients, quantities, optional branches, process,
+  times і endpoints відповідають аудитам 9S.
+- Імпортовано:
+  - B10-01 «Вівсяна каша «Три ведмеді»»
+    (`recipe-three-bears-breakfast-nhs`, `vivsiana-kasha-try-vedmedi`) — 4
+    порції, 6 ingredients; endpoint: загущення, 3–4 хвилини слабкого кипіння,
+    подати одразу;
+  - B10-02 «Проста вівсянка на ніч» (`recipe-easy-overnight-oats-nhs`,
+    `prosta-vivsianka-na-nich`) — 4 порції, 8 ingredients; endpoint:
+    refrigerate overnight;
+  - B10-03 «Просте бананове морозиво»
+    (`recipe-easy-banana-ice-cream-nhs`, `proste-bananove-morozyvo`) — 4
+    порції, 1 ingredient; endpoint: freeze щонайменше 2 години/overnight і
+    подрібнити до гладкої кремової текстури;
+  - B10-07 «Середземноморська картопля з овочами»
+    (`recipe-mediterranean-potato-tray-bake-nhs`,
+    `seredzemnomorska-kartoplia-z-ovochamy`) — 4 порції, 8 ingredients;
+    endpoint: 200°C, 20 хвилин до м’якості, optional pesto +5 хвилин, подати
+    одразу.
+- B10-01 зберігає exact 1 litre молока як 1000 ml із видимою source note.
+  B10-01/B10-02 зберігають measured fresh/frozen fruit branches. B10-07 має
+  рівно п’ять measured optional ingredients; shopping виключає їх за
+  замовчуванням і включає лише після явного перемикача.
+- Додано 10 ProductDefinition: `yoghurt-low-fat-natural`,
+  `cranberries-dried`, `apricots-ready-to-eat`, `sultanas`,
+  `apple-juice-unsweetened`, `salad-potatoes`, `pine-nuts`, `aubergine`,
+  `bell-pepper-red`, `red-pesto`. Інші ingredients використовують чинні
+  canonical products.
+- Додано source entries `nhs-three-bears-breakfast`,
+  `nhs-easy-overnight-oats`, `nhs-easy-banana-ice-cream` і
+  `nhs-mediterranean-potato-tray-bake`.
+- Усі чотири recipes мають `originStatus: original`, порожні `adaptations`,
+  `medically_checked` і повні audited matrices 9/9; разом 36/36 entries.
+  Вісім hold URL/recipes відсутні в production registry/catalog.
+- Production count — 37; попередні 33 IDs та порядок незмінні. Marker —
+  `production-catalog-2026-07-25-batch-10`; schema — v1. Saved Batch 09 marker
+  лишається читабельним і визначається чинним signature/catalog механізмом як
+  stale без міграції.
+- Targeted suite — 3 files / 74 tests; full suite — 14 files / 202 tests.
+  Formatter, `format:check`, lint, explicit typecheck, catalog/reference/orphan
+  integrity, calculation/shopping, persistence hydration і production build
+  успішні.
+- Build: main chunk 602.52 kB (gzip 161.53 kB), PWA precache — 10 entries /
+  610.42 KiB. Лишився відомий non-blocking Vite warning про chunk понад 500 kB.
+- Mobile QA 390×844 підтвердила 37 cards, чотири detail routes, повні
+  ingredients/steps/source links, profile filters і прихований за замовчуванням
+  `individual_tolerance`. Shopping додав усі чотири recipes, зберіг 8 порцій
+  B10-01, агрегував 550 г oats і 2 л milk, виключив/увімкнув 5 optional,
+  переніс pantry→purchased і відновив selection, optional policy, servings,
+  calculated list та purchased mark після reload. Horizontal overflow,
+  `NaN`, `undefined`, console warnings і console errors відсутні.
+- Recipe/product schemas, diet profiles, compatibility methodology,
+  calculation/shopping semantics, persistence schema, UI implementation,
+  routes, PWA та service worker не змінювалися. Push і deploy не виконувалися;
+  Batch 11 не розпочато.
 
 ### Підетап 9R — дев’ятий production-batch
 
@@ -638,10 +700,10 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Етап 9R завершено 2026-07-24. Production-каталог містить 33 рецепти, marker —
-`production-catalog-2026-07-24-batch-09`, persistence schema — v1. Імпортовано
-лише погоджені B09-01, B09-02, B09-04 і B09-12; вісім hold-кандидатів не
+Етап 9T завершено 2026-07-25. Production-каталог містить 37 рецептів, marker —
+`production-catalog-2026-07-25-batch-10`, persistence schema — v1. Імпортовано
+лише погоджені B10-01, B10-02, B10-03 і B10-07; вісім hold-кандидатів не
 імпортовано.
 
-Наступний крок не розпочато й потребує окремої прямої команди користувача. Не
-починати Batch 10, push або deploy.
+Наступний крок не розпочато й потребує окремої прямої команди користувача.
+Можливий лише окремий research Batch 11. Не починати Batch 11, push або deploy.

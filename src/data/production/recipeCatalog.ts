@@ -455,6 +455,58 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає source-authored wholemeal flour, vegetable masses, 180°C oven і visual endpoint firm and golden.',
   },
+  {
+    id: 'nhs-three-bears-breakfast',
+    title: 'Three bears breakfast recipe',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/three-bears-breakfast/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-25',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production зберігає повний склад каші, виміряну воду, fruit branch і подачу одразу після приготування.',
+  },
+  {
+    id: 'nhs-easy-overnight-oats',
+    title: 'Easy overnight oats recipe',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/easy-overnight-oats/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-25',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production зберігає всі сухофрукти, сік, measured berry branches і охолодження протягом ночі.',
+  },
+  {
+    id: 'nhs-easy-banana-ice-cream',
+    title: 'Easy banana ice cream recipe',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/easy-frozen-banana-ice-cream/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-25',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production зберігає однокомпонентний рецепт із чотирьох дуже стиглих бананів; optional twist не входить до base recipe.',
+  },
+  {
+    id: 'nhs-mediterranean-potato-tray-bake',
+    title: 'Mediterranean potato tray bake recipe',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/mediterranean-potato-bake/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-25',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production зберігає точну mandatory основу та всі п’ять виміряних swappable-or-optional ingredients як optional.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -727,6 +779,31 @@ export const productionProducts = parseProductDefinitionCollection([
     'g',
   ),
   product('baking-powder', 'розпушувач', 'other', 'tsp'),
+  product(
+    'yoghurt-low-fat-natural',
+    'натуральний йогурт зі зниженим вмістом жиру',
+    'dairy',
+    'tbsp',
+  ),
+  product('cranberries-dried', 'сушена журавлина', 'fruits', 'g'),
+  product(
+    'apricots-ready-to-eat',
+    'готова до споживання курага',
+    'fruits',
+    'g',
+  ),
+  product('sultanas', 'родзинки султана', 'fruits', 'g'),
+  product(
+    'apple-juice-unsweetened',
+    'несолоджений яблучний сік',
+    'fruits',
+    'ml',
+  ),
+  product('salad-potatoes', 'салатна картопля', 'vegetables', 'g'),
+  product('pine-nuts', 'кедрові горіхи', 'other', 'g'),
+  product('aubergine', 'баклажан', 'vegetables', 'piece'),
+  product('bell-pepper-red', 'червоний солодкий перець', 'vegetables', 'piece'),
+  product('red-pesto', 'червоний песто', 'other', 'tbsp'),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -4717,13 +4794,431 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-three-bears-breakfast-nhs',
+    slug: 'vivsiana-kasha-try-vedmedi',
+    titleUk: 'Вівсяна каша «Три ведмеді»',
+    summaryUk:
+      'Оригінальна каша NHS із вівсяних пластівців на нежирному молоці з натуральним йогуртом, яблуком і малиною.',
+    category: 'breakfast',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції каші.',
+    prepMinutes: 5,
+    cookMinutes: 8,
+    timeNotesUk:
+      'Кашу нагрівають до загущення, потім готують на слабкому вогні ще 3–4 хвилини.',
+    ingredients: [
+      ingredient(
+        'oats',
+        'Вівсяні пластівці з високим вмістом клітковини',
+        200,
+        'g',
+        'grains',
+        { state: 'dry' },
+      ),
+      ingredient('milk-low-fat', 'Молоко жирністю 1%', 1000, 'ml', 'dairy', {
+        noteUk: 'Точна конверсія source-authored 1 litre.',
+      }),
+      ingredient('water', 'Холодна вода', 80, 'ml', 'other'),
+      ingredient(
+        'yoghurt-low-fat-natural',
+        'Натуральний йогурт зі зниженим вмістом жиру',
+        4,
+        'tbsp',
+        'dairy',
+      ),
+      ingredient('apple', 'Яблуко', 1, 'piece', 'fruits', {
+        state: 'raw',
+        noteUk: 'Видалити серцевину й тонко нарізати.',
+      }),
+      ingredient('raspberry', 'Малина', 40, 'g', 'fruits', {
+        noteUk:
+          'Джерело використовує розморожену малину, але дозволяє свіжу в тій самій кількості.',
+      }),
+    ],
+    stepsUk: [
+      'З’єднати в каструлі вівсяні пластівці, молоко й холодну воду. Нагрівати, постійно помішуючи, доки каша загусне.',
+      'Зменшити вогонь і продовжувати готувати 3–4 хвилини, не припиняючи помішувати.',
+      'Розподілити кашу між чотирма мисками, додати йогурт, тонко нарізане яблуко й малину та подати одразу.',
+    ],
+    technologyNotesUk: [
+      'Виміряні 80 мл води є складовою source-original формули та лишаються структурованим інгредієнтом.',
+      'Source information про water/alternative milk і mango/pineapple/canned fruit є substitutions, а не складом base recipe.',
+      'Endpoint: каша загусла після нагрівання і 3–4 хвилин на слабкому вогні; подати одразу.',
+    ],
+    warningsUk: [
+      'Яблучна шкірка, малинове насіння, овес і молочні продукти можуть підходити не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'М’яка каша, але яблучна шкірка, ягоди й молочні продукти залежать від переносимості.',
+      ],
+      [
+        'compatible',
+        'Варена крупа, нежирні молочні продукти та відсутність смаження відповідають ключовим determinants.',
+      ],
+      [
+        'individual_tolerance',
+        'Основа м’яка, але насіння малини, яблуко й молочні продукти індивідуальні.',
+      ],
+      [
+        'individual_tolerance',
+        '344 ккал і фруктові цукри потребують урахування порції.',
+      ],
+      [
+        'individual_tolerance',
+        '48 г вуглеводів на порцію потребують індивідуального контролю.',
+      ],
+      [
+        'compatible',
+        '0,3 г солі й помірна жирність на порцію підтримують low-sodium determinant.',
+      ],
+      [
+        'individual_tolerance',
+        'Сирі фрукти можуть стимулювати й залежать від переносимості.',
+      ],
+      [
+        'not_compatible',
+        'Насіння малини, яблучна шкірка й молочні продукти не відповідають суворій flare-основі.',
+      ],
+      [
+        'individual_tolerance',
+        'Овес, фрукти й молочні продукти в ремісії залежать від переносимості.',
+      ],
+    ]),
+    allergens: ['глютен', 'молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['nhs-three-bears-breakfast'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-easy-overnight-oats-nhs',
+    slug: 'prosta-vivsianka-na-nich',
+    titleUk: 'Проста вівсянка на ніч',
+    summaryUk:
+      'Оригінальний no-cook сніданок NHS із вівсяних пластівців, сухофруктів, яблучного соку, йогурту та ягід.',
+    category: 'breakfast',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції вівсянки.',
+    prepMinutes: 10,
+    cookMinutes: 0,
+    timeNotesUk: 'Суміш потрібно накрити й охолоджувати протягом ночі.',
+    ingredients: [
+      ingredient(
+        'oats',
+        'Вівсяні пластівці з високим вмістом клітковини',
+        150,
+        'g',
+        'grains',
+        { state: 'dry' },
+      ),
+      ingredient('cranberries-dried', 'Сушена журавлина', 25, 'g', 'fruits', {
+        state: 'dry',
+      }),
+      ingredient(
+        'apricots-ready-to-eat',
+        'Готова до споживання курага',
+        50,
+        'g',
+        'fruits',
+        { state: 'dry', noteUk: 'Нарізати перед змішуванням.' },
+      ),
+      ingredient('sultanas', 'Родзинки султана', 25, 'g', 'fruits', {
+        state: 'dry',
+      }),
+      ingredient(
+        'apple-juice-unsweetened',
+        'Несолоджений яблучний сік',
+        300,
+        'ml',
+        'fruits',
+      ),
+      ingredient(
+        'yoghurt-low-fat-natural',
+        'Натуральний йогурт зі зниженим вмістом жиру',
+        8,
+        'tbsp',
+        'dairy',
+      ),
+      ingredient(
+        'blueberry-fresh-or-frozen',
+        'Чорниця свіжа або заморожена',
+        100,
+        'g',
+        'fruits',
+        { noteUk: 'Заморожену ягоду розморозити.' },
+      ),
+      ingredient(
+        'raspberry',
+        'Малина свіжа або заморожена',
+        100,
+        'g',
+        'fruits',
+        { noteUk: 'Заморожену ягоду розморозити.' },
+      ),
+    ],
+    stepsUk: [
+      'У великій мисці змішати вівсяні пластівці, сушену журавлину, нарізану курагу й родзинки.',
+      'Додати яблучний сік, добре перемішати, накрити та поставити в холодильник на ніч.',
+      'Вранці розділити замочену суміш між чотирма мисками. До кожної порції додати 2 tablespoons йогурту та рівномірно розкласти ягоди.',
+    ],
+    technologyNotesUk: [
+      'Source alternatives dried cherries/raisins і banana/apple toppings не входять до base recipe.',
+      'Fresh-or-frozen berry branch не змінює виміряних 100 г кожної ягоди.',
+      'Endpoint: суміш охолоджувалася протягом ночі; числовий safety endpoint джерелом не наведений.',
+    ],
+    warningsUk: [
+      'Сухофрукти, ягідне насіння, сік і високий вміст клітковини можуть підходити не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Сухофрукти, ягідне насіння й грубі високоволокнисті пластівці не відповідають щадній основі.',
+      ],
+      [
+        'individual_tolerance',
+        'Смаження відсутнє, але сухофрукти й високий вміст клітковини індивідуальні.',
+      ],
+      [
+        'not_compatible',
+        'Грубі пластівці та значна кількість сушених і свіжих фруктів не відповідають №5п.',
+      ],
+      [
+        'individual_tolerance',
+        '294 ккал із цукрами сухофруктів і соку потребують урахування порції.',
+      ],
+      [
+        'not_compatible',
+        '58 г вуглеводів і 29 г цукрів на порцію створюють пряме навантаження.',
+      ],
+      [
+        'compatible',
+        '0,2 г солі й 4 г жиру на порцію підтримують low-sodium determinant.',
+      ],
+      ['not_compatible', 'Сухофрукти та сирі ягоди можуть стимулювати.'],
+      [
+        'not_compatible',
+        'Високий вміст клітковини, сухофрукти й ягідне насіння не відповідають flare-основі.',
+      ],
+      [
+        'individual_tolerance',
+        'Овес, сухофрукти та ягоди в ремісії залежать від переносимості.',
+      ],
+    ]),
+    allergens: ['глютен', 'молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['nhs-easy-overnight-oats'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-easy-banana-ice-cream-nhs',
+    slug: 'proste-bananove-morozyvo',
+    titleUk: 'Просте бананове морозиво',
+    summaryUk:
+      'Оригінальний однокомпонентний десерт NHS із заморожених дуже стиглих бананів, збитих до кремової текстури.',
+    category: 'dessert',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції, по одному банану на порцію.',
+    prepMinutes: 5,
+    cookMinutes: 0,
+    timeNotesUk: 'Нарізані банани заморожують щонайменше 2 години або всю ніч.',
+    ingredients: [
+      ingredient('banana-ripe', 'Дуже стиглі банани', 4, 'piece', 'fruits', {
+        state: 'peeled',
+        noteUk: 'Нарізати перед заморожуванням.',
+      }),
+    ],
+    stepsUk: [
+      'Очистити й нарізати чотири дуже стиглі банани.',
+      'Заморожувати шматочки щонайменше 2 години або залишити в морозильнику на ніч.',
+      'Перекласти заморожені банани в кухонний комбайн і збити до гладкої кремової текстури. Розкласти по мисках.',
+    ],
+    technologyNotesUk: [
+      'Source suggestion про cinnamon або handful frozen fruit є optional twist і не входить до однокомпонентного base recipe.',
+      'Endpoint: гладка кремова текстура після подрібнення; числовий safety endpoint не застосовується.',
+    ],
+    warningsUk: [
+      'Дуже холодний концентрований фруктовий десерт може підходити не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'compatible',
+        'Гладкий банановий десерт не містить кислоти, спецій або грубих компонентів.',
+      ],
+      ['compatible', 'М’який знежирений фруктовий десерт без доданого жиру.'],
+      [
+        'individual_tolerance',
+        'Текстура гладка, але холодний концентрований фрукт залежить від переносимості.',
+      ],
+      [
+        'compatible',
+        '65 ккал на порцію без доданого цукру чи жиру підтримують energy determinant.',
+      ],
+      [
+        'individual_tolerance',
+        '14 г фруктових цукрів на порцію потребують індивідуального урахування.',
+      ],
+      [
+        'compatible',
+        'Слідові кількості солі й жиру підтримують low-sodium determinant.',
+      ],
+      [
+        'individual_tolerance',
+        'Дуже холодний солодкий фрукт залежить від переносимості.',
+      ],
+      [
+        'individual_tolerance',
+        'Гладкий фрукт без насіння, але холодна концентрована подача індивідуальна.',
+      ],
+      ['compatible', 'Один м’який фруктовий інгредієнт і гладка текстура.'],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['nhs-easy-banana-ice-cream'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-mediterranean-potato-tray-bake-nhs',
+    slug: 'seredzemnomorska-kartoplia-z-ovochamy',
+    titleUk: 'Середземноморська картопля з овочами',
+    summaryUk:
+      'Оригінальна запечена страва NHS із салатної картоплі, кедрових горіхів та виміряних optional середземноморських овочів і песто.',
+    category: 'main',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції (по 1/4 страви).',
+    prepMinutes: 10,
+    cookMinutes: 25,
+    timeNotesUk:
+      'Основа й вибрані овочі запікаються 20 хвилин; optional песто потребує ще 5 хвилин.',
+    temperatureC: 200,
+    ingredients: [
+      ingredient('salad-potatoes', 'Салатна картопля', 800, 'g', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Нарізати товстими скибками.',
+      }),
+      ingredient('pine-nuts', 'Кедрові горіхи', 50, 'g', 'other', {
+        state: 'dry',
+        noteUk: 'Подрібнити перед запіканням.',
+      }),
+      ingredient('olive-oil', 'Оливкова олія', 1, 'tsp', 'oils'),
+      ingredient('zucchini', 'Кабачок цукіні', 1, 'piece', 'vegetables', {
+        state: 'raw',
+        optional: true,
+        noteUk: 'Виміряний swappable-or-optional ingredient; нарізати.',
+      }),
+      ingredient('aubergine', 'Баклажан', 1, 'piece', 'vegetables', {
+        state: 'raw',
+        optional: true,
+        noteUk: 'Виміряний swappable-or-optional ingredient; нарізати.',
+      }),
+      ingredient(
+        'bell-pepper-red',
+        'Червоний солодкий перець',
+        1,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          optional: true,
+          noteUk:
+            'Виміряний swappable-or-optional ingredient; видалити насіння й нарізати.',
+        },
+      ),
+      ingredient(
+        'bell-pepper-yellow',
+        'Жовтий солодкий перець',
+        1,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          optional: true,
+          noteUk:
+            'Виміряний swappable-or-optional ingredient; видалити насіння й нарізати.',
+        },
+      ),
+      ingredient('red-pesto', 'Червоний песто', 1, 'tbsp', 'other', {
+        optional: true,
+        noteUk: 'Source прямо позначає red pesto optional.',
+      }),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 200°C (180°C із вентилятором, gas mark 6).',
+      'Викласти нарізану картоплю, вибрані виміряні овочі та подрібнені кедрові горіхи у велику форму для запікання. Полити оливковою олією й перемішати.',
+      'Запікати 20 хвилин або доки компоненти стануть м’якими. За використання песто додати його й повернути страву в духовку ще на 5 хвилин. Подати одразу.',
+    ],
+    technologyNotesUk: [
+      'П’ять measured swappable-or-optional ingredients збережено як optional без вибору прихованої заміни.',
+      'Source swap tips про broccoli, mushrooms, tinned/frozen vegetables і 400 г frozen Mediterranean vegetables не входять до base recipe.',
+      'Endpoint: картопля й вибрані овочі м’які після 20 хвилин; optional песто запікається ще 5 хвилин; подати одразу.',
+    ],
+    warningsUk: [
+      'Шкірки, кедрові горіхи, запечені овочі та optional песто можуть підходити не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Запечені шкірки, баклажан, перець і горіхи не відповідають щадній основі.',
+      ],
+      [
+        'individual_tolerance',
+        'Ненасичений жир, але запікання, горіхи й песто залежать від переносимості.',
+      ],
+      [
+        'not_compatible',
+        'Кедрові горіхи, шкірки та грубі запечені овочі не відповідають №5п.',
+      ],
+      [
+        'individual_tolerance',
+        '247 ккал, але 16,4 г жиру на порцію потребують урахування.',
+      ],
+      ['individual_tolerance', 'Порція картоплі потребує контролю вуглеводів.'],
+      [
+        'compatible',
+        '0,1 г солі до optional песто підтримує low-sodium determinant.',
+      ],
+      [
+        'not_compatible',
+        'Перець, баклажан, песто й запечена скоринка можуть стимулювати.',
+      ],
+      [
+        'not_compatible',
+        'Шкірки, горіхи/насіння та грубі запечені овочі не відповідають flare-основі.',
+      ],
+      [
+        'individual_tolerance',
+        'Овочі, горіхи й песто в ремісії залежать від переносимості.',
+      ],
+    ]),
+    allergens: ['кедрові горіхи'],
+    lactoseStatus: 'optional',
+    sourceIds: ['nhs-mediterranean-potato-tray-bake'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
 
 export const productionRecipeDataContainer = parseAppDataContainer({
   schemaVersion: 1,
-  exportedAt: '2026-07-24T00:00:00.000Z',
+  exportedAt: '2026-07-25T00:00:00.000Z',
   payload: {
     productDefinitions: productionProducts,
     sources: [...dietProfileSources, ...productionRecipeSources],
@@ -4737,9 +5232,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 33) {
+  if (productionRecipes.length !== 37) {
     throw new Error(
-      'Production-каталог після batch 09 має містити рівно 33 рецепти.',
+      'Production-каталог після batch 10 має містити рівно 37 рецептів.',
     );
   }
 
