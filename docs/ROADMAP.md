@@ -328,6 +328,30 @@ calculation, shopping, persistence, tests, UI, routes, PWA і configuration не
 розпочиналися. Наступним може бути лише окремо санкціонований production-імпорт
 прийнятих кандидатів Batch 11.
 
+### Підетап 9V. Production-імпорт Recipe Batch 11
+
+Статус: завершено 2026-07-25. Імпортовано лише B11-01, B11-02 і B11-03 як
+`original` без adaptations; B11-04…B11-12 зі статусом `hold` не імпортовано.
+Canonical MedlinePlus cards повторно перевірено; source-native yield,
+serving size, quantities, temperature, endpoints, cooling і storage
+збережено. B11-03 лишив повну залежність medium/large/extra-large =
+9/12/15 хвилин та негайне охолодження.
+
+Додано три per-recipe source records і три мінімальні недубльовані
+ProductDefinition: `parsnip`, `vegetable-oil`, `potato-baking-large`; решту
+products повторно використано за семантичною тотожністю. Production-каталог
+містить рівно 40 recipes зі збереженим порядком попередніх 37. Compatibility
+Batch 11 — 27/27, total — 360/360. Marker —
+`production-catalog-2026-07-25-batch-11`, persistence schema — v1.
+
+Formatter, `format:check`, lint, typecheck, 14 files / 207 tests, production
+build, PWA precache та mobile QA 390×844 успішні. Відомий Vite warning про
+chunk понад 500 kB лишився non-blocking. Schemas, diet profiles,
+calculation/shopping semantics, storage key, UI implementation, routes, PWA
+та service worker не змінювалися. Batch 12, push і deploy не виконувалися.
+Наступним може бути лише окремо санкціоноване документальне дослідження Batch
+12.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

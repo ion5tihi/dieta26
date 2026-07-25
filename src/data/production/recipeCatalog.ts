@@ -507,6 +507,48 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає точну mandatory основу та всі п’ять виміряних swappable-or-optional ingredients як optional.',
   },
+  {
+    id: 'medlineplus-roasted-parsnips-carrots',
+    title: 'Roasted Parsnips and Carrots',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine',
+    author: 'Food Hero',
+    url: 'https://medlineplus.gov/recipes/roasted-parsnips-and-carrots/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-25',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Food Hero; опубліковано MedlinePlus, U.S. National Library of Medicine.',
+    notesUk:
+      'Production зберігає точні маси коренеплодів, виміряні приправи, два етапи запікання та source-authored endpoint.',
+  },
+  {
+    id: 'medlineplus-potato-wedges',
+    title: 'Potato Wedges',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine',
+    author: 'Food Hero',
+    url: 'https://medlineplus.gov/recipes/potato-wedges/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-25',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Food Hero; опубліковано MedlinePlus, U.S. National Library of Medicine.',
+    notesUk:
+      'Production зберігає три великі картоплини, точну суміш приправ, шкірку та перевірку готовності виделкою.',
+  },
+  {
+    id: 'medlineplus-perfect-hard-cooked-eggs',
+    title: 'Perfect Hard-Cooked Eggs',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine',
+    author: 'Food Hero',
+    url: 'https://medlineplus.gov/recipes/perfect-hard-cooked-eggs/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-25',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і технологія: Food Hero; опубліковано MedlinePlus, U.S. National Library of Medicine.',
+    notesUk:
+      'Production зберігає залежність часу від розміру яйця, негайне охолодження та окремі строки зберігання.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -804,6 +846,14 @@ export const productionProducts = parseProductDefinitionCollection([
   product('aubergine', 'баклажан', 'vegetables', 'piece'),
   product('bell-pepper-red', 'червоний солодкий перець', 'vegetables', 'piece'),
   product('red-pesto', 'червоний песто', 'other', 'tbsp'),
+  product('parsnip', 'пастернак', 'vegetables', 'g', ['g', 'kg']),
+  product('vegetable-oil', 'рослинна олія', 'oils', 'tbsp', ['tbsp', 'tsp']),
+  product(
+    'potato-baking-large',
+    'велика картоплина для запікання',
+    'vegetables',
+    'piece',
+  ),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -5212,6 +5262,287 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-roasted-parsnips-carrots-medlineplus',
+    slug: 'zapecheni-pasternak-i-morkva',
+    titleUk: 'Запечені пастернак і морква',
+    summaryUk:
+      'Оригінальний гарнір Food Hero з пастернаку й моркви, запечених із виміряною рослинною олією та приправами.',
+    category: 'side',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '6 порцій; розмір порції — 1/2 cup (116 г).',
+    prepMinutes: 5,
+    cookMinutes: 30,
+    timeNotesUk:
+      'Загальний час — 35 хвилин; запікання складається з двох етапів по 10–15 хвилин.',
+    temperatureC: 204.444444444,
+    ingredients: [
+      ingredient('parsnip', 'Пастернак', 340.1942775, 'g', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Source quantity: 3/4 lb; нарізати однаковими шматочками.',
+      }),
+      ingredient('carrot', 'Морква', 340.1942775, 'g', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Source quantity: 3/4 lb; нарізати однаковими шматочками.',
+      }),
+      ingredient('vegetable-oil', 'Рослинна олія', 1, 'tbsp', 'oils'),
+      ingredient('salt', 'Сіль', 0.125, 'tsp', 'spices', { state: 'dry' }),
+      ingredient(
+        'garlic-powder',
+        'Часниковий порошок',
+        0.125,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        0.125,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 400°F (приблизно 204°C). Пастернак і моркву вимити щіткою під проточною водою та за потреби очистити.',
+      'Нарізати овочі однаковими брусками 3 × 1/2 inch або скибками завтовшки 1 inch.',
+      'Рівномірно змішати овочі з рослинною олією, сіллю, часниковим порошком і перцем.',
+      'Розкласти одним шаром на великому деку, лишаючи між шматочками щонайменше 1/4 inch. Запікати 10–15 хвилин, перемішати й запікати ще 10–15 хвилин до м’якості, золотистого кольору та місцями підрум’янення.',
+      'Залишки поставити в холодильник не пізніше ніж через 2 години.',
+    ],
+    technologyNotesUk: [
+      '3/4 lb кожного коренеплоду точно перераховано як 340,1942775 г без оцінювання маси окремої штуки.',
+      'Альтернативні форми нарізання збережено без зміни формули; endpoint: овочі м’які, золотисті й місцями підрум’янені.',
+    ],
+    warningsUk: [
+      'Запечені волокнисті коренеплоди та підрум’янена поверхня можуть підходити не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Запечені підрум’янені шматочки пастернаку й моркви та 4 г клітковини не відповідають механічно щадній основі.',
+      ],
+      [
+        'individual_tolerance',
+        'Рослинної олії небагато, але підрум’янена текстура коренеплодів залежить від переносимості.',
+      ],
+      [
+        'not_compatible',
+        'Запечені волокнисті коренеплоди й підрум’янена поверхня не відповідають щадному постгострому напряму.',
+      ],
+      [
+        'compatible',
+        '90 ккал, 2,5 г жиру та виміряна овочева порція підтримують determinants профілю.',
+      ],
+      [
+        'individual_tolerance',
+        '16 г вуглеводів і солодкі коренеплоди потребують урахування порції.',
+      ],
+      [
+        'compatible',
+        '95 мг натрію на порцію та відсутність насиченого соусу підтримують low-sodium determinant.',
+      ],
+      ['compatible', 'Прості термічно оброблені овочі без гострого garnish.'],
+      [
+        'not_compatible',
+        'Цілі волокнисті коренеплоди й підрум’янення не відповідають низьковолокнистій flare-основі.',
+      ],
+      [
+        'individual_tolerance',
+        'Термічно оброблені коренеплоди можуть підходити в ремісії, але клітковина й порція індивідуальні.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['medlineplus-roasted-parsnips-carrots'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-potato-wedges-medlineplus',
+    slug: 'kartopliani-chastochky-zi-spetsiiamy',
+    titleUk: 'Картопляні часточки зі спеціями',
+    summaryUk:
+      'Оригінальні картопляні часточки Food Hero зі шкіркою, рослинною олією та точною сумішшю паприки, часнику, чилі й цибулі.',
+    category: 'side',
+    baseServings: 8,
+    yieldAmount: 8,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '8 порцій; розмір порції — 3 часточки (119 г).',
+    prepMinutes: 10,
+    cookMinutes: 30,
+    timeNotesUk:
+      'Загальний час — 40 хвилин; фактичний час запікання залежить від розміру часточок.',
+    temperatureC: 232.222222222,
+    ingredients: [
+      ingredient(
+        'potato-baking-large',
+        'Великі картоплини для запікання',
+        3,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk:
+            'Добре вимити, не очищати; кожну картоплину розрізати вздовж на 8 часточок.',
+        },
+      ),
+      ingredient('vegetable-oil', 'Рослинна олія', 3, 'tbsp', 'oils'),
+      ingredient('paprika-ground', 'Мелена паприка', 1.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('garlic-powder', 'Часниковий порошок', 1.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('chili-powder', 'Порошок чилі', 1.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('onion-powder', 'Цибулевий порошок', 1.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 450°F (приблизно 232°C). Картоплю ретельно вимити, не очищаючи від шкірки.',
+      'Кожну картоплину розрізати вздовж на 8 часточок.',
+      'Змішати рослинну олію з паприкою, часниковим порошком, порошком чилі та цибулевим порошком і вкрити сумішшю боки кожної часточки.',
+      'Розкласти часточки на деку з проміжками й запікати 30 хвилин. Оскільки час залежить від розміру, перевірити готовність проколюванням виделкою.',
+      'Залишки поставити в холодильник не пізніше ніж через 2 години.',
+    ],
+    technologyNotesUk: [
+      'Source note «adjust seasoning to taste» не змінює точну базову формулу й не додає невиміряних ingredients.',
+      'Endpoint: після 30 хвилин запікання готовність підтверджується виделкою; числової food-safety температури джерело не наводить.',
+    ],
+    warningsUk: [
+      'Картопляна шкірка, запечена скоринка, чилі, паприка, часник і цибуля можуть підходити не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Неочищені часточки, чилі, паприка, часник, цибуля та запечена скоринка є грубими й стимулювальними.',
+      ],
+      [
+        'not_compatible',
+        'Гостра суміш приправ і підрум’янена картопля не відповідають щадній технології №5.',
+      ],
+      [
+        'not_compatible',
+        'Шкірка, 3 tablespoons олії, чотири виразні приправи й скоринка не відповідають постгострому напряму.',
+      ],
+      [
+        'individual_tolerance',
+        '160 ккал на порцію, але картопля з олією потребує індивідуального енергетичного контексту.',
+      ],
+      [
+        'not_compatible',
+        '25 г вуглеводів на порцію з картоплі без білкового компонента створюють пряме вуглеводне навантаження.',
+      ],
+      [
+        'compatible',
+        'Source nutrition повідомляє лише 30 мг натрію на порцію.',
+      ],
+      [
+        'not_compatible',
+        'Чилі, паприка, часниковий і цибулевий порошки мають стимулювальний характер.',
+      ],
+      [
+        'not_compatible',
+        'Картопляна шкірка, запечена скоринка й спеції не відповідають flare-текстурі.',
+      ],
+      [
+        'individual_tolerance',
+        'Картопля може підходити в ремісії, але повна гостра неочищена порція залежить від переносимості.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['medlineplus-potato-wedges'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-perfect-hard-cooked-egg-medlineplus',
+    slug: 'iaitse-zvarene-kruto',
+    titleUk: 'Яйце, зварене круто',
+    summaryUk:
+      'Оригінальна технологія Food Hero для яйця, звареного круто, з окремим часом витримки за розміром і негайним охолодженням.',
+    category: 'breakfast',
+    baseServings: 1,
+    yieldAmount: 1,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '1 порція — 1 яйце (50 г).',
+    prepMinutes: 5,
+    cookMinutes: 20,
+    timeNotesUk:
+      'Загальний час — 25 хвилин; у гарячій воді витримувати 9, 12 або 15 хвилин залежно від розміру яйця.',
+    ingredients: [
+      ingredient('egg', 'Куряче яйце', 1, 'piece', 'eggs', {
+        state: 'whole',
+        noteUk:
+          'Published yield і serving size визначають одне яйце на одну порцію.',
+      }),
+    ],
+    stepsUk: [
+      'Вимити руки з милом і водою. Викласти яйця одним шаром у каструлю та залити холодною водою так, щоб вона покривала їх щонайменше на 1 inch.',
+      'На сильному вогні довести воду лише до повного кипіння, після чого зняти каструлю з вогню й накрити кришкою або тарілкою.',
+      'Залишити яйця в гарячій воді: середні — на 9 хвилин, великі — на 12 хвилин, extra-large — на 15 хвилин.',
+      'Негайно злити воду. Подати теплими або повністю охолодити під холодною проточною водою чи в крижаній воді.',
+      'Поставити в холодильник не пізніше ніж через 2 години. Очищені яйця використати протягом 2 днів, у шкаралупі зберігати до 1 тижня.',
+    ],
+    technologyNotesUk: [
+      'Холодна вода для покриття, промивання або крижаної ванни є невиміряним process material і не входить до shopping.',
+      'Source-authored гілку medium 9 / large 12 / extra-large 15 хвилин збережено повністю; один довільний час не обрано.',
+      'Числової food-safety температури джерело не наводить; endpoint визначено повним кипінням, витримкою за розміром і негайним охолодженням.',
+    ],
+    warningsUk: [
+      'Тверда текстура цілого яйця та жирність жовтка можуть підходити не всім профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Ціле тверде яйце не відповідає м’якій паровій або протертій текстурі, яку підкреслює №4.',
+      ],
+      [
+        'individual_tolerance',
+        'Смаження відсутнє, але твердий жовток і ціле яйце залежать від переносимості.',
+      ],
+      [
+        'individual_tolerance',
+        '5 г жиру в одному яйці й тверда текстура потребують клінічного та індивідуального контексту.',
+      ],
+      [
+        'individual_tolerance',
+        '70 ккал, але жир і холестерин жовтка роблять частоту та порцію контекстними.',
+      ],
+      [
+        'compatible',
+        'Нуль вуглеводів і відсутність доданого цукру підтримують determinant профілю.',
+      ],
+      [
+        'compatible',
+        '70 мг натрію без доданої солі або соусу підтримують low-sodium determinant.',
+      ],
+      ['compatible', 'Однокомпонентний варений білковий продукт без спецій.'],
+      [
+        'individual_tolerance',
+        'Клітковина відсутня, але тверде яйце й жовток можуть не підходити під час активних симптомів.',
+      ],
+      [
+        'compatible',
+        'Одне термічно оброблене яйце без клітковини й спецій має точну порцію.',
+      ],
+    ]),
+    allergens: ['яйце'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['medlineplus-perfect-hard-cooked-eggs'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -5232,9 +5563,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 37) {
+  if (productionRecipes.length !== 40) {
     throw new Error(
-      'Production-каталог після batch 10 має містити рівно 37 рецептів.',
+      'Production-каталог після batch 11 має містити рівно 40 рецептів.',
     );
   }
 

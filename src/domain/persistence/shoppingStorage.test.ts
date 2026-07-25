@@ -181,7 +181,7 @@ describe('shopping storage adapter', () => {
       purchased: false,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-25-batch-10',
+      'production-catalog-2026-07-25-batch-11',
     );
   });
 
@@ -219,7 +219,7 @@ describe('shopping storage adapter', () => {
       purchased: true,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-25-batch-10',
+      'production-catalog-2026-07-25-batch-11',
     );
   });
 
@@ -258,12 +258,12 @@ describe('shopping storage adapter', () => {
       purchased: true,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-25-batch-10',
+      'production-catalog-2026-07-25-batch-11',
     );
   });
 
   it('restores every Batch 10 recipe while the saved Batch 09 marker becomes stale', () => {
-    const batch10 = productionRecipes.slice(33);
+    const batch10 = productionRecipes.slice(33, 37);
     expect(batch10).toHaveLength(4);
     const itemKey = 'salad-potatoes\u001fraw\u001fmass';
     const storage = new MemoryStorage();
@@ -298,6 +298,45 @@ describe('shopping storage adapter', () => {
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
       'production-catalog-2026-07-24-batch-09',
+    );
+  });
+
+  it('restores every Batch 11 recipe while the saved Batch 10 marker becomes stale', () => {
+    const batch11 = productionRecipes.slice(37);
+    expect(batch11).toHaveLength(3);
+    const itemKey = 'egg\u001fwhole\u001fpiece';
+    const storage = new MemoryStorage();
+    const selections = batch11.map((item, index) => ({
+      recipeId: item.id,
+      servings: item.baseServings + index,
+      selectedAt: `2026-07-25T15:0${index}:00.000Z`,
+    }));
+    expect(
+      createShoppingStorageAdapter(storage).save({
+        selectedRecipes: selections,
+        includeOptionalIngredients: false,
+        hasCalculated: true,
+        lastCalculationSignature: 'batch-11-signature',
+        itemMarks: {
+          [itemKey]: { pantryExcluded: false, purchased: true },
+        },
+        catalogVersion: 'production-catalog-2026-07-25-batch-10',
+      }).ok,
+    ).toBe(true);
+
+    const loaded = createShoppingStorageAdapter(storage).loadOnce(
+      new Set(productionRecipes.map(({ id }) => id)),
+    );
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.schemaVersion).toBe(1);
+    expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
+    expect(loaded.envelope.payload.itemMarks[itemKey]).toEqual({
+      pantryExcluded: false,
+      purchased: true,
+    });
+    expect(loaded.envelope.payload.catalogVersion).toBe(
+      'production-catalog-2026-07-25-batch-10',
     );
   });
 

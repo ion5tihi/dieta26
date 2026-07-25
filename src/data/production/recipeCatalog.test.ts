@@ -15,18 +15,18 @@ import {
   productionRecipeSources,
 } from './recipeCatalog';
 
-describe('production recipe batches 01–10', () => {
+describe('production recipe batches 01–11', () => {
   it('валідує container та integrity guards', () => {
     expect(parseAppDataContainer(productionRecipeDataContainer)).toEqual(
       productionRecipeDataContainer,
     );
     expect(assertProductionRecipeIntegrity()).toBeUndefined();
-    expect(productionRecipes).toHaveLength(37);
+    expect(productionRecipes).toHaveLength(40);
   });
 
   it('має унікальні ID/slug, HTTPS-джерела, attribution і verification без demo-ознак', () => {
-    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(37);
-    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(37);
+    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(40);
+    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(40);
     expect(new Set(productionProducts.map(({ id }) => id)).size).toBe(
       productionProducts.length,
     );
@@ -772,7 +772,7 @@ describe('production recipe batches 01–10', () => {
       'tomatillo-salsa',
       'wheat-tortilla-6-inch',
     ];
-    expect(productionProducts).toHaveLength(123);
+    expect(productionProducts).toHaveLength(126);
     expect(
       productionProducts
         .filter(({ id }) => newProductIds.includes(id))
@@ -1163,7 +1163,7 @@ describe('production recipe batches 01–10', () => {
   it('зберігає канонічні source URL і не імпортує вісім hold candidates Batch 06', () => {
     expect(
       productionRecipeSources
-        .slice(-18, -14)
+        .slice(-21, -17)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -1508,7 +1508,7 @@ describe('production recipe batches 01–10', () => {
   it('зберігає три accepted source URL Batch 07 і виключає всі hold/reject URL', () => {
     expect(
       productionRecipeSources
-        .slice(-14, -11)
+        .slice(-17, -14)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -1749,7 +1749,7 @@ describe('production recipe batches 01–10', () => {
   it('зберігає три accepted source URL Batch 08 і виключає hold/reject URL', () => {
     expect(
       productionRecipeSources
-        .slice(-11, -8)
+        .slice(-14, -11)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -1986,7 +1986,9 @@ describe('production recipe batches 01–10', () => {
 
   it('зберігає чотири canonical NHS sources Batch 09 і не імпортує hold URL', () => {
     expect(
-      productionRecipeSources.slice(-8, -4).map(({ id, url }) => ({ id, url })),
+      productionRecipeSources
+        .slice(-11, -7)
+        .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
         id: 'nhs-blueberry-banana-smoothie',
@@ -2240,7 +2242,7 @@ describe('production recipe batches 01–10', () => {
       'recipe-carrot-courgette-muffins-nhs',
     ]);
 
-    const batch10 = productionRecipes.slice(33);
+    const batch10 = productionRecipes.slice(33, 37);
     expect(
       batch10.map(({ id, slug, titleUk, baseServings, ingredients }) => ({
         id,
@@ -2298,7 +2300,7 @@ describe('production recipe batches 01–10', () => {
 
   it('зберігає canonical sources і не імпортує вісім hold URL Batch 10', () => {
     expect(
-      productionRecipeSources.slice(-4).map(({ id, url }) => ({ id, url })),
+      productionRecipeSources.slice(-7, -3).map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
         id: 'nhs-three-bears-breakfast',
@@ -2378,7 +2380,7 @@ describe('production recipe batches 01–10', () => {
         'individual_tolerance',
       ],
     ];
-    productionRecipes.slice(33).forEach((recipe, index) => {
+    productionRecipes.slice(33, 37).forEach((recipe, index) => {
       expect(recipe.dietCompatibility.map(({ status }) => status)).toEqual(
         expectedStatuses[index],
       );
@@ -2386,7 +2388,7 @@ describe('production recipe batches 01–10', () => {
   });
 
   it('додає лише потрібні products і безпечно масштабує shopping Batch 10', () => {
-    expect(productionProducts.slice(-10).map(({ id }) => id)).toEqual([
+    expect(productionProducts.slice(-13, -3).map(({ id }) => id)).toEqual([
       'yoghurt-low-fat-natural',
       'cranberries-dried',
       'apricots-ready-to-eat',
@@ -2399,7 +2401,7 @@ describe('production recipe batches 01–10', () => {
       'red-pesto',
     ]);
 
-    const batch10 = productionRecipes.slice(33);
+    const batch10 = productionRecipes.slice(33, 37);
     for (const recipe of batch10) {
       const scaled = scaleRecipe(recipe, recipe.baseServings * 2);
       expect(
@@ -2444,5 +2446,262 @@ describe('production recipe batches 01–10', () => {
         ({ exactAmount }) => Number.isFinite(exactAmount) && exactAmount > 0,
       ),
     ).toBe(true);
+  });
+
+  it('append-only імпортує три original recipes Batch 11 після незмінених 37', () => {
+    expect(productionRecipes.slice(0, 37).map(({ id }) => id)).toEqual([
+      'recipe-rice-pudding-gbc',
+      'recipe-seasoned-baked-cod-mayo',
+      'recipe-golden-applesauce-umass',
+      'recipe-pumpkin-soup-mayo',
+      'recipe-garlic-mashed-potatoes-mayo',
+      'recipe-simple-porridge-dbth',
+      'recipe-easy-carrot-soup-nhs',
+      'recipe-poached-cod-low-fat-milk-gbc',
+      'recipe-semolina-porridge-nwk',
+      'recipe-steamed-water-egg-custard-food52',
+      'recipe-summer-vegetable-soup-mayo',
+      'recipe-potato-fennel-soup-mayo',
+      'recipe-japanese-rice-porridge-okayu-joc',
+      'recipe-chicken-sausage-meatballs-mayo',
+      'recipe-cod-lemon-capers-mayo',
+      'recipe-carrot-soup-mayo',
+      'recipe-cauliflower-mash-mayo',
+      'recipe-orange-rosemary-roasted-chicken-mayo',
+      'recipe-fish-tacos-tomatillo-mayo',
+      'recipe-banana-raspberry-porridge-nhs',
+      'recipe-cold-potato-leek-soup-mayo',
+      'recipe-balsamic-feta-chicken-mayo',
+      'recipe-blackened-sole-mayo',
+      'recipe-balsamic-roast-chicken-mayo',
+      'recipe-halibut-tomato-basil-salsa-mayo',
+      'recipe-broiled-white-sea-bass-mayo',
+      'recipe-roasted-cornish-hen-mayo',
+      'recipe-thyme-roasted-beets-mayo',
+      'recipe-orange-slices-citrus-syrup-mayo',
+      'recipe-blueberry-banana-smoothie-nhs',
+      'recipe-pizza-crumpets-nhs',
+      'recipe-warm-bananas-yoghurt-nhs',
+      'recipe-carrot-courgette-muffins-nhs',
+      'recipe-three-bears-breakfast-nhs',
+      'recipe-easy-overnight-oats-nhs',
+      'recipe-easy-banana-ice-cream-nhs',
+      'recipe-mediterranean-potato-tray-bake-nhs',
+    ]);
+
+    const batch11 = productionRecipes.slice(37);
+    expect(
+      batch11.map(
+        ({
+          id,
+          slug,
+          titleUk,
+          baseServings,
+          yieldDescriptionUk,
+          ingredients,
+        }) => ({
+          id,
+          slug,
+          titleUk,
+          baseServings,
+          yieldDescriptionUk,
+          ingredientCount: ingredients.length,
+        }),
+      ),
+    ).toEqual([
+      {
+        id: 'recipe-roasted-parsnips-carrots-medlineplus',
+        slug: 'zapecheni-pasternak-i-morkva',
+        titleUk: 'Запечені пастернак і морква',
+        baseServings: 6,
+        yieldDescriptionUk: '6 порцій; розмір порції — 1/2 cup (116 г).',
+        ingredientCount: 6,
+      },
+      {
+        id: 'recipe-potato-wedges-medlineplus',
+        slug: 'kartopliani-chastochky-zi-spetsiiamy',
+        titleUk: 'Картопляні часточки зі спеціями',
+        baseServings: 8,
+        yieldDescriptionUk: '8 порцій; розмір порції — 3 часточки (119 г).',
+        ingredientCount: 6,
+      },
+      {
+        id: 'recipe-perfect-hard-cooked-egg-medlineplus',
+        slug: 'iaitse-zvarene-kruto',
+        titleUk: 'Яйце, зварене круто',
+        baseServings: 1,
+        yieldDescriptionUk: '1 порція — 1 яйце (50 г).',
+        ingredientCount: 1,
+      },
+    ]);
+    expect(
+      batch11.every(
+        (recipe) =>
+          recipe.originStatus === 'original' &&
+          recipe.adaptations.length === 0 &&
+          recipe.reviewStatus === 'medically_checked' &&
+          recipe.dietCompatibility.length === 9,
+      ),
+    ).toBe(true);
+    expect(
+      batch11.reduce(
+        (count, recipe) => count + recipe.dietCompatibility.length,
+        0,
+      ),
+    ).toBe(27);
+    expect(
+      productionRecipes.reduce(
+        (count, recipe) => count + recipe.dietCompatibility.length,
+        0,
+      ),
+    ).toBe(360);
+  });
+
+  it('зберігає три canonical MedlinePlus sources і не імпортує hold Batch 11', () => {
+    expect(
+      productionRecipeSources.slice(-3).map(({ id, title, url }) => ({
+        id,
+        title,
+        url,
+      })),
+    ).toEqual([
+      {
+        id: 'medlineplus-roasted-parsnips-carrots',
+        title: 'Roasted Parsnips and Carrots',
+        url: 'https://medlineplus.gov/recipes/roasted-parsnips-and-carrots/',
+      },
+      {
+        id: 'medlineplus-potato-wedges',
+        title: 'Potato Wedges',
+        url: 'https://medlineplus.gov/recipes/potato-wedges/',
+      },
+      {
+        id: 'medlineplus-perfect-hard-cooked-eggs',
+        title: 'Perfect Hard-Cooked Eggs',
+        url: 'https://medlineplus.gov/recipes/perfect-hard-cooked-eggs/',
+      },
+    ]);
+    expect(productionRecipeSources.map(({ url }) => url)).not.toEqual(
+      expect.arrayContaining([
+        'https://medlineplus.gov/recipes/baked-tofu/',
+        'https://medlineplus.gov/recipes/tofu-scramble/',
+        'https://medlineplus.gov/recipes/mushroom-bulgur-pilaf/',
+        'https://medlineplus.gov/recipes/savory-oatmeal/',
+        'https://medlineplus.gov/recipes/veggie-stew/',
+        'https://medlineplus.gov/recipes/dry-roasted-garbanzo-beans/',
+        'https://medlineplus.gov/recipes/roasted-asparagus/',
+        'https://extension.umaine.edu/food-health/recipes/pasta-with-garlic-spinach-and-white-beans/',
+        'https://extension.umaine.edu/food-health/recipes/minestrone-soup/',
+      ]),
+    );
+  });
+
+  it('переносить exact audited compatibility matrix 27/27 Batch 11', () => {
+    const expectedStatuses = [
+      [
+        'not_compatible',
+        'individual_tolerance',
+        'not_compatible',
+        'compatible',
+        'individual_tolerance',
+        'compatible',
+        'compatible',
+        'not_compatible',
+        'individual_tolerance',
+      ],
+      [
+        'not_compatible',
+        'not_compatible',
+        'not_compatible',
+        'individual_tolerance',
+        'not_compatible',
+        'compatible',
+        'not_compatible',
+        'not_compatible',
+        'individual_tolerance',
+      ],
+      [
+        'not_compatible',
+        'individual_tolerance',
+        'individual_tolerance',
+        'individual_tolerance',
+        'compatible',
+        'compatible',
+        'compatible',
+        'individual_tolerance',
+        'compatible',
+      ],
+    ];
+    productionRecipes.slice(37).forEach((recipe, index) => {
+      expect(recipe.dietCompatibility.map(({ status }) => status)).toEqual(
+        expectedStatuses[index],
+      );
+      expect(
+        recipe.dietCompatibility.every(({ rationaleUk }) =>
+          Boolean(rationaleUk.trim()),
+        ),
+      ).toBe(true);
+    });
+  });
+
+  it('додає лише три недубльовані products і безпечно масштабує shopping Batch 11', () => {
+    expect(productionProducts.slice(-3).map(({ id }) => id)).toEqual([
+      'parsnip',
+      'vegetable-oil',
+      'potato-baking-large',
+    ]);
+
+    const batch11 = productionRecipes.slice(37);
+    for (const recipe of batch11) {
+      for (const factor of [1, 2]) {
+        const scaled = scaleRecipe(recipe, recipe.baseServings * factor);
+        expect(
+          scaled.ingredients.every(
+            ({ originalAmount, scaledAmount }) =>
+              scaledAmount === originalAmount * factor &&
+              Number.isFinite(scaledAmount) &&
+              scaledAmount > 0,
+          ),
+        ).toBe(true);
+      }
+    }
+
+    const result = calculateShoppingList({
+      selectedRecipes: batch11.map((recipe, index) => ({
+        recipeId: recipe.id,
+        servings: recipe.baseServings,
+        selectedAt: `2026-07-25T14:0${index}:00.000Z`,
+      })),
+      recipes: productionRecipes,
+      products: productionProducts,
+    });
+    expect(
+      result.items.find(({ productId }) => productId === 'parsnip'),
+    ).toMatchObject({ exactAmount: 340.1942775, exactUnit: 'g' });
+    expect(
+      result.items.find(({ productId }) => productId === 'carrot'),
+    ).toMatchObject({ exactAmount: 340.1942775, exactUnit: 'g' });
+    expect(
+      result.items.find(({ productId }) => productId === 'vegetable-oil'),
+    ).toMatchObject({ exactAmount: 12, exactUnit: 'tsp' });
+    expect(
+      result.items.find(({ productId }) => productId === 'potato-baking-large'),
+    ).toMatchObject({ exactAmount: 3, exactUnit: 'piece' });
+    expect(
+      result.items.find(({ productId }) => productId === 'egg'),
+    ).toMatchObject({ exactAmount: 1, exactUnit: 'piece' });
+    expect(result.items.some(({ productId }) => productId === 'water')).toBe(
+      false,
+    );
+    const hardCookedEgg = batch11[2];
+    expect(
+      hardCookedEgg.ingredients.some(({ productId }) => productId === 'water'),
+    ).toBe(false);
+    expect(hardCookedEgg.stepsUk.join(' ')).toMatch(
+      /9 хвилин.*12 хвилин.*15 хвилин.*Негайно/i,
+    );
+    expect(hardCookedEgg.technologyNotesUk?.join(' ')).toMatch(
+      /process material.*не входить до shopping/i,
+    );
   });
 });

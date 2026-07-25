@@ -4,21 +4,21 @@
 
 ## Поточний етап
 
-Підетап 9U. Документальне дослідження Recipe Batch 11.
+Підетап 9V. Production-імпорт Recipe Batch 11.
 
-Статус: завершено. Перераховано gap analysis чинних 37 production recipes і
-безпосередньо перевірено рівно 12 нових canonical cards B11-01…B11-12.
-Рішення: B11-01, B11-02 і B11-03 — `accept`; B11-04…B11-12 — `hold`;
-`reject` — 0. Shortlist точно дорівнює трьом accepts.
+Статус: завершено. Імпортовано лише B11-01, B11-02 і B11-03 як
+source-original без adaptations. Дев’ять `hold` B11-04…B11-12 не
+імпортовано. Три canonical MedlinePlus cards повторно відкрито 2026-07-25;
+title, yield, serving size, quantities, process, endpoints, cooling і storage
+збігаються з source audit 9U.
 
-Duplicate gate проти 37 production recipes і Batch 01–10: 12/12 унікальних
-IDs, 12/12 унікальних URLs, 0 exact/redirect/mirror/prior-candidate matches і 0
-functional duplicates. Compatibility assessment заповнено 108/108.
-Production-каталог лишився на 37 recipes, marker —
-`production-catalog-2026-07-25-batch-10`, persistence schema — v1. Code,
-schema, ProductDefinition, source registry, calculation, shopping,
-persistence, tests, UI, routes і PWA не змінювалися. Production-імпорт Batch
-11, Batch 12, push і deploy не розпочиналися.
+Production-каталог містить рівно 40 recipes зі збереженим порядком попередніх
+37. Compatibility: Batch 11 — 27/27, загалом — 360/360. Додано три
+недубльовані ProductDefinition і три per-recipe source records. Marker —
+`production-catalog-2026-07-25-batch-11`, persistence schema лишилася v1.
+Calculation/shopping semantics, storage key, schemas, diet profiles, UI,
+routes і PWA implementation не змінювалися. Batch 12, push і deploy не
+розпочиналися.
 
 ## Стартова точка
 
@@ -65,8 +65,74 @@ persistence, tests, UI, routes і PWA не змінювалися. Production-і
   (`feat: add tenth production recipe batch`); production-каталог — рівно 37
   recipes, marker — `production-catalog-2026-07-25-batch-10`, schema — v1;
   production Batch 10 містить B10-01, B10-02, B10-03 і B10-07.
+- Старт 9V: чисте робоче дерево, гілка `master`, commit
+  `1b0294852543102910e5afbb5e992cffc2833e25`
+  (`docs: research eleventh recipe batch`); production-каталог — рівно 37
+  recipes, marker — `production-catalog-2026-07-25-batch-10`, schema — v1.
+  Етап 9U завершено; Batch 11 research мав 12 candidates, 3 `accept`, 9
+  `hold`, 0 `reject`, shortlist B11-01/B11-02/B11-03 і compatibility 108/108.
 
 ## Реалізовано
+
+### Підетап 9V — одинадцятий production-batch
+
+- Повторно відкрито canonical MedlinePlus cards B11-01, B11-02 і B11-03.
+  Source title, publisher, URL, yield, serving size, ingredients, quantities,
+  times, temperatures, endpoints, cooling і storage відповідають Batch 11
+  source audit.
+- Append-only імпортовано:
+  - B11-01 «Запечені пастернак і морква»
+    (`recipe-roasted-parsnips-carrots-medlineplus`,
+    `zapecheni-pasternak-i-morkva`) — 6 порцій, 6 ingredients; 400°F, два
+    етапи 10–15 хвилин до м’якості, золотистості й місцями підрум’янення;
+  - B11-02 «Картопляні часточки зі спеціями»
+    (`recipe-potato-wedges-medlineplus`,
+    `kartopliani-chastochky-zi-spetsiiamy`) — 8 порцій, 6 ingredients; 450°F,
+    30 хвилин і source-authored fork test;
+  - B11-03 «Яйце, зварене круто»
+    (`recipe-perfect-hard-cooked-egg-medlineplus`,
+    `iaitse-zvarene-kruto`) — 1 порція, 1 ingredient; повне кипіння,
+    medium/large/extra-large 9/12/15 хвилин і негайне охолодження.
+- Source fidelity: 3/4 lb пастернаку й моркви точно перераховано як
+  340,1942775 г кожного; три великі baking potatoes лишилися у `piece`;
+  process water яйця не стала shopping ingredient; cooling/storage
+  (refrigerate ≤2 h, peeled ≤2 days, shell ≤1 week) збережено. Усі три recipes
+  мають `originStatus: original`, порожні `adaptations` і
+  `medically_checked`.
+- Повторно використано `carrot`, `salt`, `garlic-powder`,
+  `black-pepper-ground`, `paprika-ground`, `chili-powder`, `onion-powder` та
+  `egg`. Додано `parsnip` (окремий коренеплід), `vegetable-oil` (generic
+  vegetable oil, не olive oil) і `potato-baking-large` (large baking potato,
+  не Russet/medium/salad potato). Duplicate canonical names та IDs відсутні.
+- Додано source records `medlineplus-roasted-parsnips-carrots`,
+  `medlineplus-potato-wedges` і `medlineplus-perfect-hard-cooked-eggs`;
+  normalized canonical URLs унікальні. Source records Batch 11 раніше не
+  існували.
+- Перенесено exact audited compatibility matrix 3 × 9 = 27/27 без
+  `compatible_with_adaptation`; total production coverage — 40 × 9 = 360/360.
+  Дев’ять `hold` URLs та recipes B11-04…B11-12 відсутні в production.
+- Production count — 40, попередні 37 IDs і порядок незмінні. Marker —
+  `production-catalog-2026-07-25-batch-11`; app і shopping persistence schema
+  — v1, storage key — `dieta26.shopping.v1`. Saved Batch 10 marker читається
+  як stale без міграції.
+- Targeted catalog/persistence suite — 2 files / 65 tests. Повна suite — 14
+  files / 207 tests. Formatter, `format:check`, lint, typecheck, production
+  build, recipe/product/source/reference/orphan integrity, scaling, shopping і
+  persistence reload успішні.
+- Build: main chunk 618.60 kB (gzip 164.85 kB); PWA precache — 10 entries /
+  626.12 KiB. Лишився відомий non-blocking Vite warning про chunk понад
+  500 kB.
+- Mobile QA 390×844 на чистому production origin підтвердила 40 cards, три
+  detail routes, canonical source links, ingredients 6/6/1, compatibility
+  9/9, повну egg time/cooling/storage branch і відсутність adaptations.
+  Shopping додав усі три recipes, розрахував 3 large baking potatoes,
+  340,1942775 г carrot і parsnip, 1 egg та 12 tsp vegetable oil; process water
+  виключено. Selection і calculated list відновилися після reload.
+  Horizontal overflow, `NaN`, `undefined`, console warnings і console errors
+  відсутні.
+- Schemas, diet profiles, compatibility methodology, calculation/shopping
+  semantics, UI implementation, routes, PWA та service worker не змінювалися.
+  Batch 12, push і deploy не виконувалися.
 
 ### Підетап 9U — дослідження Recipe Batch 11
 
@@ -742,12 +808,11 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Етап 9U завершено 2026-07-25. Досліджено рівно 12 нових кандидатів Batch 11:
-3 `accept`, 9 `hold`, 0 `reject`; shortlist — B11-01, B11-02, B11-03.
-Duplicate audit завершено, compatibility — 108/108. Production-каталог
-містить 37 рецептів, marker — `production-catalog-2026-07-25-batch-10`,
-persistence schema — v1.
+Етап 9V завершено 2026-07-25. Імпортовано рівно B11-01, B11-02 і B11-03 як
+source-original; B11-04…B11-12 лишилися `hold` і відсутні в production.
+Production-каталог містить 40 recipes, compatibility — 360/360, marker —
+`production-catalog-2026-07-25-batch-11`, persistence schema — v1.
 
 Наступний крок не розпочато й потребує окремої прямої команди користувача.
-Можливий лише окремо санкціонований production-імпорт прийнятих кандидатів
-Batch 11. Не починати production-імпорт, Batch 12, push або deploy.
+Можливе лише окремо санкціоноване документальне дослідження Batch 12. Не
+починати Batch 12, push або deploy.
