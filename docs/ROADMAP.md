@@ -377,6 +377,28 @@ configuration і dependencies не змінювалися. Production-імпор
 research Batch 13, push і deploy не виконувалися. Наступним може бути лише
 окремо санкціонований production-імпорт прийнятого кандидата Batch 12.
 
+### Підетап 9X. Production-імпорт Recipe Batch 12
+
+Статус: завершено 2026-07-25. Canonical MedlinePlus/Food Hero card B12-06
+повторно відкрито та звірено з research audit. Append-only імпортовано лише
+«Яблучні сендвічі» (`recipe-apple-sandwiches-medlineplus`,
+`yabluchni-sendvichi`): 2 порції, 3 source-authored ingredients, 10 хвилин
+підготовки, без термічної обробки, шість пар скибок і refrigeration протягом
+2 годин. Редакційних адаптацій немає.
+
+Додано один canonical source record. ProductDefinition `apple` повторно
+використано; додано мінімальні `peanut-butter` і `raisins`, причому generic
+raisins збережено окремо від mass-based `sultanas`. Усі 9 research
+compatibility decisions перенесено без зміни: N/I/N/I/N/C/I/N/I.
+
+Production count — 41, compatibility — 369/369; порядок попередніх 40
+рецептів збережено, усі 11 `hold` кандидатів Batch 12 відсутні. Marker —
+`production-catalog-2026-07-25-batch-12`, persistence schema — v1, storage
+key не змінено. Format, lint, typecheck, 14 test files / 213 tests, production
+build, PWA precache та mobile QA 390×844 успішні. Research Batch 13, push і
+deploy не виконувалися. Наступним може бути лише окремо санкціоноване
+документальне дослідження Recipe Batch 13.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

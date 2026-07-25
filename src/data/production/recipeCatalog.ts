@@ -549,6 +549,20 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає залежність часу від розміру яйця, негайне охолодження та окремі строки зберігання.',
   },
+  {
+    id: 'medlineplus-apple-sandwiches',
+    title: 'Apple Sandwiches',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine',
+    author: 'Food Hero',
+    url: 'https://medlineplus.gov/recipes/apple-sandwiches/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-25',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Food Hero; опубліковано MedlinePlus, U.S. National Library of Medicine.',
+    notesUk:
+      'Production зберігає сире неочищене яблуко, арахісову пасту, родзинки, точні source units і no-cook складання.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -854,6 +868,8 @@ export const productionProducts = parseProductDefinitionCollection([
     'vegetables',
     'piece',
   ),
+  product('peanut-butter', 'арахісова паста', 'other', 'tbsp', ['tbsp', 'tsp']),
+  product('raisins', 'родзинки', 'fruits', 'tbsp', ['tbsp', 'tsp']),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -5543,6 +5559,91 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-apple-sandwiches-medlineplus',
+    slug: 'yabluchni-sendvichi',
+    titleUk: 'Яблучні сендвічі',
+    summaryUk:
+      'Оригінальна no-cook закуска Food Hero зі сирого яблука, арахісової пасти та родзинок.',
+    category: 'snack',
+    baseServings: 2,
+    yieldAmount: 2,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '2 порції; розмір порції — 1/2 яблука (110 г).',
+    prepMinutes: 10,
+    cookMinutes: 0,
+    timeNotesUk: 'Загальний час — 10 хвилин; термічна обробка відсутня.',
+    ingredients: [
+      ingredient('apple', 'Середнє яблуко', 1, 'piece', 'fruits', {
+        state: 'raw',
+        noteUk:
+          'Джерело не передбачає очищення яблука; масу цілої штуки не виведено з маси порції.',
+      }),
+      ingredient('peanut-butter', 'Арахісова паста', 2, 'tbsp', 'other'),
+      ingredient('raisins', 'Родзинки', 1, 'tbsp', 'fruits', {
+        state: 'dry',
+      }),
+    ],
+    stepsUk: [
+      'Вимити руки з милом і водою. Розрізати яблуко навпіл уздовж від плодоніжки та покласти половинки зрізом донизу.',
+      'Кожну половинку нарізати на 6 напівкруглих скибок і видалити серцевину, не очищаючи яблуко від шкірки.',
+      'Намастити один бік кожної скибки 1/2 teaspoon арахісової пасти.',
+      'На одну скибку викласти 4–6 родзинок, накрити другою скибкою намазаним боком усередину й легко стиснути. Повторити з рештою скибок.',
+      'Залишки поставити в холодильник не пізніше ніж через 2 години.',
+    ],
+    technologyNotesUk: [
+      'Source formula: 1 medium apple, 2 tablespoons peanut butter і 1 tablespoon raisins на 2 порції.',
+      'Endpoint — шість складених пар яблучних скибок; числової температури або термічної обробки немає.',
+      'Source serving mass 110 г стосується половини готової порції й не використовується як вигадана shopping mass яблука.',
+    ],
+    warningsUk: [
+      'Сире яблуко зі шкіркою, клітковина, родзинки, арахісовий алерген, жирність пасти та вуглеводне навантаження можуть не відповідати окремим профілям.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Сире яблуко зі шкіркою, родзинки й в’язкий горіховий компонент є механічно грубими для №4.',
+      ],
+      [
+        'individual_tolerance',
+        'Смаження відсутнє, але сирий фрукт і жирність арахісової пасти залежать від індивідуальної переносимості.',
+      ],
+      [
+        'not_compatible',
+        'Сира шкірка, клітковина та жирність арахісової пасти не відповідають щадному постгострому напряму.',
+      ],
+      [
+        'individual_tolerance',
+        '150 ккал і 8 г жиру на порцію потребують індивідуального енергетичного контексту.',
+      ],
+      [
+        'not_compatible',
+        '19 г вуглеводів і 13 г цукрів на порцію створюють пряме вуглеводне навантаження.',
+      ],
+      [
+        'compatible',
+        'Source nutrition повідомляє 70 мг натрію на порцію без доданої солі.',
+      ],
+      [
+        'individual_tolerance',
+        'Склад простий, але сире яблуко зі шкіркою та арахіс можуть подразнювати індивідуально.',
+      ],
+      [
+        'not_compatible',
+        'Сира шкірка, сухофрукти й арахісова паста не відповідають low-fibre flare-основі.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії яблуко зі шкіркою, арахісова паста та родзинки залежать від особистої переносимості.',
+      ],
+    ]),
+    allergens: ['арахіс'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['medlineplus-apple-sandwiches'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -5563,9 +5664,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 40) {
+  if (productionRecipes.length !== 41) {
     throw new Error(
-      'Production-каталог після batch 11 має містити рівно 40 рецептів.',
+      'Production-каталог після batch 12 має містити рівно 41 рецепт.',
     );
   }
 

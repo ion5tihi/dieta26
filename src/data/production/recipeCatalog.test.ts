@@ -3,6 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { parseAppDataContainer } from '../../domain/validation';
 import { calculateShoppingList, scaleRecipe } from '../../domain/shopping';
 import {
+  CURRENT_CATALOG_VERSION,
+  CURRENT_SHOPPING_STORAGE_SCHEMA_VERSION,
+} from '../../domain/persistence/storageKeys';
+import {
   getShoppingItemKey,
   initialShoppingState,
   shoppingReducer,
@@ -15,18 +19,18 @@ import {
   productionRecipeSources,
 } from './recipeCatalog';
 
-describe('production recipe batches 01–11', () => {
+describe('production recipe batches 01–12', () => {
   it('валідує container та integrity guards', () => {
     expect(parseAppDataContainer(productionRecipeDataContainer)).toEqual(
       productionRecipeDataContainer,
     );
     expect(assertProductionRecipeIntegrity()).toBeUndefined();
-    expect(productionRecipes).toHaveLength(40);
+    expect(productionRecipes).toHaveLength(41);
   });
 
   it('має унікальні ID/slug, HTTPS-джерела, attribution і verification без demo-ознак', () => {
-    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(40);
-    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(40);
+    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(41);
+    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(41);
     expect(new Set(productionProducts.map(({ id }) => id)).size).toBe(
       productionProducts.length,
     );
@@ -772,7 +776,7 @@ describe('production recipe batches 01–11', () => {
       'tomatillo-salsa',
       'wheat-tortilla-6-inch',
     ];
-    expect(productionProducts).toHaveLength(126);
+    expect(productionProducts).toHaveLength(128);
     expect(
       productionProducts
         .filter(({ id }) => newProductIds.includes(id))
@@ -1163,7 +1167,7 @@ describe('production recipe batches 01–11', () => {
   it('зберігає канонічні source URL і не імпортує вісім hold candidates Batch 06', () => {
     expect(
       productionRecipeSources
-        .slice(-21, -17)
+        .slice(-22, -18)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -1508,7 +1512,7 @@ describe('production recipe batches 01–11', () => {
   it('зберігає три accepted source URL Batch 07 і виключає всі hold/reject URL', () => {
     expect(
       productionRecipeSources
-        .slice(-17, -14)
+        .slice(-18, -15)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -1749,7 +1753,7 @@ describe('production recipe batches 01–11', () => {
   it('зберігає три accepted source URL Batch 08 і виключає hold/reject URL', () => {
     expect(
       productionRecipeSources
-        .slice(-14, -11)
+        .slice(-15, -12)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -1987,7 +1991,7 @@ describe('production recipe batches 01–11', () => {
   it('зберігає чотири canonical NHS sources Batch 09 і не імпортує hold URL', () => {
     expect(
       productionRecipeSources
-        .slice(-11, -7)
+        .slice(-12, -8)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -2300,7 +2304,7 @@ describe('production recipe batches 01–11', () => {
 
   it('зберігає canonical sources і не імпортує вісім hold URL Batch 10', () => {
     expect(
-      productionRecipeSources.slice(-7, -3).map(({ id, url }) => ({ id, url })),
+      productionRecipeSources.slice(-8, -4).map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
         id: 'nhs-three-bears-breakfast',
@@ -2388,7 +2392,7 @@ describe('production recipe batches 01–11', () => {
   });
 
   it('додає лише потрібні products і безпечно масштабує shopping Batch 10', () => {
-    expect(productionProducts.slice(-13, -3).map(({ id }) => id)).toEqual([
+    expect(productionProducts.slice(-15, -5).map(({ id }) => id)).toEqual([
       'yoghurt-low-fat-natural',
       'cranberries-dried',
       'apricots-ready-to-eat',
@@ -2489,7 +2493,7 @@ describe('production recipe batches 01–11', () => {
       'recipe-mediterranean-potato-tray-bake-nhs',
     ]);
 
-    const batch11 = productionRecipes.slice(37);
+    const batch11 = productionRecipes.slice(37, 40);
     expect(
       batch11.map(
         ({
@@ -2554,12 +2558,12 @@ describe('production recipe batches 01–11', () => {
         (count, recipe) => count + recipe.dietCompatibility.length,
         0,
       ),
-    ).toBe(360);
+    ).toBe(369);
   });
 
   it('зберігає три canonical MedlinePlus sources і не імпортує hold Batch 11', () => {
     expect(
-      productionRecipeSources.slice(-3).map(({ id, title, url }) => ({
+      productionRecipeSources.slice(-4, -1).map(({ id, title, url }) => ({
         id,
         title,
         url,
@@ -2632,7 +2636,7 @@ describe('production recipe batches 01–11', () => {
         'compatible',
       ],
     ];
-    productionRecipes.slice(37).forEach((recipe, index) => {
+    productionRecipes.slice(37, 40).forEach((recipe, index) => {
       expect(recipe.dietCompatibility.map(({ status }) => status)).toEqual(
         expectedStatuses[index],
       );
@@ -2645,13 +2649,13 @@ describe('production recipe batches 01–11', () => {
   });
 
   it('додає лише три недубльовані products і безпечно масштабує shopping Batch 11', () => {
-    expect(productionProducts.slice(-3).map(({ id }) => id)).toEqual([
+    expect(productionProducts.slice(-5, -2).map(({ id }) => id)).toEqual([
       'parsnip',
       'vegetable-oil',
       'potato-baking-large',
     ]);
 
-    const batch11 = productionRecipes.slice(37);
+    const batch11 = productionRecipes.slice(37, 40);
     for (const recipe of batch11) {
       for (const factor of [1, 2]) {
         const scaled = scaleRecipe(recipe, recipe.baseServings * factor);
@@ -2703,5 +2707,202 @@ describe('production recipe batches 01–11', () => {
     expect(hardCookedEgg.technologyNotesUk?.join(' ')).toMatch(
       /process material.*не входить до shopping/i,
     );
+  });
+
+  it('append-only імпортує лише B12-06 після незмінених 40 рецептів', () => {
+    expect(productionRecipes.slice(37, 40).map(({ id }) => id)).toEqual([
+      'recipe-roasted-parsnips-carrots-medlineplus',
+      'recipe-potato-wedges-medlineplus',
+      'recipe-perfect-hard-cooked-egg-medlineplus',
+    ]);
+
+    const batch12 = productionRecipes.slice(40);
+    expect(batch12).toHaveLength(1);
+    expect(batch12[0]).toMatchObject({
+      id: 'recipe-apple-sandwiches-medlineplus',
+      slug: 'yabluchni-sendvichi',
+      titleUk: 'Яблучні сендвічі',
+      category: 'snack',
+      baseServings: 2,
+      yieldAmount: 2,
+      yieldUnit: 'piece',
+      yieldDescriptionUk: '2 порції; розмір порції — 1/2 яблука (110 г).',
+      prepMinutes: 10,
+      cookMinutes: 0,
+      originStatus: 'original',
+      adaptations: [],
+      reviewStatus: 'medically_checked',
+      sourceIds: ['medlineplus-apple-sandwiches'],
+      allergens: ['арахіс'],
+      lactoseStatus: 'lactose_free',
+    });
+    expect(batch12[0].ingredients).toEqual([
+      expect.objectContaining({
+        productId: 'apple',
+        amount: 1,
+        unit: 'piece',
+        state: 'raw',
+        optional: false,
+      }),
+      expect.objectContaining({
+        productId: 'peanut-butter',
+        amount: 2,
+        unit: 'tbsp',
+        optional: false,
+      }),
+      expect.objectContaining({
+        productId: 'raisins',
+        amount: 1,
+        unit: 'tbsp',
+        state: 'dry',
+        optional: false,
+      }),
+    ]);
+    expect(batch12[0].stepsUk.join(' ')).toMatch(
+      /6 напівкруглих.*не очищаючи.*1\/2 teaspoon.*4–6 родзинок.*2 години/i,
+    );
+    expect(batch12[0].technologyNotesUk?.join(' ')).toMatch(
+      /1 medium apple.*2 tablespoons peanut butter.*1 tablespoon raisins/i,
+    );
+  });
+
+  it('додає одну canonical source entry Batch 12 і не імпортує 11 hold URL', () => {
+    expect(
+      productionRecipeSources
+        .slice(-1)
+        .map(({ id, title, publisher, author, url, verificationStatus }) => ({
+          id,
+          title,
+          publisher,
+          author,
+          url,
+          verificationStatus,
+        })),
+    ).toEqual([
+      {
+        id: 'medlineplus-apple-sandwiches',
+        title: 'Apple Sandwiches',
+        publisher: 'MedlinePlus, U.S. National Library of Medicine',
+        author: 'Food Hero',
+        url: 'https://medlineplus.gov/recipes/apple-sandwiches/',
+        verificationStatus: 'institutional_verified',
+      },
+    ]);
+    expect(productionRecipeSources.map(({ url }) => url)).not.toEqual(
+      expect.arrayContaining([
+        'https://medlineplus.gov/recipes/indian-lentils-and-pasta/',
+        'https://medlineplus.gov/recipes/lentil-taco-filling/',
+        'https://medlineplus.gov/recipes/vegetarian-tofu-enchiladas/',
+        'https://medlineplus.gov/recipes/black-bean-soup/',
+        'https://medlineplus.gov/recipes/southwestern-stuffed-potatoes/',
+        'https://medlineplus.gov/recipes/baked-cauliflower-tots/',
+        'https://medlineplus.gov/recipes/summer-breeze-smoothie/',
+        'https://www.kingarthurbaking.com/recipes/classic-sandwich-bread-recipe',
+        'https://medlineplus.gov/recipes/stovetop-quinoa/',
+        'https://medlineplus.gov/recipes/baked-tomatoes-with-cheese/',
+        'https://medlineplus.gov/recipes/veggie-skillet-eggs/',
+      ]),
+    );
+  });
+
+  it('переносить compatibility 9/9 Batch 12 без adaptation', () => {
+    const appleSandwiches = productionRecipes[40];
+    expect(
+      appleSandwiches.dietCompatibility.map(({ status }) => status),
+    ).toEqual([
+      'not_compatible',
+      'individual_tolerance',
+      'not_compatible',
+      'individual_tolerance',
+      'not_compatible',
+      'compatible',
+      'individual_tolerance',
+      'not_compatible',
+      'individual_tolerance',
+    ]);
+    expect(appleSandwiches.dietCompatibility).toHaveLength(9);
+    expect(
+      appleSandwiches.dietCompatibility.every(
+        ({ rationaleUk, sourceIds }) =>
+          Boolean(rationaleUk.trim()) && sourceIds.length > 0,
+      ),
+    ).toBe(true);
+    expect(appleSandwiches.adaptations).toEqual([]);
+    expect(
+      productionRecipes.reduce(
+        (count, recipe) => count + recipe.dietCompatibility.length,
+        0,
+      ),
+    ).toBe(369);
+  });
+
+  it('reuses apple, додає два недубльовані products і масштабує Batch 12', () => {
+    expect(productionProducts.find(({ id }) => id === 'apple')).toMatchObject({
+      canonicalNameUk: 'яблуко',
+      defaultPurchaseUnit: 'piece',
+      allowedUnits: ['piece'],
+    });
+    expect(productionProducts.slice(-2)).toEqual([
+      expect.objectContaining({
+        id: 'peanut-butter',
+        canonicalNameUk: 'арахісова паста',
+        defaultPurchaseUnit: 'tbsp',
+        allowedUnits: ['tbsp', 'tsp'],
+      }),
+      expect.objectContaining({
+        id: 'raisins',
+        canonicalNameUk: 'родзинки',
+        defaultPurchaseUnit: 'tbsp',
+        allowedUnits: ['tbsp', 'tsp'],
+      }),
+    ]);
+    expect(
+      productionProducts.find(({ id }) => id === 'sultanas'),
+    ).toMatchObject({
+      canonicalNameUk: 'родзинки султана',
+      defaultPurchaseUnit: 'g',
+    });
+
+    const appleSandwiches = productionRecipes[40];
+    const scaled = scaleRecipe(appleSandwiches, 4);
+    expect(
+      scaled.ingredients.map(
+        ({ ingredient, scaledAmount }) =>
+          `${ingredient.productId}:${scaledAmount}:${ingredient.unit}`,
+      ),
+    ).toEqual(['apple:2:piece', 'peanut-butter:4:tbsp', 'raisins:2:tbsp']);
+
+    const result = calculateShoppingList({
+      selectedRecipes: [
+        {
+          recipeId: appleSandwiches.id,
+          servings: appleSandwiches.baseServings,
+          selectedAt: '2026-07-25T16:00:00.000Z',
+        },
+      ],
+      recipes: productionRecipes,
+      products: productionProducts,
+    });
+    expect(
+      result.items.map(({ productId, exactAmount, exactUnit }) => ({
+        productId,
+        exactAmount,
+        exactUnit,
+      })),
+    ).toEqual(
+      expect.arrayContaining([
+        { productId: 'apple', exactAmount: 1, exactUnit: 'piece' },
+        { productId: 'peanut-butter', exactAmount: 6, exactUnit: 'tsp' },
+        { productId: 'raisins', exactAmount: 3, exactUnit: 'tsp' },
+      ]),
+    );
+  });
+
+  it('оновлює лише marker до Batch 12 зі schema v1', () => {
+    expect(CURRENT_CATALOG_VERSION).toBe(
+      'production-catalog-2026-07-25-batch-12',
+    );
+    expect(CURRENT_SHOPPING_STORAGE_SCHEMA_VERSION).toBe(1);
+    expect(productionRecipeDataContainer.schemaVersion).toBe(1);
   });
 });
