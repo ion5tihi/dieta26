@@ -304,6 +304,30 @@ Calculation/shopping semantics, UI implementation, routes, PWA, service worker
 і research documents не змінювалися. Push і deploy не виконувалися; Batch 11
 не розпочато.
 
+### Підетап 9U. Документальне дослідження Recipe Batch 11
+
+Статус: завершено 2026-07-25. Для чинних 37 production recipes перераховано
+gap analysis: 13 main, але лише 1 vegetarian проти 7 fish і 5 chicken; 3 side
+та по 1 snack/drink/bakery; tofu, bulgur і pulse snack відсутні. Structural
+diet coverage підтверджено 333/333, але №5п і НЯК-загострення не мають
+production `compatible`.
+
+Безпосередньо перевірено рівно 12 нових institutional canonical cards
+B11-01…B11-12 від MedlinePlus/NLM (Food Hero) та University of Maine
+Cooperative Extension. Рішення: B11-01, B11-02 і B11-03 — `accept`;
+B11-04…B11-12 — `hold`; `reject` — 0. Shortlist точно дорівнює трьом accepts.
+Duplicate audit проти 37 production recipes і Batch 01–10: 12 унікальних
+IDs/URLs, 0 exact/redirect/mirror/prior-candidate і 0 functional duplicates.
+Compatibility coverage — 108/108 з окремим rationale кожної клітинки.
+
+Production count лишився 37; marker —
+`production-catalog-2026-07-25-batch-10`, persistence schema — v1. Production
+catalog/code, ProductDefinition, source registry, schemas, diet profiles,
+calculation, shopping, persistence, tests, UI, routes, PWA і configuration не
+змінювалися. Production-імпорт Batch 11, Batch 12, push і deploy не
+розпочиналися. Наступним може бути лише окремо санкціонований production-імпорт
+прийнятих кандидатів Batch 11.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
