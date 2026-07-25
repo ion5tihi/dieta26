@@ -1,14 +1,22 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-07-24.
+Останнє оновлення: 2026-07-25.
 
 ## Поточний етап
 
-Підетап 9R. Погоджений production-імпорт Batch 09.
+Підетап 9S. Документальне дослідження Recipe Batch 10.
 
-Статус: завершено. Імпортовано лише B09-01, B09-02, B09-04 і B09-12 як
-`original` без adaptations. Production-каталог містить 33 рецепти, marker —
-`production-catalog-2026-07-24-batch-09`, persistence schema — v1.
+Статус: завершено. Для каталогу з 33 recipes виконано gap analysis і напряму
+перевірено 12 нових NHS canonical cards B10-01…B10-12. Рішення:
+4 `accept_for_9t`, 8 `hold_for_metric_data`, 0 `reject_duplicate`, 0 `reject`.
+Shortlist 9T: B10-01, B10-02, B10-03 і B10-07. Duplicate audit: 12 унікальних
+ID/URL, 0 exact і 0 functional matches. Compatibility: 108/108.
+
+Production-каталог лишився на 33 recipes, marker —
+`production-catalog-2026-07-24-batch-09`, persistence schema — v1. Production
+code, ProductDefinition, source registry, schema, calculation, shopping,
+persistence, tests, UI, routes і PWA не змінювалися. Push/deploy не
+виконувалися; 9T не розпочато.
 
 ## Стартова точка
 

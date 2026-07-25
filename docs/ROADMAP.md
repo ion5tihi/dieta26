@@ -265,6 +265,28 @@ Calculation core, UI implementation, routes, PWA, service worker і research
 documents не змінювалися. Push і deploy не виконувалися; Batch 10 не
 розпочато.
 
+### Підетап 9S. Документальне дослідження Recipe Batch 10
+
+Статус: завершено 2026-07-25. Для 33 production recipes виконано фактичний
+gap analysis: немає vegetarian mains, переважають 12 chicken/fish mains і 6
+soups, а snack/drink/bakery представлені по одному. Напряму перевірено 12
+унікальних NHS Healthier Families canonical cards B10-01…B10-12, їх
+source-native quantities, yield, process, branches, endpoints та дублікати.
+
+Рішення: B10-01, B10-02, B10-03 і B10-07 — `accept_for_9t`; B10-04,
+B10-05, B10-06, B10-08, B10-09, B10-10, B10-11 і B10-12 —
+`hold_for_metric_data`; `reject_duplicate` і `reject` — 0. Shortlist 9T точно
+дорівнює чотирьом accepts. Duplicate audit: 12 унікальних ID/URL, 0 exact і 0
+functional matches із Batch 01–09/production. Compatibility coverage —
+108/108.
+
+Production count лишився 33; marker —
+`production-catalog-2026-07-24-batch-09`, persistence schema — v1. Production
+catalog/code, ProductDefinition, source registry, calculation, shopping,
+persistence, tests, UI, routes та PWA не змінювалися. Push і deploy не
+виконувалися. Наступний незавершений production-етап — окремо санкціонований
+9T; його не розпочато.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
