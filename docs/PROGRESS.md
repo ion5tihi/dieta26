@@ -1,21 +1,22 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-07-25.
+Останнє оновлення: 2026-07-26.
 
 ## Поточний етап
 
-Підетап 9X. Production-імпорт Recipe Batch 12.
+Підетап 9Y. Документальне дослідження Recipe Batch 13.
 
-Статус: завершено. Append-only імпортовано лише прийнятий кандидат B12-06
-«Яблучні сендвічі» з canonical MedlinePlus/Food Hero source-original card.
-Решта 11 кандидатів зі статусом `hold` не імпортовані; редакційних адаптацій
-не створено.
+Статус: завершено. Перевірено рівно 12 нових institutional source-original
+candidates B13-01…B13-12, виконано source/duplicate audit і compatibility
+assessment 108/108. B13-02 — `accept`, решта 11 — `hold`, `reject` — 0;
+shortlist містить лише B13-02.
 
 Production-каталог містить 41 recipe і 369/369 compatibility records; порядок
 попередніх 40 рецептів збережено. Marker —
 `production-catalog-2026-07-25-batch-12`, persistence schema — v1.
-Production build, PWA precache, lint, typecheck, 14 test files / 213 tests і
-mobile QA 390×844 успішні. Research Batch 13, push і deploy не розпочиналися.
+Код, production data, schemas, tests, UI, persistence і configuration не
+змінювалися. Production-імпорт Batch 13, Batch 14 research, push і deploy не
+розпочиналися.
 
 ## Стартова точка
 
@@ -79,8 +80,39 @@ mobile QA 390×844 успішні. Research Batch 13, push і deploy не роз
   compatibility — 360/360, marker —
   `production-catalog-2026-07-25-batch-11`, schema — v1; Batch 12 research
   мав рівно один `accept` B12-06 і 11 `hold`.
+- Старт 9Y: чисте робоче дерево, гілка `master`, commit
+  `590d09f3bbbc8c0725b22ddc09ae4b813ad333f7`
+  (`feat: add twelfth production recipe batch`); production — 41 recipe,
+  compatibility — 369/369, marker —
+  `production-catalog-2026-07-25-batch-12`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9Y — дослідження Recipe Batch 13
+
+- Для 41 production recipe перераховано categories: 13 main, 8 breakfast, 6
+  soup, по 5 dessert/side, 2 snack і по 1 drink/bakery;
+  vegetarian/chicken/fish = 29/5/7, серед main лише 1 vegetarian;
+  legume/tofu-led production = 0.
+- Production `compatible`: №4 5, №5 10, №5п 0, №8 14, №9 11, №10 21,
+  №12 8, НЯК-загострення 0, НЯК-ремісія 3; coverage 369/369.
+- Безпосередньо перевірено рівно 12 нових Food Hero/MedlinePlus canonical
+  cards: 7 main, 6 vegetarian main, 6 legume-led і 2 tofu-led.
+- Рішення: B13-02 Tofu Banana Pudding — `accept`; 11 — `hold` через конкретні
+  serving, solid-volume або ingredient-branch blockers; `reject` — 0.
+  Shortlist точно дорівнює одному accept.
+- Duplicate audit проти 41 production recipe, source registry та Batch 01–12:
+  12 unique IDs/URLs/identities, 0 exact/redirect/mirror/prior/functional
+  duplicates.
+- Compatibility matrix 12×9 = 108/108, усі entries мають rationale; C/I/N =
+  14/47/47. Adaptations не створено.
+- Створено `RECIPE_CANDIDATES_BATCH_13.md`,
+  `RECIPE_SOURCE_AUDIT_BATCH_13.md` і
+  `RECIPE_COMPATIBILITY_AUDIT_BATCH_13.md`. Production count — 41,
+  compatibility — 369/369, marker — Batch 12, schema — v1; production/code/
+  schema/tests/UI/persistence/configuration не змінено.
+- Production-імпорт Batch 13 і research Batch 14 не розпочато. Push і deploy
+  не виконувалися.
 
 ### Підетап 9X — дванадцятий production-batch
 

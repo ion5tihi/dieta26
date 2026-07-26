@@ -399,6 +399,30 @@ build, PWA precache та mobile QA 390×844 успішні. Research Batch 13, p
 deploy не виконувалися. Наступним може бути лише окремо санкціоноване
 документальне дослідження Recipe Batch 13.
 
+### Підетап 9Y. Документальне дослідження Recipe Batch 13
+
+Статус: завершено 2026-07-26. Для чинних 41 production recipe перераховано
+gap analysis: 13 main, 8 breakfast, 6 soup, по 5 dessert/side, 2 snack і по 1
+drink/bakery; vegetarian/chicken/fish = 29/5/7, але серед main лише 1
+vegetarian, а legume/tofu-led production відсутній. №5п і
+НЯК-загострення мають 0 production `compatible`; coverage — 369/369.
+
+Безпосередньо перевірено рівно 12 нових canonical Food Hero/MedlinePlus cards
+B13-01…B13-12: 7 main, 6 vegetarian main, 6 legume-led і 2 tofu-led.
+Рішення: B13-02 — `accept`; решта 11 — `hold` із точними fidelity blockers;
+`reject` — 0. Shortlist містить лише B13-02. Duplicate audit проти 41
+production recipe, source registry та Batch 01–12: 12 unique IDs/URLs/
+identities, 0 exact, redirect/mirror, prior-card або functional duplicates.
+Research compatibility — 108/108, C/I/N = 14/47/47.
+
+Production count лишився 41; compatibility — 369/369; marker —
+`production-catalog-2026-07-25-batch-12`; persistence schema — v1. Production
+catalog, ProductDefinition/source registry, schemas, diet profiles, code,
+tests, calculation/shopping, persistence, UI, routes, PWA, configuration і
+dependencies не змінювалися. Production-імпорт Batch 13, research Batch 14,
+push і deploy не виконувалися. Наступним може бути лише окремо санкціонований
+production-імпорт прийнятого кандидата Batch 13.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
