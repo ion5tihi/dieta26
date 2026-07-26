@@ -446,6 +446,29 @@ storage key і shopping semantics не змінено. Старий Batch 12 sta
 calculated state стає stale за чинною marker logic. Research Batch 14, push і
 deploy не виконувалися.
 
+### Підетап 9AA. Документальне дослідження Recipe Batch 14
+
+Статус: завершено 2026-07-26. Для чинних 42 production recipes перераховано
+gap analysis: 13 main, 8 breakfast, по 6 soup/dessert, 5 side, 2 snack і по 1
+drink/bakery; vegetarian/chicken/fish = 30/5/7, але vegetarian main лише 1,
+legume-led main і tofu-led main — 0. №5п і НЯК-загострення мають 0 production
+`compatible`; coverage — 378/378.
+
+Безпосередньо відкрито 12 нових NHS Healthier Families canonical cards
+B14-01…B14-12: усі vegetarian, 10 main/soup-main, 8 legume-led і 2
+tofu/soy-led. Рішення: B14-03 `Egg shakshuka` — `accept`; решта 11 — `hold`
+через точні fidelity blockers; `reject` — 0. Shortlist містить лише B14-03.
+Duplicate audit проти 42 production recipes, source registry та Batch 01–13:
+12 unique IDs/URLs/identities, 0 exact, redirect/mirror, prior-card або
+functional duplicates. Research compatibility — 108/108, C/I/N = 5/47/56.
+
+Production count лишився 42; compatibility — 378/378; marker —
+`production-catalog-2026-07-26-batch-13`; persistence schema — v1. Production
+catalog, ProductDefinition/source registry, schemas, code, tests,
+calculation/shopping, persistence, UI, routes, PWA, configuration і dependencies
+не змінювалися. Наступний етап — лише окремо санкціонований production import
+Recipe Batch 14; Research Batch 15, push і deploy не розпочиналися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

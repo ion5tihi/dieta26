@@ -4,17 +4,19 @@
 
 ## Поточний етап
 
-Підетап 9Z. Production-імпорт Recipe Batch 13.
+Підетап 9AA. Документальне дослідження Recipe Batch 14.
 
-Статус: завершено. Append-only імпортовано лише B13-02 Tofu Banana Pudding як
-«Банановий пудинг із тофу» (`recipe-tofu-banana-pudding-medlineplus`,
-`bananovyi-pudynh-iz-tofu`) без adaptations. Решта 11 кандидатів Batch 13 зі
-статусом `hold` не імпортовані.
+Статус: завершено. Безпосередньо перевірено 12 нових NHS Healthier Families
+canonical cards B14-01…B14-12, відібраних із gap analysis 42 production
+recipes. Рішення: B14-03 Egg shakshuka — `accept`; решта 11 — `hold` із
+точними source/schema blockers; `reject` — 0. Shortlist production import
+Batch 14 містить лише B14-03.
 
-Production-каталог містить 42 recipes і 378/378 compatibility records;
-попередні 41 рецепт, їх порядок і старі 369 compatibility entries збережено.
-Marker — `production-catalog-2026-07-26-batch-13`, persistence schema — v1,
-storage key не змінено. Research Batch 14, push і deploy не розпочиналися.
+Production-каталог лишився на 42 recipes і 378/378 compatibility records.
+Marker — `production-catalog-2026-07-26-batch-13`, persistence schema — v1;
+production data/code, ProductDefinition, RecipeSource, storage і shopping не
+змінювалися. Наступний етап — окремо санкціонований production import Recipe
+Batch 14. Research Batch 15, push і deploy не розпочиналися.
 
 ## Стартова точка
 
@@ -83,8 +85,45 @@ storage key не змінено. Research Batch 14, push і deploy не розп
   (`feat: add twelfth production recipe batch`); production — 41 recipe,
   compatibility — 369/369, marker —
   `production-catalog-2026-07-25-batch-12`, schema — v1.
+- Старт 9AA: чисте робоче дерево, гілка `master`, commit
+  `51761df2e5c203087e67297cbc1fc99ba120855c`
+  (`feat: add thirteenth production recipe batch`); production — 42 recipes,
+  compatibility — 378/378, marker —
+  `production-catalog-2026-07-26-batch-13`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9AA — дослідження Recipe Batch 14
+
+- Gap analysis 42 recipes: 13 main, 8 breakfast, по 6 soup/dessert, 5 side,
+  2 snack і по 1 drink/bakery; vegetarian/chicken/fish = 30/5/7, але серед
+  main лише 1 vegetarian, legume-led main і tofu-led main — 0.
+- Production `compatible`: №4 6, №5 11, №5п 0, №8 15, №9 11, №10 22,
+  №12 9, НЯК-загострення 0, НЯК-ремісія 3; coverage 378/378.
+- Відкрито 12 унікальних NHS Healthier Families canonical cards: усі
+  vegetarian, 10 main/soup-main, 8 legume-led, 2 tofu/soy-led; adult
+  applicability, exact ingredients, yield, process, endpoints і duplicate gate
+  задокументовано.
+- Рішення: B14-03 `Egg shakshuka` — `accept`; B14-01/B14-02/B14-04…B14-12 —
+  `hold`; `reject` — 0. Shortlist точно дорівнює B14-03: 4 порції, 15/30 хв,
+  sauce thick, chickpeas softened, egg whites set; exact optional salt і
+  coriander representable без adaptation.
+- Hold blockers: approximate/conditional water, unmeasured pepper/spray/taste,
+  handfuls або tin without mass, product/state branches, thumb-size ginger і
+  внутрішня суперечність rice yield. Жоден blocker не виправлявся мовчки.
+- Duplicate audit: 12 unique IDs/URLs/identities, 0 exact, redirect, mirror,
+  prior-card або functional duplicates проти 42 production recipes і Batch
+  01–13.
+- Research compatibility — 108/108, C/I/N = 5/47/56. B14-03 має
+  N/N/N/I/I/N/N/N/I. Орієнтовно 3 нові ProductDefinition і 1 RecipeSource
+  потрібні лише під час окремого production import; у цьому diff їх немає.
+- Formatter, `format:check`, lint, TypeScript/production build і 14 test files /
+  218 tests успішні. PWA precache — 10 entries; відомий warning про main chunk
+  629.33 kB лишився non-blocking. Mobile QA не виконувався, бо production code
+  і data не змінювалися.
+- Production count 42, compatibility 378/378, marker Batch 13 і schema v1
+  незмінні; production import Batch 14, Research Batch 15, push і deploy не
+  виконувалися.
 
 ### Підетап 9Z — тринадцятий production-batch
 
