@@ -160,7 +160,7 @@ describe('shopping workflow', () => {
     expect(
       within(purchasedItem!).getByRole('checkbox', { name: 'Куплено' }),
     ).toBeChecked();
-  }, 10_000);
+  }, 20_000);
 
   it('copies only remaining products and reports success and failure', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);

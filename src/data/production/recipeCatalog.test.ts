@@ -19,18 +19,18 @@ import {
   productionRecipeSources,
 } from './recipeCatalog';
 
-describe('production recipe batches 01–12', () => {
+describe('production recipe batches 01–13', () => {
   it('валідує container та integrity guards', () => {
     expect(parseAppDataContainer(productionRecipeDataContainer)).toEqual(
       productionRecipeDataContainer,
     );
     expect(assertProductionRecipeIntegrity()).toBeUndefined();
-    expect(productionRecipes).toHaveLength(41);
+    expect(productionRecipes).toHaveLength(42);
   });
 
   it('має унікальні ID/slug, HTTPS-джерела, attribution і verification без demo-ознак', () => {
-    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(41);
-    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(41);
+    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(42);
+    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(42);
     expect(new Set(productionProducts.map(({ id }) => id)).size).toBe(
       productionProducts.length,
     );
@@ -776,7 +776,7 @@ describe('production recipe batches 01–12', () => {
       'tomatillo-salsa',
       'wheat-tortilla-6-inch',
     ];
-    expect(productionProducts).toHaveLength(128);
+    expect(productionProducts).toHaveLength(130);
     expect(
       productionProducts
         .filter(({ id }) => newProductIds.includes(id))
@@ -1167,7 +1167,7 @@ describe('production recipe batches 01–12', () => {
   it('зберігає канонічні source URL і не імпортує вісім hold candidates Batch 06', () => {
     expect(
       productionRecipeSources
-        .slice(-22, -18)
+        .slice(-23, -19)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -1512,7 +1512,7 @@ describe('production recipe batches 01–12', () => {
   it('зберігає три accepted source URL Batch 07 і виключає всі hold/reject URL', () => {
     expect(
       productionRecipeSources
-        .slice(-18, -15)
+        .slice(-19, -16)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -1753,7 +1753,7 @@ describe('production recipe batches 01–12', () => {
   it('зберігає три accepted source URL Batch 08 і виключає hold/reject URL', () => {
     expect(
       productionRecipeSources
-        .slice(-15, -12)
+        .slice(-16, -13)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -1991,7 +1991,7 @@ describe('production recipe batches 01–12', () => {
   it('зберігає чотири canonical NHS sources Batch 09 і не імпортує hold URL', () => {
     expect(
       productionRecipeSources
-        .slice(-12, -8)
+        .slice(-13, -9)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -2304,7 +2304,7 @@ describe('production recipe batches 01–12', () => {
 
   it('зберігає canonical sources і не імпортує вісім hold URL Batch 10', () => {
     expect(
-      productionRecipeSources.slice(-8, -4).map(({ id, url }) => ({ id, url })),
+      productionRecipeSources.slice(-9, -5).map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
         id: 'nhs-three-bears-breakfast',
@@ -2392,7 +2392,7 @@ describe('production recipe batches 01–12', () => {
   });
 
   it('додає лише потрібні products і безпечно масштабує shopping Batch 10', () => {
-    expect(productionProducts.slice(-15, -5).map(({ id }) => id)).toEqual([
+    expect(productionProducts.slice(-17, -7).map(({ id }) => id)).toEqual([
       'yoghurt-low-fat-natural',
       'cranberries-dried',
       'apricots-ready-to-eat',
@@ -2554,16 +2554,15 @@ describe('production recipe batches 01–12', () => {
       ),
     ).toBe(27);
     expect(
-      productionRecipes.reduce(
-        (count, recipe) => count + recipe.dietCompatibility.length,
-        0,
-      ),
+      productionRecipes
+        .slice(0, 41)
+        .reduce((count, recipe) => count + recipe.dietCompatibility.length, 0),
     ).toBe(369);
   });
 
   it('зберігає три canonical MedlinePlus sources і не імпортує hold Batch 11', () => {
     expect(
-      productionRecipeSources.slice(-4, -1).map(({ id, title, url }) => ({
+      productionRecipeSources.slice(-5, -2).map(({ id, title, url }) => ({
         id,
         title,
         url,
@@ -2649,7 +2648,7 @@ describe('production recipe batches 01–12', () => {
   });
 
   it('додає лише три недубльовані products і безпечно масштабує shopping Batch 11', () => {
-    expect(productionProducts.slice(-5, -2).map(({ id }) => id)).toEqual([
+    expect(productionProducts.slice(-7, -4).map(({ id }) => id)).toEqual([
       'parsnip',
       'vegetable-oil',
       'potato-baking-large',
@@ -2716,7 +2715,7 @@ describe('production recipe batches 01–12', () => {
       'recipe-perfect-hard-cooked-egg-medlineplus',
     ]);
 
-    const batch12 = productionRecipes.slice(40);
+    const batch12 = productionRecipes.slice(40, 41);
     expect(batch12).toHaveLength(1);
     expect(batch12[0]).toMatchObject({
       id: 'recipe-apple-sandwiches-medlineplus',
@@ -2769,7 +2768,7 @@ describe('production recipe batches 01–12', () => {
   it('додає одну canonical source entry Batch 12 і не імпортує 11 hold URL', () => {
     expect(
       productionRecipeSources
-        .slice(-1)
+        .slice(-2, -1)
         .map(({ id, title, publisher, author, url, verificationStatus }) => ({
           id,
           title,
@@ -2829,10 +2828,9 @@ describe('production recipe batches 01–12', () => {
     ).toBe(true);
     expect(appleSandwiches.adaptations).toEqual([]);
     expect(
-      productionRecipes.reduce(
-        (count, recipe) => count + recipe.dietCompatibility.length,
-        0,
-      ),
+      productionRecipes
+        .slice(0, 41)
+        .reduce((count, recipe) => count + recipe.dietCompatibility.length, 0),
     ).toBe(369);
   });
 
@@ -2842,7 +2840,7 @@ describe('production recipe batches 01–12', () => {
       defaultPurchaseUnit: 'piece',
       allowedUnits: ['piece'],
     });
-    expect(productionProducts.slice(-2)).toEqual([
+    expect(productionProducts.slice(-4, -2)).toEqual([
       expect.objectContaining({
         id: 'peanut-butter',
         canonicalNameUk: 'арахісова паста',
@@ -2898,9 +2896,216 @@ describe('production recipe batches 01–12', () => {
     );
   });
 
-  it('оновлює лише marker до Batch 12 зі schema v1', () => {
+  it('append-only імпортує лише B13-02 після незміненого Batch 12', () => {
+    expect(productionRecipes.slice(40, 41).map(({ id }) => id)).toEqual([
+      'recipe-apple-sandwiches-medlineplus',
+    ]);
+
+    const batch13 = productionRecipes.slice(41);
+    expect(batch13).toHaveLength(1);
+    expect(batch13[0]).toMatchObject({
+      id: 'recipe-tofu-banana-pudding-medlineplus',
+      slug: 'bananovyi-pudynh-iz-tofu',
+      titleUk: 'Банановий пудинг із тофу',
+      category: 'dessert',
+      baseServings: 7,
+      yieldAmount: 7,
+      yieldUnit: 'piece',
+      yieldDescriptionUk: '7 порцій; розмір порції — 1/2 cup (120 г).',
+      prepMinutes: 15,
+      cookMinutes: 0,
+      originStatus: 'original',
+      adaptations: [],
+      reviewStatus: 'medically_checked',
+      sourceIds: ['medlineplus-tofu-banana-pudding'],
+      allergens: ['соя'],
+      lactoseStatus: 'lactose_free',
+    });
+    expect(batch13[0].ingredients).toEqual([
+      expect.objectContaining({
+        productId: 'tofu-silken',
+        amount: 453.59232,
+        unit: 'g',
+        optional: false,
+      }),
+      expect.objectContaining({
+        productId: 'banana-ripe',
+        amount: 3,
+        unit: 'piece',
+        state: 'peeled',
+        optional: false,
+      }),
+      expect.objectContaining({
+        productId: 'sugar-granulated',
+        amount: 2,
+        unit: 'tbsp',
+        optional: false,
+      }),
+      expect.objectContaining({
+        productId: 'vanilla-unspecified',
+        amount: 1,
+        unit: 'tsp',
+        optional: false,
+      }),
+    ]);
+    expect(batch13[0].stepsUk.join(' ')).toMatch(
+      /два.*третій.*гладкої.*накрити.*охолодження.*2 години/i,
+    );
+    expect(batch13[0].technologyNotesUk?.join(' ')).toMatch(
+      /16 oz silken tofu.*3 ripe bananas.*2 tablespoons sugar.*1 teaspoon vanilla/i,
+    );
+  });
+
+  it('додає одну canonical source entry Batch 13 і не імпортує 11 hold URL', () => {
+    expect(
+      productionRecipeSources
+        .slice(-1)
+        .map(({ id, title, publisher, author, url, verificationStatus }) => ({
+          id,
+          title,
+          publisher,
+          author,
+          url,
+          verificationStatus,
+        })),
+    ).toEqual([
+      {
+        id: 'medlineplus-tofu-banana-pudding',
+        title: 'Tofu Banana Pudding',
+        publisher: 'MedlinePlus, U.S. National Library of Medicine',
+        author: 'Food Hero',
+        url: 'https://medlineplus.gov/recipes/tofu-banana-pudding/',
+        verificationStatus: 'institutional_verified',
+      },
+    ]);
+    expect(productionRecipeSources.map(({ url }) => url)).not.toEqual(
+      expect.arrayContaining([
+        'https://foodhero.org/recipes/tofu-egg-salad',
+        'https://medlineplus.gov/recipes/vegetarian-chili/',
+        'https://medlineplus.gov/recipes/tortilla-casserole/',
+        'https://medlineplus.gov/recipes/pumpkin-ricotta-stuffed-shells/',
+        'https://medlineplus.gov/recipes/spinach-and-black-bean-enchiladas/',
+        'https://foodhero.org/recipes/smashed-garbanzo-bean-salad',
+        'https://foodhero.org/recipes/vegetable-and-rice-skillet-meal',
+        'https://medlineplus.gov/recipes/kale-and-white-bean-soup/',
+        'https://medlineplus.gov/recipes/autumn-squash-bisque-with-ginger/',
+        'https://medlineplus.gov/recipes/mashed-parsnips-and-potatoes/',
+        'https://medlineplus.gov/recipes/baked-zucchini-with-tomato-sauce/',
+      ]),
+    );
+  });
+
+  it('переносить compatibility 9/9 Batch 13 без adaptation', () => {
+    const tofuBananaPudding = productionRecipes[41];
+    expect(
+      tofuBananaPudding.dietCompatibility.map(({ status }) => status),
+    ).toEqual([
+      'compatible',
+      'compatible',
+      'individual_tolerance',
+      'compatible',
+      'not_compatible',
+      'compatible',
+      'compatible',
+      'individual_tolerance',
+      'individual_tolerance',
+    ]);
+    expect(tofuBananaPudding.dietCompatibility).toHaveLength(9);
+    expect(
+      tofuBananaPudding.dietCompatibility.every(
+        ({ rationaleUk, sourceIds }) =>
+          Boolean(rationaleUk.trim()) && sourceIds.length > 0,
+      ),
+    ).toBe(true);
+    expect(tofuBananaPudding.adaptations).toEqual([]);
+    expect(
+      productionRecipes.reduce(
+        (count, recipe) => count + recipe.dietCompatibility.length,
+        0,
+      ),
+    ).toBe(378);
+  });
+
+  it('reuses banana and sugar, додає два точні products і масштабує Batch 13', () => {
+    expect(
+      productionProducts.find(({ id }) => id === 'banana-ripe'),
+    ).toMatchObject({
+      canonicalNameUk: 'стиглий банан',
+      defaultPurchaseUnit: 'piece',
+      allowedUnits: ['piece'],
+    });
+    expect(
+      productionProducts.find(({ id }) => id === 'sugar-granulated'),
+    ).toMatchObject({
+      canonicalNameUk: 'цукор-пісок',
+      defaultPurchaseUnit: 'tbsp',
+      allowedUnits: ['tbsp', 'tsp'],
+    });
+    expect(productionProducts.slice(-2)).toEqual([
+      expect.objectContaining({
+        id: 'tofu-silken',
+        canonicalNameUk: 'шовковий тофу',
+        defaultPurchaseUnit: 'g',
+        allowedUnits: ['g', 'kg'],
+      }),
+      expect.objectContaining({
+        id: 'vanilla-unspecified',
+        canonicalNameUk: 'ваніль (вид не уточнено)',
+        defaultPurchaseUnit: 'tsp',
+        allowedUnits: ['tsp'],
+      }),
+    ]);
+    expect(
+      productionProducts.find(({ id }) => id === 'vanilla-extract'),
+    ).toBeDefined();
+    expect(
+      productionProducts.find(({ id }) => id === 'vanilla-pod'),
+    ).toBeDefined();
+
+    const tofuBananaPudding = productionRecipes[41];
+    const scaled = scaleRecipe(tofuBananaPudding, 14);
+    expect(
+      scaled.ingredients.map(
+        ({ ingredient, scaledAmount }) =>
+          `${ingredient.productId}:${scaledAmount}:${ingredient.unit}`,
+      ),
+    ).toEqual([
+      'tofu-silken:907.18464:g',
+      'banana-ripe:6:piece',
+      'sugar-granulated:4:tbsp',
+      'vanilla-unspecified:2:tsp',
+    ]);
+
+    const result = calculateShoppingList({
+      selectedRecipes: [
+        {
+          recipeId: tofuBananaPudding.id,
+          servings: tofuBananaPudding.baseServings,
+          selectedAt: '2026-07-26T12:00:00.000Z',
+        },
+      ],
+      recipes: productionRecipes,
+      products: productionProducts,
+    });
+    expect(
+      result.items.map(({ productId, exactAmount, exactUnit }) => ({
+        productId,
+        exactAmount,
+        exactUnit,
+      })),
+    ).toEqual(
+      expect.arrayContaining([
+        { productId: 'tofu-silken', exactAmount: 453.59232, exactUnit: 'g' },
+        { productId: 'banana-ripe', exactAmount: 3, exactUnit: 'piece' },
+        { productId: 'sugar-granulated', exactAmount: 6, exactUnit: 'tsp' },
+        { productId: 'vanilla-unspecified', exactAmount: 1, exactUnit: 'tsp' },
+      ]),
+    );
+  });
+
+  it('оновлює лише marker до Batch 13 зі schema v1', () => {
     expect(CURRENT_CATALOG_VERSION).toBe(
-      'production-catalog-2026-07-25-batch-12',
+      'production-catalog-2026-07-26-batch-13',
     );
     expect(CURRENT_SHOPPING_STORAGE_SCHEMA_VERSION).toBe(1);
     expect(productionRecipeDataContainer.schemaVersion).toBe(1);

@@ -563,6 +563,20 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає сире неочищене яблуко, арахісову пасту, родзинки, точні source units і no-cook складання.',
   },
+  {
+    id: 'medlineplus-tofu-banana-pudding',
+    title: 'Tofu Banana Pudding',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine',
+    author: 'Food Hero',
+    url: 'https://medlineplus.gov/recipes/tofu-banana-pudding/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-26',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Food Hero; опубліковано MedlinePlus, U.S. National Library of Medicine.',
+    notesUk:
+      'Production зберігає silken tofu, три стиглі банани, цукор, vanilla, гладке блендування та охолодження без адаптацій.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -870,6 +884,22 @@ export const productionProducts = parseProductDefinitionCollection([
   ),
   product('peanut-butter', 'арахісова паста', 'other', 'tbsp', ['tbsp', 'tsp']),
   product('raisins', 'родзинки', 'fruits', 'tbsp', ['tbsp', 'tsp']),
+  product(
+    'tofu-silken',
+    'шовковий тофу',
+    'dairy_alternatives',
+    'g',
+    ['g', 'kg'],
+    'Silken tofu є окремою м’якою identity; не зливається з extra-firm або іншими видами тофу.',
+  ),
+  product(
+    'vanilla-unspecified',
+    'ваніль (вид не уточнено)',
+    'spices',
+    'tsp',
+    ['tsp'],
+    'Source називає vanilla без уточнення extract; identity не підміняється на vanilla extract або vanilla pod.',
+  ),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -5644,13 +5674,112 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-tofu-banana-pudding-medlineplus',
+    slug: 'bananovyi-pudynh-iz-tofu',
+    titleUk: 'Банановий пудинг із тофу',
+    summaryUk:
+      'Оригінальний охолоджений пудинг Food Hero із шовкового тофу, стиглих бананів, цукру та ванілі, збитий до гладкої консистенції.',
+    category: 'dessert',
+    baseServings: 7,
+    yieldAmount: 7,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '7 порцій; розмір порції — 1/2 cup (120 г).',
+    prepMinutes: 15,
+    cookMinutes: 0,
+    timeNotesUk:
+      'Загальний час — 15 хвилин; після блендування пудинг охолоджують до холодної подачі.',
+    ingredients: [
+      ingredient(
+        'tofu-silken',
+        'Шовковий тофу',
+        453.59232,
+        'g',
+        'dairy_alternatives',
+        {
+          noteUk:
+            '16 oz точно нормалізовано як 453.59232 г за чинним коефіцієнтом 28.34952 г/oz.',
+        },
+      ),
+      ingredient('banana-ripe', 'Стиглі банани', 3, 'piece', 'fruits', {
+        state: 'peeled',
+        noteUk: 'Два банани розім’яти, один нарізати для подачі.',
+      }),
+      ingredient('sugar-granulated', 'Цукор-пісок', 2, 'tbsp', 'other'),
+      ingredient(
+        'vanilla-unspecified',
+        'Ваніль (вид не уточнено)',
+        1,
+        'tsp',
+        'spices',
+      ),
+    ],
+    stepsUk: [
+      'Вимити руки з милом і водою. Розім’яти два стиглі банани, третій нарізати скибочками та відкласти для подачі.',
+      'З’єднати шовковий тофу, два розім’яті банани, цукор і ваніль. Збити до однорідної гладкої консистенції.',
+      'Перелити пудинг у сервірувальну миску або порційний посуд, накрити й поставити в холодильник до охолодження.',
+      'Безпосередньо перед подачею викласти зверху скибочки третього банана. Залишки поставити в холодильник не пізніше ніж через 2 години.',
+    ],
+    technologyNotesUk: [
+      'Source formula: 16 oz silken tofu, 3 ripe bananas, 2 tablespoons sugar і 1 teaspoon vanilla на 7 порцій.',
+      'Усі чотири інгредієнти обов’язкові; optional ingredients або невирішені product branches відсутні.',
+      'Endpoint — однорідна гладка консистенція та охолодження; термічна обробка й числова safety temperature не застосовуються.',
+    ],
+    warningsUk: [
+      'Соя, банан і доданий цукор можуть підходити не всім профілям; compatibility не є персональною медичною рекомендацією.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'compatible',
+        'Гладкий збитий нежирний пудинг не містить насіння, шкірки або смажених компонентів.',
+      ],
+      [
+        'compatible',
+        'Гладка несмажена формула має лише 2 г жиру на source serving.',
+      ],
+      [
+        'individual_tolerance',
+        'М’яка нежирна текстура допомагає, але соя й доданий цукор потребують постгострої переносимості.',
+      ],
+      [
+        'compatible',
+        'Визначена порція 120 г із 100 ккал підтримує контроль розміру порції.',
+      ],
+      [
+        'not_compatible',
+        '17 г вуглеводів і 11 г цукрів у десертній порції потребують суворого обліку.',
+      ],
+      [
+        'compatible',
+        'Source повідомляє 0 мг натрію на порцію, а додана сіль відсутня.',
+      ],
+      [
+        'compatible',
+        'Нейтральна гладка формула не містить кислоти або гострих спецій.',
+      ],
+      [
+        'individual_tolerance',
+        'Гладка текстура допомагає, але переносимість банана й сої під час загострення індивідуальна.',
+      ],
+      [
+        'individual_tolerance',
+        'Тофу й банан у ремісії оцінюються за особистою переносимістю.',
+      ],
+    ]),
+    allergens: ['соя'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['medlineplus-tofu-banana-pudding'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
 
 export const productionRecipeDataContainer = parseAppDataContainer({
   schemaVersion: 1,
-  exportedAt: '2026-07-25T00:00:00.000Z',
+  exportedAt: '2026-07-26T00:00:00.000Z',
   payload: {
     productDefinitions: productionProducts,
     sources: [...dietProfileSources, ...productionRecipeSources],
@@ -5664,9 +5793,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 41) {
+  if (productionRecipes.length !== 42) {
     throw new Error(
-      'Production-каталог після batch 12 має містити рівно 41 рецепт.',
+      'Production-каталог після batch 13 має містити рівно 42 рецепти.',
     );
   }
 

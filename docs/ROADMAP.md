@@ -423,6 +423,29 @@ dependencies не змінювалися. Production-імпорт Batch 13, rese
 push і deploy не виконувалися. Наступним може бути лише окремо санкціонований
 production-імпорт прийнятого кандидата Batch 13.
 
+### Підетап 9Z. Production-імпорт Recipe Batch 13
+
+Статус: завершено 2026-07-26. Canonical MedlinePlus/Food Hero card B13-02
+`Tofu Banana Pudding` повторно відкрито та звірено з research audit. Append-only
+імпортовано лише «Банановий пудинг із тофу»
+(`recipe-tofu-banana-pudding-medlineplus`, `bananovyi-pudynh-iz-tofu`) як
+`original` без adaptations: 7 порцій по 120 г, 15 хвилин, чотири обов’язкові
+source ingredients, гладка консистенція й охолодження. B13-01 і B13-03…B13-12
+зі статусом `hold` не імпортовано.
+
+Повторно використано `banana-ripe` і `sugar-granulated`; додано мінімальні
+недубльовані `tofu-silken` і `vanilla-unspecified`. Source registry отримав
+рівно один institutional-verified MedlinePlus record. Усі дев’ять research
+compatibility decisions перенесено без переоцінювання: C/C/I/C/N/C/C/I/I.
+
+Production-каталог містить рівно 42 recipes, compatibility — 378/378; порядок
+і вміст попередніх 41 рецептів та старих 369 compatibility entries збережено.
+Marker — `production-catalog-2026-07-26-batch-13`, persistence schema — v1,
+storage key і shopping semantics не змінено. Старий Batch 12 state гідратується
+зі збереженням selections, servings, optional policy та pantry/purchased marks;
+calculated state стає stale за чинною marker logic. Research Batch 14, push і
+deploy не виконувалися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

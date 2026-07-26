@@ -4,19 +4,17 @@
 
 ## Поточний етап
 
-Підетап 9Y. Документальне дослідження Recipe Batch 13.
+Підетап 9Z. Production-імпорт Recipe Batch 13.
 
-Статус: завершено. Перевірено рівно 12 нових institutional source-original
-candidates B13-01…B13-12, виконано source/duplicate audit і compatibility
-assessment 108/108. B13-02 — `accept`, решта 11 — `hold`, `reject` — 0;
-shortlist містить лише B13-02.
+Статус: завершено. Append-only імпортовано лише B13-02 Tofu Banana Pudding як
+«Банановий пудинг із тофу» (`recipe-tofu-banana-pudding-medlineplus`,
+`bananovyi-pudynh-iz-tofu`) без adaptations. Решта 11 кандидатів Batch 13 зі
+статусом `hold` не імпортовані.
 
-Production-каталог містить 41 recipe і 369/369 compatibility records; порядок
-попередніх 40 рецептів збережено. Marker —
-`production-catalog-2026-07-25-batch-12`, persistence schema — v1.
-Код, production data, schemas, tests, UI, persistence і configuration не
-змінювалися. Production-імпорт Batch 13, Batch 14 research, push і deploy не
-розпочиналися.
+Production-каталог містить 42 recipes і 378/378 compatibility records;
+попередні 41 рецепт, їх порядок і старі 369 compatibility entries збережено.
+Marker — `production-catalog-2026-07-26-batch-13`, persistence schema — v1,
+storage key не змінено. Research Batch 14, push і deploy не розпочиналися.
 
 ## Стартова точка
 
@@ -87,6 +85,46 @@ Production-каталог містить 41 recipe і 369/369 compatibility reco
   `production-catalog-2026-07-25-batch-12`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9Z — тринадцятий production-batch
+
+- Повторно відкрито canonical MedlinePlus card `Tofu Banana Pudding`:
+  <https://medlineplus.gov/recipes/tofu-banana-pudding/>. Підтверджено 7 порцій
+  по 1/2 cup (120 г), 15 хвилин, 0 хвилин термічної обробки, чотири обов’язкові
+  інгредієнти, гладке блендування, охолодження та холодильник для залишків не
+  пізніше ніж через 2 години.
+- Append-only імпортовано лише B13-02 «Банановий пудинг із тофу»
+  (`recipe-tofu-banana-pudding-medlineplus`, `bananovyi-pudynh-iz-tofu`) як
+  `original` без adaptations. Source formula збережено: 16 oz silken tofu
+  точно нормалізовано як 453.59232 г за чинним коефіцієнтом, 3 стиглі банани,
+  2 tbsp цукру та 1 tsp vanilla.
+- `banana-ripe` і `sugar-granulated` повторно використано. Додано два
+  мінімальні ProductDefinition: `tofu-silken` для окремої identity шовкового
+  тофу та `vanilla-unspecified`, оскільки source не уточнює extract/pod і його
+  не можна підміняти на наявні спеціалізовані definitions.
+- До source registry додано рівно один institutional-verified record
+  `medlineplus-tofu-banana-pudding`; publisher — MedlinePlus, U.S. National
+  Library of Medicine, author attribution — Food Hero, дата доступу —
+  2026-07-26.
+- Усі 9 research compatibility decisions перенесено без зміни:
+  C/C/I/C/N/C/C/I/I. Кожна клітинка має rationale та медичні source IDs;
+  adaptations відсутні.
+- Production count — 42, compatibility — 378/378. Попередні 41 recipe і старі
+  369 compatibility entries незмінні; B13-01 та B13-03…B13-12 відсутні у
+  production. Marker — `production-catalog-2026-07-26-batch-13`, persistence
+  schema — v1, storage key і shopping semantics не змінено; Batch 12 selections,
+  servings, optional policy та pantry/purchased marks гідратуються, а старий
+  marker лишається stale.
+- `format:check`, lint, TypeScript/build і 14 test files / 218 tests успішні.
+  Production build створив PWA precache із 10 entries; main chunk — 629.33 kB
+  (gzip 166.94 kB). Лишився лише відомий non-blocking Vite warning про chunk
+  понад 500 kB.
+- Mobile QA 390×844 успішний: catalog/search/card/detail/source, масштабування
+  7→14 порцій, shopping calculation, pantry→purchased і persistence після
+  reload працюють; усі 9 compatibility statuses видимі, `NaN`/`undefined`,
+  horizontal overflow і console errors відсутні. PWA оновила precache та
+  повторно відкрилася з локально збереженим станом.
+- Research Batch 14, push і deploy не виконувалися.
 
 ### Підетап 9Y — дослідження Recipe Batch 13
 
