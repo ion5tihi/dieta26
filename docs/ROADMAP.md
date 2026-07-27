@@ -547,6 +547,33 @@ key, hydration і shopping semantics не змінено. Format, lint, 14 test 
 Відомий chunk warning 644.44 kB non-blocking. Наступним може бути лише окремо
 санкціоноване дослідження Recipe Batch 16; push і deploy не виконувалися.
 
+### Підетап 9AE. Документальне дослідження Recipe Batch 16
+
+Статус: завершено 2026-07-27. На baseline 44 production recipes і 396/396
+compatibility records перераховано category/protein/technology gaps та
+production compatibility. Каталог має 14 main, 8 breakfast, по 6
+soup/dessert/side, 2 snack і по 1 drink/bakery; vegetarian/chicken/fish =
+32/5/7. Серед main є 2 vegetarian, одна mixed chickpea/egg-led formula,
+0 strict legume-only і 0 tofu/soy-led. №5п і НЯК-загострення мають
+0 production `compatible`.
+
+Перевірено 12 нових canonical cards UCLH, Food Network і OSU Wexner Medical
+Center. Рішення: 5 `accept`, 6 `hold`, 1 `reject`. Shortlist:
+B16-01 Mango and Banana Smoothie, B16-02 Avocado and Pineapple Smoothie,
+B16-03 Beetroot, Apple and Ginger Smoothie, B16-04 Spiced Peach and Yoghurt
+Smoothie та B16-08 Basic Polenta. Матриця shortlist заповнена 45/45;
+C/I/N = 12/26/7. B16-08 уперше дає research-ready `compatible` для №5п і
+НЯК-загострення.
+
+Duplicate audit проти production, source registry і попередніх research
+batches не виявив exact, redirect/mirror, prior-card або functional
+duplicates. Старі hold-картки не перенумеровано. Production data/code,
+ProductDefinition/RecipeSource registry, tests, UI, shopping, persistence і
+PWA не змінено: 44 recipes, 396/396 compatibility, marker
+`production-catalog-2026-07-27-batch-15`, schema v1. Наступний крок — лише
+окремо санкціонований production import Recipe Batch 16 для п’яти `accept`;
+не імпортувати `hold`/`reject`, не починати Research Batch 17, push або deploy.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

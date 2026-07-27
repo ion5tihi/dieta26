@@ -4,45 +4,35 @@
 
 ## Поточний етап
 
-Підетап 9AD. Production-імпорт Recipe Batch 15.
+Підетап 9AE. Документальне дослідження Recipe Batch 16.
 
-Статус: завершено 2026-07-27. Canonical Great British Chefs card B15-03
-`Uguisu tofu` повторно відкрито й звірено; append-only імпортовано лише
-«Паровий яєчний тофу з едамаме» (`recipe-uguisu-tofu-gbc`,
-`parovyi-yaiechnyi-tofu-z-edamame`) як `original` без adaptations. Publisher —
-Great British Chefs, author — Hideki Hiwatashi, canonical URL —
-<https://www.greatbritishchefs.com/recipes/egg-tofu-recipe>; 4 порції, загальний час
-1 год 45 хв, dashi 65°C/1 год, 160 ml dashi, 50 g edamame paste, steam oven
-85°C/100% steam/25 хв і cooked-through endpoint збережено без змін. Десять
-`hold` і B15-12 `reject` не імпортовано.
+Статус: завершено 2026-07-27. На фактичному baseline 44 production recipes і
+396/396 compatibility records перераховано gap analysis. Каталог містить
+14 main, 8 breakfast, по 6 soup/dessert/side, 2 snack і по 1 drink/bakery;
+vegetarian/chicken/fish = 32/5/7. Серед main лишаються 2 vegetarian, одна
+mixed chickpea/egg-led formula, 0 strict legume-only і 0 tofu/soy-led.
+Production `compatible` для №5п і НЯК-загострення все ще дорівнює нулю.
 
-Повторно використано `egg`, `water`, `salt`; для точних source-native `l` і
-`pinch` їхні allowed units розширено без зміни identity/default unit або старих
-recipe entries. Додано `soy-sauce-light`, `mirin`, `kombu`,
-`shiitake-dried`, `edamame` та одну `professional_verified` RecipeSource
-`gbc-uguisu-tofu`; existing RecipeSource не перевикористовувалися.
-Compatibility перенесено без переоцінювання:
-I/C/I/C/C/N/I/I/I.
+Безпосередньо перевірено 12 нових canonical cards B16-01…B16-12 з UCLH,
+Food Network і OSU Wexner Medical Center. Рішення: 5 `accept`, 6 `hold`,
+1 `reject`. Shortlist — чотири точно виміряні UCLH smoothies B16-01…B16-04
+та B16-08 Basic Polenta; його research compatibility повністю заповнено:
+45/45, C/I/N = 12/26/7. B16-08 є першим research-ready `compatible`
+кандидатом одночасно для №5п і НЯК-загострення.
 
-Production-каталог тепер містить 44 recipes і 396/396 compatibility records.
-Структурне порівняння з `1b99f971956efd4a56d287f4a3cacb1f5b1dec2c`
-підтвердило незмінність prefix із 43 recipes і 387 compatibility entries;
-додано останнім рівно 1 recipe і рівно 9 compatibility entries. Marker —
-`production-catalog-2026-07-27-batch-15`; app/shopping persistence schema —
-v1, storage key і shopping semantics не змінено.
+Duplicate audit не виявив exact, redirect/mirror, prior-card або functional
+duplicates проти production, source registry і попередніх research batches.
+Зокрема, старі hold-картки Sweet carrots, tofu scramble, refried beans і
+poached chicken не отримали нових ID; Basic Polenta відмежовано від corn
+pudding та polenta with vegetables.
 
-Formatter, format check, lint, catalog integrity 64/64, повний suite 14 files /
-226 tests, TypeScript і production build успішні. PWA згенерував service worker
-і precache 10 entries / 651.36 KiB. Відомий Vite chunk warning лишився
-non-blocking (644.44 kB).
-
-Mobile QA 390×844 успішний: PWA update показав 44 cards; пошук, detail, 4/8
-порцій, 10 ingredients, source, процес і температури коректні; shopping для
-8 порцій розрахував нові ingredients, optional toggle працює, reload зберіг
-стан, горизонтального overflow і console warnings/errors немає. Після зупинки
-preview detail повторно відкрився офлайн із precache. Наступний етап — окремо
-санкціоноване документальне дослідження Recipe Batch 16. Push і deploy не
-виконувалися; Research Batch 16 не розпочато.
+Production data/code, ProductDefinition/RecipeSource registry, tests, UI,
+shopping, persistence і PWA не змінено. Production лишився 44 recipes і
+396/396 compatibility records; marker —
+`production-catalog-2026-07-27-batch-15`, schema — v1, shopping storage key —
+`dieta26.shopping.v1`. Наступний крок — лише окремо санкціонований production
+import Recipe Batch 16 для B16-01/B16-02/B16-03/B16-04/B16-08. `hold`/`reject`
+не імпортувати; Research Batch 17, push і deploy не починати.
 
 ## Стартова точка
 
@@ -127,8 +117,31 @@ preview detail повторно відкрився офлайн із precache. �
   (`feat: add fourteenth production recipe batch`); production — 43 recipes,
   compatibility — 387/387, marker —
   `production-catalog-2026-07-27-batch-14`, schema — v1.
+- Старт 9AE: чисте робоче дерево, гілка `master`, commit
+  `afc0e7ed567205e7155bbeec4e998a870e74ba72`
+  (`feat: add fifteenth production recipe batch`); production — 44 recipes,
+  compatibility — 396/396, marker —
+  `production-catalog-2026-07-27-batch-15`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9AE — дослідження Recipe Batch 16
+
+- Gap analysis 44 recipes: 14 main, 8 breakfast, по 6 soup/dessert/side,
+  2 snack і по 1 drink/bakery; vegetarian/chicken/fish = 32/5/7. Серед main
+  2 vegetarian, одна mixed chickpea/egg-led formula, 0 strict legume-only і
+  0 tofu/soy-led.
+- Production `compatible`: №4 6, №5 12, №5п 0, №8 16, №9 12, №10 22,
+  №12 9, НЯК-загострення 0, НЯК-ремісія 3; coverage 396/396.
+- Перевірено 12 unique canonical cards. Рішення: 5 `accept`
+  B16-01/B16-02/B16-03/B16-04/B16-08, 6 `hold`, 1 `reject`.
+- Shortlist compatibility заповнено 45/45; C/I/N = 12/26/7. B16-08 Basic
+  Polenta уперше дає research-ready `compatible` для №5п і
+  НЯК-загострення.
+- Duplicate audit не виявив exact/redirect/mirror/prior-card/functional
+  duplicates; старі hold-картки не перенумеровано.
+- Production code/data не змінювалися: 44 recipes, 396/396 compatibility,
+  marker `production-catalog-2026-07-27-batch-15`, schema v1.
 
 ### Підетап 9AC — дослідження Recipe Batch 15
 
@@ -1006,6 +1019,23 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Перевірки
 
+### Підетап 9AE
+
+- Canonical UCLH, Food Network і OSU Wexner sources повторно відкрито;
+  quantities, yields, process, endpoints і зафіксовані blockers підтверджено.
+- `npm.cmd run format`, `npm.cmd run format:check` і `npm.cmd run lint` —
+  успішно без formatting або lint warnings.
+- `npm.cmd test -- --run` — 14 test files / 226 tests успішно.
+- `npm.cmd run build` — TypeScript і production build успішні; PWA precache
+  містить 10 записів (651,36 KiB).
+- `git diff --check` — успішно; diff обмежений research-документами Batch 16,
+  `PROGRESS` і `ROADMAP`, production code/data/tests не змінено.
+- Production integrity підтверджує 44 recipes, 396/396 compatibility, marker
+  `production-catalog-2026-07-27-batch-15`, schema v1 і останній
+  `recipe-uguisu-tofu-gbc` без adaptations. Mobile QA не виконувався, бо
+  production code/data не змінювалися.
+- Відомий Vite warning про main chunk 644,44 kB лишився non-blocking.
+
 ### Підетап 9G
 
 - `npm.cmd run format:check` — успішно.
@@ -1077,17 +1107,13 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Етап 9AC завершено 2026-07-27. На 43 production recipes перераховано gap
-analysis: 14 main, 8 breakfast, по 6 soup/dessert, 5 side, 2 snack і по 1
-drink/bakery; vegetarian/chicken/fish = 31/5/7; vegetarian main — 2,
-mixed legume/egg-led main — 1, tofu/soy-led main — 0. №5п і
-НЯК-загострення мають 0 production `compatible`.
-
-Досліджено 12 нових cards: 1 `accept`, 10 `hold`, 1 `reject`. Shortlist:
-B15-03 «Паровий яєчний tofu з edamame», Great British Chefs/Hideki Hiwatashi,
-4 servings, exact dashi/paste quantities, 65°C dashi і 85°C steam endpoint;
-research compatibility I/C/I/C/C/N/I/I/I.
+Етап 9AE завершено 2026-07-27. На 44 production recipes перераховано gap
+analysis і перевірено 12 нових canonical cards: 5 `accept`, 6 `hold`,
+1 `reject`. Shortlist: UCLH smoothies B16-01…B16-04 і Food Network Basic
+Polenta B16-08. Research compatibility — 45/45, C/I/N = 12/26/7; B16-08 є
+першим research-ready `compatible` кандидатом для №5п і НЯК-загострення.
 
 Наступний крок не розпочато й потребує окремої прямої команди користувача:
-production import Recipe Batch 15 лише для B15-03. Не імпортувати hold/reject,
-не починати Research Batch 16, push або deploy.
+production import Recipe Batch 16 лише для
+B16-01/B16-02/B16-03/B16-04/B16-08. Не імпортувати hold/reject, не починати
+Research Batch 17, push або deploy.
