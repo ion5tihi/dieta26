@@ -590,6 +590,20 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає повний source-original склад, optional salt і coriander, staged simmering та egg-white endpoint без адаптацій.',
   },
+  {
+    id: 'gbc-uguisu-tofu',
+    title: 'Uguisu tofu',
+    publisher: 'Great British Chefs',
+    author: 'Hideki Hiwatashi',
+    url: 'https://www.greatbritishchefs.com/recipes/egg-tofu-recipe',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-27',
+    verificationStatus: 'professional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Hideki Hiwatashi, Great British Chefs.',
+    notesUk:
+      'Production зберігає повну source-original формулу, окремі стадії dashi й edamame paste, source-native температури та cooked-through endpoint без адаптацій.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -631,7 +645,7 @@ export const productionProducts = parseProductDefinitionCollection([
   product('turmeric-ground', 'мелена куркума', 'spices', 'tsp'),
   product('nutmeg-ground', 'мелений мускатний горіх', 'spices', 'tsp'),
   product('ginger-fresh', 'свіжий імбир', 'spices', 'tsp'),
-  product('water', 'вода', 'other', 'ml'),
+  product('water', 'вода', 'other', 'ml', ['ml', 'l']),
   product('onion-yellow', 'ріпчаста цибуля', 'vegetables', 'piece'),
   product('pumpkin-puree', 'гарбузове пюре', 'vegetables', 'g'),
   product(
@@ -690,7 +704,7 @@ export const productionProducts = parseProductDefinitionCollection([
   product('semolina-durum', 'манна крупа з твердої пшениці', 'grains', 'g'),
   product('sugar-granulated', 'цукор-пісок', 'other', 'tbsp', ['tbsp', 'tsp']),
   product('butter', 'вершкове масло', 'oils', 'tbsp', ['tbsp', 'tsp']),
-  product('salt', 'сіль', 'spices', 'tsp'),
+  product('salt', 'сіль', 'spices', 'tsp', ['tsp', 'pinch']),
   product('egg', 'куряче яйце', 'eggs', 'piece'),
   product('olive-oil', 'оливкова олія', 'oils', 'tsp', ['tsp', 'tbsp', 'ml']),
   product('tomato-roma', 'помідор Roma', 'vegetables', 'piece'),
@@ -929,6 +943,14 @@ export const productionProducts = parseProductDefinitionCollection([
     ['g', 'kg'],
   ),
   product('spinach', 'шпинат', 'vegetables', 'g', ['g', 'kg']),
+  product('soy-sauce-light', 'світлий соєвий соус', 'other', 'ml'),
+  product('mirin', 'мірін', 'other', 'ml'),
+  product('kombu', 'комбу', 'other', 'g', ['g', 'kg']),
+  product('shiitake-dried', 'сушені гриби шіїтаке', 'vegetables', 'g', [
+    'g',
+    'kg',
+  ]),
+  product('edamame', 'едамаме', 'vegetables', 'g', ['g', 'kg']),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -5961,6 +5983,111 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-uguisu-tofu-gbc',
+    slug: 'parovyi-yaiechnyi-tofu-z-edamame',
+    titleUk: 'Паровий яєчний тофу з едамаме',
+    summaryUk:
+      'Оригінальний японський яєчний тофу Hideki Hiwatashi з dashi та протертою пастою едамаме, приготований у паровій печі.',
+    category: 'side',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції; готовий тофу нарізають на рівні шматки.',
+    prepMinutes: 0,
+    cookMinutes: 105,
+    timeNotesUk:
+      'Source наводить лише загальний час 1 год 45 хв; dashi витримують 1 годину за 65°C, а суміш готують 25 хвилин у паровій печі.',
+    temperatureC: 85,
+    ingredients: [
+      ingredient('egg', 'Курячі яйця', 4, 'piece', 'eggs', { state: 'raw' }),
+      ingredient('soy-sauce-light', 'Світлий соєвий соус', 15, 'ml', 'other'),
+      ingredient('mirin', 'Мірін', 10, 'ml', 'other'),
+      ingredient('salt', 'Сіль для яєчної суміші', 1, 'pinch', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('water', 'Мінеральна вода для dashi', 2, 'l', 'other', {
+        noteUk: 'Source визначає mineral water.',
+      }),
+      ingredient('kombu', 'Комбу', 20, 'g', 'other', { state: 'dry' }),
+      ingredient(
+        'shiitake-dried',
+        'Сушені гриби шіїтаке',
+        24,
+        'g',
+        'vegetables',
+        { state: 'dry' },
+      ),
+      ingredient('edamame', 'Едамаме', 100, 'g', 'vegetables'),
+      ingredient('water', 'Вода для пасти едамаме', 50, 'ml', 'other'),
+      ingredient('salt', 'Сіль для пасти едамаме', 1, 'pinch', 'spices', {
+        state: 'dry',
+      }),
+    ],
+    stepsUk: [
+      'Для dashi змішати 2 л мінеральної води, комбу й сушені шіїтаке у великій каструлі. На слабкому вогні довести до 65°C і витримувати 1 годину.',
+      'Паралельно закип’ятити підсолену технологічну воду, додати едамаме, знову довести до кипіння й варити 2 хвилини. Воду злити.',
+      'Збити едамаме в блендері з окремо виміряними 50 мл води та 1 щіпкою солі до однорідності, протерти крізь сито й відкласти.',
+      'Розігріти парову піч до 85°C у режимі 100% пари.',
+      'Процідити dashi, видаливши гриби та комбу. Відміряти 160 мл; решту зберігати в холодильнику до одного тижня або заморозити.',
+      'Змішати 160 мл dashi з яйцями, світлим соєвим соусом, міріном і 1 щіпкою солі. Відважити 50 г пасти едамаме, додати й ретельно перемішати.',
+      'Перелити суміш у глибоке деко, накрити харчовою плівкою та готувати в паровій печі 25 хвилин.',
+      'Коли тофу повністю приготується, вийняти його, трохи охолодити й нарізати рівними шматками.',
+    ],
+    technologyNotesUk: [
+      'Source formula: 4 eggs, 15 ml light soy sauce, 10 ml mirin, 1 pinch salt; dashi з 2 l mineral water, 20 g kombu і 24 g dried shiitake; paste зі 100 g edamame, 50 ml water і 1 pinch salt.',
+      'Для фінальної суміші source використовує рівно 160 ml готового dashi та 50 g протертої пасти едамаме; source-authored надлишок не нормалізовано.',
+      'Невиміряна підсолена вода для бланшування є відкинутим process medium і не входить до shopping.',
+      'Ключові режими — dashi 65°C протягом 1 години та парова піч 85°C, 100% steam, протягом 25 хвилин; endpoint — тофу повністю приготований.',
+    ],
+    warningsUk: [
+      'Соєві продукти, яйця, грибний dashi, мірін і концентрований соєвий соус можуть підходити не всім профілям; compatibility не є персональною медичною рекомендацією.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'М’яка парова й протерта текстура допомагає, але соя, грибний dashi та ціле яйце потребують індивідуальної переносимості.',
+      ],
+      [
+        'compatible',
+        'Гладка парова формула без смаження, доданого жиру чи грубого гарніру відповідає щадній основі.',
+      ],
+      [
+        'individual_tolerance',
+        'М’яка форма без доданого жиру допомагає, але ціле яйце, соя та мірін не є універсальними після загострення.',
+      ],
+      [
+        'compatible',
+        'Чотири визначені порції, білкова основа й відсутність смаження підтримують контроль порції.',
+      ],
+      [
+        'compatible',
+        'Крохмальної основи й доданого цукру немає; невелика кількість вуглеводів міріну лишається в межах визначеної порції.',
+      ],
+      [
+        'not_compatible',
+        'Світлий соєвий соус є концентрованим джерелом натрію, а source не містить reduced-sodium варіанта.',
+      ],
+      [
+        'individual_tolerance',
+        'Парова гладка текстура нейтральна, але соєві й грибні екстракти та мірін можуть індивідуально стимулювати.',
+      ],
+      [
+        'individual_tolerance',
+        'Протирання й готування парою допомагають механічно, але едамаме, соя та яйце лишаються змінними переносимості під час загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії соя й едамаме, яйце, грибний dashi та мірін залежать від особистої переносимості.',
+      ],
+    ]),
+    allergens: ['яйця', 'соя'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['gbc-uguisu-tofu'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -5981,9 +6108,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 43) {
+  if (productionRecipes.length !== 44) {
     throw new Error(
-      'Production-каталог після batch 14 має містити рівно 43 рецепти.',
+      'Production-каталог після batch 15 має містити рівно 44 рецепти.',
     );
   }
 

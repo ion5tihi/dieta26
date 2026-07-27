@@ -519,6 +519,34 @@ shopping, persistence і PWA не змінювалися. Наступним м�
 санкціонований production import Recipe Batch 15 для B15-03; push, deploy і
 Research Batch 16 не виконувалися.
 
+### Підетап 9AD. Production-імпорт Recipe Batch 15
+
+Статус: завершено 2026-07-27. Canonical Great British Chefs card B15-03
+`Uguisu tofu` повторно відкрито й звірено. Append-only імпортовано лише
+«Паровий яєчний тофу з едамаме» (`recipe-uguisu-tofu-gbc`,
+`parovyi-yaiechnyi-tofu-z-edamame`) як `original` без adaptations: 4 порції,
+1 год 45 хв, dashi 65°C/1 год, steam oven 85°C/100% steam/25 хв,
+160 ml dashi, 50 g edamame paste і cooked-through endpoint. Publisher —
+Great British Chefs, author — Hideki Hiwatashi, canonical URL —
+<https://www.greatbritishchefs.com/recipes/egg-tofu-recipe>. Десять `hold` і
+один `reject` Batch 15 не імпортовано.
+
+Повторно використано ProductDefinition `egg`, `water`, `salt`; source-native
+units `l` і `pinch` додано до allowed units точних existing identities.
+Додано п’ять definitions: `soy-sauce-light`, `mirin`, `kombu`,
+`shiitake-dried`, `edamame`, а також один `professional_verified` source
+`gbc-uguisu-tofu`; existing RecipeSource не перевикористовувалися. Усі дев’ять
+research compatibility decisions перенесено без змін: I/C/I/C/C/N/I/I/I.
+
+Production count — 44, compatibility — 396/396; структурне порівняння з
+початковим commit підтвердило незмінність попередніх 43 recipes і 387
+compatibility entries. Marker —
+`production-catalog-2026-07-27-batch-15`, persistence schema — v1; storage
+key, hydration і shopping semantics не змінено. Format, lint, 14 test files /
+226 tests, typecheck/build, PWA precache і mobile/offline QA 390×844 успішні.
+Відомий chunk warning 644.44 kB non-blocking. Наступним може бути лише окремо
+санкціоноване дослідження Recipe Batch 16; push і deploy не виконувалися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

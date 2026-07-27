@@ -4,18 +4,45 @@
 
 ## Поточний етап
 
-Підетап 9AC. Документальне дослідження Recipe Batch 15.
+Підетап 9AD. Production-імпорт Recipe Batch 15.
 
-Статус: завершено. Безпосередньо перевірено 12 нових canonical cards
-B15-01…B15-12. Рішення: B15-03 `Uguisu tofu` — `accept`; B15-01/B15-02 і
-B15-04…B15-11 — `hold`; B15-12 — `reject`. Shortlist містить лише B15-03.
+Статус: завершено 2026-07-27. Canonical Great British Chefs card B15-03
+`Uguisu tofu` повторно відкрито й звірено; append-only імпортовано лише
+«Паровий яєчний тофу з едамаме» (`recipe-uguisu-tofu-gbc`,
+`parovyi-yaiechnyi-tofu-z-edamame`) як `original` без adaptations. Publisher —
+Great British Chefs, author — Hideki Hiwatashi, canonical URL —
+<https://www.greatbritishchefs.com/recipes/egg-tofu-recipe>; 4 порції, загальний час
+1 год 45 хв, dashi 65°C/1 год, 160 ml dashi, 50 g edamame paste, steam oven
+85°C/100% steam/25 хв і cooked-through endpoint збережено без змін. Десять
+`hold` і B15-12 `reject` не імпортовано.
 
-Production-каталог лишився 43 recipes і 387/387 compatibility records.
-Marker — `production-catalog-2026-07-27-batch-14`, persistence schema — v1;
-production data/code, ProductDefinition/RecipeSource registry, storage,
-shopping, UI і PWA не змінювалися. Наступний етап — окремо санкціонований
-production import Recipe Batch 15. Push, deploy і Research Batch 16 не
-виконувалися.
+Повторно використано `egg`, `water`, `salt`; для точних source-native `l` і
+`pinch` їхні allowed units розширено без зміни identity/default unit або старих
+recipe entries. Додано `soy-sauce-light`, `mirin`, `kombu`,
+`shiitake-dried`, `edamame` та одну `professional_verified` RecipeSource
+`gbc-uguisu-tofu`; existing RecipeSource не перевикористовувалися.
+Compatibility перенесено без переоцінювання:
+I/C/I/C/C/N/I/I/I.
+
+Production-каталог тепер містить 44 recipes і 396/396 compatibility records.
+Структурне порівняння з `1b99f971956efd4a56d287f4a3cacb1f5b1dec2c`
+підтвердило незмінність prefix із 43 recipes і 387 compatibility entries;
+додано останнім рівно 1 recipe і рівно 9 compatibility entries. Marker —
+`production-catalog-2026-07-27-batch-15`; app/shopping persistence schema —
+v1, storage key і shopping semantics не змінено.
+
+Formatter, format check, lint, catalog integrity 64/64, повний suite 14 files /
+226 tests, TypeScript і production build успішні. PWA згенерував service worker
+і precache 10 entries / 651.36 KiB. Відомий Vite chunk warning лишився
+non-blocking (644.44 kB).
+
+Mobile QA 390×844 успішний: PWA update показав 44 cards; пошук, detail, 4/8
+порцій, 10 ingredients, source, процес і температури коректні; shopping для
+8 порцій розрахував нові ingredients, optional toggle працює, reload зберіг
+стан, горизонтального overflow і console warnings/errors немає. Після зупинки
+preview detail повторно відкрився офлайн із precache. Наступний етап — окремо
+санкціоноване документальне дослідження Recipe Batch 16. Push і deploy не
+виконувалися; Research Batch 16 не розпочато.
 
 ## Стартова точка
 
