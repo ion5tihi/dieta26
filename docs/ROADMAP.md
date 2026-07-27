@@ -492,6 +492,33 @@ chunk warning 637.12 kB лишився non-blocking. Research Batch 15, push і 
 не виконувалися. Наступним може бути лише окремо санкціоноване документальне
 дослідження Recipe Batch 15.
 
+### Підетап 9AC. Документальне дослідження Recipe Batch 15
+
+Статус: завершено 2026-07-27. Для чинних 43 production recipes фактично
+перераховано gap analysis: 14 main, 8 breakfast, по 6 soup/dessert, 5 side,
+2 snack і по 1 drink/bakery; vegetarian/chicken/fish = 31/5/7. Vegetarian
+main — 2, але є лише одна mixed chickpea/egg formula та 0 tofu/soy-led main.
+№5п і НЯК-загострення мають 0 production `compatible`; coverage — 387/387.
+
+Після institutional-first пошуку й documented переходу до professional
+first-party sources відкрито 12 нових canonical cards B15-01…B15-12:
+MedlinePlus/Food Hero, Great British Chefs і Good Food. Рішення: B15-03
+`Uguisu tofu` — `accept`; 10 — `hold` через exact fidelity blockers; B15-12
+— `reject`, бо canonical tofu curry не містить quantity tofu. Shortlist
+містить лише B15-03: serves 4, exact metric formula, dashi 65°C/1 h,
+steam oven 85°C/25 min, cooked-through endpoint. Research compatibility —
+9/9, I/C/I/C/C/N/I/I/I.
+
+Duplicate audit проти 43 production recipes, source registry, Batch 01–14 і
+11 `hold` Batch 14: 12 unique IDs/URLs/identities, 0 exact, redirect/mirror,
+prior-card або functional duplicates. Production count лишився 43,
+compatibility — 387/387, marker —
+`production-catalog-2026-07-27-batch-14`, persistence schema — v1.
+Production data/code, ProductDefinition/RecipeSource registry, tests, UI,
+shopping, persistence і PWA не змінювалися. Наступним може бути лише окремо
+санкціонований production import Recipe Batch 15 для B15-03; push, deploy і
+Research Batch 16 не виконувалися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

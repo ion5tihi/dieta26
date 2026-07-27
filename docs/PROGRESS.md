@@ -4,17 +4,18 @@
 
 ## Поточний етап
 
-Підетап 9AB. Production-імпорт Recipe Batch 14.
+Підетап 9AC. Документальне дослідження Recipe Batch 15.
 
-Статус: завершено. Append-only імпортовано лише accepted B14-03 Egg shakshuka
-як «Шакшука з нутом, шпинатом і яйцями» без adaptations. Решта 11 `hold`
-кандидатів не імпортовані; `reject` — 0.
+Статус: завершено. Безпосередньо перевірено 12 нових canonical cards
+B15-01…B15-12. Рішення: B15-03 `Uguisu tofu` — `accept`; B15-01/B15-02 і
+B15-04…B15-11 — `hold`; B15-12 — `reject`. Shortlist містить лише B15-03.
 
-Production-каталог містить 43 recipes і 387/387 compatibility records. Marker —
-`production-catalog-2026-07-27-batch-14`, persistence schema — v1; storage key,
-shopping semantics, UI і попередні 42 recipes не змінені. Наступний етап —
-окремо санкціоноване документальне дослідження Recipe Batch 15. Research Batch
-15, push і deploy не розпочиналися.
+Production-каталог лишився 43 recipes і 387/387 compatibility records.
+Marker — `production-catalog-2026-07-27-batch-14`, persistence schema — v1;
+production data/code, ProductDefinition/RecipeSource registry, storage,
+shopping, UI і PWA не змінювалися. Наступний етап — окремо санкціонований
+production import Recipe Batch 15. Push, deploy і Research Batch 16 не
+виконувалися.
 
 ## Стартова точка
 
@@ -94,8 +95,35 @@ shopping semantics, UI і попередні 42 recipes не змінені. Н�
   compatibility — 378/378, marker —
   `production-catalog-2026-07-26-batch-13`, schema — v1; Batch 14 research мав
   1 `accept` B14-03, 11 `hold`, 0 `reject`.
+- Старт 9AC: чисте робоче дерево, гілка `master`, commit
+  `699f9ea427f74cc332b1768eb0f00768c51f4815`
+  (`feat: add fourteenth production recipe batch`); production — 43 recipes,
+  compatibility — 387/387, marker —
+  `production-catalog-2026-07-27-batch-14`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9AC — дослідження Recipe Batch 15
+
+- Gap analysis 43 recipes: 14 main, 8 breakfast, по 6 soup/dessert, 5 side,
+  2 snack і по 1 drink/bakery; vegetarian/chicken/fish = 31/5/7. Серед main
+  лише 2 vegetarian, одна mixed chickpea/egg formula і 0 tofu/soy-led.
+- Production `compatible`: №4 6, №5 11, №5п 0, №8 15, №9 11, №10 22,
+  №12 9, НЯК-загострення 0, НЯК-ремісія 3; coverage 387/387.
+- Безпосередньо відкрито 12 unique canonical cards. Institutional-first
+  пошук доповнено professional first-party sources після виключення старих
+  B11 hold cards і нестачі точних institutional formulas.
+- Рішення: 1 `accept` B15-03 Uguisu tofu; 10 `hold`; 1 `reject` B15-12 через
+  відсутню quantity tofu. Shortlist compatibility — I/C/I/C/C/N/I/I/I.
+- Duplicate audit проти 43 production recipes, source registry, Batch 01–14
+  і 11 hold Batch 14: 0 exact/redirect/mirror/prior-card/functional duplicate.
+- `npm.cmd run format:check`, lint, 14 test files / 222 tests, TypeScript/
+  production build, catalog/compatibility integrity і PWA precache успішні.
+  Precache — 10 entries (644,21 KiB); warning про 637,12 kB main chunk лишився
+  відомим non-blocking.
+- Production count, compatibility, marker і schema не змінено; tracked diff
+  обмежений research docs, `PROGRESS` і `ROADMAP`. Production import Batch 15,
+  push, deploy і Research Batch 16 не виконувалися.
 
 ### Підетап 9AB — чотирнадцятий production-batch
 
@@ -1022,12 +1050,17 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Етап 9AB завершено 2026-07-27. У production append-only імпортовано лише
-B14-03 «Шакшука з нутом, шпинатом і яйцями»; 11 `hold` не імпортовано,
-adaptations відсутні. Production-каталог містить 43 recipes, compatibility —
-387/387, marker — `production-catalog-2026-07-27-batch-14`, persistence
-schema — v1.
+Етап 9AC завершено 2026-07-27. На 43 production recipes перераховано gap
+analysis: 14 main, 8 breakfast, по 6 soup/dessert, 5 side, 2 snack і по 1
+drink/bakery; vegetarian/chicken/fish = 31/5/7; vegetarian main — 2,
+mixed legume/egg-led main — 1, tofu/soy-led main — 0. №5п і
+НЯК-загострення мають 0 production `compatible`.
+
+Досліджено 12 нових cards: 1 `accept`, 10 `hold`, 1 `reject`. Shortlist:
+B15-03 «Паровий яєчний tofu з edamame», Great British Chefs/Hideki Hiwatashi,
+4 servings, exact dashi/paste quantities, 65°C dashi і 85°C steam endpoint;
+research compatibility I/C/I/C/C/N/I/I/I.
 
 Наступний крок не розпочато й потребує окремої прямої команди користувача:
-документальне дослідження Recipe Batch 15. Не починати Research Batch 15,
-push або deploy.
+production import Recipe Batch 15 лише для B15-03. Не імпортувати hold/reject,
+не починати Research Batch 16, push або deploy.
