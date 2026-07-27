@@ -4,28 +4,36 @@
 
 ## Поточний етап
 
-Підетап 9AH. Production-імпорт Recipe Batch 17.
+Підетап 9AI. Документальне дослідження Recipe Batch 18.
 
-Статус: завершено 2026-07-27. Append-only імпортовано лише accepted B17-08
-Banana Bread Muffins як `recipe-banana-bread-muffins-msk` / «Бананові мафіни»
-у категорії `bakery`: 12 мафінів, 12 source-original інгредієнтів, 177°C,
-20–25 хвилин, золотисті верхівки й чиста зубочистка. Рецепт `original`, без
-adaptations; 11 `hold` не імпортовано.
+Статус: завершено 2026-07-27. На baseline 50 production recipes і 450/450
+compatibility records перераховано category/dietary-direction/profile gaps.
+Перевірено 12 нових canonical identities на 11 distinct URL Texas A&M
+AgriLife Extension, NHS, UCLA Health, MSK, Mayo Clinic і USC. Результат:
+3 `accept`, 9 `hold`, 0 `reject`.
 
-Повторно використано 7 exact ProductDefinition, додано 5; лише `butter` і
-`brown-sugar` отримали source-required unit `cup`. Додано одну
-`institutional_verified` RecipeSource MSK. Compatibility перенесено 9/9 без
-переоцінювання: I/I/N/I/N/C/I/I/I. Totals — 50 recipes і 450/450; categories:
-main 14, breakfast 8, soup 6, dessert 6, side 7, snack 2, drink 5, bakery 2;
-vegetarian/chicken/fish = 38/5/7.
+Shortlist: B18-01 Rice Porridge, B18-03 Scrambly Eggs on Muffins і B18-07
+Lime and Coconut Chicken. Prospective compatibility — 27/27, aggregate C/I/N
+= 8/14/5. B18-01 має vector I/C/C/I/I/C/C/I/C і єдиний додає critical C:
+№5п 1→2 та першу compatible category `breakfast`; mandatory reduced-fat milk
+лишає НЯК-загострення на I. Інші accepts не створюють нового C для №5п або
+flare.
 
-Marker — `production-catalog-2026-07-27-batch-17`; app/shopping schema v1 і
-storage key `dieta26.shopping.v1` незмінні. Старі 49 recipes, 441 compatibility
-records і всі попередні RecipeSource структурно незмінні. Research Batch 18,
-push, deploy і persistence migration не виконувалися.
+Production лишився 50 recipes і 450/450; marker
+`production-catalog-2026-07-27-batch-17`, schema v1 і storage key
+`dieta26.shopping.v1` незмінні. Production Batch 18, Research Batch 19,
+production data/code, push і deploy не виконувалися. Наступним може бути лише
+окремо санкціонований Production Recipe Batch 18 для трьох accepts.
 
 ## Стартова точка
 
+- Старт 9AI: чисте робоче дерево, гілка `master`, commit
+  `e82a36ad550ed48fcd4e67bed3dc4bf4e169d459`
+  (`feat: add seventeenth production recipe batch`); production — 50 recipes,
+  compatibility — 450/450, останній recipe —
+  `recipe-banana-bread-muffins-msk`, `original`, без adaptations; marker —
+  `production-catalog-2026-07-27-batch-17`, schema v1, storage key
+  `dieta26.shopping.v1`.
 - Старт 9AH: чисте робоче дерево, гілка `master`, commit
   `086f5d610d5a09995b7e026524c32de2e8d454f4`
   (`docs: research seventeenth recipe batch`); production — 49 recipes,
@@ -132,6 +140,21 @@ push, deploy і persistence migration не виконувалися.
   adaptations, marker — `production-catalog-2026-07-27-batch-15`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9AI — вісімнадцятий research-batch
+
+- Institutional-first audit охопив 12 нових identities на 11 canonical URL;
+  старі North Tees holds і production-дублікати NHS/Mayo відсіяно до
+  присвоєння B18 ID.
+- Прийнято лише B18-01, B18-03 і B18-07; 9 formula cards лишено `hold` через
+  exact yield, branch, seasoning, quantity, endpoint або source-original
+  blockers. Shortlist matrix — 27/27, C/I/N = 8/14/5.
+- B18-01 prospective C для №5п; НЯК-flare лишається I через mandatory milk.
+  Remaining production gap: по одному C для №5п і flare, обидва лише `side`;
+  B18-01 міг би додати перший №5п-compatible breakfast.
+- Production files, products, sources, compatibility, tests, UI, persistence,
+  PWA і marker не змінено. Mobile/offline QA пропущено як нерелевантне для
+  documentation-only research без runtime/data changes.
 
 ### Підетап 9AH — сімнадцятий production-batch
 
@@ -1103,6 +1126,21 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Перевірки
 
+### Підетап 9AI
+
+- `npm.cmd run format` і `npm.cmd run format:check` — успішно.
+- `npm.cmd run lint` — успішно, zero warnings.
+- `npm.cmd test -- --run src/data/production/recipeCatalog.test.ts` — 1 file /
+  75 tests успішно; exact 50/450, nine-per-recipe, marker, schema, category,
+  dietary-direction і profile totals повторно підтверджено.
+- `npm.cmd test` — 14 files / 239 tests успішно.
+- `npm.cmd run build` — TypeScript і Vite production build успішні; PWA
+  generateSW має 10 precache entries / 680.98 KiB, `sw.js` містить
+  `precacheAndRoute`. Відомий warning про chunk 674.77 kB non-blocking.
+- `git diff --check` — успішно; scope містить лише п’ять дозволених docs.
+- Mobile/offline browser QA пропущено: documentation-only research не змінює
+  runtime, UI, production data, persistence або PWA configuration.
+
 ### Підетап 9AH
 
 - Canonical MSK Low-Fiber Diet повторно відкрито; yield, 12 quantities,
@@ -1225,9 +1263,10 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Підетап 9AH завершено 2026-07-27: production містить 50 recipes, 450/450
-compatibility і marker Batch 17; B17-08 є єдиним імпортом Batch 17.
+Підетап 9AI завершено 2026-07-27: research Batch 18 має 3 accepts, 9 holds,
+0 rejects і prospective matrix 27/27; production лишився 50 recipes, 450/450
+compatibility і marker Batch 17.
 
 Наступний крок не розпочато й потребує окремої прямої команди користувача:
-документальне дослідження Recipe Batch 18. Не імпортувати hold cards, не
-виконувати push або deploy.
+Production Recipe Batch 18 лише для B18-01, B18-03 і B18-07. Не імпортувати
+hold cards, не починати Research Batch 19, не виконувати push або deploy.

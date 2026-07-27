@@ -651,6 +651,31 @@ typecheck/build, catalog integrity та PWA precache 10 entries / 680,99 KiB
 успішні; mobile/offline QA пропущено для append-only import без regression
 signal. Research Batch 18, push, deploy і persistence migration не виконано.
 
+### Підетап 9AI. Документальне дослідження Recipe Batch 18
+
+Статус: завершено 2026-07-27. На baseline 50 production recipes і 450/450
+compatibility records перераховано categories, vegetarian/chicken/fish,
+vegetarian/legume/tofu main gaps, tofu/soy catalog-wide та всі дев’ять C/I/N
+profiles. №5п і НЯК-загострення мають по одному production C, обидва лише у
+`side`; vegetarian main = 2/14, strict-legume-led = 0/14, tofu/soy-led main =
+0/14, tofu/soy catalog-wide = 2/50.
+
+Перевірено 12 нових source-original identities на 11 canonical URL Texas A&M
+AgriLife Extension, NHS, UCLA Health, MSK, Mayo Clinic і USC. Рішення:
+3 `accept`, 9 `hold`, 0 `reject`. Shortlist: B18-01 Rice Porridge, B18-03
+Scrambly Eggs on Muffins, B18-07 Lime and Coconut Chicken. Prospective matrix
+27/27; C/I/N = 8/14/5. Лише B18-01 дає новий C для №5п (але не flare) і міг
+би створити перший compatible `breakfast` цього профілю.
+
+Duplicate audit не перенумерував старі North Tees holds і відсіяв existing
+NHS/Mayo production recipes. Production data/code, ProductDefinition,
+RecipeSource registry, tests, UI, shopping, persistence і PWA не змінено:
+50 recipes, 450/450 compatibility, marker
+`production-catalog-2026-07-27-batch-17`, schema v1 і storage key
+`dieta26.shopping.v1`. Наступним може бути лише окремо санкціонований
+Production Recipe Batch 18 для трьох accepts; Research Batch 19, push і deploy
+не починати.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
