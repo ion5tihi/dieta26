@@ -4,39 +4,35 @@
 
 ## Поточний етап
 
-Підетап 9AF. Production-імпорт Recipe Batch 16.
+Підетап 9AG. Документальне дослідження Recipe Batch 17.
 
-Статус: завершено 2026-07-27. Append-only імпортовано п’ять `accept`:
-B16-01 «Смузі з манго та бананом», B16-02 «Смузі з авокадо та ананасом»,
-B16-03 «Смузі з буряком, яблуком та імбиром», B16-04
-«Персиково-йогуртовий смузі з корицею» і B16-08 «Базова м’яка полента».
-Усі є `original`, мають точні source quantities/yields/endpoints і не мають
-adaptations; `hold`/`reject` не імпортовано.
+Статус: завершено 2026-07-27. На baseline 49 production recipes і 441/441
+compatibility records досліджено 12 нових institutional recipe identities на
+8 distinct canonical URL. Рішення: 1 `accept`, 11 `hold`, 0 `reject`.
+Shortlist — MSK B17-08 Banana Bread Muffins; prospective compatibility 9/9,
+C/I/N = 1/6/2, vector I/I/N/I/N/C/I/I/I. Candidate додає відмінний
+low-fibre breakfast/bakery формат, але не розширює C для №5п/НЯК-загострення.
 
-Додано 8 недубльованих ProductDefinition і повторно використано 8 identities;
-лише `apple`, `ginger-fresh`, `banana-small-ripe` отримали потрібний exact unit
-`g`. Додано 2 production RecipeSource для двох accepted canonical URL; усього
-research Batch 16 перевірив рівно 3 distinct canonical URL, а OSU URL не
-імпортовано. Compatibility перенесено без переоцінювання: +45, разом 441/441.
-B16-08 створив перші production `compatible` для №5п і НЯК-загострення,
-зберігши source-original 1/2 tbsp несолоного вершкового масла на порцію.
+Baseline categories: main 14, breakfast 8, soup 6, dessert 6, side 7, snack
+2, drink 5, bakery 1. Vegetarian/chicken/fish = 37/5/7; vegetarian main = 2;
+strict-legume-led main = 0. Уточнено denominator старої tofu/soy аналітики:
+tofu/soy-led main = 0, catalog-wide tofu/soy-led = 2. Egg-tofu/edamame B15 є
+`side`, тому попереднє число не було counting error, але було нечітко назване.
 
-Production містить 49 recipes: drink 5, side 7, інші категорії незмінні.
-Детерміноване порівняння з HEAD `2c254b4e73d7ce539eb6d6b58a850d41d5d5afc7`
-підтвердило незмінність попередніх 44 recipes і 396 compatibility entries;
-старі sources незмінні, старі products — крім трьох дозволених unit expansions.
-Marker — `production-catalog-2026-07-27-batch-16`; app/shopping schema — v1,
-storage key — `dieta26.shopping.v1`.
-
-Formatter, format check, lint, 14 test files / 232 tests, TypeScript/production
-build, catalog integrity і PWA precache успішні. Precache — 10 entries
-(673,36 KiB); warning про main chunk 666,97 kB лишився non-blocking того самого
-характеру. Mobile/offline browser QA пропущено: repository instructions не
-вимагають його для append-only data import, а focused/full UI та PWA перевірки
-не виявили regression. Research Batch 17, push і deploy не виконувалися.
+Production code/data не змінено. Counts лишилися 49 і 441/441, marker —
+`production-catalog-2026-07-27-batch-16`, app/shopping schema — v1, storage key
+— `dieta26.shopping.v1`. Production Batch 17, Research Batch 18, push і deploy
+не виконувалися.
 
 ## Стартова точка
 
+- Старт 9AG: чисте робоче дерево, гілка `master`, commit
+  `d8b00b119ea60008eb63cfe37a5b460d1ed09dca`
+  (`feat: add sixteenth production recipe batch`); production — 49 recipes,
+  compatibility — 441/441, marker —
+  `production-catalog-2026-07-27-batch-16`, schema v1, storage key
+  `dieta26.shopping.v1`; п’ять Batch 16 IDs були рівно одним фінальним
+  append-only slice.
 - Робоче дерево було чистим; warning глобального Git ignore не змінювався.
 - Стартовий commit: `f1d9cea1d7f8c049522d0d8be1324651f00a7d4a`.
 - Baseline: 13 test files / 144 tests, успішні format, lint і production build.
@@ -1063,6 +1059,23 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Перевірки
 
+### Підетап 9AG
+
+- `npm.cmd run format` і `npm.cmd run format:check` — успішно; усі matched
+  files відповідають Prettier.
+- `npm.cmd run lint` — успішно без warnings.
+- `npm.cmd test -- --run` — 14 test files / 232 tests успішно; catalog
+  integrity лишився 49 recipes і 441/441 compatibility.
+- `npm.cmd run build` — TypeScript project build і Vite production build
+  успішні; PWA precache — 10 entries (673,36 KiB). Відомий warning про main
+  chunk 666,97 kB лишився non-blocking.
+- `git diff --check` — успішно; `git diff -- src` порожній. Scope містить
+  лише три Batch 17 audit docs, `PROGRESS` і `ROADMAP`.
+- Marker `production-catalog-2026-07-27-batch-16`, schema v1 і storage key
+  `dieta26.shopping.v1` повторно підтверджено. Mobile/offline browser QA
+  пропущено, бо production/runtime/data не змінювалися, а full tests і PWA
+  production build пройшли.
+
 ### Підетап 9AE
 
 - Canonical UCLH, Food Network і OSU Wexner sources повторно відкрито;
@@ -1151,13 +1164,10 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Етап 9AE завершено 2026-07-27. На 44 production recipes перераховано gap
-analysis і перевірено 12 нових canonical cards: 5 `accept`, 6 `hold`,
-1 `reject`. Shortlist: UCLH smoothies B16-01…B16-04 і Food Network Basic
-Polenta B16-08. Research compatibility — 45/45, C/I/N = 12/26/7; B16-08 є
-першим research-ready `compatible` кандидатом для №5п і НЯК-загострення.
+Підетап 9AG завершено 2026-07-27. Перевірено 12 нових institutional cards:
+1 `accept`, 11 `hold`, 0 `reject`; exact URL count = 8. Shortlist лише B17-08
+Banana Bread Muffins; research compatibility — 9/9, C/I/N = 1/6/2.
 
 Наступний крок не розпочато й потребує окремої прямої команди користувача:
-production import Recipe Batch 16 лише для
-B16-01/B16-02/B16-03/B16-04/B16-08. Не імпортувати hold/reject, не починати
-Research Batch 17, push або deploy.
+production import Recipe Batch 17 лише для B17-08. Не імпортувати hold cards,
+не починати Research Batch 18, push або deploy.

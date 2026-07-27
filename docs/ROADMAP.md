@@ -597,6 +597,31 @@ tests, typecheck/build, catalog integrity, deterministic comparison і PWA
 precache успішні; mobile/offline QA коректно пропущено для append-only data
 import без regression. Research Batch 17, push і deploy не виконувалися.
 
+### Підетап 9AG. Документальне дослідження Recipe Batch 17
+
+Статус: завершено 2026-07-27. На baseline 49 production recipes і 441/441
+compatibility records перераховано category/dietary-direction gaps: main 14,
+breakfast 8, soup 6, dessert 6, side 7, snack 2, drink 5, bakery 1;
+vegetarian/chicken/fish = 37/5/7. Vegetarian main = 2, strict-legume-led main
+= 0. Для усунення старої неоднозначності tofu/soy тепер звітується з двома
+знаменниками: 0 tofu/soy-led `main`, 2 tofu/soy-led recipes catalog-wide
+(dessert tofu-banana pudding і side egg-tofu/edamame).
+
+Перевірено 12 нових institutional canonical recipe identities на 8 distinct
+URL MSK, CHOC, UW Medicine і Leeds Teaching Hospitals NHS Trust. Рішення:
+1 `accept`, 11 `hold`, 0 `reject`. Shortlist — B17-08 Banana Bread Muffins;
+prospective matrix 9/9, C/I/N = 1/6/2, vector I/I/N/I/N/C/I/I/I. Кандидат
+має окрему low-fibre breakfast/bakery цінність, але не створює другого C для
+№5п або НЯК-загострення. Hold cards не імпортувати без прямо названого нового
+canonical evidence.
+
+Production data/code, ProductDefinition/RecipeSource registry, tests, UI,
+shopping, persistence і PWA не змінено: 49 recipes, 441/441 compatibility,
+marker `production-catalog-2026-07-27-batch-16`, schema v1 і storage key
+`dieta26.shopping.v1`. Наступний крок — лише окремо санкціонований production
+import Recipe Batch 17 для B17-08; Research Batch 18, push і deploy не
+розпочинати.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
