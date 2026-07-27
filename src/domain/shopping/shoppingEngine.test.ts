@@ -278,6 +278,14 @@ describe('нормалізація та aggregation key', () => {
     });
   });
 
+  it('source-native cup лишається окремою unit family без конвертації', () => {
+    expect(normalizeUnit(0.75, 'cup')).toEqual({
+      amount: 0.75,
+      unit: 'cup',
+      family: 'cup',
+    });
+  });
+
   it('39. ml не перетворюється на g', () => {
     expect(normalizeUnit(10, 'ml')).toEqual({
       amount: 10,

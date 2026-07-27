@@ -6,6 +6,7 @@ export const unitFamilies = [
   'volume',
   'piece',
   'spoon',
+  'cup',
   'pinch',
   'bunch',
 ] as const;
@@ -25,6 +26,7 @@ const unitDefinitions: Record<
   bunch: { family: 'bunch', canonicalUnit: 'bunch', multiplier: 1 },
   tsp: { family: 'spoon', canonicalUnit: 'tsp', multiplier: 1 },
   tbsp: { family: 'spoon', canonicalUnit: 'tsp', multiplier: 3 },
+  cup: { family: 'cup', canonicalUnit: 'cup', multiplier: 1 },
 };
 
 export type NormalizedQuantity = {

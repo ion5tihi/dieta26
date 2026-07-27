@@ -26,6 +26,7 @@ export const ingredientUnits = [
   'bunch',
   'tsp',
   'tbsp',
+  'cup',
 ] as const;
 
 export const ingredientStates = [

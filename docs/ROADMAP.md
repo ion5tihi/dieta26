@@ -622,6 +622,35 @@ marker `production-catalog-2026-07-27-batch-16`, schema v1 і storage key
 import Recipe Batch 17 для B17-08; Research Batch 18, push і deploy не
 розпочинати.
 
+### Підетап 9AH. Production-імпорт Recipe Batch 17
+
+Статус: завершено 2026-07-27. Append-only імпортовано лише accepted B17-08
+Banana Bread Muffins як `recipe-banana-bread-muffins-msk` /
+`bananovi-mafiny-msk` / «Бананові мафіни» у `bakery`. Source-original 12
+порцій, 12 інгредієнтів, `cup`/`tsp`/`piece`, 177°C, 20–25 хвилин і подвійний
+golden + clean-toothpick endpoint збережено без adaptations. 11 hold cards не
+імпортовано.
+
+Повторно використано 7 exact ProductDefinition; додано 5 exact identities.
+Лише `butter` і `brown-sugar` розширено source-required `cup`; unit schema,
+shopping normalization і copy label підтримують cup без масової конвертації.
+Додано одну `institutional_verified` RecipeSource MSK. Перенесено 9/9
+compatibility cells I/I/N/I/N/C/I/I/I без переоцінювання.
+
+Production totals — 50 recipes і 450/450. Final C/I/N: №4 7/14/29,
+№5 13/28/9, №5п 1/20/29, №8 18/27/5, №9 12/27/11, №10 27/10/13,
+№12 10/20/20, НЯК-загострення 1/16/33, НЯК-ремісія 4/46/0. Categories:
+main 14, breakfast 8, soup 6, dessert 6, side 7, snack 2, drink 5, bakery 2;
+vegetarian/chicken/fish = 38/5/7.
+
+Structural fingerprints підтвердили незмінність попередніх 49 recipes, 441
+compatibility records і всіх старих RecipeSource. Marker —
+`production-catalog-2026-07-27-batch-17`; persistence schema v1 і storage key
+`dieta26.shopping.v1` незмінні. Format, lint, 14 files / 239 tests,
+typecheck/build, catalog integrity та PWA precache 10 entries / 680,99 KiB
+успішні; mobile/offline QA пропущено для append-only import без regression
+signal. Research Batch 18, push, deploy і persistence migration не виконано.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

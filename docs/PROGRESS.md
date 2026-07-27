@@ -4,28 +4,34 @@
 
 ## Поточний етап
 
-Підетап 9AG. Документальне дослідження Recipe Batch 17.
+Підетап 9AH. Production-імпорт Recipe Batch 17.
 
-Статус: завершено 2026-07-27. На baseline 49 production recipes і 441/441
-compatibility records досліджено 12 нових institutional recipe identities на
-8 distinct canonical URL. Рішення: 1 `accept`, 11 `hold`, 0 `reject`.
-Shortlist — MSK B17-08 Banana Bread Muffins; prospective compatibility 9/9,
-C/I/N = 1/6/2, vector I/I/N/I/N/C/I/I/I. Candidate додає відмінний
-low-fibre breakfast/bakery формат, але не розширює C для №5п/НЯК-загострення.
+Статус: завершено 2026-07-27. Append-only імпортовано лише accepted B17-08
+Banana Bread Muffins як `recipe-banana-bread-muffins-msk` / «Бананові мафіни»
+у категорії `bakery`: 12 мафінів, 12 source-original інгредієнтів, 177°C,
+20–25 хвилин, золотисті верхівки й чиста зубочистка. Рецепт `original`, без
+adaptations; 11 `hold` не імпортовано.
 
-Baseline categories: main 14, breakfast 8, soup 6, dessert 6, side 7, snack
-2, drink 5, bakery 1. Vegetarian/chicken/fish = 37/5/7; vegetarian main = 2;
-strict-legume-led main = 0. Уточнено denominator старої tofu/soy аналітики:
-tofu/soy-led main = 0, catalog-wide tofu/soy-led = 2. Egg-tofu/edamame B15 є
-`side`, тому попереднє число не було counting error, але було нечітко назване.
+Повторно використано 7 exact ProductDefinition, додано 5; лише `butter` і
+`brown-sugar` отримали source-required unit `cup`. Додано одну
+`institutional_verified` RecipeSource MSK. Compatibility перенесено 9/9 без
+переоцінювання: I/I/N/I/N/C/I/I/I. Totals — 50 recipes і 450/450; categories:
+main 14, breakfast 8, soup 6, dessert 6, side 7, snack 2, drink 5, bakery 2;
+vegetarian/chicken/fish = 38/5/7.
 
-Production code/data не змінено. Counts лишилися 49 і 441/441, marker —
-`production-catalog-2026-07-27-batch-16`, app/shopping schema — v1, storage key
-— `dieta26.shopping.v1`. Production Batch 17, Research Batch 18, push і deploy
-не виконувалися.
+Marker — `production-catalog-2026-07-27-batch-17`; app/shopping schema v1 і
+storage key `dieta26.shopping.v1` незмінні. Старі 49 recipes, 441 compatibility
+records і всі попередні RecipeSource структурно незмінні. Research Batch 18,
+push, deploy і persistence migration не виконувалися.
 
 ## Стартова точка
 
+- Старт 9AH: чисте робоче дерево, гілка `master`, commit
+  `086f5d610d5a09995b7e026524c32de2e8d454f4`
+  (`docs: research seventeenth recipe batch`); production — 49 recipes,
+  compatibility — 441/441, marker —
+  `production-catalog-2026-07-27-batch-16`, schema v1, storage key
+  `dieta26.shopping.v1`; Production Batch 17 і Research Batch 18 не починалися.
 - Старт 9AG: чисте робоче дерево, гілка `master`, commit
   `d8b00b119ea60008eb63cfe37a5b460d1ed09dca`
   (`feat: add sixteenth production recipe batch`); production — 49 recipes,
@@ -126,6 +132,44 @@ Production code/data не змінено. Counts лишилися 49 і 441/441,
   adaptations, marker — `production-catalog-2026-07-27-batch-15`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9AH — сімнадцятий production-batch
+
+- Append-only імпортовано лише B17-08 `recipe-banana-bread-muffins-msk` /
+  `bananovi-mafiny-msk` / «Бананові мафіни» як source-original `bakery` без
+  adaptations. Збережено 12 порцій, 12 exact ingredients, source-native
+  `cup`/`tsp`/`piece`, 350°F/177°C, 20–25 хвилин і endpoint golden + clean
+  toothpick. B17-01…B17-07 і B17-09…B17-12 лишилися `hold` і не імпортовані.
+- Reuse 7: `butter`, `brown-sugar`, `egg`, `vanilla-extract`,
+  `baking-powder`, `cinnamon-ground`, `salt`. Added 5:
+  `greek-yoghurt-plain-unspecified-fat`, `flour-unspecified`, `baking-soda`,
+  `ginger-ground`, `banana-overripe-mashed`. Існуючий звичайний
+  `yoghurt-plain-unspecified-fat` не є exact Greek-yogurt identity. Лише
+  `butter` і `brown-sugar` отримали `cup`; schema/shopping formatter додали
+  source-native `cup` без volume-to-mass conversion.
+- Додано одну RecipeSource `msk-low-fiber-diet`: Memorial Sloan Kettering
+  Cancer Center, canonical Low-Fiber Diet URL, `institutional_verified`,
+  `culinary`, accessed 2026-07-27. Старі source objects не змінено.
+- Compatibility vector перенесено без reclassification:
+  I/I/N/I/N/C/I/I/I. Final C/I/N: №4 7/14/29, №5 13/28/9, №5п 1/20/29,
+  №8 18/27/5, №9 12/27/11, №10 27/10/13, №12 10/20/20,
+  НЯК-загострення 1/16/33, НЯК-ремісія 4/46/0; кожен рядок = 50.
+- Production totals: 50 recipes, 450/450 compatibility; categories — main 14,
+  breakfast 8, soup 6, dessert 6, side 7, snack 2, drink 5, bakery 2;
+  vegetarian/chicken/fish = 38/5/7. Marker —
+  `production-catalog-2026-07-27-batch-17`.
+- Deterministic fingerprints підтвердили незмінність старих 49 recipes
+  (`82de168c`), 441 compatibility records (`69955129`) і попередніх sources
+  (`ae8e553e`). Product diff містить лише два дозволені unit expansions і
+  п’ять append definitions. Persistence schema v1 та
+  `dieta26.shopping.v1` незмінні.
+- `npm.cmd run format`, format check, lint, catalog integrity 75/75, full suite
+  14 files / 239 tests і `npm.cmd run build` успішні. PWA precache — 10 entries
+  / 680,99 KiB; main chunk 674,78 kB має відомий non-blocking warning.
+  Mobile/offline QA пропущено за convention для append-only data/unit import:
+  UI count test, full suite, shopping calculation і PWA build пройшли без
+  runtime regression signal.
+- Research Batch 18, push, deploy і persistence migration не виконувалися.
 
 ### Підетап 9AF — шістнадцятий production-batch
 
@@ -1059,6 +1103,23 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Перевірки
 
+### Підетап 9AH
+
+- Canonical MSK Low-Fiber Diet повторно відкрито; yield, 12 quantities,
+  sequence, 177°C, 20–25 хвилин і golden/clean-toothpick endpoint підтверджено.
+- `npm.cmd run format` і `npm.cmd run format:check` — успішно.
+- `npm.cmd run lint` — успішно, zero warnings.
+- `npm.cmd test -- src/data/production/recipeCatalog.test.ts --run` — 75/75;
+  structural fingerprints, source, products, scaling, exact matrix/counts і
+  marker пройшли.
+- `npm.cmd test -- --run` — 14 test files / 239 tests успішно.
+- `npm.cmd run build` — TypeScript і Vite production build успішні; PWA
+  precache 10 entries / 680,99 KiB; main chunk 674,78 kB warning non-blocking.
+- `git diff --check` — успішно. Mobile/offline QA пропущено для append-only
+  production-data/unit import без UI/runtime/PWA regression signal.
+- Schema v1, `dieta26.shopping.v1`, відсутність adaptations/held imports,
+  Research Batch 18, push і deploy повторно підтверджено.
+
 ### Підетап 9AG
 
 - `npm.cmd run format` і `npm.cmd run format:check` — успішно; усі matched
@@ -1164,10 +1225,9 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Підетап 9AG завершено 2026-07-27. Перевірено 12 нових institutional cards:
-1 `accept`, 11 `hold`, 0 `reject`; exact URL count = 8. Shortlist лише B17-08
-Banana Bread Muffins; research compatibility — 9/9, C/I/N = 1/6/2.
+Підетап 9AH завершено 2026-07-27: production містить 50 recipes, 450/450
+compatibility і marker Batch 17; B17-08 є єдиним імпортом Batch 17.
 
 Наступний крок не розпочато й потребує окремої прямої команди користувача:
-production import Recipe Batch 17 лише для B17-08. Не імпортувати hold cards,
-не починати Research Batch 18, push або deploy.
+документальне дослідження Recipe Batch 18. Не імпортувати hold cards, не
+виконувати push або deploy.

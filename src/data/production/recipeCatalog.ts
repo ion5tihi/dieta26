@@ -632,6 +632,20 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає чотири source-original інгредієнти, вихід у шість порцій, час 5/25/30 хвилин і endpoint густої polenta з м’якою крупою без адаптацій.',
   },
+  {
+    id: 'msk-low-fiber-diet',
+    title: 'Low-Fiber Diet',
+    publisher: 'Memorial Sloan Kettering Cancer Center',
+    author: 'Memorial Sloan Kettering Cancer Center',
+    url: 'https://www.mskcc.org/cancer-care/patient-education/low-fiber-diet',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-27',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Memorial Sloan Kettering Cancer Center.',
+    notesUk:
+      'Production зберігає source-original Banana Bread Muffins: 12 мафінів, усі 12 інгредієнтів, 177°C, 20–25 хвилин і подвійний endpoint без адаптацій.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -731,7 +745,7 @@ export const productionProducts = parseProductDefinitionCollection([
   product('milk-low-fat', 'нежирне молоко', 'dairy', 'ml'),
   product('semolina-durum', 'манна крупа з твердої пшениці', 'grains', 'g'),
   product('sugar-granulated', 'цукор-пісок', 'other', 'tbsp', ['tbsp', 'tsp']),
-  product('butter', 'вершкове масло', 'oils', 'tbsp', ['tbsp', 'tsp']),
+  product('butter', 'вершкове масло', 'oils', 'tbsp', ['tbsp', 'tsp', 'cup']),
   product('salt', 'сіль', 'spices', 'tsp', ['tsp', 'pinch']),
   product('egg', 'куряче яйце', 'eggs', 'piece'),
   product('olive-oil', 'оливкова олія', 'oils', 'tsp', ['tsp', 'tbsp', 'ml']),
@@ -841,7 +855,11 @@ export const productionProducts = parseProductDefinitionCollection([
     'g',
   ),
   product('balsamic-vinegar', 'бальзамічний оцет', 'other', 'ml'),
-  product('brown-sugar', 'коричневий цукор', 'other', 'tbsp', ['tbsp', 'tsp']),
+  product('brown-sugar', 'коричневий цукор', 'other', 'tbsp', [
+    'tbsp',
+    'tsp',
+    'cup',
+  ]),
   product('thyme-fresh', 'свіжий чебрець', 'herbs', 'tsp'),
   product('mustard-dry', 'суха гірчиця', 'spices', 'tsp'),
   product('feta-crumbled', 'кришена фета', 'dairy', 'tbsp'),
@@ -1011,6 +1029,21 @@ export const productionProducts = parseProductDefinitionCollection([
     'ml',
     ['ml'],
     'Source quantity 1 3/4 US cups збережено як точний об’єм 414.02935 мл за чинною NIST-конвенцією; cup→g не застосовано.',
+  ),
+  product(
+    'greek-yoghurt-plain-unspecified-fat',
+    'натуральний грецький йогурт (жирність не визначена)',
+    'dairy',
+    'cup',
+  ),
+  product('flour-unspecified', 'борошно (тип не визначено)', 'grains', 'cup'),
+  product('baking-soda', 'харчова сода', 'other', 'tsp'),
+  product('ginger-ground', 'мелений імбир', 'spices', 'tsp'),
+  product(
+    'banana-overripe-mashed',
+    'перестиглий банан, розім’ятий у пюре',
+    'fruits',
+    'cup',
   ),
 ] satisfies ProductDefinition[]);
 
@@ -6598,6 +6631,131 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-banana-bread-muffins-msk',
+    slug: 'bananovi-mafiny-msk',
+    titleUk: 'Бананові мафіни',
+    summaryUk:
+      'Оригінальні бананові мафіни Memorial Sloan Kettering Cancer Center із грецьким йогуртом, перестиглим бананом і теплими спеціями.',
+    category: 'bakery',
+    baseServings: 12,
+    yieldAmount: 12,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '12 мафінів, по одному на порцію.',
+    prepMinutes: 0,
+    cookMinutes: 25,
+    timeNotesUk:
+      'Джерело не вказує окремого часу підготовки; випікання триває приблизно 20–25 хвилин.',
+    temperatureC: 177,
+    ingredients: [
+      ingredient('butter', 'Розм’якшене вершкове масло', 0.5, 'cup', 'oils', {
+        noteUk: 'Source quantity: 1/2 cup (1 whole stick); розм’якшити.',
+      }),
+      ingredient('brown-sugar', 'Коричневий цукор', 0.75, 'cup', 'other', {
+        state: 'dry',
+      }),
+      ingredient(
+        'greek-yoghurt-plain-unspecified-fat',
+        'Натуральний грецький йогурт',
+        0.5,
+        'cup',
+        'dairy',
+        { noteUk: 'Жирність джерелом не визначена.' },
+      ),
+      ingredient('egg', 'Курячі яйця', 2, 'piece', 'eggs', { state: 'raw' }),
+      ingredient(
+        'banana-overripe-mashed',
+        'Перестиглий банан, розім’ятий у пюре',
+        0.5,
+        'cup',
+        'fruits',
+        { state: 'mashed' },
+      ),
+      ingredient('vanilla-extract', 'Ванільний екстракт', 1, 'tsp', 'spices'),
+      ingredient(
+        'flour-unspecified',
+        'Борошно (тип не визначено)',
+        2,
+        'cup',
+        'grains',
+        { state: 'dry' },
+      ),
+      ingredient('baking-powder', 'Розпушувач', 1, 'tsp', 'other', {
+        state: 'dry',
+      }),
+      ingredient('cinnamon-ground', 'Мелена кориця', 0.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('salt', 'Сіль', 0.5, 'tsp', 'spices', { state: 'dry' }),
+      ingredient('baking-soda', 'Харчова сода', 0.25, 'tsp', 'other', {
+        state: 'dry',
+      }),
+      ingredient('ginger-ground', 'Мелений імбир', 0.25, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 350°F (177°C).',
+      'Вінчиком змішати розм’якшене вершкове масло, коричневий цукор, натуральний грецький йогурт, яйця, пюре з перестиглого банана та ванільний екстракт.',
+      'В окремій мисці вінчиком змішати борошно, розпушувач, мелену корицю, сіль, харчову соду та мелений імбир.',
+      'Вмішати бананову суміш у миску із сухими інгредієнтами вінчиком.',
+      'Вистелити 12-коміркову форму для мафінів паперовими формочками або пергаментним папером. Рівномірно розподілити тісто між 12 комірками.',
+      'Випікати приблизно 20–25 хвилин, доки верхівки не стануть золотистими, а зубочистка, вставлена в центр мафіна, не виходитиме чистою.',
+    ],
+    technologyNotesUk: [
+      'Source-native cup, teaspoon і piece збережено без volume-to-mass conversion.',
+      'Generic flour, butter і plain Greek yogurt не звужено до конкретного типу або жирності.',
+      'Подвійний endpoint джерела: золотисті верхівки та чиста зубочистка з центра мафіна.',
+      'Джерело наводить на порцію: 210 kcal, 29 г вуглеводів, 9 г жиру, 1 г клітковини та 4 г білка.',
+    ],
+    warningsUk: [
+      'Оригінал містить масло, грецький йогурт, яйця, борошно, доданий цукор, корицю та імбир; compatibility не є персональною медичною рекомендацією.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'М’який низьковолокнистий м’якуш допомагає механічно, але запечена скоринка, масло, грецький йогурт, цукор, кориця та імбир потребують індивідуальної переносимості.',
+      ],
+      [
+        'individual_tolerance',
+        'Випікання не є смаженням і один мафін задає порцію, але 9 г жиру, масло, молочний продукт і теплі спеції не дають безумовного позитивного статусу.',
+      ],
+      [
+        'not_compatible',
+        '9 г жиру разом із твердим маслом, доданим цукром, спеціями та запеченою скоринкою роблять формулу істотно менш нейтральною за наявну поленту, зварену на воді.',
+      ],
+      [
+        'individual_tolerance',
+        'Визначена порція на 210 kcal допомагає контролювати кількість, але енергетично щільний мафін із маслом і цукром не є універсально сумісним.',
+      ],
+      [
+        'not_compatible',
+        '29 г вуглеводів, 3/4 cup коричневого цукру на batch і рафіноване борошно утворюють концентровану солодку крохмальну формулу.',
+      ],
+      [
+        'compatible',
+        'На 12 порцій припадає лише 1/2 tsp солі; немає солоного соусу, бульйону чи сиру, а порція фіксована одним мафіном.',
+      ],
+      [
+        'individual_tolerance',
+        'М’який м’якуш і мала порція допомагають, але кориця, імбир, ваніль, жир і солодкість можуть стимулювати індивідуально.',
+      ],
+      [
+        'individual_tolerance',
+        'MSK відносить картку до low-fibre і наводить 1 г клітковини на порцію, але молочний продукт, 9 г жиру, цукор, спеції та скоринка не дають автоматичного C під час загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'Низька клітковина й контрольована порція можуть підходити в ремісії, тоді як пшениця, яйце, молочний продукт, банан і спеції залежать від особистої переносимості.',
+      ],
+    ]),
+    allergens: ['глютен', 'молоко', 'яйця'],
+    lactoseStatus: 'contains',
+    sourceIds: ['msk-low-fiber-diet'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -6618,9 +6776,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 49) {
+  if (productionRecipes.length !== 50) {
     throw new Error(
-      'Production-каталог після batch 16 має містити рівно 49 рецептів.',
+      'Production-каталог після batch 17 має містити рівно 50 рецептів.',
     );
   }
 

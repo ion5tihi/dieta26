@@ -98,6 +98,7 @@ export function formatUnit(unit: ShoppingItem['suggestedPurchaseUnit']) {
     bunch: 'пучок',
     tsp: 'ч. л.',
     tbsp: 'ст. л.',
+    cup: 'скл.',
   };
   return labels[unit];
 }

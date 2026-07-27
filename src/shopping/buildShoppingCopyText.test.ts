@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 import { testShoppingItem } from '../data/fixtures/domainTestFixtures';
-import { buildShoppingCopyText } from './buildShoppingCopyText';
+import { buildShoppingCopyText, formatUnit } from './buildShoppingCopyText';
 import { getShoppingItemKey } from './shoppingState';
 
 describe('buildShoppingCopyText', () => {
+  it('форматує source-native cup без перетворення на масу або мілілітри', () => {
+    expect(formatUnit('cup')).toBe('скл.');
+  });
+
   it('groups remaining products and includes useful fractional warnings', () => {
     const text = buildShoppingCopyText({
       items: [testShoppingItem],
