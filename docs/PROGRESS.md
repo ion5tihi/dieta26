@@ -4,35 +4,36 @@
 
 ## Поточний етап
 
-Підетап 9AE. Документальне дослідження Recipe Batch 16.
+Підетап 9AF. Production-імпорт Recipe Batch 16.
 
-Статус: завершено 2026-07-27. На фактичному baseline 44 production recipes і
-396/396 compatibility records перераховано gap analysis. Каталог містить
-14 main, 8 breakfast, по 6 soup/dessert/side, 2 snack і по 1 drink/bakery;
-vegetarian/chicken/fish = 32/5/7. Серед main лишаються 2 vegetarian, одна
-mixed chickpea/egg-led formula, 0 strict legume-only і 0 tofu/soy-led.
-Production `compatible` для №5п і НЯК-загострення все ще дорівнює нулю.
+Статус: завершено 2026-07-27. Append-only імпортовано п’ять `accept`:
+B16-01 «Смузі з манго та бананом», B16-02 «Смузі з авокадо та ананасом»,
+B16-03 «Смузі з буряком, яблуком та імбиром», B16-04
+«Персиково-йогуртовий смузі з корицею» і B16-08 «Базова м’яка полента».
+Усі є `original`, мають точні source quantities/yields/endpoints і не мають
+adaptations; `hold`/`reject` не імпортовано.
 
-Безпосередньо перевірено 12 нових canonical cards B16-01…B16-12 з UCLH,
-Food Network і OSU Wexner Medical Center. Рішення: 5 `accept`, 6 `hold`,
-1 `reject`. Shortlist — чотири точно виміряні UCLH smoothies B16-01…B16-04
-та B16-08 Basic Polenta; його research compatibility повністю заповнено:
-45/45, C/I/N = 12/26/7. B16-08 є першим research-ready `compatible`
-кандидатом одночасно для №5п і НЯК-загострення.
+Додано 8 недубльованих ProductDefinition і повторно використано 8 identities;
+лише `apple`, `ginger-fresh`, `banana-small-ripe` отримали потрібний exact unit
+`g`. Додано 2 production RecipeSource для двох accepted canonical URL; усього
+research Batch 16 перевірив рівно 3 distinct canonical URL, а OSU URL не
+імпортовано. Compatibility перенесено без переоцінювання: +45, разом 441/441.
+B16-08 створив перші production `compatible` для №5п і НЯК-загострення,
+зберігши source-original 1/2 tbsp несолоного вершкового масла на порцію.
 
-Duplicate audit не виявив exact, redirect/mirror, prior-card або functional
-duplicates проти production, source registry і попередніх research batches.
-Зокрема, старі hold-картки Sweet carrots, tofu scramble, refried beans і
-poached chicken не отримали нових ID; Basic Polenta відмежовано від corn
-pudding та polenta with vegetables.
+Production містить 49 recipes: drink 5, side 7, інші категорії незмінні.
+Детерміноване порівняння з HEAD `2c254b4e73d7ce539eb6d6b58a850d41d5d5afc7`
+підтвердило незмінність попередніх 44 recipes і 396 compatibility entries;
+старі sources незмінні, старі products — крім трьох дозволених unit expansions.
+Marker — `production-catalog-2026-07-27-batch-16`; app/shopping schema — v1,
+storage key — `dieta26.shopping.v1`.
 
-Production data/code, ProductDefinition/RecipeSource registry, tests, UI,
-shopping, persistence і PWA не змінено. Production лишився 44 recipes і
-396/396 compatibility records; marker —
-`production-catalog-2026-07-27-batch-15`, schema — v1, shopping storage key —
-`dieta26.shopping.v1`. Наступний крок — лише окремо санкціонований production
-import Recipe Batch 16 для B16-01/B16-02/B16-03/B16-04/B16-08. `hold`/`reject`
-не імпортувати; Research Batch 17, push і deploy не починати.
+Formatter, format check, lint, 14 test files / 232 tests, TypeScript/production
+build, catalog integrity і PWA precache успішні. Precache — 10 entries
+(673,36 KiB); warning про main chunk 666,97 kB лишився non-blocking того самого
+характеру. Mobile/offline browser QA пропущено: repository instructions не
+вимагають його для append-only data import, а focused/full UI та PWA перевірки
+не виявили regression. Research Batch 17, push і deploy не виконувалися.
 
 ## Стартова точка
 
@@ -122,8 +123,51 @@ import Recipe Batch 16 для B16-01/B16-02/B16-03/B16-04/B16-08. `hold`/`reject
   (`feat: add fifteenth production recipe batch`); production — 44 recipes,
   compatibility — 396/396, marker —
   `production-catalog-2026-07-27-batch-15`, schema — v1.
+- Старт 9AF: чисте робоче дерево, гілка `master`, commit
+  `2c254b4e73d7ce539eb6d6b58a850d41d5d5afc7`
+  (`docs: research sixteenth recipe batch`); production — 44 recipes,
+  compatibility — 396/396, останній recipe — `recipe-uguisu-tofu-gbc` без
+  adaptations, marker — `production-catalog-2026-07-27-batch-15`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9AF — шістнадцятий production-batch
+
+- Append-only імпортовано B16-01/B16-02/B16-03/B16-04/B16-08 у research
+  порядку як source-original recipes без adaptations: чотири UCLH smoothies
+  по 1 порції з endpoint 1 хвилина до однорідності та Food Network/Giada Basic
+  Polenta на 6 порцій із часом 5/25/30 хв і endpoint густої polenta з м’якою
+  крупою. Шість `hold` і один `reject` не імпортовано.
+- Повторно використано 8 ProductDefinition: `orange-juice`,
+  `banana-small-ripe`, `water`, `apple`, `ginger-fresh`, `cinnamon-ground`,
+  `salt`, `butter`; для banana/apple/ginger додано лише source-required `g`.
+  Додано 8 definitions: `mango`, `avocado`, `pineapple-fresh`, `coconut-water`,
+  `beetroot-small-raw`, `peach-canned-in-juice`,
+  `yoghurt-plain-unspecified-fat`, `cornmeal-yellow`. Solid cup→g не
+  застосовано: 1 3/4 US cups cornmeal = 414.02935 ml за чинною NIST-конвенцією.
+- Додано 2 production sources: `uclh-low-fibre-diet-smoothies` і
+  `food-network-basic-polenta`. Accepted production використовує 2 canonical
+  URL; research Batch 16 загалом перевірив рівно 3 distinct URL, включно з OSU
+  для hold cards. Твердження про чотири canonical URL виправлено.
+- Compatibility: 45/45 перенесено без переоцінювання; total 441/441. Profile
+  C/I/N totals: №4 7/13/29, №5 13/27/9, №5п 1/20/28, №8 18/26/5,
+  №9 12/27/10, №10 26/10/13, №12 10/19/20, НЯК-загострення 1/15/33,
+  НЯК-ремісія 4/45/0. B16-08 є першим production C для №5п і flare; rationale
+  прямо враховує 1/2 tbsp несолоного вершкового масла на порцію.
+- Старі 44 recipes/396 compatibility структурно незмінні й у тому самому
+  порядку; старі RecipeSource незмінні, старі ProductDefinition незмінні крім
+  трьох точкових allowed-unit expansions. Нові recipe/product/source об’єкти
+  лише appended у потрібному порядку.
+- Production totals: 49 recipes; category counts — 14 main, 8 breakfast,
+  6 soup, 6 dessert, 7 side, 2 snack, 5 drink, 1 bakery. Marker —
+  `production-catalog-2026-07-27-batch-16`; persistence schema v1 і
+  `dieta26.shopping.v1` незмінні.
+- `npm.cmd run format:check`, `npm.cmd run lint`, `npm.cmd test` (14 files /
+  232 tests), `npm.cmd run build`, catalog integrity, deterministic structural
+  comparison і PWA precache успішні. Build: main chunk 666,97 kB, precache 10
+  entries / 673,36 KiB; відомий large-chunk warning non-blocking. Mobile/offline
+  QA пропущено за умовою data import: runtime/UI/PWA regression не виявлено.
+- Research Batch 17, push і deploy не виконувалися.
 
 ### Підетап 9AE — дослідження Recipe Batch 16
 

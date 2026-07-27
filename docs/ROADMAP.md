@@ -574,6 +574,29 @@ PWA не змінено: 44 recipes, 396/396 compatibility, marker
 окремо санкціонований production import Recipe Batch 16 для п’яти `accept`;
 не імпортувати `hold`/`reject`, не починати Research Batch 17, push або deploy.
 
+### Підетап 9AF. Production-імпорт Recipe Batch 16
+
+Статус: завершено 2026-07-27. Append-only імпортовано п’ять accepts у research
+порядку: чотири однопорційні UCLH smoothies B16-01…B16-04 та Food
+Network/Giada B16-08 Basic Polenta на 6 порцій. Усі рецепти `original`, exact
+source quantities/yields/endpoints збережено, adaptations відсутні; 6 `hold`
+і 1 `reject` не імпортовано.
+
+Додано 8 нових ProductDefinition, повторно використано 8; лише три existing
+identities отримали source-required unit `g`. Solid cup→g не застосовано.
+Додано 2 RecipeSource для двох accepted canonical URL; research загалом
+перевірив рівно 3 distinct canonical URL. Перенесено 45/45 compatibility
+cells без переоцінювання. Production totals — 49 recipes і 441/441;
+B16-08 створив перші `compatible` для №5п і НЯК-загострення, прямо зберігши
+source-original несолоне вершкове масло.
+
+Структурне порівняння підтвердило незмінність попередніх 44 recipes і 396
+compatibility entries. Marker — `production-catalog-2026-07-27-batch-16`;
+persistence schema v1 і storage key незмінні. Format, lint, 14 test files / 232
+tests, typecheck/build, catalog integrity, deterministic comparison і PWA
+precache успішні; mobile/offline QA коректно пропущено для append-only data
+import без regression. Research Batch 17, push і deploy не виконувалися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

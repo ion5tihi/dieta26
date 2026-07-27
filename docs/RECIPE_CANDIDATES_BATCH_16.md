@@ -151,7 +151,7 @@ redirect/mirror and prior-card duplicates — 0. Functional checks:
 - B16-09/B16-10/B16-11/B16-12 are separate institutional identities and not
   old tofu scramble/refried-bean holds.
 
-Canonical URLs are the four URLs in the candidate table; recipe sections/pages
+Canonical sources are the three distinct URLs in the candidate table; recipe sections/pages
 were opened directly on 2026-07-27. Production remains 44 recipes, 396/396
 compatibility, Batch 15 marker and schema v1. Production import Batch 16,
 push, deploy and Research Batch 17 were not performed.

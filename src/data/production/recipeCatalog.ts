@@ -604,6 +604,34 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає повну source-original формулу, окремі стадії dashi й edamame paste, source-native температури та cooked-through endpoint без адаптацій.',
   },
+  {
+    id: 'uclh-low-fibre-diet-smoothies',
+    title: 'Low fibre diet',
+    publisher: 'University College London Hospitals NHS Foundation Trust',
+    author: 'UCLH Department of Nutrition and Dietetics',
+    url: 'https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/low-fibre-diet-sheet',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-27',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальні рецепти й кількості: UCLH Department of Nutrition and Dietetics.',
+    notesUk:
+      'Production зберігає чотири окремі source-original смузі, точні кількості, вихід в одну порцію та блендування протягом 1 хвилини до однорідності.',
+  },
+  {
+    id: 'food-network-basic-polenta',
+    title: 'Basic Polenta',
+    publisher: 'Food Network',
+    author: 'Giada De Laurentiis',
+    url: 'https://www.foodnetwork.com/recipes/giada-de-laurentiis/basic-polenta-recipe-1915185',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-27',
+    verificationStatus: 'professional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Giada De Laurentiis, Food Network.',
+    notesUk:
+      'Production зберігає чотири source-original інгредієнти, вихід у шість порцій, час 5/25/30 хвилин і endpoint густої polenta з м’якою крупою без адаптацій.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -640,11 +668,11 @@ export const productionProducts = parseProductDefinitionCollection([
   ),
   product('lemon', 'лимон', 'fruits', 'piece'),
   product('seafood-seasoning-blend', 'суміш приправ Old Bay', 'spices', 'tsp'),
-  product('apple', 'яблуко', 'fruits', 'piece'),
+  product('apple', 'яблуко', 'fruits', 'piece', ['piece', 'g']),
   product('cinnamon-ground', 'мелена кориця', 'spices', 'tsp'),
   product('turmeric-ground', 'мелена куркума', 'spices', 'tsp'),
   product('nutmeg-ground', 'мелений мускатний горіх', 'spices', 'tsp'),
-  product('ginger-fresh', 'свіжий імбир', 'spices', 'tsp'),
+  product('ginger-fresh', 'свіжий імбир', 'spices', 'tsp', ['tsp', 'g']),
   product('water', 'вода', 'other', 'ml', ['ml', 'l']),
   product('onion-yellow', 'ріпчаста цибуля', 'vegetables', 'piece'),
   product('pumpkin-puree', 'гарбузове пюре', 'vegetables', 'g'),
@@ -851,7 +879,10 @@ export const productionProducts = parseProductDefinitionCollection([
     'fruits',
     'g',
   ),
-  product('banana-small-ripe', 'малий стиглий банан', 'fruits', 'piece'),
+  product('banana-small-ripe', 'малий стиглий банан', 'fruits', 'piece', [
+    'piece',
+    'g',
+  ]),
   product('vanilla-extract', 'ванільний екстракт', 'spices', 'tsp'),
   product('crumpet', 'крампет', 'bakery', 'piece'),
   product('tomato-puree', 'томатне пюре', 'vegetables', 'tbsp'),
@@ -951,6 +982,36 @@ export const productionProducts = parseProductDefinitionCollection([
     'kg',
   ]),
   product('edamame', 'едамаме', 'vegetables', 'g', ['g', 'kg']),
+  product('mango', 'манго', 'fruits', 'g', ['g', 'kg']),
+  product('avocado', 'авокадо', 'fruits', 'g', ['g', 'kg']),
+  product('pineapple-fresh', 'свіжий ананас', 'fruits', 'g', ['g', 'kg']),
+  product('coconut-water', 'кокосова вода', 'other', 'ml', ['ml', 'l']),
+  product('beetroot-small-raw', 'малий сирий буряк', 'vegetables', 'g', [
+    'g',
+    'kg',
+  ]),
+  product(
+    'peach-canned-in-juice',
+    'персик, консервований у соку',
+    'fruits',
+    'g',
+    ['g', 'kg'],
+  ),
+  product(
+    'yoghurt-plain-unspecified-fat',
+    'натуральний йогурт (жирність не визначена)',
+    'dairy',
+    'g',
+    ['g', 'kg'],
+  ),
+  product(
+    'cornmeal-yellow',
+    'жовта кукурудзяна крупа',
+    'grains',
+    'ml',
+    ['ml'],
+    'Source quantity 1 3/4 US cups збережено як точний об’єм 414.02935 мл за чинною NIST-конвенцією; cup→g не застосовано.',
+  ),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -6088,6 +6149,455 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-mango-banana-smoothie-uclh',
+    slug: 'smuzi-z-manho-ta-bananom',
+    titleUk: 'Смузі з манго та бананом',
+    summaryUk:
+      'Оригінальний однопорційний смузі UCLH із манго, малим стиглим бананом, апельсиновим соком і водою.',
+    category: 'drink',
+    baseServings: 1,
+    yieldAmount: 1,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '1 порція.',
+    prepMinutes: 1,
+    cookMinutes: 0,
+    timeNotesUk:
+      'Джерело не відокремлює час підготовки; усі інгредієнти збивають рівно 1 хвилину.',
+    ingredients: [
+      ingredient('orange-juice', 'Апельсиновий сік', 160, 'ml', 'fruits'),
+      ingredient(
+        'banana-small-ripe',
+        'Малий стиглий банан',
+        80,
+        'g',
+        'fruits',
+        {
+          state: 'peeled',
+          noteUk: 'Source cross-check: 1 малий банан = 80 г.',
+        },
+      ),
+      ingredient('mango', 'Манго', 80, 'g', 'fruits', {
+        state: 'raw',
+        noteUk: 'Source cross-check: 2 скибки; грубо нарізати.',
+      }),
+      ingredient('water', 'Вода', 30, 'ml', 'other'),
+    ],
+    stepsUk: [
+      'Покласти всі точно відміряні інгредієнти в чашу блендера.',
+      'Збивати 1 хвилину, доки смузі не стане повністю однорідним.',
+    ],
+    technologyNotesUk: [
+      'Source formula: 160 ml orange juice, 1 small banana (80 g), 2 mango slices (80 g) і 30 ml water.',
+      'Ключовий endpoint — однорідна гладка консистенція після рівно 1 хвилини блендування.',
+    ],
+    warningsUk: [
+      'Оригінал містить цитрусовий сік і сирі фрукти; compatibility не є персональною медичною рекомендацією.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Гладка форма допомагає механічно, але сирі манго й банан та кислотність апельсинового соку лишаються.',
+      ],
+      [
+        'individual_tolerance',
+        'Доданого жиру й смаження немає, але цитрусова кислотність і сирі фрукти переносяться по-різному.',
+      ],
+      [
+        'individual_tolerance',
+        'Смузі гладкий і без жиру, але кислотність апельсинового соку та фруктові цукри не є універсальними після гострого періоду.',
+      ],
+      [
+        'compatible',
+        'Одна точно визначена фруктова порція без доданого цукру чи жиру.',
+      ],
+      [
+        'individual_tolerance',
+        '160 мл апельсинового соку разом із бананом і манго концентрують швидкодоступні вуглеводи.',
+      ],
+      ['compatible', 'Доданого натрію й жиру немає, а порція точно визначена.'],
+      [
+        'individual_tolerance',
+        'Кислотність апельсинового соку та сирі фрукти можуть індивідуально стимулювати.',
+      ],
+      [
+        'individual_tolerance',
+        'Відсутність шкірки й гладка текстура допомагають, але цитрусова кислотність і фруктові цукри під час загострення переносяться по-різному.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії переносимість сирих фруктів і апельсинового соку лишається індивідуальною.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['uclh-low-fibre-diet-smoothies'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-avocado-pineapple-smoothie-uclh',
+    slug: 'smuzi-z-avokado-ta-ananasom',
+    titleUk: 'Смузі з авокадо та ананасом',
+    summaryUk:
+      'Оригінальний однопорційний смузі UCLH зі свіжим ананасом, авокадо та кокосовою водою.',
+    category: 'drink',
+    baseServings: 1,
+    yieldAmount: 1,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '1 порція.',
+    prepMinutes: 1,
+    cookMinutes: 0,
+    timeNotesUk:
+      'Джерело не відокремлює час підготовки; усі інгредієнти збивають рівно 1 хвилину.',
+    ingredients: [
+      ingredient('avocado', 'Авокадо', 70, 'g', 'fruits', {
+        state: 'peeled',
+        noteUk: 'Source cross-check: 1/2 авокадо = 70 г; грубо нарізати.',
+      }),
+      ingredient('pineapple-fresh', 'Свіжий ананас', 40, 'g', 'fruits', {
+        state: 'raw',
+        noteUk: 'Source cross-check: 1/4 cup = 40 г; грубо нарізати.',
+      }),
+      ingredient('coconut-water', 'Кокосова вода', 150, 'ml', 'other'),
+    ],
+    stepsUk: [
+      'Покласти очищене авокадо, свіжий ананас і кокосову воду в чашу блендера.',
+      'Збивати 1 хвилину, доки смузі не стане повністю однорідним.',
+    ],
+    technologyNotesUk: [
+      'Source formula: 1/2 avocado (70 g), 1/4 cup fresh pineapple (40 g) і 150 ml coconut water; production використовує source masses, а не власну конверсію pieces/cup.',
+      'Ключовий endpoint — однорідна гладка консистенція після рівно 1 хвилини блендування.',
+    ],
+    warningsUk: [
+      'Оригінал містить жир авокадо й кислотність свіжого ананаса; склад не змінювався заради сумісності.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Гладка текстура допомагає, але кислотність ананаса та жир авокадо лишаються.',
+      ],
+      [
+        'individual_tolerance',
+        'Смаження немає, але жир авокадо й кислотність ананаса переносяться по-різному.',
+      ],
+      [
+        'not_compatible',
+        '70 г авокадо разом із кислим ананасом не є суворо нежирною формулою після гострого періоду.',
+      ],
+      [
+        'individual_tolerance',
+        'Порція точна, але енергетична щільність авокадо й кокосової води потребує контексту.',
+      ],
+      [
+        'individual_tolerance',
+        'Вуглеводи ананаса й кокосової води та порція авокадо потребують контексту прийому їжі.',
+      ],
+      [
+        'compatible',
+        'Доданого натрію, смаження чи готового солоного соусу немає.',
+      ],
+      [
+        'individual_tolerance',
+        'Кислотність свіжого ананаса може індивідуально стимулювати.',
+      ],
+      [
+        'not_compatible',
+        'Кислотність свіжого ананаса та жир авокадо не відповідають консервативній формулі під час загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії ананас, авокадо й кокосова вода залежать від особистої переносимості.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['uclh-low-fibre-diet-smoothies'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-beetroot-apple-ginger-smoothie-uclh',
+    slug: 'smuzi-z-buriakom-iablukom-ta-imbyrom',
+    titleUk: 'Смузі з буряком, яблуком та імбиром',
+    summaryUk:
+      'Оригінальний однопорційний смузі UCLH із сирим очищеним буряком, очищеним яблуком, свіжим імбиром і водою.',
+    category: 'drink',
+    baseServings: 1,
+    yieldAmount: 1,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '1 порція.',
+    prepMinutes: 1,
+    cookMinutes: 0,
+    timeNotesUk:
+      'Джерело не відокремлює час підготовки; підготовлені інгредієнти збивають рівно 1 хвилину.',
+    ingredients: [
+      ingredient(
+        'beetroot-small-raw',
+        'Малий сирий буряк',
+        80,
+        'g',
+        'vegetables',
+        {
+          state: 'peeled',
+          noteUk:
+            'Source cross-check: 1 малий буряк = 80 г; очистити й грубо нарізати, не готувати.',
+        },
+      ),
+      ingredient('apple', 'Мале яблуко', 75, 'g', 'fruits', {
+        state: 'peeled',
+        noteUk:
+          'Source cross-check: 1 мале яблуко = 75 г; очистити, розділити на чотири частини й нарізати.',
+      }),
+      ingredient('ginger-fresh', 'Свіжий тертий імбир', 2, 'g', 'spices', {
+        state: 'raw',
+        noteUk: 'Source cross-check: 1 tbsp = 2 г.',
+      }),
+      ingredient('water', 'Вода', 200, 'ml', 'other'),
+    ],
+    stepsUk: [
+      'Очистити сирий буряк і грубо нарізати; яблуко очистити, розділити на чотири частини та нарізати. Імбир натерти.',
+      'Покласти підготовлені продукти й воду в чашу блендера та збивати 1 хвилину до повної однорідності.',
+    ],
+    technologyNotesUk: [
+      'Source formula: 1 small raw beetroot (80 g), 1 small apple (75 g), 1 tbsp grated ginger (2 g) і 200 ml water.',
+      'Буряк лишається сирим; очищення буряка та яблука є обов’язковою source preparation.',
+    ],
+    warningsUk: [
+      'Блендування не усуває клітковину сирих буряка й яблука або стимулювальну дію свіжого імбиру.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Клітковина сирих буряка й яблука та свіжий імбир лишаються попри блендування.',
+      ],
+      [
+        'individual_tolerance',
+        'Доданого жиру немає, але сирі буряк і яблуко та свіжий імбир переносяться по-різному.',
+      ],
+      [
+        'not_compatible',
+        'Сирі волокнисті буряк і яблуко та свіжий імбир суперечать суворій формулі після гострого періоду.',
+      ],
+      ['compatible', 'Одна точно визначена порція без доданого цукру чи жиру.'],
+      [
+        'individual_tolerance',
+        'Вуглеводи буряка й яблука потребують контексту прийому їжі.',
+      ],
+      ['compatible', 'Доданого натрію й жиру немає, а порція точно визначена.'],
+      [
+        'not_compatible',
+        'Свіжий імбир і сирі буряк та яблуко є стимулювальними компонентами.',
+      ],
+      [
+        'not_compatible',
+        'Клітковина сирих буряка й яблука та свіжий імбир суперечать консервативній формулі під час загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії сирі буряк і яблуко та свіжий імбир залежать від особистої переносимості.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['uclh-low-fibre-diet-smoothies'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-spiced-peach-yoghurt-smoothie-uclh',
+    slug: 'persykovo-yohurtovyi-smuzi-z-korytseiu',
+    titleUk: 'Персиково-йогуртовий смузі з корицею',
+    summaryUk:
+      'Оригінальний однопорційний смузі UCLH із консервованими у соку персиками, натуральним йогуртом невизначеної жирності та корицею.',
+    category: 'drink',
+    baseServings: 1,
+    yieldAmount: 1,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '1 порція.',
+    prepMinutes: 1,
+    cookMinutes: 0,
+    timeNotesUk:
+      'Джерело не відокремлює час підготовки; усі інгредієнти збивають рівно 1 хвилину.',
+    ingredients: [
+      ingredient(
+        'peach-canned-in-juice',
+        'Персики, консервовані у соку',
+        120,
+        'g',
+        'fruits',
+        {
+          noteUk: 'Source cross-check: 2 персики = 120 г; грубо нарізати.',
+        },
+      ),
+      ingredient(
+        'yoghurt-plain-unspecified-fat',
+        'Натуральний йогурт (жирність не визначена)',
+        125,
+        'g',
+        'dairy',
+      ),
+      ingredient('cinnamon-ground', 'Мелена кориця', 0.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+    ],
+    stepsUk: [
+      'Грубо нарізати консервовані у соку персики й покласти їх у чашу блендера разом із натуральним йогуртом та меленою корицею.',
+      'Збивати 1 хвилину, доки смузі не стане повністю однорідним.',
+    ],
+    technologyNotesUk: [
+      'Source formula: 2 peaches canned in juice (120 g), 1 plain yoghurt (125 g) і 1/2 tsp ground cinnamon.',
+      'Жирність і lactose-різновид йогурту джерелом не визначені; production не підміняє його low-fat, fat-free, Greek або sweetened варіантом.',
+    ],
+    warningsUk: [
+      'Оригінал містить молочний йогурт невизначеної жирності та корицю; склад не змінювався заради сумісності.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Гладка низьковолокниста форма допомагає, але молочний йогурт і кориця переносяться по-різному.',
+      ],
+      [
+        'individual_tolerance',
+        'Смаження немає, але невизначені жирність і lactose йогурту та кориця не дають універсального позитивного статусу.',
+      ],
+      [
+        'individual_tolerance',
+        'Гладка форма допомагає, але source-native йогурт невизначеної жирності не дозволяє заявити сувору сумісність після гострого періоду.',
+      ],
+      [
+        'individual_tolerance',
+        'Порція точна, але жирність натурального йогурту джерелом не визначена.',
+      ],
+      [
+        'individual_tolerance',
+        'Вуглеводи консервованих у соку персиків і йогурту потребують контексту прийому їжі.',
+      ],
+      [
+        'compatible',
+        'Доданої солі немає, а персики, йогурт і кориця утворюють одну точно визначену порцію.',
+      ],
+      [
+        'individual_tolerance',
+        'Кориця та молочний йогурт можуть індивідуально стимулювати.',
+      ],
+      [
+        'individual_tolerance',
+        'Гладкі консервовані персики допомагають механічно, але молочний йогурт лишається змінною переносимості під час загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії молочний йогурт, кориця й консервовані у соку персики залежать від особистої переносимості.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'unknown',
+    sourceIds: ['uclh-low-fibre-diet-smoothies'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-basic-polenta-food-network',
+    slug: 'bazova-miaka-polenta',
+    titleUk: 'Базова м’яка полента',
+    summaryUk:
+      'Оригінальна базова полента Giada De Laurentiis із жовтої кукурудзяної крупи, води, солі та несолоного вершкового масла.',
+    category: 'side',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '6 порцій.',
+    prepMinutes: 5,
+    cookMinutes: 25,
+    timeNotesUk:
+      'Джерело вказує 5 хвилин підготовки, 25 хвилин приготування та 30 хвилин загального часу; активне варіння крупи триває приблизно 15 хвилин.',
+    ingredients: [
+      ingredient('water', 'Вода', 1419.5292, 'ml', 'other', {
+        noteUk:
+          'Source quantity: 6 US cups; точний об’єм за чинною NIST-конвенцією.',
+      }),
+      ingredient('salt', 'Сіль', 2, 'tsp', 'spices', { state: 'dry' }),
+      ingredient(
+        'cornmeal-yellow',
+        'Жовта кукурудзяна крупа',
+        414.02935,
+        'ml',
+        'grains',
+        {
+          state: 'dry',
+          noteUk:
+            'Source quantity: 1 3/4 US cups; збережено як точний об’єм без cup→g.',
+        },
+      ),
+      ingredient('butter', 'Несолоне вершкове масло', 3, 'tbsp', 'oils', {
+        noteUk:
+          'Source explicitly specifies unsalted butter; 1/2 tbsp на порцію.',
+      }),
+    ],
+    stepsUk: [
+      'Довести точно відміряну воду до кипіння у важкій великій каструлі та розчинити в ній сіль.',
+      'Поступово всипати жовту кукурудзяну крупу, безперервно збиваючи вінчиком.',
+      'Зменшити нагрівання та варити, часто перемішуючи, приблизно 15 хвилин, доки полента не загусне, а крупа не стане м’якою.',
+      'Вимкнути нагрівання, додати несолоне вершкове масло й перемішати до повного розтавання.',
+    ],
+    technologyNotesUk: [
+      'Source formula: 6 cups water, 2 tsp salt, 1 3/4 cups yellow cornmeal і 3 tbsp unsalted butter.',
+      'US cup volumes нормалізовано як 236.5882 мл за чинною NIST-конвенцією; твердий продукт не конвертовано у масу.',
+      'Ключовий endpoint — полента густа, а кукурудзяна крупа повністю м’яка.',
+    ],
+    warningsUk: [
+      'Оригінал містить 3 tbsp несолоного вершкового масла, тобто 1/2 tbsp на порцію; цей рецепт не є безмолочним.',
+      'Дві чайні ложки солі в оригінальній формулі враховано в compatibility без адаптації.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'compatible',
+        'Гладка добре розварена рафінована крупа не містить шматочків клітковини чи ароматичних овочів; source-original масло становить 1/2 tbsp на порцію.',
+      ],
+      [
+        'compatible',
+        'М’яка варена, а не смажена крупа містить точно визначену невелику частку несолоного вершкового масла — 1/2 tbsp на порцію.',
+      ],
+      [
+        'compatible',
+        'Гладка м’яка кукурудзяна крупа, вода й 1/2 tbsp несолоного вершкового масла на порцію утворюють закриту низьковолокнисту формулу з малою часткою доданого жиру.',
+      ],
+      [
+        'individual_tolerance',
+        'Концентрована крохмальна порція та 1/2 tbsp вершкового масла потребують контексту прийому їжі.',
+      ],
+      [
+        'individual_tolerance',
+        'Приблизно 69 мл сухої жовтої кукурудзяної крупи на порцію є концентрованою крохмальною основою.',
+      ],
+      [
+        'not_compatible',
+        'Дві чайні ложки солі на шість порцій є надто натрієвою формулою для безумовного позитивного статусу.',
+      ],
+      [
+        'compatible',
+        'М’яка нейтральна текстура не містить спецій, кислоти чи екстрактивного гарніру; 1/2 tbsp несолоного масла на порцію враховано.',
+      ],
+      [
+        'compatible',
+        'Гладка низьковолокниста формула не містить шкірок, насіння, бобових, кислоти чи спецій; єдиний молочний компонент — точно визначені 1/2 tbsp несолоного вершкового масла на порцію.',
+      ],
+      [
+        'compatible',
+        'Проста добре зварена кукурудзяна крупа з 1/2 tbsp несолоного масла на визначену порцію сумісна в межах цієї порції.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['food-network-basic-polenta'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -6108,9 +6618,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 44) {
+  if (productionRecipes.length !== 49) {
     throw new Error(
-      'Production-каталог після batch 15 має містити рівно 44 рецепти.',
+      'Production-каталог після batch 16 має містити рівно 49 рецептів.',
     );
   }
 
