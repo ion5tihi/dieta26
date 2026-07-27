@@ -577,6 +577,19 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає silken tofu, три стиглі банани, цукор, vanilla, гладке блендування та охолодження без адаптацій.',
   },
+  {
+    id: 'nhs-egg-shakshuka',
+    title: 'Egg shakshuka',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/shakshuka/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-27',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production зберігає повний source-original склад, optional salt і coriander, staged simmering та egg-white endpoint без адаптацій.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -671,6 +684,7 @@ export const productionProducts = parseProductDefinitionCollection([
   product('coriander-fresh', 'свіжий коріандр', 'herbs', 'bunch', [
     'bunch',
     'tbsp',
+    'g',
   ]),
   product('milk-low-fat', 'нежирне молоко', 'dairy', 'ml'),
   product('semolina-durum', 'манна крупа з твердої пшениці', 'grains', 'g'),
@@ -900,6 +914,21 @@ export const productionProducts = parseProductDefinitionCollection([
     ['tsp'],
     'Source називає vanilla без уточнення extract; identity не підміняється на vanilla extract або vanilla pod.',
   ),
+  product(
+    'tomatoes-chopped-tinned',
+    'нарізані консервовані помідори',
+    'vegetables',
+    'g',
+    ['g', 'kg'],
+  ),
+  product(
+    'chickpeas-tinned-drained',
+    'консервований нут без рідини',
+    'vegetables',
+    'g',
+    ['g', 'kg'],
+  ),
+  product('spinach', 'шпинат', 'vegetables', 'g', ['g', 'kg']),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -5773,13 +5802,172 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-egg-shakshuka-nhs',
+    slug: 'shakshuka-z-nutom-shpynatom-i-yaitsiamy',
+    titleUk: 'Шакшука з нутом, шпинатом і яйцями',
+    summaryUk:
+      'Оригінальна шакшука NHS із нутом, баклажаном і шпинатом у густому гострому томатному соусі та яйцями, приготованими під кришкою.',
+    category: 'main',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції; розмір порції — 1/4 рецепта.',
+    prepMinutes: 15,
+    cookMinutes: 30,
+    timeNotesUk:
+      'Підготовка — 15 хвилин; приготування — 30 хвилин. Для твердіших жовтків source дозволяє довший фінальний етап.',
+    ingredients: [
+      ingredient('vegetable-oil', 'Рослинна олія', 1, 'tbsp', 'oils'),
+      ingredient(
+        'onion-yellow',
+        'Жовта ріпчаста цибуля',
+        1,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk: 'Дрібно нарізати.',
+        },
+      ),
+      ingredient(
+        'bell-pepper-red',
+        'Червоний солодкий перець',
+        0.5,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk: 'Видалити насіння та дрібно нарізати.',
+        },
+      ),
+      ingredient(
+        'bell-pepper-yellow',
+        'Жовтий солодкий перець',
+        0.5,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk: 'Видалити насіння та дрібно нарізати.',
+        },
+      ),
+      ingredient('garlic-clove', 'Зубчики часнику', 6, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Нарізати.',
+      }),
+      ingredient('aubergine', 'Баклажан', 1, 'piece', 'vegetables', {
+        state: 'raw',
+      }),
+      ingredient(
+        'tomatoes-chopped-tinned',
+        'Нарізані консервовані помідори',
+        800,
+        'g',
+        'vegetables',
+      ),
+      ingredient('tomato-puree', 'Томатне пюре', 2, 'tbsp', 'vegetables'),
+      ingredient('cumin-ground', 'Мелений кумин', 2, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'chickpeas-tinned-drained',
+        'Консервований нут без рідини',
+        400,
+        'g',
+        'vegetables',
+        {
+          state: 'drained',
+        },
+      ),
+      ingredient('salt', 'Сіль', 0.5, 'tsp', 'spices', {
+        optional: true,
+      }),
+      ingredient('cayenne-pepper', 'Кайєнський перець', 0.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('spinach', 'Шпинат', 200, 'g', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Вимити та нарізати.',
+      }),
+      ingredient('egg', 'Курячі яйця середнього розміру', 6, 'piece', 'eggs'),
+      ingredient('coriander-fresh', 'Свіжий коріандр', 15, 'g', 'herbs', {
+        state: 'raw',
+        optional: true,
+        noteUk: 'Нарізати й додати під час подачі.',
+      }),
+    ],
+    stepsUk: [
+      'Розігріти рослинну олію у великій антипригарній пательні на середньому вогні. Додати цибулю, обидва перці й часник та готувати близько 5 хвилин, час від часу перемішуючи, до розм’якшення.',
+      'Додати баклажан і готувати ще близько 5 хвилин до золотистого кольору. Вмішати консервовані помідори, томатне пюре, optional сіль, кумин і кайєнський перець.',
+      'Довести суміш до кипіння, зменшити вогонь і готувати близько 10 хвилин, доки соус не загусне.',
+      'Вмішати нут, накрити й готувати на середньому вогні 5–8 хвилин до його розм’якшення. Додати нарізаний шпинат і зменшити вогонь.',
+      'Зробити ложкою 6 заглиблень, у кожне розбити по яйцю. Накрити й готувати на малому вогні 6–8 хвилин, доки білки не схопляться; для твердіших жовтків source визначає 8–12 хвилин.',
+      'Зняти пательню з вогню, дати страві охолонути кілька хвилин і за бажанням посипати нарізаним коріандром.',
+    ],
+    servingSuggestionsUk: [
+      'Source окремо пропонує подавати з цільнозерновою пітою або цільнозерновим хрустким хлібом і салатом; ці продукти не входять до базової формули.',
+    ],
+    technologyNotesUk: [
+      'Source formula: 1 tbsp vegetable oil, 1 yellow onion, по 1/2 red і yellow bell pepper, 6 garlic cloves, 1 aubergine, 800 g tinned chopped tomatoes, 2 tbsp tomato purée, 2 tsp cumin, 400 g drained tinned chickpeas, optional 0.5 tsp salt, 0.5 tsp cayenne, 200 g spinach, 6 medium eggs і optional 15 g coriander.',
+      'Endpoint — густий соус, розм’якшений нут і схоплені білки яєць; окремий source-authored діапазон 8–12 хвилин зберігає branch для твердіших жовтків.',
+      'Запропоновані vegetable swaps не входять до source-original формули й не створюють adaptations.',
+    ],
+    warningsUk: [
+      'Нут, томат, баклажан, шпинат, часник, кумин і кайєнський перець можуть підходити не всім профілям; compatibility не є персональною медичною рекомендацією.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Нут, шпинат, баклажан, перець і томат мають грубу або кислу структуру для цього профілю.',
+      ],
+      [
+        'not_compatible',
+        'Обсмажування, томатна кислота, часник і кайєнський перець не відповідають щадній основі.',
+      ],
+      [
+        'not_compatible',
+        'Цілі бобові, овочі, спеції та жир не відповідають постгострому режиму.',
+      ],
+      [
+        'individual_tolerance',
+        'Порція має визначені 417 ккал і 25 г білка, але олія та шість яєць підвищують енергетичну щільність.',
+      ],
+      [
+        'individual_tolerance',
+        '32 г вуглеводів і 16 г цукрів на порцію потребують урахування в межах прийому їжі.',
+      ],
+      [
+        'not_compatible',
+        'Source повідомляє 1.4 г солі на порцію навіть без optional сіль.',
+      ],
+      [
+        'not_compatible',
+        'Кайєнський перець, кумин, часник, солодкий перець і томат є виразно стимулювальними.',
+      ],
+      [
+        'not_compatible',
+        'Нут, шпинат, баклажан, томат і спеції не відповідають low-fibre flare-основі.',
+      ],
+      [
+        'individual_tolerance',
+        'У ремісії нут, яйця, томат і спеції залежать від особистої переносимості.',
+      ],
+    ]),
+    allergens: ['яйця'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['nhs-egg-shakshuka'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
 
 export const productionRecipeDataContainer = parseAppDataContainer({
   schemaVersion: 1,
-  exportedAt: '2026-07-26T00:00:00.000Z',
+  exportedAt: '2026-07-27T00:00:00.000Z',
   payload: {
     productDefinitions: productionProducts,
     sources: [...dietProfileSources, ...productionRecipeSources],
@@ -5793,9 +5981,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 42) {
+  if (productionRecipes.length !== 43) {
     throw new Error(
-      'Production-каталог після batch 13 має містити рівно 42 рецепти.',
+      'Production-каталог після batch 14 має містити рівно 43 рецепти.',
     );
   }
 

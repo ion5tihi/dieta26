@@ -181,7 +181,7 @@ describe('shopping storage adapter', () => {
       purchased: false,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-26-batch-13',
+      CURRENT_CATALOG_VERSION,
     );
   });
 
@@ -219,7 +219,7 @@ describe('shopping storage adapter', () => {
       purchased: true,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-26-batch-13',
+      CURRENT_CATALOG_VERSION,
     );
   });
 
@@ -258,7 +258,7 @@ describe('shopping storage adapter', () => {
       purchased: true,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-26-batch-13',
+      CURRENT_CATALOG_VERSION,
     );
   });
 

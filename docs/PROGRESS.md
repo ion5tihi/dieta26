@@ -1,22 +1,20 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-07-26.
+Останнє оновлення: 2026-07-27.
 
 ## Поточний етап
 
-Підетап 9AA. Документальне дослідження Recipe Batch 14.
+Підетап 9AB. Production-імпорт Recipe Batch 14.
 
-Статус: завершено. Безпосередньо перевірено 12 нових NHS Healthier Families
-canonical cards B14-01…B14-12, відібраних із gap analysis 42 production
-recipes. Рішення: B14-03 Egg shakshuka — `accept`; решта 11 — `hold` із
-точними source/schema blockers; `reject` — 0. Shortlist production import
-Batch 14 містить лише B14-03.
+Статус: завершено. Append-only імпортовано лише accepted B14-03 Egg shakshuka
+як «Шакшука з нутом, шпинатом і яйцями» без adaptations. Решта 11 `hold`
+кандидатів не імпортовані; `reject` — 0.
 
-Production-каталог лишився на 42 recipes і 378/378 compatibility records.
-Marker — `production-catalog-2026-07-26-batch-13`, persistence schema — v1;
-production data/code, ProductDefinition, RecipeSource, storage і shopping не
-змінювалися. Наступний етап — окремо санкціонований production import Recipe
-Batch 14. Research Batch 15, push і deploy не розпочиналися.
+Production-каталог містить 43 recipes і 387/387 compatibility records. Marker —
+`production-catalog-2026-07-27-batch-14`, persistence schema — v1; storage key,
+shopping semantics, UI і попередні 42 recipes не змінені. Наступний етап —
+окремо санкціоноване документальне дослідження Recipe Batch 15. Research Batch
+15, push і deploy не розпочиналися.
 
 ## Стартова точка
 
@@ -90,8 +88,46 @@ Batch 14. Research Batch 15, push і deploy не розпочиналися.
   (`feat: add thirteenth production recipe batch`); production — 42 recipes,
   compatibility — 378/378, marker —
   `production-catalog-2026-07-26-batch-13`, schema — v1.
+- Старт 9AB: чисте робоче дерево, гілка `master`, commit
+  `a2018234567eebf1c7314f6804e5e2c3b4b5e8e4`
+  (`docs: research fourteenth recipe batch`); production — 42 recipes,
+  compatibility — 378/378, marker —
+  `production-catalog-2026-07-26-batch-13`, schema — v1; Batch 14 research мав
+  1 `accept` B14-03, 11 `hold`, 0 `reject`.
 
 ## Реалізовано
+
+### Підетап 9AB — чотирнадцятий production-batch
+
+- Canonical NHS card `Egg shakshuka` повторно відкрито 2026-07-27 і звірено:
+  <https://www.nhs.uk/healthier-families/recipes/shakshuka/>. Підтверджено 4
+  порції, 15/30 хв, усі 15 quantities/units, послідовність і endpoint: густий
+  соус, розм’якшений нут та схоплені білки яєць.
+- Append-only імпортовано лише B14-03 «Шакшука з нутом, шпинатом і яйцями»
+  (`recipe-egg-shakshuka-nhs`,
+  `shakshuka-z-nutom-shpynatom-i-yaitsiamy`) як `original` без adaptations.
+  B14-01/B14-02/B14-04…B14-12 зі статусом `hold` не імпортовано.
+- Повторно використано 12 ProductDefinition. Додано 3 точні недубльовані
+  definitions: `tomatoes-chopped-tinned`, `chickpeas-tinned-drained`,
+  `spinach`; для наявного `coriander-fresh` додано source-native unit `g`.
+  Source registry отримав рівно один institutional-verified record
+  `nhs-egg-shakshuka`.
+- Compatibility перенесено без переоцінювання: N/N/N/I/I/N/N/N/I. Новий
+  рецепт має 9/9 клітинок; total — 387/387. Порядок і вміст попередніх 42
+  recipes та 378 compatibility entries структурно збережено.
+- Marker — `production-catalog-2026-07-27-batch-14`; app/shopping persistence
+  schema — v1. Storage key, hydration, shopping calculation, pantry/purchased,
+  routes, UI і PWA configuration не змінювалися.
+- Formatter, `format:check`, lint, TypeScript/production build, повний test
+  suite, catalog/compatibility/duplicate/source integrity і PWA precache
+  успішні. Build precache — 10 entries; warning про main chunk 637.12 kB
+  лишився non-blocking того самого характеру.
+- Mobile QA 390×844 успішний: 43 cards; пошук і detail шакшуки; source yield,
+  склад, процес і attribution; 8 порцій; optional salt/coriander; shopping
+  quantities; reload persistence; PWA update й повторний офлайн reload.
+  Horizontal overflow і console errors/warnings відсутні.
+- Наступний етап — Research Recipe Batch 15. Research Batch 15, push і deploy
+  не виконувалися.
 
 ### Підетап 9AA — дослідження Recipe Batch 14
 
@@ -986,11 +1022,12 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Етап 9X завершено 2026-07-25. У production append-only імпортовано лише
-B12-06 «Яблучні сендвічі»; 11 `hold` не імпортовано, adaptations відсутні.
-Production-каталог містить 41 recipe, compatibility — 369/369, marker —
-`production-catalog-2026-07-25-batch-12`, persistence schema — v1.
+Етап 9AB завершено 2026-07-27. У production append-only імпортовано лише
+B14-03 «Шакшука з нутом, шпинатом і яйцями»; 11 `hold` не імпортовано,
+adaptations відсутні. Production-каталог містить 43 recipes, compatibility —
+387/387, marker — `production-catalog-2026-07-27-batch-14`, persistence
+schema — v1.
 
-Наступний крок не розпочато й потребує окремої прямої команди користувача.
-Можливе лише окремо санкціоноване документальне дослідження Recipe Batch 13.
-Не починати Batch 13, push або deploy.
+Наступний крок не розпочато й потребує окремої прямої команди користувача:
+документальне дослідження Recipe Batch 15. Не починати Research Batch 15,
+push або deploy.

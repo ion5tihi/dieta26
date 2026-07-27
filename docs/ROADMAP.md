@@ -469,6 +469,29 @@ calculation/shopping, persistence, UI, routes, PWA, configuration і dependencie
 не змінювалися. Наступний етап — лише окремо санкціонований production import
 Recipe Batch 14; Research Batch 15, push і deploy не розпочиналися.
 
+### Підетап 9AB. Production-імпорт Recipe Batch 14
+
+Статус: завершено 2026-07-27. Canonical NHS Healthier Families card B14-03
+`Egg shakshuka` повторно відкрито й звірено. Append-only імпортовано лише
+«Шакшука з нутом, шпинатом і яйцями» (`recipe-egg-shakshuka-nhs`,
+`shakshuka-z-nutom-shpynatom-i-yaitsiamy`) як `original` без adaptations:
+4 порції, 15/30 хв, 15 source ingredients, густий соус, розм’якшений нут і
+схоплені білки. B14-01/B14-02/B14-04…B14-12 зі статусом `hold` не імпортовано.
+
+Повторно використано 12 ProductDefinition; додано 3 недубльовані definitions
+для tinned chopped tomatoes, drained tinned chickpeas і spinach та один
+institutional-verified NHS RecipeSource. Compatibility перенесено без зміни:
+N/N/N/I/I/N/N/N/I.
+
+Production count — 43, compatibility — 387/387; попередні 42 recipes і 378
+compatibility entries збережено. Marker —
+`production-catalog-2026-07-27-batch-14`, persistence schema — v1; storage key,
+shopping semantics і UI не змінено. Format, lint, typecheck, full tests,
+production build, PWA precache та mobile/offline QA 390×844 успішні. Відомий
+chunk warning 637.12 kB лишився non-blocking. Research Batch 15, push і deploy
+не виконувалися. Наступним може бути лише окремо санкціоноване документальне
+дослідження Recipe Batch 15.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
