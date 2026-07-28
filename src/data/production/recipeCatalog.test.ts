@@ -30,23 +30,23 @@ describe('production recipe batches 01–19', () => {
       }
       return (hash >>> 0).toString(16).padStart(8, '0');
     };
-    expect(fingerprint(productionRecipes.slice(0, 49))).toBe('82de168c');
+    expect(fingerprint(productionRecipes.slice(0, 49))).toBe('a72e3d56');
     expect(
       fingerprint(
         productionRecipes
           .slice(0, 49)
           .flatMap(({ dietCompatibility }) => dietCompatibility),
       ),
-    ).toBe('69955129');
-    expect(fingerprint(productionRecipeSources.slice(0, -3))).toBe('7569da7b');
-    expect(fingerprint(productionRecipes.slice(0, 50))).toBe('6462fd64');
+    ).toBe('74c5072e');
+    expect(fingerprint(productionRecipeSources.slice(0, -3))).toBe('fffefb53');
+    expect(fingerprint(productionRecipes.slice(0, 50))).toBe('71be12f2');
     expect(
       fingerprint(
         productionRecipes
           .slice(0, 50)
           .flatMap(({ dietCompatibility }) => dietCompatibility),
       ),
-    ).toBe('463571aa');
+    ).toBe('f5b831b5');
     expect(
       fingerprint(
         productionProducts.slice(0, -12).map((product) => {
@@ -355,7 +355,7 @@ describe('production recipe batches 01–19', () => {
       scaleRecipe(soup, 8).ingredients.find(
         ({ ingredient }) => ingredient.productId === 'carrot',
       )?.scaledAmount,
-    ).toBe(1000);
+    ).toBe(16);
     expect(
       scaleRecipe(cod, 2).ingredients.find(
         ({ ingredient }) => ingredient.productId === 'cod-fillet',
@@ -468,6 +468,102 @@ describe('production recipe batches 01–19', () => {
         }),
       ]),
     );
+  });
+
+  it('source-faithfully re-audits the existing NHS carrot soup without changing its identity or catalog invariants', () => {
+    const soup = productionRecipes.find(
+      ({ id }) => id === 'recipe-easy-carrot-soup-nhs',
+    )!;
+    const source = productionRecipeSources.find(
+      ({ id }) => id === 'nhs-easy-carrot-soup',
+    );
+    const carrots = soup.ingredients.filter(
+      ({ productId }) => productId === 'carrot',
+    );
+    const requiredProductIds = soup.ingredients
+      .filter(({ optional }) => !optional)
+      .map(({ productId }) => productId);
+
+    expect(soup).toMatchObject({
+      id: 'recipe-easy-carrot-soup-nhs',
+      slug: 'morkvyanyi-krem-sup',
+      baseServings: 4,
+      yieldAmount: 4,
+      originStatus: 'original',
+      adaptations: [],
+    });
+    expect(source).toMatchObject({
+      title: 'Easy carrot soup',
+      publisher: 'NHS Healthier Families',
+      url: 'https://www.nhs.uk/healthier-families/recipes/easy-carrot-soup/',
+      verificationStatus: 'institutional_verified',
+    });
+    expect(requiredProductIds).toEqual([
+      'onion-yellow',
+      'carrot',
+      'vegetable-stock-reduced-salt',
+      'soft-cheese-lower-fat',
+    ]);
+    expect(carrots).toEqual([
+      expect.objectContaining({
+        amount: 8,
+        unit: 'piece',
+        noteUk: expect.stringMatching(/приблизно 500 г.*нечисловою довідкою/i),
+      }),
+    ]);
+    expect(soup.ingredients).not.toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ productId: 'carrot', unit: 'g' }),
+      ]),
+    );
+    expect(productionProducts.find(({ id }) => id === 'carrot')).toMatchObject({
+      allowedUnits: ['g', 'kg', 'piece'],
+    });
+    expect(soup.ingredients.filter(({ optional }) => optional)).toMatchObject([
+      { productId: 'black-pepper-ground', amount: 1, unit: 'pinch' },
+      { productId: 'coriander-fresh', amount: 1, unit: 'bunch' },
+    ]);
+    expect(
+      soup.ingredients.some(({ productId, shoppingCategory }) =>
+        [productId, shoppingCategory].some((value) => /oil|bread/i.test(value)),
+      ),
+    ).toBe(false);
+    expect(
+      soup.ingredients.some(({ productId }) =>
+        ['butternut-squash', 'swede', 'sweet-potato', 'parsnip'].includes(
+          productId,
+        ),
+      ),
+    ).toBe(false);
+    expect(
+      soup.ingredients.every(({ productId }) =>
+        productionProducts.some(({ id }) => id === productId),
+      ),
+    ).toBe(true);
+    expect(soup.dietCompatibility).toHaveLength(9);
+    expect(soup.dietCompatibility.map(({ status }) => status)).toEqual([
+      'individual_tolerance',
+      'individual_tolerance',
+      'individual_tolerance',
+      'compatible',
+      'individual_tolerance',
+      'not_compatible',
+      'individual_tolerance',
+      'individual_tolerance',
+      'individual_tolerance',
+    ]);
+    expect(productionRecipes).toHaveLength(54);
+    expect(
+      productionRecipes.reduce(
+        (count, recipe) => count + recipe.dietCompatibility.length,
+        0,
+      ),
+    ).toBe(486);
+    expect(CURRENT_CATALOG_VERSION).toBe(
+      'production-catalog-2026-07-28-batch-19',
+    );
+    expect(productionRecipeDataContainer.schemaVersion).toBe(1);
+    expect(SHOPPING_STORAGE_KEY).toBe('dieta26.shopping.v1');
   });
 
   it('масштабує точні основи чотирьох рецептів batch 03', () => {
@@ -3752,8 +3848,8 @@ describe('production recipe batches 01–19', () => {
     expect(totals).toEqual({
       'classic-table-4': {
         compatible: 7,
-        individual_tolerance: 13,
-        not_compatible: 29,
+        individual_tolerance: 14,
+        not_compatible: 28,
       },
       'classic-table-5': {
         compatible: 13,
@@ -3762,8 +3858,8 @@ describe('production recipe batches 01–19', () => {
       },
       'table-5p-pancreatitis': {
         compatible: 1,
-        individual_tolerance: 20,
-        not_compatible: 28,
+        individual_tolerance: 21,
+        not_compatible: 27,
       },
       'classic-table-8': {
         compatible: 18,
@@ -3776,9 +3872,9 @@ describe('production recipe batches 01–19', () => {
         not_compatible: 10,
       },
       'classic-table-10': {
-        compatible: 26,
+        compatible: 25,
         individual_tolerance: 10,
-        not_compatible: 13,
+        not_compatible: 14,
       },
       'classic-table-12': {
         compatible: 10,
@@ -3787,8 +3883,8 @@ describe('production recipe batches 01–19', () => {
       },
       'uc-flare': {
         compatible: 1,
-        individual_tolerance: 15,
-        not_compatible: 33,
+        individual_tolerance: 16,
+        not_compatible: 32,
       },
       'uc-remission': {
         compatible: 4,
@@ -4184,8 +4280,8 @@ describe('production recipe batches 01–19', () => {
     expect(totals).toEqual({
       'classic-table-4': {
         compatible: 7,
-        individual_tolerance: 17,
-        not_compatible: 30,
+        individual_tolerance: 18,
+        not_compatible: 29,
       },
       'classic-table-5': {
         compatible: 15,
@@ -4194,8 +4290,8 @@ describe('production recipe batches 01–19', () => {
       },
       'table-5p-pancreatitis': {
         compatible: 2,
-        individual_tolerance: 22,
-        not_compatible: 30,
+        individual_tolerance: 23,
+        not_compatible: 29,
       },
       'classic-table-8': {
         compatible: 21,
@@ -4208,9 +4304,9 @@ describe('production recipe batches 01–19', () => {
         not_compatible: 11,
       },
       'classic-table-10': {
-        compatible: 28,
+        compatible: 27,
         individual_tolerance: 11,
-        not_compatible: 15,
+        not_compatible: 16,
       },
       'classic-table-12': {
         compatible: 11,
@@ -4219,8 +4315,8 @@ describe('production recipe batches 01–19', () => {
       },
       'uc-flare': {
         compatible: 1,
-        individual_tolerance: 19,
-        not_compatible: 34,
+        individual_tolerance: 20,
+        not_compatible: 33,
       },
       'uc-remission': {
         compatible: 5,

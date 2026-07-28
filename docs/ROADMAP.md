@@ -787,6 +787,34 @@ marker `production-catalog-2026-07-28-batch-19`, schema v1 і storage key
 `dieta26.shopping.v1`. Production Batch 20 заблоковано; Research Batch 21,
 existing-recipe repair, push і deploy не виконано.
 
+### Підетап 9AN. Повторний аудит чинного NHS Easy Carrot Soup
+
+Статус: завершено 2026-07-28. Dedicated audit напряму звірив canonical NHS page,
+Batch 02/20 evidence, чинні profile definitions, compatibility method і
+production data. Повний звіт — `docs/EASY_CARROT_SOUP_REAUDIT.md`; історичні
+Batch 02 і Batch 20 документи не переписано.
+
+У `recipe-easy-carrot-soup-nhs` computational carrot quantity виправлено з exact
+500 g на source-primary 8 `piece`; «приблизно 500 г» лишено non-computational
+note. Existing product `carrot` уже підтримував `piece`, duplicate product,
+unit/schema change або conversion не створено. Optional pepper/coriander
+збережені як source-native `pinch`/singular small `bunch`; bread і alternative
+root vegetables не є ingredients. Recipe лишився `original` без adaptations.
+
+Compatibility vector змінено з N/I/N/C/I/C/I/N/I на
+**I/I/I/C/I/N/I/I/I**. Змінено лише №4 N→I, №5п N→I, №10 C→N і
+НЯК-загострення N→I; кожне рішення документовано за ingredient, texture,
+fibre, dairy, stock і sodium evidence. Збіг із invalid Batch 20 prospective
+vector не змінює його історичного статусу або Batch 20 totals.
+
+Production лишається 54 recipes і 486/486 compatibility; marker
+`production-catalog-2026-07-28-batch-19`, schema v1, storage key
+`dieta26.shopping.v1`, Research Batch 20 0/11/2 незмінні. Нового recipe,
+Production Batch 20 або Research Batch 21 не створено; push/deploy не виконано.
+Format write/check, ESLint zero warnings, focused 98 tests, full 248 tests,
+production/PWA build, catalog integrity і `git diff --check` успішні; відомий
+large-chunk warning non-blocking.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

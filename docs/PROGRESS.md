@@ -4,61 +4,45 @@
 
 ## Поточний етап
 
-Підетап 9AM. Документальне дослідження Recipe Batch 20.
+Підетап 9AN. Dedicated source-fidelity і compatibility re-audit чинного
+`recipe-easy-carrot-soup-nhs`.
 
-Статус: виправлено 2026-07-28 після duplicate re-audit. Перевірено 13 Batch 20
-IDs на 12 canonical institutional/professional URL: 0 `accept`, 11 `hold`,
-2 `reject`. B20-01 є exact duplicate production recipe
-`recipe-easy-carrot-soup-nhs`, уже імпортованого через Batch 02, і не придатний
-для Production Batch 20.
+Статус: завершено 2026-07-28. Канонічну NHS сторінку відкрито напряму й
+повторно звірено institution/URL/title, 15 + 25 хв, 4 порції, повну формулу,
+optional ingredients, sequence та endpoints. Production виправлено з exact
+`500 g` на source-primary `8 piece`; «приблизно 500 г» лишено лише note без
+shopping aggregation або mass–piece conversion. Existing `carrot` уже
+підтримував `piece`, тому products не змінено.
 
-Новий B20-13 Creamy Potato Leek Soup / «Вершковий суп із картоплі та порею»
-має canonical MedlinePlus/NLM page, 8 × 1 cup (237 g), повну технологію та
-endpoint, але лишається `hold` через mandatory margarine-or-butter і fresh-
-garlic-or-garlic-powder branches. Accepted prospective matrix відсутня;
-Production Batch 20 заблоковано.
+Optional 1 pinch pepper і singular small bunch coriander збережено як 1 `pinch`
+і 1 `bunch` із size note; жодної tsp/mass/piece конверсії не створено. Onion
+note позбавлено непідтвердженого «очистити»; gentle reheat, cheese remainder,
+wholemeal-bread serving suggestion і root-vegetable alternatives представлені
+source-faithfully. Recipe лишився `original` без adaptations.
 
-Existing production carrot soup stores exact 500 g, тоді як canonical source
-каже 8 carrots, about 500 g. Existing vector N/I/N/C/I/C/I/N/I і invalid Batch
-20 vector I/I/I/C/I/N/I/I/I не взаємозамінні; recipe/compatibility repair
-відкладено до окремого re-audit.
+Compatibility незалежно переоцінено в canonical order. Previous vector
+N/I/N/C/I/C/I/N/I змінено на **I/I/I/C/I/N/I/I/I**: №4, №5п і
+НЯК-загострення N→I через м’яку гладку технологію без абсолютної profile-level
+exclusion, але з tolerance factors onion/dairy/fibre/stock; №10 C→N через
+опубліковані NHS 1 г солі на порцію. Решта п’ять cells підтверджені. Повний
+audit: `docs/EASY_CARROT_SOUP_REAUDIT.md`.
 
-Критичні compatible-soup gaps не закрито. Batch 19 source correction уточнює
-4 кльоцки загалом / 2 порції / по 2 на порцію без вигаданої маси, adaptation,
-зміни B19-02 decision або vector.
+Інваріанти: 54 recipes, 486/486 compatibility, marker
+`production-catalog-2026-07-28-batch-19`, schema v1, storage key
+`dieta26.shopping.v1`; Research Batch 20 лишився 0 accept / 11 hold / 2 reject.
+Новий recipe, Production Batch 20 і Research Batch 21 не створювалися.
 
-Попередній production checkpoint: append-only імпортовано лише accepted B19-02
-Easy Chicken and Dumplings як `recipe-easy-chicken-dumplings-myplate` /
-`prostyi-kuriachyi-sup-z-kliotskamy` / «Простий курячий суп із кльоцками».
-Source-original формулу, 2 порції приблизно по 257 г, 4 кльоцки загалом,
-15-хвилинний endpoint під кришкою та omitted optional soup salt збережено без
-адаптацій. B19-01 і B19-03…B19-11 не імпортовано.
-
-Додано одну `institutional_verified` USDA MyPlate source і один exact product
-`cooked-chicken-diced-unspecified`; reused 7 canonical products. Лише
-`all-purpose-flour` і `chicken-broth-reduced-sodium` отримали source-required
-`cup`; mass↔volume conversion не застосовано. Перенесено exact 9/9 vector
-I/C/I/C/C/N/I/I/I.
-
-Production totals: 54 recipes і 486/486 compatibility records. Categories:
-main 15, breakfast 10, soup 7, dessert 6, side 7, snack 2, drink 5, bakery 2;
-vegetarian/chicken/fish = 40/7/7. Final C/I/N: №4 7/17/30, №5 15/30/9,
-№5п 2/22/30, №8 21/28/5, №9 14/29/11, №10 28/11/15, №12 11/22/21,
-НЯК-загострення 1/19/34, НЯК-ремісія 5/49/0. Marker —
-`production-catalog-2026-07-28-batch-19`; schema v1 і storage key
-`dieta26.shopping.v1` незмінні.
-
-Production invariants після research лишилися 54 recipes і 486/486 cells;
-categories, C/I/N totals, marker `production-catalog-2026-07-28-batch-19`,
-schema v1 і storage key `dieta26.shopping.v1` незмінні.
-
-Format/check, ESLint zero warnings, targeted catalog integrity 83/83, full 14
-files / 247 tests і production/PWA build успішні; відомий large-chunk warning
-не є blocking. Production Batch 20, push, deploy і persistence migration не
-виконувалися.
+Format write/check, ESLint zero warnings, focused 2 files / 98 tests, full 14
+files / 248 tests, production/PWA build із 10 precache entries та catalog
+integrity успішні; відомий large-chunk warning non-blocking.
 
 ## Стартова точка
 
+- Старт 9AN: чисте робоче дерево, гілка `master`, commit
+  `8fcc6247daf92b81ca22197136b25ec9aa05b2a7`
+  (`docs: correct twentieth recipe batch`); production — 54 recipes,
+  compatibility — 486/486, marker `production-catalog-2026-07-28-batch-19`,
+  schema v1, storage key `dieta26.shopping.v1`.
 - Старт корекції Research Batch 20: чисте робоче дерево, гілка `master`,
   commit `c81b1fd5f57b9c780cb40d092bff7bb5f17e9d13`
   (`docs: research twentieth recipe batch`); production — 54 recipes,
@@ -203,6 +187,20 @@ files / 247 tests і production/PWA build успішні; відомий large-c
   adaptations, marker — `production-catalog-2026-07-27-batch-15`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9AN — re-audit чинного NHS carrot soup
+
+- Прямо перевірено canonical NHS page; зафіксовано повний field-by-field audit у
+  `docs/EASY_CARROT_SOUP_REAUDIT.md` без переписування Batch 02/20 history.
+- Computational carrot quantity виправлено 500 g → 8 piece; approximate 500 g
+  лишено non-computational note. Product/unit schema змін не потребували.
+- Optional pepper/coriander лишилися source-native `pinch`/`bunch`; required
+  cheese total, ingredient identities, ID/slug/source/original status збережені.
+- Compatibility repair торкнувся лише чотирьох cells цього recipe: №4 N→I,
+  №5п N→I, №10 C→N, НЯК-загострення N→I. Final vector —
+  I/I/I/C/I/N/I/I/I.
+- Focused catalog і Ukrainian detail rendering coverage оновлено; production
+  counts, marker, schema/storage і Batch 20 research totals незмінні.
 
 ### Підетап 9AM — двадцятий research-batch, виправлено
 
@@ -1444,12 +1442,10 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Підетап 9AM виправлено 2026-07-28: Research Batch 20 має 0 accept, 11 holds,
-2 rejects і не має accepted prospective matrix. Production лишився 54 recipes,
-486/486 compatibility і marker Batch 19; critical compatible-soup gaps не
-закрито.
+Підетап 9AN завершено: dedicated NHS carrot-soup audit debt закрито. Production
+лишається 54 recipes і 486/486 compatibility з marker Batch 19; Research Batch
+20 лишається 0 accept / 11 hold / 2 reject без eligible Production Batch 20.
 
-Production Recipe Batch 20 заблоковано й не має eligible candidate. Наступний
-крок потребує окремої прямої команди користувача; не імпортувати hold/reject
-cards, не починати Research Batch 21, не ремонтувати existing carrot soup, не
-виконувати push або deploy.
+Наступний крок потребує окремої прямої команди користувача. Не створювати
+Production Batch 20, не починати Research Batch 21, не виконувати push або
+deploy.

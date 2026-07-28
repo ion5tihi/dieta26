@@ -104,7 +104,7 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     verificationStatus: 'institutional_verified',
     attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
     notesUk:
-      'Production імпортує оригінальний суп; optional pepper і coriander збережені без зміни статусу original.',
+      'Production імпортує оригінальний суп; optional pepper і coriander збережені у source-native pinch і small-bunch representation без конверсій.',
   },
   {
     id: 'gbc-how-to-poach-cod',
@@ -1925,12 +1925,13 @@ const rawRecipes = [
         'vegetables',
         {
           state: 'raw',
-          noteUk: 'Очистити й нарізати.',
+          noteUk: 'Нарізати.',
         },
       ),
-      ingredient('carrot', 'Морква', 500, 'g', 'vegetables', {
+      ingredient('carrot', 'Морква', 8, 'piece', 'vegetables', {
         state: 'raw',
-        noteUk: 'Приблизно 8 морквин; вимити й нарізати.',
+        noteUk:
+          'Джерело: 8 морквин (приблизно 500 г); маса є лише нечисловою довідкою. Вимити й нарізати.',
       }),
       ingredient(
         'vegetable-stock-reduced-salt',
@@ -1968,21 +1969,23 @@ const rawRecipes = [
       'Покласти цибулю й моркву в каструлю, залити бульйоном і довести до кипіння.',
       'Зменшити нагрівання та варити під частково накритою кришкою 20–25 хвилин, доки овочі не стануть м’якими.',
       'Подрібнити суп до однорідного пюре, додати більшу частину м’якого сиру й знову перемішати блендером.',
-      'Обережно прогріти без інтенсивного кипіння; за бажанням подати з рештою сиру, pepper і coriander.',
+      'Обережно прогріти; подати з рештою сиру та, за бажанням, меленим чорним перцем і свіжим коріандром.',
     ],
     technologyNotesUk: [
+      '8 морквин є computational quantity; «приблизно 500 г» не агрегується в закупівлях і не створює mass–piece conversion.',
       'Запропонований джерелом хліб не є частиною базового рецепта й не входить до закупівель.',
-      'Black pepper і coriander є точними optional serving ingredients та виключені із закупівель за замовчуванням.',
+      'Альтернативні коренеплоди є лише source suggestion і не входять до імпортованої формули.',
+      'Black pepper і coriander є optional serving ingredients у source-native одиницях pinch і small bunch та виключені із закупівель за замовчуванням.',
     ],
     warningsUk: [
       'Оригінал зберігає цибулю й м’який сир; це не суворо щадна переробка.',
-      'Харчова й калорійна інформація сторінки не використовувалась як доказ профільної сумісності.',
+      'Опубліковані значення на порцію використовуються лише як контекст сумісності, а не як персональна медична рекомендація.',
     ],
     dietCompatibility: [
       compatibility(
         profiles.table4,
-        'not_compatible',
-        'Оригінал містить цибулю та м’який сир і не є суворо механічно щадною версією.',
+        'individual_tolerance',
+        'Гладке пюре й варені овочі механічно м’які, але цибуля, 4,9 г клітковини на порцію та молочний сир потребують індивідуальної оцінки.',
         historicalSources,
       ),
       compatibility(
@@ -1993,8 +1996,8 @@ const rawRecipes = [
       ),
       compatibility(
         profiles.table5p,
-        'not_compatible',
-        'Оригінальна цибуля й soft cheese не дають підстав для універсальної ранньої сумісності.',
+        'individual_tolerance',
+        'Після дозволу на пероральне харчування гладка нежирна страва можлива, але клітковина, цибуля, сир і склад готового бульйону потребують індивідуальної оцінки.',
         pancreatitisSources,
       ),
       compatibility(
@@ -2011,8 +2014,8 @@ const rawRecipes = [
       ),
       compatibility(
         profiles.table10,
-        'compatible',
-        'Використано reduced-salt stock і lower-fat cheese; optional pepper за замовчуванням виключений.',
+        'not_compatible',
+        'Попри reduced-salt stock і lower-fat cheese, опубліковані 1 г солі на порцію не дають підстав для безумовної сумісності з історичним серцево-судинним профілем.',
         historicalSources,
       ),
       compatibility(
@@ -2023,8 +2026,8 @@ const rawRecipes = [
       ),
       compatibility(
         profiles.ucFlare,
-        'not_compatible',
-        'Оригінал із цибулею та soft cheese не позиціонується як нейтральна тимчасова low-fibre страва.',
+        'individual_tolerance',
+        'Варіння й гладке пюре допомагають текстурі, але моркву не наказано чистити, а блендування не усуває 4,9 г клітковини; цибуля, сир і бульйон лишаються індивідуальними чинниками.',
         flareSources,
       ),
       compatibility(

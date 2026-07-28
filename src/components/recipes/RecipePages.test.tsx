@@ -166,7 +166,10 @@ describe('production recipe detail UI', () => {
     porridge.unmount();
 
     renderRoute('/recipes/morkvyanyi-krem-sup');
-    expect(screen.getByText('Морква').closest('li')).toHaveTextContent('500 г');
+    expect(screen.getByText('Морква').closest('li')).toHaveTextContent('8 шт.');
+    expect(screen.getByText('Морква').closest('li')).toHaveTextContent(
+      'приблизно 500 г',
+    );
     expect(
       screen.getByText('Мелений чорний перець').closest('li'),
     ).toHaveTextContent('1 щіпка (необов’язковий гарнір)');
