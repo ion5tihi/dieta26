@@ -4,6 +4,35 @@
 
 ## Поточний етап
 
+Підетап 9AO. Документаційне дослідження Recipe Candidate Batch 21.
+
+Статус: завершено 2026-07-28. На re-audited baseline із 54 recipes і 486/486
+compatibility records повторно підраховано category mix та всі дев’ять C/I/N
+профілів. №5п має лише 2 C (`side`, `breakfast`) і не має C
+`soup`/`main`; НЯК-загострення має лише 1 C (`side`) і не має C
+`soup`/`breakfast`/`main`.
+
+Після mandatory duplicate gate досліджено рівно 12 нових canonical identities.
+Результат: **3 accept / 9 hold / 0 reject**. Shortlist: B21-01 Baked Stuffed
+Chicken with Spinach and Goat Cheese, B21-02 Creamy Mashed Potatoes, B21-03
+Sweet Potato and Leek Soup. Prospective matrix 27/27; C/I/N = 5/15/7; vectors
+N/I/N/C/C/I/I/N/I, I/N/N/N/I/N/I/I/I та I/I/I/C/C/C/I/I/I. Жоден accept не
+закриває critical gap unconditional C для №5п або flare.
+
+Повний пакет: `docs/RECIPE_CANDIDATES_BATCH_21.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_21.md` і
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_21.md`. Production data/code та
+інваріанти не змінено: 54 recipes, 486/486 compatibility, marker
+`production-catalog-2026-07-28-batch-19`, schema v1, storage key
+`dieta26.shopping.v1`; Research Batch 20 лишився 0/11/2. Production Batch 20,
+Research Batch 22, push і deploy не виконувалися.
+
+Format write/check, ESLint zero warnings, focused 2 files / 91 tests, full 14
+files / 248 tests, production/PWA build із 10 precache entries успішні; відомий
+large-chunk warning non-blocking.
+
+## Попередній етап
+
 Підетап 9AN. Dedicated source-fidelity і compatibility re-audit чинного
 `recipe-easy-carrot-soup-nhs`.
 
@@ -37,6 +66,12 @@ files / 248 tests, production/PWA build із 10 precache entries та catalog
 integrity успішні; відомий large-chunk warning non-blocking.
 
 ## Стартова точка
+
+- Старт 9AO: чисте робоче дерево, гілка `master`, commit
+  `7500e8f82f2326dde022b598d7d173aaf60877ca`
+  (`fix: re-audit NHS carrot soup`); production — 54 recipes, compatibility —
+  486/486, marker `production-catalog-2026-07-28-batch-19`, schema v1, storage
+  key `dieta26.shopping.v1`.
 
 - Старт 9AN: чисте робоче дерево, гілка `master`, commit
   `8fcc6247daf92b81ca22197136b25ec9aa05b2a7`

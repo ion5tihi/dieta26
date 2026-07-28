@@ -815,6 +815,28 @@ Format write/check, ESLint zero warnings, focused 98 tests, full 248 tests,
 production/PWA build, catalog integrity і `git diff --check` успішні; відомий
 large-chunk warning non-blocking.
 
+### Підетап 9AO. Recipe Candidate Batch 21
+
+Статус: завершено 2026-07-28. На re-audited baseline із 54 recipes і 486/486
+compatibility records повторно підраховано categories та всі дев’ять C/I/N
+профілів. Critical gaps: №5п не має compatible soup/main, НЯК-загострення —
+soup/breakfast/main.
+
+Після mandatory duplicate gate досліджено рівно 12 нових canonical identities.
+Результат: **3 accept / 9 hold / 0 reject**. Accepted: B21-01 Baked Stuffed
+Chicken with Spinach and Goat Cheese, B21-02 Creamy Mashed Potatoes, B21-03
+Sweet Potato and Leek Soup. Holds мають невирішені source-authored branches;
+дублікатів серед пронумерованих кандидатів немає.
+
+Prospective matrix 27/27; C/I/N = 5/15/7. Вектори: B21-01
+N/I/N/C/C/I/I/N/I, B21-02 I/N/N/N/I/N/I/I/I, B21-03
+I/I/I/C/C/C/I/I/I. Жоден accept не закриває critical gap для №5п або flare.
+Документаційний пакет: `docs/RECIPE_CANDIDATES_BATCH_21.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_21.md`,
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_21.md`. Production data/code та
+інваріанти не змінено; Production Batch 20, Research Batch 22, push і deploy не
+виконувалися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
