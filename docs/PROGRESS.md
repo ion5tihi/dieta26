@@ -4,27 +4,35 @@
 
 ## Поточний етап
 
-Підетап 9AJ. Production-імпорт Recipe Batch 18.
+Підетап 9AK. Документальне дослідження Recipe Batch 19.
 
-Статус: завершено 2026-07-28. Append-only імпортовано рівно три accepts:
-B18-01 Rice Porridge, B18-03 Scrambly Eggs on Muffins і B18-07 Lime and
-Coconut Chicken. Усі три source-original, без adaptations; 9 hold candidates
-не імпортовано. Production — 53 recipes і 477/477 compatibility records.
+Статус: завершено 2026-07-28. Перевірено 11 нових recipe identities на 11
+distinct canonical URL USDA MyPlate, NIH/NLM MedlinePlus, NHLBI та NHS.
+Рішення: 1 `accept`, 9 `hold`, 1 `reject`. Shortlist — лише B19-02 Easy
+Chicken and Dumplings; prospective matrix 9/9, C/I/N = 3/5/1, vector
+I/C/I/C/C/N/I/I/I.
 
-B18-01 створив другий №5п-compatible recipe та перший compatible `breakfast`
-цього профілю. НЯК-загострення лишилося на одному C, представленому тільки
-existing `side`. Categories: main 15, breakfast 10, soup 6, dessert 6, side 7,
-snack 2, drink 5, bakery 2; vegetarian/chicken/fish = 40/6/7. Marker —
+B19-02 є source-complete chicken `soup`, але exact formula не створює C для
+№5п або НЯК-загострення. Production лишився 53 recipes і 477/477 records;
+categories, dietary directions і всі profile totals незмінні. Marker —
 `production-catalog-2026-07-27-batch-18`; schema v1 і storage key
 `dieta26.shopping.v1` незмінні.
 
-Production Batch 18 завершено. Remaining gaps: НЯК-flare має лише один C у
-`side`; vegetarian main = 2/15, strict-legume-led main = 0/15,
-tofu/soy-led main = 0/15, tofu/soy catalog-wide = 2/53. Research Batch 19 не
-починався; push, deploy і persistence migration не виконувалися.
+Remaining gaps: НЯК-flare має лише один C у `side` і не має compatible soup,
+breakfast або main; №5п має 2 C, але не має compatible soup чи main;
+vegetarian main = 2/15, strict-legume-led main = 0/15, tofu/soy-led main =
+0/15, tofu/soy catalog-wide = 2/53. Production Batch 19, Research Batch 20,
+push, deploy і persistence migration не виконувалися.
 
 ## Стартова точка
 
+- Старт 9AK: чисте робоче дерево, гілка `master`, commit
+  `9e93bfb3b3234a2fd3b42ca47b71e5ae5da5c6d4`
+  (`feat: add eighteenth production recipe batch`); production — 53 recipes,
+  compatibility — 477/477, останній recipe —
+  `recipe-lime-coconut-chicken-msk`; усі три Batch 18 recipes `original`, без
+  adaptations; marker — `production-catalog-2026-07-27-batch-18`, schema v1,
+  storage key `dieta26.shopping.v1`.
 - Старт 9AJ: чисте робоче дерево, гілка `master`, commit
   `0a56546388ed20d39fd8c1b1f448235cdbc689e3`
   (`docs: research eighteenth recipe batch`); production — 50 recipes,
@@ -1173,6 +1181,22 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Перевірки
 
+### Підетап 9AK
+
+- `npm run format` і `npm run format:check` — успішно.
+- `npm run lint` — успішно, zero warnings.
+- `npm test -- --run src/data/production/recipeCatalog.test.ts` — 1 file /
+  79 tests успішно; exact 53/477, nine-per-recipe, marker, schema, category,
+  dietary-direction і profile totals повторно підтверджено.
+- `npm test -- --run` — 14 files / 243 tests успішно.
+- `npm run build` — TypeScript і Vite production build успішні; PWA
+  generateSW має 10 precache entries / 698.44 KiB. Відомий warning про main
+  chunk 692.65 kB non-blocking.
+- `git diff --check` — успішно; scope містить лише п’ять дозволених docs,
+  production/runtime/data/test diff відсутній.
+- Mobile/offline browser QA пропущено: documentation-only research не змінює
+  runtime, UI, production data, persistence або PWA configuration.
+
 ### Підетап 9AI
 
 - `npm.cmd run format` і `npm.cmd run format:check` — успішно.
@@ -1310,10 +1334,10 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Підетап 9AI завершено 2026-07-27: research Batch 18 має 3 accepts, 9 holds,
-0 rejects і prospective matrix 27/27; production лишився 50 recipes, 450/450
-compatibility і marker Batch 17.
+Підетап 9AK завершено 2026-07-28: research Batch 19 має 1 accept, 9 holds,
+1 reject і prospective matrix 9/9; production лишився 53 recipes, 477/477
+compatibility і marker Batch 18.
 
 Наступний крок не розпочато й потребує окремої прямої команди користувача:
-Production Recipe Batch 18 лише для B18-01, B18-03 і B18-07. Не імпортувати
-hold cards, не починати Research Batch 19, не виконувати push або deploy.
+Production Recipe Batch 19 лише для B19-02. Не імпортувати hold/reject cards,
+не починати Research Batch 20, не виконувати push або deploy.

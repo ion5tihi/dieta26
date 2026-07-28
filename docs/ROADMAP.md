@@ -706,6 +706,29 @@ lint, 14 files / 243 tests, typecheck/build, catalog integrity і PWA precache
 data import без regression signal. Production Batch 18 завершено. Research
 Batch 19, push, deploy і persistence migration не виконувалися.
 
+### Підетап 9AK. Документальне дослідження Recipe Batch 19
+
+Статус: завершено 2026-07-28. На baseline 53 production recipes і 477/477
+compatibility records перераховано categories, dietary directions,
+vegetarian/legume/tofu main gaps, tofu/soy catalog-wide та всі дев’ять C/I/N
+profiles. №5п має 2 production C (`side` і `breakfast`), але жодного у `soup`
+чи `main`; НЯК-загострення має лише 1 C і лише у `side`.
+
+Перевірено 11 нових recipe identities на 11 canonical URL USDA MyPlate,
+NIH/NLM MedlinePlus, NHLBI та NHS. Рішення: 1 `accept`, 9 `hold`, 1 `reject`.
+Shortlist — B19-02 Easy Chicken and Dumplings; prospective matrix 9/9,
+C/I/N = 3/5/1, vector I/C/I/C/C/N/I/I/I. Exact formula є source-complete,
+але не додає C для №5п або НЯК-загострення; primary clinical gap не закрито.
+
+Duplicate audit відсіяв production і prior-batch identities до нумерації та
+не recycled unresolved holds. Production data/code, ProductDefinition,
+RecipeSource registry, tests, UI, shopping, persistence і PWA не змінено:
+53 recipes, 477/477 compatibility, marker
+`production-catalog-2026-07-27-batch-18`, schema v1 і storage key
+`dieta26.shopping.v1`. Наступним може бути лише окремо санкціонований
+Production Recipe Batch 19 для B19-02; Research Batch 20, push і deploy не
+починати.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
