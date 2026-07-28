@@ -759,26 +759,33 @@ Research Batch 20, push, deploy і persistence migration не виконувал
 
 ### Підетап 9AM. Документальне дослідження Recipe Batch 20
 
-Статус: завершено 2026-07-28. На baseline 54 production recipes і 486/486
-compatibility records з production data перераховано categories та всі 9
-C/I/N profiles. №5п має 2 C, НЯК-загострення 1 C; compatible `soup` немає в
-жодного критичного profile.
+Статус: виправлено 2026-07-28 після duplicate re-audit. На baseline 54
+production recipes і 486/486 compatibility records з production data
+підтверджено categories та всі 9 C/I/N profiles. №5п має 2 C,
+НЯК-загострення 1 C; compatible `soup` немає в жодного критичного profile.
 
-Перевірено 12 нових soup identities на 11 canonical institutional/professional
-URL. Рішення: 1 `accept`, 10 `hold`, 1 `reject`. Shortlist — B20-01 Easy Carrot
-Soup; exact prospective vector I/I/I/C/I/N/I/I/I. Source-ready формула не дає
-C для №5п або flare, тому жодну critical compatible-soup gap не закрито.
+Первинний Batch 20 мав duplicate-detection failure: B20-01 Easy Carrot Soup є
+exact B02-04 / production `recipe-easy-carrot-soup-nhs`. Рішення виправлено з
+`accept` на `reject`; invalid prospective vector I/I/I/C/I/N/I/I/I збережено
+лише як audit trail. Existing vector N/I/N/C/I/C/I/N/I і exact 500 g production
+quantity не змінено; canonical 8 carrots/about 500 g discrepancy потребує
+окремого re-audit.
 
-Окремо виправлено Batch 19 source fact: Easy Chicken and Dumplings makes 4
-dumplings total for 2 servings, тобто 2 per serving. Маса не вигадана, B19-02
-decision/vector не змінено, correction не є adaptation.
+Replacement B20-13 Creamy Potato Leek Soup є genuinely new MedlinePlus/NLM
+identity, але лишається `hold` через mandatory margarine-or-butter і
+fresh-garlic-or-garlic-powder branches. Corrected decisions: 0 `accept`,
+11 `hold`, 2 `reject`. Accepted prospective matrix і production shortlist
+відсутні; обидві critical compatible-soup gaps лишаються відкритими.
+
+Окреме Batch 19 source correction лишається чинним: Easy Chicken and Dumplings
+makes 4 dumplings total for 2 servings, тобто 2 per serving; mass, B19-02
+decision/vector і adaptation status не змінено.
 
 Production data/code, ProductDefinition, RecipeSource registry, tests, UI,
 shopping, persistence і PWA не змінено: 54 recipes, 486/486 compatibility,
 marker `production-catalog-2026-07-28-batch-19`, schema v1 і storage key
-`dieta26.shopping.v1`. Format/check, lint, targeted 83/83, full 14 files / 247
-tests, production/PWA build і integrity успішні. Наступним може бути лише окремо
-санкціонований Production Recipe Batch 20 для B20-01; push і deploy не виконано.
+`dieta26.shopping.v1`. Production Batch 20 заблоковано; Research Batch 21,
+existing-recipe repair, push і deploy не виконано.
 
 ## Етап 10. Розширення бази
 

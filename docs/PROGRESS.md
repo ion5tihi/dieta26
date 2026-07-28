@@ -6,14 +6,22 @@
 
 Підетап 9AM. Документальне дослідження Recipe Batch 20.
 
-Статус: завершено 2026-07-28. Перевірено 12 нових soup identities на 11
-canonical institutional/professional URL: 1 `accept`, 10 `hold`, 1 `reject`.
-Production-ready shortlist містить лише B20-01 Easy Carrot Soup / «Простий
-морквяний суп-пюре».
+Статус: виправлено 2026-07-28 після duplicate re-audit. Перевірено 13 Batch 20
+IDs на 12 canonical institutional/professional URL: 0 `accept`, 11 `hold`,
+2 `reject`. B20-01 є exact duplicate production recipe
+`recipe-easy-carrot-soup-nhs`, уже імпортованого через Batch 02, і не придатний
+для Production Batch 20.
 
-B20-01 має exact source-original formula і prospective vector
-I/I/I/C/I/N/I/I/I, але не є compatible для №5п або НЯК-загострення через
-4.9 g fibre/serving, onion, dairy та commercial vegetable stock.
+Новий B20-13 Creamy Potato Leek Soup / «Вершковий суп із картоплі та порею»
+має canonical MedlinePlus/NLM page, 8 × 1 cup (237 g), повну технологію та
+endpoint, але лишається `hold` через mandatory margarine-or-butter і fresh-
+garlic-or-garlic-powder branches. Accepted prospective matrix відсутня;
+Production Batch 20 заблоковано.
+
+Existing production carrot soup stores exact 500 g, тоді як canonical source
+каже 8 carrots, about 500 g. Existing vector N/I/N/C/I/C/I/N/I і invalid Batch
+20 vector I/I/I/C/I/N/I/I/I не взаємозамінні; recipe/compatibility repair
+відкладено до окремого re-audit.
 
 Критичні compatible-soup gaps не закрито. Batch 19 source correction уточнює
 4 кльоцки загалом / 2 порції / по 2 на порцію без вигаданої маси, adaptation,
@@ -51,6 +59,11 @@ files / 247 tests і production/PWA build успішні; відомий large-c
 
 ## Стартова точка
 
+- Старт корекції Research Batch 20: чисте робоче дерево, гілка `master`,
+  commit `c81b1fd5f57b9c780cb40d092bff7bb5f17e9d13`
+  (`docs: research twentieth recipe batch`); production — 54 recipes,
+  compatibility — 486/486; marker `production-catalog-2026-07-28-batch-19`,
+  schema v1, storage key `dieta26.shopping.v1`.
 - Старт 9AM: чисте робоче дерево, гілка `master`, commit
   `6c8bb435db29e8b39f2bd99328ab45042d51cecc`
   (`feat: add nineteenth production recipe batch`); production — 54 recipes,
@@ -191,29 +204,31 @@ files / 247 tests і production/PWA build успішні; відомий large-c
 
 ## Реалізовано
 
-### Підетап 9AM — двадцятий research-batch
+### Підетап 9AM — двадцятий research-batch, виправлено
 
-- Institutional-first audit охопив 12 нових soup identities на 11 canonical
-  URL NHS, MSK, VA, USDA FNS, Stony Brook, University of Maine, University
-  Hospitals і Cancer Nutrition Consortium; production/prior-batch duplicates
-  відсіяно до B20 numbering.
-- Рішення: 1 `accept` B20-01, 10 `hold`, 1 `reject`. Holds мають exact formula,
-  yield, ingredient identity/state, open seasoning, endpoint або source-original
-  blockers; B20-06 не може лишитися `original`, бо VA позначає його adapted.
-- B20-01 Easy Carrot Soup має fixed NHS formula, 4 servings, smooth endpoint і
-  exact vector I/I/I/C/I/N/I/I/I (C/I/N = 1/7/1). Optional pepper/coriander
-  omitted source-faithfully; root-veg note and bread are not base ingredients.
-- №5п-compatible soup і НЯК-flare-compatible soup не знайдено: B20-01 є I для
-  обох через 4.9 g fibre, onion, dairy і commercial stock. Жоден hold/reject не
-  підвищено до C і жодну source formula не ремонтували.
-- Post-production source correction для B19-02 зафіксувала 4 кльоцки total,
-  2 servings і 2 dumplings/serving; масу не вигадано, рішення/vector не змінено,
-  correction не є adaptation.
+- Первинний audit мав duplicate-detection failure: B20-01 Easy Carrot Soup є
+  exact B02-04 / production `recipe-easy-carrot-soup-nhs`, тому рішення
+  виправлено на `reject` із reason «exact duplicate of an existing production
+  recipe already imported through Batch 02».
+- Додано B20-13 Creamy Potato Leek Soup з canonical MedlinePlus/NLM URL:
+  genuinely new identity за URL, source, title, formula і method, але `hold`
+  через дві mandatory product branches. Йому не присвоєно удаваний
+  compatibility vector; critical soup gaps не закрито.
+- Corrected decisions: 0 `accept`, 11 `hold`, 2 `reject`. Production shortlist
+  порожній; Production Batch 20 заблоковано.
+- Invalid B20-01 vector I/I/I/C/I/N/I/I/I збережено лише як audit trail.
+  Existing production vector N/I/N/C/I/C/I/N/I і exact-500-g representation не
+  змінено; canonical 8 carrots/about 500 g discrepancy відкладено до окремого
+  re-audit Batch 02 evidence, current methodology, source і production data.
+- Post-production source correction для B19-02 лишається без змін: 4 кльоцки
+  total, 2 servings, 2 dumplings/serving, без вигаданої маси або adaptation.
 - Production/code/tests не змінено: 54 recipes, 486/486 compatibility, marker
   `production-catalog-2026-07-28-batch-19`, schema v1 і
-  `dieta26.shopping.v1` незмінні. Format/check, lint, targeted 83/83, full
-  14 files / 247 tests і production/PWA build успішні.
-- Production Batch 20, push і deploy не виконувалися.
+  `dieta26.shopping.v1` незмінні. Prettier check, ESLint zero warnings,
+  targeted catalog integrity 83/83, full 14 files / 247 tests і production/PWA
+  build успішні; known large-chunk warning не є blocking.
+- Production Batch 20, Research Batch 21, recipe repair, push і deploy не
+  виконувалися.
 
 ### Підетап 9AL — дев’ятнадцятий production-batch
 
@@ -1429,11 +1444,12 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Підетап 9AM завершено 2026-07-28: Research Batch 20 має 1 accept, 10 holds,
-1 reject і accepted prospective matrix 9/9. Production лишився 54 recipes,
+Підетап 9AM виправлено 2026-07-28: Research Batch 20 має 0 accept, 11 holds,
+2 rejects і не має accepted prospective matrix. Production лишився 54 recipes,
 486/486 compatibility і marker Batch 19; critical compatible-soup gaps не
 закрито.
 
-Наступний крок не розпочато й потребує окремої прямої команди користувача:
-Production Recipe Batch 20 може розглядати лише B20-01. Не імпортувати
-hold/reject cards, не виконувати push або deploy.
+Production Recipe Batch 20 заблоковано й не має eligible candidate. Наступний
+крок потребує окремої прямої команди користувача; не імпортувати hold/reject
+cards, не починати Research Batch 21, не ремонтувати existing carrot soup, не
+виконувати push або deploy.

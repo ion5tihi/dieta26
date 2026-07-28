@@ -1,6 +1,7 @@
 # DIETA26 — кандидати Recipe Batch 20
 
-Дата дослідження: 2026-07-28. Scope: research-only пошук source-original супу,
+Дата дослідження: 2026-07-28; виправлено 2026-07-28 після duplicate re-audit.
+Scope: research-only пошук source-original супу,
 який без адаптації можна обґрунтовано позначити `compatible` і для №5п, і для
 НЯК-загострення. Production-імпорт не входить до цього етапу.
 
@@ -23,9 +24,13 @@
 ## Стратегія і duplicate boundary
 
 Перевірено institutional/professional soups для low-fibre, bland,
-easy-to-swallow, oncology recovery та general clinical nutrition. До B20 IDs
-не включено жодної production identity або кандидата Batch 01–19. Identity
-звірено за title, canonical URL, formula і method, а не лише за назвою.
+easy-to-swallow, oncology recovery та general clinical nutrition. Первинний
+Batch 20 містив помилку duplicate detection: B20-01 помилково вважався новою
+identity, хоча той самий NHS recipe уже був B02-04 і production recipe
+`recipe-easy-carrot-soup-nhs`. Помилку збережено в audit trail, а не приховано
+перенумерацією. Replacement B20-13 звірено з production, усіма кандидатами
+Batch 01–19 і B20-02…B20-12 за canonical URL, source identity, title, formula
+та method.
 
 ## Кандидати і рішення
 
@@ -47,11 +52,28 @@ easy-to-swallow, oncology recovery та general clinical nutrition. До B20 IDs
 - Mapping risk: `large` onion remains a source-native piece/size state;
   cheese is one 100 g shopping total despite its method split. The root-veg
   substitution note and wholemeal bread are not base ingredients.
-- Duplication: unique versus production and Batch 01–19.
-- Decision: **`accept`**. One reproducible original formula fits the current
-  schema without conversion or invented endpoint.
-- Blockers: none for research acceptance. Critical-profile compatibility is
-  conditional, not compatible; see the separate audit.
+- Duplication: **exact duplicate** of production recipe
+  `recipe-easy-carrot-soup-nhs` / `morkvyanyi-krem-sup` / «Морквяний
+  крем-суп», already documented as B02-04 and imported through Production
+  Batch 02. Canonical URL, source identity, mandatory formula and method are
+  the same.
+- Decision: **`reject`** — exact duplicate of an existing production recipe
+  already imported through Batch 02.
+- Production eligibility: B20-01 is ineligible for Production Batch 20.
+- Blocker: permanent identity duplicate; this is not repairable by renaming.
+
+#### Відкладений re-audit debt для existing production recipe
+
+Canonical NHS quantity is **8 carrots, about 500 g**, while production stores
+an exact `500 g` quantity with «Приблизно 8 морквин» only in the note. Existing
+production compatibility vector is **N/I/N/C/I/C/I/N/I**; the invalid Batch 20
+prospective vector was **I/I/I/C/I/N/I/I/I**. Neither quantity representation
+nor either vector may be silently substituted for the other. This correction
+does not determine which vector is correct and does not authorize recipe repair
+or compatibility changes. A future dedicated re-audit must inspect the original
+Batch 02 evidence, current profile methodology, canonical source and production
+data before proposing any change. This debt does not block correction of the
+Batch 20 research status.
 
 ### B20-02 — Fast Chicken Noodle Soup / Швидкий курячий суп із локшиною
 
@@ -238,20 +260,55 @@ easy-to-swallow, oncology recovery та general clinical nutrition. До B20 IDs
 - Decision: **`hold`** — one consumed ingredient identity remains unresolved.
 - Blocker: canonical source must select parsley or celery leaves.
 
+### B20-13 — Creamy Potato Leek Soup / Вершковий суп із картоплі та порею
+
+- Джерело: MedlinePlus, U.S. National Library of Medicine; recipe provenance
+  points to Food Hero; <https://medlineplus.gov/recipes/creamy-potato-leek-soup/>.
+- Category/yield/adult suitability: `soup`; 8 servings, nutrition panel fixes
+  one serving as 1 cup (237 g); institutional general-audience recipe.
+- Published formula: 3 leeks (about 3 cups diced); 3 potatoes (about 3 cups
+  diced); 2 tbsp margarine **or** butter; 4½ cups low-sodium chicken broth;
+  ¼ cup 1% milk; 2 minced garlic cloves **or** ½ tsp garlic powder; ½ tsp
+  pepper.
+- Method/endpoint/texture: trim, split, wash and slice leeks; scrub and cube
+  potatoes; melt the selected fat; cook garlic and leeks until softened; cover
+  potatoes with part of the broth and simmer until soft; mash until fairly
+  smooth; add remaining broth, milk and pepper and simmer about 5 min. Final
+  texture is a fairly smooth, not fully puréed soup.
+- Unit/product-mapping risks: source-native cups, tbsp, tsp and pieces are
+  representable without conversion, але mandatory fat and garlic each branch
+  between different products; no branch may be selected editorially.
+- Duplicate check: no canonical URL or source-identity match in production,
+  Batch 01–19 or B20-02…B20-12; no title match. Formula/method are distinct
+  from B17-09 Easy Potato Soup (one potato + bone broth, fully puréed) and
+  B20-05 Creamy Potato Soup (russets, carrot/celery, roux, sour cream).
+- Decision: **`hold`** — mandatory margarine-or-butter and fresh-garlic-or-
+  garlic-powder alternatives prevent one unambiguous source-original formula.
+- Unresolved blockers: canonical source must publish one fat identity and one
+  garlic identity. DIETA26 must not choose branches, combine evidence or invent
+  conversions. Alliums and milk also make the unchanged formula non-promising
+  for unconditional №5п/НЯК-flare compatibility, so no prospective vector is
+  assigned and neither compatible-soup gap is closed.
+
 ## Decision result and ranking
 
-Result: **1 `accept`, 10 `hold`, 1 `reject`** across 12 unique identities and
-11 canonical URLs. Production shortlist equals the accepts: **B20-01 only**.
+Corrected result: **0 `accept`, 11 `hold`, 2 `reject`** across 13 evaluated IDs
+and 12 canonical URLs. B20-01 was never a new identity; the original Batch 20
+therefore contained a duplicate-detection failure. There is no production
+shortlist and no candidate eligible for Production Batch 20.
 Clinical-gap ranking remains separate from formula readiness: B20-04 has the
 lowest published fibre (0.5 g/serving), але ginger, scallions, soy sauce and
 sesame oil prevent critical C even if its broth branch were fixed; B20-06 has
 0 g fibre after straining/defatting, але is adapted and materially branched;
-B20-01 is exact, але onion, dairy and 4.9 g fibre/serving make both critical
-profiles conditional.
+B20-01's invalid prospective audit was conditional for both critical profiles;
+it cannot be used as Batch 20 evidence because the identity is already in
+production. B20-13 is a genuine new identity but remains branched and retains
+alliums and milk.
 
 Therefore Batch 20 closes neither the №5п-compatible-soup gap nor the
 НЯК-flare-compatible-soup gap. Zero candidates are claimed compatible for both.
-No hold/reject candidate is recommended for import.
+No hold/reject candidate is recommended for import. Production Batch 20 remains
+blocked and must not be created.
 
 ## Batch 19 post-production source correction
 

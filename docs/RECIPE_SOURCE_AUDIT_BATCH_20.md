@@ -1,6 +1,8 @@
 # DIETA26 — source audit рецептів Batch 20
 
-Дата аудиту: 2026-07-28. Scope: 12 нових soup identities. Результати пошуку
+Дата аудиту: 2026-07-28; виправлено 2026-07-28. Scope: 13 evaluated IDs, of
+which B20-01 is an existing production identity and B20-13 is a genuinely new
+soup identity. Результати пошуку
 не використовувалися як recipe evidence: кожну формулу звірено з канонічною
 HTTPS-сторінкою установи або професійної організації.
 
@@ -19,12 +21,13 @@ HTTPS-сторінкою установи або професійної орга
 | B20-10 | University Hospitals Clinical Nutrition / `institutional_verified` | <https://www.uhhospitals.org/services/clinical-nutrition-services/patient-resources/recipes/chicken-and-vegetable-soup> |
 | B20-11 | Cancer Nutrition Consortium; Chef John Rico Griffone / `professional_verified` | <https://www.cancernutrition.org/recipes/chicken-and-rice-soup/> |
 | B20-12 | U.S. Department of Veterans Affairs Nutrition and Food Services / `institutional_verified` | <https://www.nutrition.va.gov/NUTRITION/docs/Recipes/MainDishes/Cream-of-Celery-SoupOCT2021.pdf> |
+| B20-13 | MedlinePlus, U.S. National Library of Medicine; Food Hero provenance / `institutional_verified` | <https://medlineplus.gov/recipes/creamy-potato-leek-soup/> |
 
 ## Fidelity audit
 
 | ID | Complete recipe / quantities / yield | Reproducible endpoint | Alternatives, omissions and mapping risk | Original-source import conclusion |
 | --- | --- | --- | --- | --- |
-| B20-01 | Так; 4 servings; four mandatory ingredients have exact totals. Pepper and coriander are expressly optional. | 20–25 min or vegetables tender; purée smooth; cheese blended through; gentle reheat. | The 100 g cheese total is fixed although the method divides it as “most” plus the remainder. Root-vegetable substitutions are informational, not the authored carrot baseline. | `accept`: omission of the two expressly optional garnishes leaves one complete original formula. |
+| B20-01 | Source-complete; 4 servings; canonical formula says 8 carrots (about 500 g). | 20–25 min or vegetables tender; purée smooth; cheese blended through; gentle reheat. | Exact match to B02-04 and production `recipe-easy-carrot-soup-nhs`: same NHS URL, title identity, onion, carrots, 1.2 L stock, 100 g cheese and method. | `reject`: exact duplicate of an existing production recipe already imported through Batch 02; ineligible for Production Batch 20. |
 | B20-02 | Ні; serves 4, but stock is vegetable **or** chicken and the 300 g vegetables are fresh **or** frozen undefined stir-fry mix. | Noodles soak 6 min; vegetables simmer 5 min; final heat 1–2 min. | Required soaking water has no quantity; stock species and vegetable identities are unresolved. | `hold`: cannot map one formula or one product set. |
 | B20-03 | Ні; 4 servings, but broth species, 2–3 rosemary sprigs and green-or-brown lentils branch. | Vegetables/lentils tender after stated stages; 145°F serving endpoint. | Final salt/pepper adjustment is open; lentil, broth and rosemary quantities/identities branch. | `hold`: excellent authority and endpoint, incomplete fixed formula. |
 | B20-04 | Ні; 4 × about 1 cup, but broth is chicken **or** vegetable and ginger peeling is optional. | Uncovered simmer 40–45 min until thickened. | Broth identity branches; “peeled if desired” changes ingredient state. Tofu/protein/vegetable and bone-broth notes are optional suggestions and excluded. | `hold`: no single source-native broth/state branch. |
@@ -36,11 +39,24 @@ HTTPS-сторінкою установи або професійної орга
 | B20-10 | Ні; 8 × about 2 cups, but broth and greens branch and salt depends on broth. | Covered simmer 35 min or tender; chicken 10 min; greens 5 min. | Chicken-or-vegetable broth; kale/bok choy/etc.; conditional salt; optional Parmesan has no quantity. | `hold`: undefined greens and conditional seasoning block original import. |
 | B20-11 | Ні; serves 3, but salt and pepper are to taste. | Chicken no longer pink; vegetables start softening; rice tender after about 45 min. | Half a chicken breast has no mass; no objective poultry temperature; open seasoning. | `hold`: source is identifiable and complete enough to cook, not production-exact. |
 | B20-12 | Ні; 4 × 1½ cups, but finishing herb is parsley **or** celery leaves. | Covered 13–15 min until softened; simmer 15–20 min until potato tender; blend 2–3 min smooth. | Mandatory finishing identity branches; potato has an 8–10 oz cross-check range. | `hold`: otherwise strong exact card, but one consumed ingredient identity remains unresolved. |
+| B20-13 | Ні; 8 × 1 cup (237 g); all quantities are numeric, but fat and garlic identities branch. | Leeks softened; potatoes soft; mash fairly smooth; final simmer about 5 min. | 2 tbsp margarine-or-butter and 2 garlic cloves-or-½ tsp garlic powder are mandatory alternatives. Cups/pieces require no invented conversion. | `hold`: cannot preserve one source-native product set; source must select both branches. |
 
 ## Result and import boundary
 
-Fidelity result: **1 accept / 10 hold / 1 reject**. Only B20-01 may be
-considered in a separately authorized production-import task. None of the hold
-or reject cards may be repaired by choosing a branch, inventing a quantity or
-combining sources. Production data, code, products, sources, compatibility,
+Corrected fidelity result: **0 accept / 11 hold / 2 reject**. B20-01 exposes an
+original duplicate-detection failure and is not eligible for production.
+B20-13 is genuinely new by URL, source identity, title, formula and method, but
+is not production-ready. None of the hold/reject cards may be repaired by
+choosing a branch, inventing a quantity or combining sources. Production Batch
+20 remains blocked. Production data, code, products, sources, compatibility,
 schema, storage key and catalog marker were not changed.
+
+## Deferred existing-recipe audit debt
+
+The canonical NHS source says 8 carrots, about 500 g; production represents the
+ingredient as exact 500 g. Existing production vector is N/I/N/C/I/C/I/N/I,
+whereas the invalid Batch 20 prospective vector was I/I/I/C/I/N/I/I/I. Neither
+representation or vector may replace the other in this correction. A dedicated
+future re-audit must revisit original Batch 02 evidence, current methodology,
+the canonical source and production data before proposing recipe or
+compatibility changes.
