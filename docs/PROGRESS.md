@@ -4,9 +4,22 @@
 
 ## Поточний етап
 
-Підетап 9AL. Production-імпорт Recipe Batch 19.
+Підетап 9AM. Документальне дослідження Recipe Batch 20.
 
-Статус: завершено 2026-07-28. Append-only імпортовано лише accepted B19-02
+Статус: завершено 2026-07-28. Перевірено 12 нових soup identities на 11
+canonical institutional/professional URL: 1 `accept`, 10 `hold`, 1 `reject`.
+Production-ready shortlist містить лише B20-01 Easy Carrot Soup / «Простий
+морквяний суп-пюре».
+
+B20-01 має exact source-original formula і prospective vector
+I/I/I/C/I/N/I/I/I, але не є compatible для №5п або НЯК-загострення через
+4.9 g fibre/serving, onion, dairy та commercial vegetable stock.
+
+Критичні compatible-soup gaps не закрито. Batch 19 source correction уточнює
+4 кльоцки загалом / 2 порції / по 2 на порцію без вигаданої маси, adaptation,
+зміни B19-02 decision або vector.
+
+Попередній production checkpoint: append-only імпортовано лише accepted B19-02
 Easy Chicken and Dumplings як `recipe-easy-chicken-dumplings-myplate` /
 `prostyi-kuriachyi-sup-z-kliotskamy` / «Простий курячий суп із кльоцками».
 Source-original формулу, 2 порції приблизно по 257 г, 4 кльоцки загалом,
@@ -27,13 +40,22 @@ vegetarian/chicken/fish = 40/7/7. Final C/I/N: №4 7/17/30, №5 15/30/9,
 `production-catalog-2026-07-28-batch-19`; schema v1 і storage key
 `dieta26.shopping.v1` незмінні.
 
-Remaining gaps: №5п має лише 2 C, НЯК-flare лише 1 C; жоден із цих профілів
-не має compatible `soup`. Format, lint, targeted 2 files / 97 tests, full 14
-files / 247 tests і production/PWA build успішні. Research Batch 20, push,
-deploy і persistence migration не виконувалися.
+Production invariants після research лишилися 54 recipes і 486/486 cells;
+categories, C/I/N totals, marker `production-catalog-2026-07-28-batch-19`,
+schema v1 і storage key `dieta26.shopping.v1` незмінні.
+
+Format/check, ESLint zero warnings, targeted catalog integrity 83/83, full 14
+files / 247 tests і production/PWA build успішні; відомий large-chunk warning
+не є blocking. Production Batch 20, push, deploy і persistence migration не
+виконувалися.
 
 ## Стартова точка
 
+- Старт 9AM: чисте робоче дерево, гілка `master`, commit
+  `6c8bb435db29e8b39f2bd99328ab45042d51cecc`
+  (`feat: add nineteenth production recipe batch`); production — 54 recipes,
+  compatibility — 486/486; marker `production-catalog-2026-07-28-batch-19`,
+  schema v1, storage key `dieta26.shopping.v1`.
 - Старт 9AL: чисте робоче дерево, гілка `master`, commit
   `bc5bc1a9754ac1d3a63691c8efe20d910c211e29`
   (`docs: research nineteenth recipe batch`); production — 53 recipes,
@@ -168,6 +190,30 @@ deploy і persistence migration не виконувалися.
   adaptations, marker — `production-catalog-2026-07-27-batch-15`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9AM — двадцятий research-batch
+
+- Institutional-first audit охопив 12 нових soup identities на 11 canonical
+  URL NHS, MSK, VA, USDA FNS, Stony Brook, University of Maine, University
+  Hospitals і Cancer Nutrition Consortium; production/prior-batch duplicates
+  відсіяно до B20 numbering.
+- Рішення: 1 `accept` B20-01, 10 `hold`, 1 `reject`. Holds мають exact formula,
+  yield, ingredient identity/state, open seasoning, endpoint або source-original
+  blockers; B20-06 не може лишитися `original`, бо VA позначає його adapted.
+- B20-01 Easy Carrot Soup має fixed NHS formula, 4 servings, smooth endpoint і
+  exact vector I/I/I/C/I/N/I/I/I (C/I/N = 1/7/1). Optional pepper/coriander
+  omitted source-faithfully; root-veg note and bread are not base ingredients.
+- №5п-compatible soup і НЯК-flare-compatible soup не знайдено: B20-01 є I для
+  обох через 4.9 g fibre, onion, dairy і commercial stock. Жоден hold/reject не
+  підвищено до C і жодну source formula не ремонтували.
+- Post-production source correction для B19-02 зафіксувала 4 кльоцки total,
+  2 servings і 2 dumplings/serving; масу не вигадано, рішення/vector не змінено,
+  correction не є adaptation.
+- Production/code/tests не змінено: 54 recipes, 486/486 compatibility, marker
+  `production-catalog-2026-07-28-batch-19`, schema v1 і
+  `dieta26.shopping.v1` незмінні. Format/check, lint, targeted 83/83, full
+  14 files / 247 tests і production/PWA build успішні.
+- Production Batch 20, push і deploy не виконувалися.
 
 ### Підетап 9AL — дев’ятнадцятий production-batch
 
@@ -1383,10 +1429,11 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Підетап 9AK завершено 2026-07-28: research Batch 19 має 1 accept, 9 holds,
-1 reject і prospective matrix 9/9; production лишився 53 recipes, 477/477
-compatibility і marker Batch 18.
+Підетап 9AM завершено 2026-07-28: Research Batch 20 має 1 accept, 10 holds,
+1 reject і accepted prospective matrix 9/9. Production лишився 54 recipes,
+486/486 compatibility і marker Batch 19; critical compatible-soup gaps не
+закрито.
 
 Наступний крок не розпочато й потребує окремої прямої команди користувача:
-Production Recipe Batch 19 лише для B19-02. Не імпортувати hold/reject cards,
-не починати Research Batch 20, не виконувати push або deploy.
+Production Recipe Batch 20 може розглядати лише B20-01. Не імпортувати
+hold/reject cards, не виконувати push або deploy.

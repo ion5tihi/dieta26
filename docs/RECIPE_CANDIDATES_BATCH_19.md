@@ -70,7 +70,7 @@ formula identity і method проти production та Batch 01–18; duplicate r
 | ID | Canonical / робоча українська назва | Context; category; yield/endpoint | Рішення і точний blocker |
 | --- | --- | --- | --- |
 | B19-01 | Dilled Fish Fillets / Рибне філе з кропом | MyPlate / University of Illinois Extension; adult/general; main; 4; flakes with fork | `hold` — haddock-or-cod ingredient branch і microwave-or-skillet process branch не визначають одну formula |
-| B19-02 | Easy Chicken and Dumplings / Простий курячий суп із кльоцками | MyPlate / University of Illinois Extension; adult/general; soup; 2 × 257 g; 4 dumplings, covered simmer 15 min | `accept` — fixed baseline after explicit omission of optional 1/4 tsp salt; every mandatory amount is exact, including source-defined dash = 1/16 tsp |
+| B19-02 | Easy Chicken and Dumplings / Простий курячий суп із кльоцками | MyPlate / University of Illinois Extension; adult/general; soup; 2 × 257 g; 4 dumplings total / 2 per serving, covered simmer 15 min | `accept` — fixed baseline after explicit omission of optional 1/4 tsp salt; every mandatory amount is exact, including source-defined dash = 1/16 tsp |
 | B19-03 | Orange and Sultana Milk Pudding / Молочна каша з апельсином і сухофруктами | NHS Healthier Families; family/adult; breakfast; 4; thickened + 1–2 min | `hold` — mandatory sultanas-or-raisins branch; source does not choose one identity |
 | B19-04 | Gazpacho / Гаспачо | MyPlate; adult/general; soup; 6; blend 1 min, strain, chill ≥1 h | `hold` — minced-garlic-or-cloves branch prevents one fixed formula |
 | B19-05 | 2-Step Chicken / Курка у вершковому соусі | MyPlate / Oklahoma ONIE; adult/general; main; 4; 74°C core | `reject` — cooking-oil branch plus source expressly labels the card adapted; it cannot satisfy this batch’s source-original boundary |
@@ -90,7 +90,7 @@ Production shortlist дорівнює множині accepts: лише **B19-02*
 
 | Rank | Proposed identity | Yield / products / source | Vector; critical effect |
 | --- | --- | --- | --- |
-| 1 / B19-02 | `recipe-easy-chicken-dumplings-myplate` / `prostyi-kuriachyi-sup-z-kliotskamy` / «Простий курячий суп із кльоцками»; `soup`, chicken | 2 servings (257 g each), 4 dumplings, covered simmer 15 min; reuse 7 exact products; add `cooked-chicken-diced-unspecified`; add source-native `cup` to flour and reduced-sodium chicken broth; one new MyPlate source | I/C/I/C/C/N/I/I/I; no new C for №5п or flare |
+| 1 / B19-02 | `recipe-easy-chicken-dumplings-myplate` / `prostyi-kuriachyi-sup-z-kliotskamy` / «Простий курячий суп із кльоцками»; `soup`, chicken | 2 servings (257 g each), 4 dumplings total / 2 per serving, covered simmer 15 min; reuse 7 exact products; add `cooked-chicken-diced-unspecified`; add source-native `cup` to flour and reduced-sodium chicken broth; one new MyPlate source | I/C/I/C/C/N/I/I/I; no new C for №5п or flare |
 
 Exact reuse: `all-purpose-flour`, `water`,
 `chicken-broth-reduced-sodium`, `black-pepper-ground`, `baking-powder`, `salt`,
@@ -121,3 +121,8 @@ main; №5п would still have no compatible soup or main. Source completeness an
 defensible compatibility therefore outrank catalog growth.
 
 Production Batch 19, Research Batch 20, push і deploy не виконувалися.
+
+Post-production source correction (2026-07-28): USDA MyPlate makes 4
+dumplings total for 2 servings, hence 2 dumplings per serving. No dumpling mass
+is inferred. This factual correction is not an adaptation and changes neither
+the B19-02 accept decision nor its I/C/I/C/C/N/I/I/I vector.

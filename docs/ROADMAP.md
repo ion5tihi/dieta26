@@ -757,6 +757,29 @@ storage key `dieta26.shopping.v1` незмінні. Format, lint, targeted 97 te
 full 14 files / 247 tests, production build, integrity і PWA precache успішні.
 Research Batch 20, push, deploy і persistence migration не виконувалися.
 
+### Підетап 9AM. Документальне дослідження Recipe Batch 20
+
+Статус: завершено 2026-07-28. На baseline 54 production recipes і 486/486
+compatibility records з production data перераховано categories та всі 9
+C/I/N profiles. №5п має 2 C, НЯК-загострення 1 C; compatible `soup` немає в
+жодного критичного profile.
+
+Перевірено 12 нових soup identities на 11 canonical institutional/professional
+URL. Рішення: 1 `accept`, 10 `hold`, 1 `reject`. Shortlist — B20-01 Easy Carrot
+Soup; exact prospective vector I/I/I/C/I/N/I/I/I. Source-ready формула не дає
+C для №5п або flare, тому жодну critical compatible-soup gap не закрито.
+
+Окремо виправлено Batch 19 source fact: Easy Chicken and Dumplings makes 4
+dumplings total for 2 servings, тобто 2 per serving. Маса не вигадана, B19-02
+decision/vector не змінено, correction не є adaptation.
+
+Production data/code, ProductDefinition, RecipeSource registry, tests, UI,
+shopping, persistence і PWA не змінено: 54 recipes, 486/486 compatibility,
+marker `production-catalog-2026-07-28-batch-19`, schema v1 і storage key
+`dieta26.shopping.v1`. Format/check, lint, targeted 83/83, full 14 files / 247
+tests, production/PWA build і integrity успішні. Наступним може бути лише окремо
+санкціонований Production Recipe Batch 20 для B20-01; push і deploy не виконано.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

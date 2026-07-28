@@ -43,10 +43,16 @@ nonfat milk. Optional 1/4 tsp soup salt is explicitly omitted.
 
 Whisk flour/water smooth; gradually stir in broth and heat until thickened;
 add chicken/pepper. Mix dumpling dry ingredients with milk, form exactly four
-tablespoon dumplings, drop onto the gently boiling chicken mixture, cover
+tablespoon dumplings **in total** (two per each of the two servings), drop onto
+the gently boiling chicken mixture, cover
 tightly and cook slowly 15 minutes without lifting the lid. `accept`: one
 fixed ingredient branch, exact yield/amounts, ordered method and reproducible
 timed endpoint; no conversion or adaptation.
+
+Post-production source correction (2026-07-28): canonical USDA MyPlate makes
+4 dumplings total and yields 2 servings, so the faithful serving is 2 dumplings.
+No dumpling mass is inferred; this does not change the B19-02 decision or any
+compatibility result and is not a recipe adaptation.
 
 ### B19-03 — Orange and Sultana Milk Pudding
 
