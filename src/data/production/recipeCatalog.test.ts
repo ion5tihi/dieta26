@@ -5,6 +5,7 @@ import { calculateShoppingList, scaleRecipe } from '../../domain/shopping';
 import {
   CURRENT_CATALOG_VERSION,
   CURRENT_SHOPPING_STORAGE_SCHEMA_VERSION,
+  SHOPPING_STORAGE_KEY,
 } from '../../domain/persistence/storageKeys';
 import {
   getShoppingItemKey,
@@ -19,8 +20,8 @@ import {
   productionRecipeSources,
 } from './recipeCatalog';
 
-describe('production recipe batches 01–18', () => {
-  it('структурно зберігає попередні 50 recipes, 450 compatibility records, sources і products', () => {
+describe('production recipe batches 01–19', () => {
+  it('структурно зберігає попередні production recipes, compatibility records, sources і products', () => {
     const fingerprint = (value: unknown) => {
       let hash = 0x811c9dc5;
       for (const character of JSON.stringify(value)) {
@@ -37,7 +38,7 @@ describe('production recipe batches 01–18', () => {
           .flatMap(({ dietCompatibility }) => dietCompatibility),
       ),
     ).toBe('69955129');
-    expect(fingerprint(productionRecipeSources.slice(0, -2))).toBe('7569da7b');
+    expect(fingerprint(productionRecipeSources.slice(0, -3))).toBe('7569da7b');
     expect(fingerprint(productionRecipes.slice(0, 50))).toBe('6462fd64');
     expect(
       fingerprint(
@@ -48,11 +49,17 @@ describe('production recipe batches 01–18', () => {
     ).toBe('463571aa');
     expect(
       fingerprint(
-        productionProducts.slice(0, -11).map((product) => {
+        productionProducts.slice(0, -12).map((product) => {
           if (product.id === 'water')
             return { ...product, allowedUnits: ['ml', 'l'] };
           if (product.id === 'milk-whole' || product.id === 'milk-low-fat')
             return { ...product, allowedUnits: ['ml'] };
+          if (product.id === 'milk-fat-free')
+            return { ...product, allowedUnits: ['ml', 'tbsp'] };
+          if (product.id === 'chicken-broth-reduced-sodium')
+            return { ...product, allowedUnits: ['ml'] };
+          if (product.id === 'all-purpose-flour')
+            return { ...product, allowedUnits: ['tbsp'] };
           return product;
         }),
       ),
@@ -63,12 +70,12 @@ describe('production recipe batches 01–18', () => {
       productionRecipeDataContainer,
     );
     expect(assertProductionRecipeIntegrity()).toBeUndefined();
-    expect(productionRecipes).toHaveLength(53);
+    expect(productionRecipes).toHaveLength(54);
   });
 
   it('має унікальні ID/slug, HTTPS-джерела, attribution і verification без demo-ознак', () => {
-    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(53);
-    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(53);
+    expect(new Set(productionRecipes.map(({ id }) => id)).size).toBe(54);
+    expect(new Set(productionRecipes.map(({ slug }) => slug)).size).toBe(54);
     expect(new Set(productionProducts.map(({ id }) => id)).size).toBe(
       productionProducts.length,
     );
@@ -311,6 +318,7 @@ describe('production recipe batches 01–18', () => {
       'morkvianyi-sup-piure-na-molotsi',
       'parovyi-yaiechnyi-kastard',
       'parovyi-yaiechnyi-tofu-z-edamame',
+      'prostyi-kuriachyi-sup-z-kliotskamy',
       'rysova-kasha-tamu',
       'smuzi-z-buriakom-iablukom-ta-imbyrom',
       'smuzi-z-manho-ta-bananom',
@@ -821,7 +829,7 @@ describe('production recipe batches 01–18', () => {
       'tomatillo-salsa',
       'wheat-tortilla-6-inch',
     ];
-    expect(productionProducts).toHaveLength(162);
+    expect(productionProducts).toHaveLength(163);
     expect(
       productionProducts
         .filter(({ id }) => newProductIds.includes(id))
@@ -1212,7 +1220,7 @@ describe('production recipe batches 01–18', () => {
   it('зберігає канонічні source URL і не імпортує вісім hold candidates Batch 06', () => {
     expect(
       productionRecipeSources
-        .slice(-30, -26)
+        .slice(-31, -27)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -1557,7 +1565,7 @@ describe('production recipe batches 01–18', () => {
   it('зберігає три accepted source URL Batch 07 і виключає всі hold/reject URL', () => {
     expect(
       productionRecipeSources
-        .slice(-26, -23)
+        .slice(-27, -24)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -1798,7 +1806,7 @@ describe('production recipe batches 01–18', () => {
   it('зберігає три accepted source URL Batch 08 і виключає hold/reject URL', () => {
     expect(
       productionRecipeSources
-        .slice(-23, -20)
+        .slice(-24, -21)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -2036,7 +2044,7 @@ describe('production recipe batches 01–18', () => {
   it('зберігає чотири canonical NHS sources Batch 09 і не імпортує hold URL', () => {
     expect(
       productionRecipeSources
-        .slice(-20, -16)
+        .slice(-21, -17)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -2350,7 +2358,7 @@ describe('production recipe batches 01–18', () => {
   it('зберігає canonical sources і не імпортує вісім hold URL Batch 10', () => {
     expect(
       productionRecipeSources
-        .slice(-16, -12)
+        .slice(-17, -13)
         .map(({ id, url }) => ({ id, url })),
     ).toEqual([
       {
@@ -2439,7 +2447,7 @@ describe('production recipe batches 01–18', () => {
   });
 
   it('додає лише потрібні products і безпечно масштабує shopping Batch 10', () => {
-    expect(productionProducts.slice(-49, -39).map(({ id }) => id)).toEqual([
+    expect(productionProducts.slice(-50, -40).map(({ id }) => id)).toEqual([
       'yoghurt-low-fat-natural',
       'cranberries-dried',
       'apricots-ready-to-eat',
@@ -2609,7 +2617,7 @@ describe('production recipe batches 01–18', () => {
 
   it('зберігає три canonical MedlinePlus sources і не імпортує hold Batch 11', () => {
     expect(
-      productionRecipeSources.slice(-12, -9).map(({ id, title, url }) => ({
+      productionRecipeSources.slice(-13, -10).map(({ id, title, url }) => ({
         id,
         title,
         url,
@@ -2695,7 +2703,7 @@ describe('production recipe batches 01–18', () => {
   });
 
   it('додає лише три недубльовані products і безпечно масштабує shopping Batch 11', () => {
-    expect(productionProducts.slice(-39, -36).map(({ id }) => id)).toEqual([
+    expect(productionProducts.slice(-40, -37).map(({ id }) => id)).toEqual([
       'parsnip',
       'vegetable-oil',
       'potato-baking-large',
@@ -2815,7 +2823,7 @@ describe('production recipe batches 01–18', () => {
   it('додає одну canonical source entry Batch 12 і не імпортує 11 hold URL', () => {
     expect(
       productionRecipeSources
-        .slice(-9, -8)
+        .slice(-10, -9)
         .map(({ id, title, publisher, author, url, verificationStatus }) => ({
           id,
           title,
@@ -2887,7 +2895,7 @@ describe('production recipe batches 01–18', () => {
       defaultPurchaseUnit: 'piece',
       allowedUnits: ['piece', 'g'],
     });
-    expect(productionProducts.slice(-36, -34)).toEqual([
+    expect(productionProducts.slice(-37, -35)).toEqual([
       expect.objectContaining({
         id: 'peanut-butter',
         canonicalNameUk: 'арахісова паста',
@@ -3006,7 +3014,7 @@ describe('production recipe batches 01–18', () => {
   it('додає одну canonical source entry Batch 13 і не імпортує 11 hold URL', () => {
     expect(
       productionRecipeSources
-        .slice(-8, -7)
+        .slice(-9, -8)
         .map(({ id, title, publisher, author, url, verificationStatus }) => ({
           id,
           title,
@@ -3087,7 +3095,7 @@ describe('production recipe batches 01–18', () => {
       defaultPurchaseUnit: 'tbsp',
       allowedUnits: ['tbsp', 'tsp'],
     });
-    expect(productionProducts.slice(-34, -32)).toEqual([
+    expect(productionProducts.slice(-35, -33)).toEqual([
       expect.objectContaining({
         id: 'tofu-silken',
         canonicalNameUk: 'шовковий тофу',
@@ -3204,7 +3212,7 @@ describe('production recipe batches 01–18', () => {
   it('додає одну canonical source entry Batch 14 і не імпортує 11 hold URL', () => {
     expect(
       productionRecipeSources
-        .slice(-7, -6)
+        .slice(-8, -7)
         .map(({ id, title, publisher, author, url, verificationStatus }) => ({
           id,
           title,
@@ -3269,7 +3277,7 @@ describe('production recipe batches 01–18', () => {
   });
 
   it('reuses 12 products, додає три точні products і масштабує Batch 14', () => {
-    expect(productionProducts.slice(-32, -29)).toEqual([
+    expect(productionProducts.slice(-33, -30)).toEqual([
       expect.objectContaining({
         id: 'tomatoes-chopped-tinned',
         canonicalNameUk: 'нарізані консервовані помідори',
@@ -3357,7 +3365,7 @@ describe('production recipe batches 01–18', () => {
   it('додає одну canonical source entry Batch 15 і не імпортує 10 hold та 1 reject URL', () => {
     expect(
       productionRecipeSources
-        .slice(-6, -5)
+        .slice(-7, -6)
         .map(({ id, title, publisher, author, url, verificationStatus }) => ({
           id,
           title,
@@ -3429,7 +3437,7 @@ describe('production recipe batches 01–18', () => {
     expect(productionProducts.find(({ id }) => id === 'salt')).toMatchObject({
       allowedUnits: ['tsp', 'pinch'],
     });
-    expect(productionProducts.slice(-29, -24)).toEqual([
+    expect(productionProducts.slice(-30, -25)).toEqual([
       expect.objectContaining({
         id: 'soy-sauce-light',
         canonicalNameUk: 'світлий соєвий соус',
@@ -3586,7 +3594,7 @@ describe('production recipe batches 01–18', () => {
   it('додає дві canonical source entries Batch 16 під трьома research URL', () => {
     expect(
       productionRecipeSources
-        .slice(-5, -3)
+        .slice(-6, -4)
         .map(({ id, title, publisher, author, url, verificationStatus }) => ({
           id,
           title,
@@ -3619,7 +3627,7 @@ describe('production recipe batches 01–18', () => {
   });
 
   it('reuses вісім identities, додає вісім products і дозволяє лише потрібні units Batch 16', () => {
-    expect(productionProducts.slice(-24, -16).map(({ id }) => id)).toEqual([
+    expect(productionProducts.slice(-25, -17).map(({ id }) => id)).toEqual([
       'mango',
       'avocado',
       'pineapple-fresh',
@@ -3850,7 +3858,7 @@ describe('production recipe batches 01–18', () => {
   });
 
   it('reuses сім exact products, додає п’ять identities та лише потрібні cup units', () => {
-    expect(productionProducts.slice(-16, -11).map(({ id }) => id)).toEqual([
+    expect(productionProducts.slice(-17, -12).map(({ id }) => id)).toEqual([
       'greek-yoghurt-plain-unspecified-fat',
       'flour-unspecified',
       'baking-soda',
@@ -3910,7 +3918,7 @@ describe('production recipe batches 01–18', () => {
   });
 
   it('додає одну institutional MSK source і переносить compatibility 9/9', () => {
-    expect(productionRecipeSources.slice(-3, -2)).toEqual([
+    expect(productionRecipeSources.slice(-4, -3)).toEqual([
       expect.objectContaining({
         id: 'msk-low-fiber-diet',
         title: 'Low-Fiber Diet',
@@ -3942,7 +3950,7 @@ describe('production recipe batches 01–18', () => {
 
   it('append-only імпортує рівно три accept Batch 18 у research-порядку', () => {
     expect(
-      productionRecipes.slice(50).map(({ id, slug }) => ({ id, slug })),
+      productionRecipes.slice(50, 53).map(({ id, slug }) => ({ id, slug })),
     ).toEqual([
       { id: 'recipe-rice-porridge-tamu', slug: 'rysova-kasha-tamu' },
       {
@@ -3956,7 +3964,7 @@ describe('production recipe batches 01–18', () => {
     ]);
     expect(
       productionRecipes
-        .slice(50)
+        .slice(50, 53)
         .every(
           ({ originStatus, adaptations }) =>
             originStatus === 'original' && adaptations.length === 0,
@@ -3965,7 +3973,7 @@ describe('production recipe batches 01–18', () => {
   });
 
   it('зберігає exact yields, quantities й endpoints Batch 18', () => {
-    const [rice, eggs, chicken] = productionRecipes.slice(50);
+    const [rice, eggs, chicken] = productionRecipes.slice(50, 53);
     expect(
       [rice, eggs, chicken].map((recipe) => ({
         servings: recipe.baseServings,
@@ -4034,7 +4042,7 @@ describe('production recipe batches 01–18', () => {
   });
 
   it('додає 11 exact products, reuses 11 identities і розширює лише три allowedUnits', () => {
-    expect(productionProducts.slice(-11).map(({ id }) => id)).toEqual([
+    expect(productionProducts.slice(-12, -1).map(({ id }) => id)).toEqual([
       'white-rice-unspecified',
       'vegetable-oil-spread',
       'cherry-tomato',
@@ -4079,7 +4087,7 @@ describe('production recipe batches 01–18', () => {
   it('додає дві institutional sources, reuses MSK і переносить exact 27/27 matrix', () => {
     expect(
       productionRecipeSources
-        .slice(-2)
+        .slice(-3, -1)
         .map(({ id, title, publisher, url, verificationStatus }) => ({
           id,
           title,
@@ -4105,7 +4113,7 @@ describe('production recipe batches 01–18', () => {
     ]);
     expect(
       productionRecipes
-        .slice(50)
+        .slice(50, 53)
         .map((recipe) => recipe.dietCompatibility.map(({ status }) => status)),
     ).toEqual([
       [
@@ -4143,10 +4151,9 @@ describe('production recipe batches 01–18', () => {
       ],
     ]);
     expect(
-      productionRecipes.reduce(
-        (count, recipe) => count + recipe.dietCompatibility.length,
-        0,
-      ),
+      productionRecipes
+        .slice(0, 53)
+        .reduce((count, recipe) => count + recipe.dietCompatibility.length, 0),
     ).toBe(477);
     expect(
       productionRecipes
@@ -4162,7 +4169,7 @@ describe('production recipe batches 01–18', () => {
     ).toEqual(['recipe-rice-porridge-tamu']);
   });
 
-  it('має exact profile, category та dietary-direction totals після Batch 18', () => {
+  it('має exact profile, category та dietary-direction totals після Batch 19', () => {
     const totals = Object.fromEntries(
       productionRecipes[0].dietCompatibility.map(({ dietId }) => [
         dietId,
@@ -4177,47 +4184,47 @@ describe('production recipe batches 01–18', () => {
     expect(totals).toEqual({
       'classic-table-4': {
         compatible: 7,
-        individual_tolerance: 16,
+        individual_tolerance: 17,
         not_compatible: 30,
       },
       'classic-table-5': {
-        compatible: 14,
+        compatible: 15,
         individual_tolerance: 30,
         not_compatible: 9,
       },
       'table-5p-pancreatitis': {
         compatible: 2,
-        individual_tolerance: 21,
+        individual_tolerance: 22,
         not_compatible: 30,
       },
       'classic-table-8': {
-        compatible: 20,
+        compatible: 21,
         individual_tolerance: 28,
         not_compatible: 5,
       },
       'classic-table-9': {
-        compatible: 13,
+        compatible: 14,
         individual_tolerance: 29,
         not_compatible: 11,
       },
       'classic-table-10': {
         compatible: 28,
         individual_tolerance: 11,
-        not_compatible: 14,
+        not_compatible: 15,
       },
       'classic-table-12': {
         compatible: 11,
-        individual_tolerance: 21,
+        individual_tolerance: 22,
         not_compatible: 21,
       },
       'uc-flare': {
         compatible: 1,
-        individual_tolerance: 18,
+        individual_tolerance: 19,
         not_compatible: 34,
       },
       'uc-remission': {
         compatible: 5,
-        individual_tolerance: 48,
+        individual_tolerance: 49,
         not_compatible: 0,
       },
     });
@@ -4231,7 +4238,7 @@ describe('production recipe batches 01–18', () => {
       main: 15,
       side: 7,
       breakfast: 10,
-      soup: 6,
+      soup: 7,
       drink: 5,
       snack: 2,
       bakery: 2,
@@ -4250,16 +4257,155 @@ describe('production recipe batches 01–18', () => {
     );
     expect(dietaryDirections).toEqual({
       vegetarian: 40,
-      chicken: 6,
+      chicken: 7,
       fish: 7,
     });
   });
 
-  it('оновлює лише marker до Batch 18 зі schema v1', () => {
+  it('оновлює лише marker до Batch 19 зі schema/storage v1', () => {
     expect(CURRENT_CATALOG_VERSION).toBe(
-      'production-catalog-2026-07-27-batch-18',
+      'production-catalog-2026-07-28-batch-19',
     );
     expect(CURRENT_SHOPPING_STORAGE_SCHEMA_VERSION).toBe(1);
     expect(productionRecipeDataContainer.schemaVersion).toBe(1);
+  });
+});
+
+describe('production recipe batch 19', () => {
+  const recipe = productionRecipes[53];
+
+  it('append-only імпортує лише accepted B19-02 з exact yield і formula', () => {
+    expect(
+      productionRecipes.slice(53).map(({ id, slug, titleUk }) => ({
+        id,
+        slug,
+        titleUk,
+      })),
+    ).toEqual([
+      {
+        id: 'recipe-easy-chicken-dumplings-myplate',
+        slug: 'prostyi-kuriachyi-sup-z-kliotskamy',
+        titleUk: 'Простий курячий суп із кльоцками',
+      },
+    ]);
+    expect(recipe).toMatchObject({
+      category: 'soup',
+      baseServings: 2,
+      yieldAmount: 2,
+      yieldUnit: 'piece',
+      cookMinutes: 15,
+      originStatus: 'original',
+      adaptations: [],
+      sourceIds: ['myplate-easy-chicken-dumplings'],
+    });
+    expect(recipe.yieldDescriptionUk).toMatch(
+      /приблизно по 257 г.*4 кльоцки загалом.*по 2/i,
+    );
+    expect(
+      recipe.ingredients.map(
+        ({ productId, amount, unit }) => `${productId}:${amount}:${unit}`,
+      ),
+    ).toEqual([
+      'all-purpose-flour:2:tbsp',
+      'water:2:tbsp',
+      'chicken-broth-reduced-sodium:1:cup',
+      'cooked-chicken-diced-unspecified:1:cup',
+      'black-pepper-ground:0.0625:tsp',
+      'all-purpose-flour:0.333333333333:cup',
+      'baking-powder:0.5:tsp',
+      'salt:0.25:tsp',
+      'milk-fat-free:2:tbsp',
+    ]);
+    expect(recipe.ingredients.every(({ optional }) => !optional)).toBe(true);
+    expect(
+      recipe.ingredients.filter(({ productId }) => productId === 'salt'),
+    ).toEqual([expect.objectContaining({ amount: 0.25, unit: 'tsp' })]);
+    expect(recipe.stepsUk.join(' ')).toMatch(
+      /чотири.*15 хвилин.*не піднімаючи.*по дві/i,
+    );
+  });
+
+  it('додає exact MyPlate source, один product і два required cup units', () => {
+    expect(productionRecipeSources.at(-1)).toMatchObject({
+      id: 'myplate-easy-chicken-dumplings',
+      title: 'Easy Chicken and Dumplings',
+      publisher: 'USDA MyPlate',
+      url: 'https://www.myplate.gov/recipes/supplemental-nutrition-assistance-program-snap/easy-chicken-and-dumplings',
+      verificationStatus: 'institutional_verified',
+    });
+    expect(productionProducts.at(-1)).toMatchObject({
+      id: 'cooked-chicken-diced-unspecified',
+      shoppingCategory: 'poultry',
+      allowedUnits: ['cup'],
+    });
+    expect(
+      productionProducts.find(({ id }) => id === 'all-purpose-flour'),
+    ).toMatchObject({ allowedUnits: ['tbsp', 'cup'] });
+    expect(
+      productionProducts.find(
+        ({ id }) => id === 'chicken-broth-reduced-sodium',
+      ),
+    ).toMatchObject({ allowedUnits: ['ml', 'cup'] });
+    for (const id of [
+      'all-purpose-flour',
+      'water',
+      'chicken-broth-reduced-sodium',
+      'black-pepper-ground',
+      'baking-powder',
+      'salt',
+      'milk-fat-free',
+    ]) {
+      expect(
+        productionProducts.find((product) => product.id === id),
+      ).toBeDefined();
+    }
+  });
+
+  it('переносить exact audited vector у canonical profile order', () => {
+    expect(
+      recipe.dietCompatibility.map(({ dietId, status }) => ({
+        dietId,
+        status,
+      })),
+    ).toEqual([
+      { dietId: 'classic-table-4', status: 'individual_tolerance' },
+      { dietId: 'classic-table-5', status: 'compatible' },
+      { dietId: 'table-5p-pancreatitis', status: 'individual_tolerance' },
+      { dietId: 'classic-table-8', status: 'compatible' },
+      { dietId: 'classic-table-9', status: 'compatible' },
+      { dietId: 'classic-table-10', status: 'not_compatible' },
+      { dietId: 'classic-table-12', status: 'individual_tolerance' },
+      { dietId: 'uc-flare', status: 'individual_tolerance' },
+      { dietId: 'uc-remission', status: 'individual_tolerance' },
+    ]);
+    expect(recipe.dietCompatibility).toHaveLength(9);
+    expect(
+      productionRecipes.reduce(
+        (count, item) => count + item.dietCompatibility.length,
+        0,
+      ),
+    ).toBe(486);
+    for (const dietId of ['table-5p-pancreatitis', 'uc-flare']) {
+      expect(
+        productionRecipes.filter(
+          ({ category, dietCompatibility }) =>
+            category === 'soup' &&
+            dietCompatibility.some(
+              ({ dietId: id, status }) =>
+                id === dietId && status === 'compatible',
+            ),
+        ),
+      ).toHaveLength(0);
+    }
+  });
+
+  it('зберігає marker, schema і storage-key invariants', () => {
+    expect(productionRecipes).toHaveLength(54);
+    expect(CURRENT_CATALOG_VERSION).toBe(
+      'production-catalog-2026-07-28-batch-19',
+    );
+    expect(CURRENT_SHOPPING_STORAGE_SCHEMA_VERSION).toBe(1);
+    expect(productionRecipeDataContainer.schemaVersion).toBe(1);
+    expect(SHOPPING_STORAGE_KEY).toBe('dieta26.shopping.v1');
   });
 });

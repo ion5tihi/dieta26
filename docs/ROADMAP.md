@@ -729,6 +729,34 @@ RecipeSource registry, tests, UI, shopping, persistence і PWA не змінен
 Production Recipe Batch 19 для B19-02; Research Batch 20, push і deploy не
 починати.
 
+### Підетап 9AL. Production-імпорт Recipe Batch 19
+
+Статус: завершено 2026-07-28. Append-only імпортовано лише accepted B19-02
+Easy Chicken and Dumplings як `recipe-easy-chicken-dumplings-myplate` /
+`prostyi-kuriachyi-sup-z-kliotskamy` / «Простий курячий суп із кльоцками».
+Збережено source-original formula, 2 порції приблизно по 257 г, 4 кльоцки
+загалом / по 2 на порцію, exact quantities, omitted optional soup salt і
+covered 15-minute
+endpoint; hold/reject candidates не імпортовано.
+
+Додано один exact ProductDefinition `cooked-chicken-diced-unspecified` і одну
+`institutional_verified` USDA MyPlate source. Reused 7 products; лише
+`all-purpose-flour` та `chicken-broth-reduced-sodium` отримали exact `cup`.
+Mass↔volume conversion, formula adaptations і duplicate products відсутні.
+Compatibility vector перенесено без reclassification: I/C/I/C/C/N/I/I/I.
+
+Production totals — 54 recipes і 486/486. Categories: main 15, breakfast 10,
+soup 7, dessert 6, side 7, snack 2, drink 5, bakery 2;
+vegetarian/chicken/fish = 40/7/7. Final C/I/N: №4 7/17/30, №5 15/30/9,
+№5п 2/22/30, №8 21/28/5, №9 14/29/11, №10 28/11/15, №12 11/22/21,
+НЯК-загострення 1/19/34, НЯК-ремісія 5/49/0. №5п лишився з 2 C, flare з 1 C;
+compatible soup для обох немає.
+
+Marker — `production-catalog-2026-07-28-batch-19`; persistence schema v1 і
+storage key `dieta26.shopping.v1` незмінні. Format, lint, targeted 97 tests,
+full 14 files / 247 tests, production build, integrity і PWA precache успішні.
+Research Batch 20, push, deploy і persistence migration не виконувалися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

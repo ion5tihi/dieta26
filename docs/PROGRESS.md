@@ -4,28 +4,43 @@
 
 ## Поточний етап
 
-Підетап 9AK. Документальне дослідження Recipe Batch 19.
+Підетап 9AL. Production-імпорт Recipe Batch 19.
 
-Статус: завершено 2026-07-28. Перевірено 11 нових recipe identities на 11
-distinct canonical URL USDA MyPlate, NIH/NLM MedlinePlus, NHLBI та NHS.
-Рішення: 1 `accept`, 9 `hold`, 1 `reject`. Shortlist — лише B19-02 Easy
-Chicken and Dumplings; prospective matrix 9/9, C/I/N = 3/5/1, vector
+Статус: завершено 2026-07-28. Append-only імпортовано лише accepted B19-02
+Easy Chicken and Dumplings як `recipe-easy-chicken-dumplings-myplate` /
+`prostyi-kuriachyi-sup-z-kliotskamy` / «Простий курячий суп із кльоцками».
+Source-original формулу, 2 порції приблизно по 257 г, 4 кльоцки загалом,
+15-хвилинний endpoint під кришкою та omitted optional soup salt збережено без
+адаптацій. B19-01 і B19-03…B19-11 не імпортовано.
+
+Додано одну `institutional_verified` USDA MyPlate source і один exact product
+`cooked-chicken-diced-unspecified`; reused 7 canonical products. Лише
+`all-purpose-flour` і `chicken-broth-reduced-sodium` отримали source-required
+`cup`; mass↔volume conversion не застосовано. Перенесено exact 9/9 vector
 I/C/I/C/C/N/I/I/I.
 
-B19-02 є source-complete chicken `soup`, але exact formula не створює C для
-№5п або НЯК-загострення. Production лишився 53 recipes і 477/477 records;
-categories, dietary directions і всі profile totals незмінні. Marker —
-`production-catalog-2026-07-27-batch-18`; schema v1 і storage key
+Production totals: 54 recipes і 486/486 compatibility records. Categories:
+main 15, breakfast 10, soup 7, dessert 6, side 7, snack 2, drink 5, bakery 2;
+vegetarian/chicken/fish = 40/7/7. Final C/I/N: №4 7/17/30, №5 15/30/9,
+№5п 2/22/30, №8 21/28/5, №9 14/29/11, №10 28/11/15, №12 11/22/21,
+НЯК-загострення 1/19/34, НЯК-ремісія 5/49/0. Marker —
+`production-catalog-2026-07-28-batch-19`; schema v1 і storage key
 `dieta26.shopping.v1` незмінні.
 
-Remaining gaps: НЯК-flare має лише один C у `side` і не має compatible soup,
-breakfast або main; №5п має 2 C, але не має compatible soup чи main;
-vegetarian main = 2/15, strict-legume-led main = 0/15, tofu/soy-led main =
-0/15, tofu/soy catalog-wide = 2/53. Production Batch 19, Research Batch 20,
-push, deploy і persistence migration не виконувалися.
+Remaining gaps: №5п має лише 2 C, НЯК-flare лише 1 C; жоден із цих профілів
+не має compatible `soup`. Format, lint, targeted 2 files / 97 tests, full 14
+files / 247 tests і production/PWA build успішні. Research Batch 20, push,
+deploy і persistence migration не виконувалися.
 
 ## Стартова точка
 
+- Старт 9AL: чисте робоче дерево, гілка `master`, commit
+  `bc5bc1a9754ac1d3a63691c8efe20d910c211e29`
+  (`docs: research nineteenth recipe batch`); production — 53 recipes,
+  compatibility — 477/477, останній recipe —
+  `recipe-lime-coconut-chicken-msk`; marker —
+  `production-catalog-2026-07-27-batch-18`, schema v1, storage key
+  `dieta26.shopping.v1`.
 - Старт 9AK: чисте робоче дерево, гілка `master`, commit
   `9e93bfb3b3234a2fd3b42ca47b71e5ae5da5c6d4`
   (`feat: add eighteenth production recipe batch`); production — 53 recipes,
@@ -153,6 +168,40 @@ push, deploy і persistence migration не виконувалися.
   adaptations, marker — `production-catalog-2026-07-27-batch-15`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9AL — дев’ятнадцятий production-batch
+
+- Append-only імпортовано лише accepted B19-02
+  `recipe-easy-chicken-dumplings-myplate` /
+  `prostyi-kuriachyi-sup-z-kliotskamy` / «Простий курячий суп із кльоцками»
+  як source-original `soup`, `adaptations: []`. Збережено exact 2 servings,
+  приблизно 257 г на порцію, 4 кльоцки загалом / по 2 на порцію, усі quantities,
+  source-defined dash = 1/16 tsp, omitted optional 1/4 tsp soup salt і covered
+  15-minute endpoint без вигаданого часу, маси кльоцки чи температури.
+- Added ProductDefinition: `cooked-chicken-diced-unspecified`; reused:
+  `all-purpose-flour`, `water`, `chicken-broth-reduced-sodium`,
+  `black-pepper-ground`, `baking-powder`, `salt`, `milk-fat-free`. Лише flour
+  і broth розширено на exact source-native `cup`; mass↔volume conversion та
+  duplicate chicken-breast identity не створено.
+- Added RecipeSource `myplate-easy-chicken-dumplings`: USDA MyPlate /
+  University of Illinois Extension Service, exact HTTPS canonical URL,
+  `institutional_verified`, `culinary`, accessed 2026-07-28.
+- Exact vector I/C/I/C/C/N/I/I/I перенесено без reclassification. Final
+  C/I/N: №4 7/17/30, №5 15/30/9, №5п 2/22/30, №8 21/28/5, №9 14/29/11,
+  №10 28/11/15, №12 11/22/21, НЯК-загострення 1/19/34,
+  НЯК-ремісія 5/49/0. №5п лишився з 2 C, flare — з 1 C; compatible soup для
+  обох критичних профілів досі немає.
+- Production totals: 54 recipes, 486/486 compatibility; categories — main 15,
+  breakfast 10, soup 7, dessert 6, side 7, snack 2, drink 5, bakery 2;
+  vegetarian/chicken/fish = 40/7/7. Marker —
+  `production-catalog-2026-07-28-batch-19`; persistence schema v1 і
+  `dieta26.shopping.v1` незмінні.
+- `npm.cmd run format`, `format:check`, lint zero warnings, targeted catalog/UI
+  2 files / 97 tests, full 14 files / 247 tests, TypeScript/Vite/PWA build,
+  catalog integrity і 10-entry / 705.78 KiB precache успішні. Main chunk
+  700.17 kB має відомий non-blocking warning. Mobile/offline QA пропущено за
+  append-only data-import convention без regression signal.
+- Research Batch 20, push, deploy і persistence migration не виконувалися.
 
 ### Підетап 9AJ — вісімнадцятий production-batch
 

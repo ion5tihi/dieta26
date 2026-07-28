@@ -673,6 +673,20 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає source-original дитячу порцію, точний поділ спреду та cooked-through endpoint без адаптацій.',
   },
+  {
+    id: 'myplate-easy-chicken-dumplings',
+    title: 'Easy Chicken and Dumplings',
+    publisher: 'USDA MyPlate',
+    author: 'University of Illinois Extension Service',
+    url: 'https://www.myplate.gov/recipes/supplemental-nutrition-assistance-program-snap/easy-chicken-and-dumplings',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-28',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Wellness Ways Resource Book, University of Illinois Extension Service; опубліковано USDA MyPlate.',
+    notesUk:
+      'Production зберігає source-original формулу на 2 порції без optional 1/4 tsp солі для супу та без адаптацій.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -796,6 +810,7 @@ export const productionProducts = parseProductDefinitionCollection([
     'курячий бульйон зі зниженим вмістом натрію',
     'other',
     'ml',
+    ['ml', 'cup'],
   ),
   product('lemon-juice', 'лимонний сік', 'fruits', 'tsp', ['tsp', 'tbsp']),
   product('fennel-seeds', 'насіння фенхелю', 'spices', 'tsp'),
@@ -819,6 +834,7 @@ export const productionProducts = parseProductDefinitionCollection([
     'пшеничне борошно загального призначення',
     'grains',
     'tbsp',
+    ['tbsp', 'cup'],
   ),
   product('capers', 'каперси', 'vegetables', 'tsp'),
   product('cauliflower-head', 'головка цвітної капусти', 'vegetables', 'piece'),
@@ -1107,6 +1123,14 @@ export const productionProducts = parseProductDefinitionCollection([
     'кокосове молоко (жирність не визначена)',
     'dairy_alternatives',
     'cup',
+  ),
+  product(
+    'cooked-chicken-diced-unspecified',
+    'готова курятина, нарізана кубиками (частина не визначена)',
+    'poultry',
+    'cup',
+    ['cup'],
+    'Джерело визначає cooked diced chicken без уточнення частини туші; не агрегувати з сирою курячою грудкою.',
   ),
 ] satisfies ProductDefinition[]);
 
@@ -7146,6 +7170,146 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-easy-chicken-dumplings-myplate',
+    slug: 'prostyi-kuriachyi-sup-z-kliotskamy',
+    titleUk: 'Простий курячий суп із кльоцками',
+    summaryUk:
+      'Оригінальний густий курячий суп USDA MyPlate із чотирма кльоцками на дві порції.',
+    category: 'soup',
+    baseServings: 2,
+    yieldAmount: 2,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '2 порції приблизно по 257 г; 4 кльоцки загалом, по 2 на порцію.',
+    prepMinutes: 0,
+    cookMinutes: 15,
+    timeNotesUk:
+      'Джерело не вказує окремого часу підготовки; кльоцки готують під щільно закритою кришкою 15 хвилин.',
+    ingredients: [
+      ingredient(
+        'all-purpose-flour',
+        'Пшеничне борошно загального призначення для супу',
+        2,
+        'tbsp',
+        'grains',
+        { state: 'dry' },
+      ),
+      ingredient('water', 'Вода', 2, 'tbsp', 'other'),
+      ingredient(
+        'chicken-broth-reduced-sodium',
+        'Курячий бульйон зі зниженим вмістом натрію',
+        1,
+        'cup',
+        'other',
+      ),
+      ingredient(
+        'cooked-chicken-diced-unspecified',
+        'Готова курятина, нарізана кубиками',
+        1,
+        'cup',
+        'poultry',
+        {
+          state: 'cooked',
+          noteUk: 'Частину туші джерелом не визначено.',
+        },
+      ),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        0.0625,
+        'tsp',
+        'spices',
+        {
+          state: 'dry',
+          noteUk: 'Source quantity: 1 dash, визначений карткою як 1/16 tsp.',
+        },
+      ),
+      ingredient(
+        'all-purpose-flour',
+        'Пшеничне борошно загального призначення для кльоцок',
+        0.333333333333,
+        'cup',
+        'grains',
+        { state: 'dry' },
+      ),
+      ingredient('baking-powder', 'Розпушувач', 0.5, 'tsp', 'other', {
+        state: 'dry',
+      }),
+      ingredient('salt', 'Сіль для кльоцок', 0.25, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'milk-fat-free',
+        'Знежирене молоко для кльоцок',
+        2,
+        'tbsp',
+        'dairy',
+      ),
+    ],
+    stepsUk: [
+      'Вінчиком змішати 2 tbsp борошна для супу з 2 tbsp води до однорідності.',
+      'Поступово вмішати курячий бульйон і нагрівати, помішуючи, доки суміш не загусне.',
+      'Додати готову нарізану кубиками курятину та 1/16 tsp меленого чорного перцю.',
+      'В окремій мисці змішати 1/3 cup борошна для кльоцок, розпушувач і 1/4 tsp солі. Додати знежирене молоко та перемішати.',
+      'Сформувати рівно чотири столові ложки тіста й викласти їх на курячу суміш, що злегка кипить.',
+      'Щільно накрити кришкою та готувати на слабкому вогні 15 хвилин, не піднімаючи кришку.',
+      'Розділити на дві порції, по дві кльоцки на кожну.',
+    ],
+    technologyNotesUk: [
+      'Optional 1/4 tsp солі для супу прямо опущено; обов’язкові 1/4 tsp солі для кльоцок збережено.',
+      'Source-native tbsp, cup і tsp збережено без mass-to-volume conversion.',
+      '257 г — опублікована приблизна маса однієї порції, а не точна маса всього batch або окремої кльоцки.',
+      'Джерело наводить на порцію: 237 kcal, 4 г жиру, 24 г вуглеводів, 1 г клітковини, 26 г білка та 789 мг натрію.',
+    ],
+    warningsUk: [
+      'Оригінал містить пшеницю, молоко, готовий бульйон, сіль і чорний перець; compatibility не є персональною медичною рекомендацією.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'М’які варені курятина й кльоцки та 1 г клітковини допомагають механічно, але пшениця, молоко, бульйон і чорний перець не дають безумовного C.',
+      ],
+      [
+        'compatible',
+        'Пісна готова курятина, знежирене молоко, відсутність смаження та приготування під кришкою утворюють нежирний непідрум’янений суп.',
+      ],
+      [
+        'individual_tolerance',
+        'М’який нежирний метод допомагає, але готовий бульйон, тісто з рафінованого борошна, молоко й перець роблять страву менш нейтральною за наявні сумісні формули простої поленти та рису.',
+      ],
+      [
+        'compatible',
+        'Визначена порція на 237 kcal із 26 г білка та 4 г жиру підтримує контекстне порціонування без жирного соусу.',
+      ],
+      [
+        'compatible',
+        'Фіксовані 24 г вуглеводів, 26 г білка та відсутність доданого цукру утворюють відтворюваний змішаний прийом їжі.',
+      ],
+      [
+        'not_compatible',
+        'Опубліковані 789 мг натрію на порцію є істотним натрієвим навантаженням попри бульйон зі зниженим вмістом натрію та опущену необов’язкову сіль для супу.',
+      ],
+      [
+        'individual_tolerance',
+        'М’яка тепла текстура допомагає, але приправи бульйону та чорний перець лишаються стимулювальними чинниками.',
+      ],
+      [
+        'individual_tolerance',
+        'Низька клітковина й м’яка текстура допомагають, але пшениця, обов’язкове молоко, готовий бульйон і перець не дають обґрунтованого C під час загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'Пісна курятина й м’яка текстура можуть підходити, тоді як пшениця, молоко, бульйон і перець лишаються чинниками індивідуальної переносимості.',
+      ],
+    ]),
+    allergens: ['глютен', 'молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['myplate-easy-chicken-dumplings'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -7166,9 +7330,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 53) {
+  if (productionRecipes.length !== 54) {
     throw new Error(
-      'Production-каталог після batch 18 має містити рівно 53 рецепти.',
+      'Production-каталог після batch 19 має містити рівно 54 рецепти.',
     );
   }
 
