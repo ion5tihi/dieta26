@@ -646,6 +646,33 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає source-original Banana Bread Muffins: 12 мафінів, усі 12 інгредієнтів, 177°C, 20–25 хвилин і подвійний endpoint без адаптацій.',
   },
+  {
+    id: 'tamu-better-living-basics-rice-porridge',
+    title: 'Rice Porridge',
+    publisher: 'Texas A&M AgriLife Extension',
+    author: 'Texas A&M AgriLife Extension',
+    url: 'https://agrilifeextension.tamu.edu/wp-content/uploads/2025/04/Better-Living-Basics-Newsletter-February-2025_Compress.pdf',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-27',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Texas A&M AgriLife Extension.',
+    notesUk:
+      'Production зберігає source-original Rice Porridge на 8 порцій без optional sweetener і toppings та без адаптацій.',
+  },
+  {
+    id: 'nhs-scrambly-eggs-muffin',
+    title: 'Scrambly eggs on muffins recipe',
+    publisher: 'NHS Best Start in Life',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/best-start-in-life/baby/recipes-and-meal-ideas/scrambly-egg-on-muffins/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-27',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Best Start in Life.',
+    notesUk:
+      'Production зберігає source-original дитячу порцію, точний поділ спреду та cooked-through endpoint без адаптацій.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -669,7 +696,7 @@ function product(
 
 export const productionProducts = parseProductDefinitionCollection([
   product('rice-pudding-dry', 'рис для пудингу', 'grains', 'g'),
-  product('milk-whole', 'незбиране молоко', 'dairy', 'ml'),
+  product('milk-whole', 'незбиране молоко', 'dairy', 'ml', ['ml', 'tbsp']),
   product('sugar-caster', 'дрібний цукор', 'other', 'g'),
   product('vanilla-pod', 'стручок ванілі', 'spices', 'piece'),
   product(
@@ -687,7 +714,7 @@ export const productionProducts = parseProductDefinitionCollection([
   product('turmeric-ground', 'мелена куркума', 'spices', 'tsp'),
   product('nutmeg-ground', 'мелений мускатний горіх', 'spices', 'tsp'),
   product('ginger-fresh', 'свіжий імбир', 'spices', 'tsp', ['tsp', 'g']),
-  product('water', 'вода', 'other', 'ml', ['ml', 'l']),
+  product('water', 'вода', 'other', 'ml', ['ml', 'l', 'cup', 'tbsp']),
   product('onion-yellow', 'ріпчаста цибуля', 'vegetables', 'piece'),
   product('pumpkin-puree', 'гарбузове пюре', 'vegetables', 'g'),
   product(
@@ -742,7 +769,7 @@ export const productionProducts = parseProductDefinitionCollection([
     'tbsp',
     'g',
   ]),
-  product('milk-low-fat', 'нежирне молоко', 'dairy', 'ml'),
+  product('milk-low-fat', 'нежирне молоко', 'dairy', 'ml', ['ml', 'cup']),
   product('semolina-durum', 'манна крупа з твердої пшениці', 'grains', 'g'),
   product('sugar-granulated', 'цукор-пісок', 'other', 'tbsp', ['tbsp', 'tsp']),
   product('butter', 'вершкове масло', 'oils', 'tbsp', ['tbsp', 'tsp', 'cup']),
@@ -1043,6 +1070,42 @@ export const productionProducts = parseProductDefinitionCollection([
     'banana-overripe-mashed',
     'перестиглий банан, розім’ятий у пюре',
     'fruits',
+    'cup',
+  ),
+  product(
+    'white-rice-unspecified',
+    'білий рис (сорт не визначено)',
+    'grains',
+    'cup',
+  ),
+  product('vegetable-oil-spread', 'спред на рослинній олії', 'oils', 'tsp'),
+  product('cherry-tomato', 'помідор чері', 'vegetables', 'piece'),
+  product(
+    'mushroom-unspecified',
+    'гриб (вид не визначено)',
+    'vegetables',
+    'piece',
+  ),
+  product(
+    'yoghurt-plain-full-fat',
+    'натуральний жирний йогурт',
+    'dairy',
+    'tbsp',
+  ),
+  product('english-muffin-white', 'білий англійський мафін', 'bakery', 'piece'),
+  product('coriander-ground', 'мелений коріандр', 'spices', 'tsp'),
+  product(
+    'soy-sauce-low-sodium',
+    'соєвий соус зі зниженим вмістом натрію',
+    'other',
+    'tbsp',
+  ),
+  product('sugar-unspecified', 'цукор (вид не визначено)', 'other', 'tbsp'),
+  product('curry-powder', 'порошок карі', 'spices', 'tsp'),
+  product(
+    'coconut-milk-unspecified-fat',
+    'кокосове молоко (жирність не визначена)',
+    'dairy_alternatives',
     'cup',
   ),
 ] satisfies ProductDefinition[]);
@@ -6756,6 +6819,333 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-rice-porridge-tamu',
+    slug: 'rysova-kasha-tamu',
+    titleUk: 'Рисова каша на воді з молоком',
+    summaryUk:
+      'Оригінальна рисова каша Texas A&M AgriLife Extension із білого рису, води та невеликої кількості нежирного молока.',
+    category: 'breakfast',
+    baseServings: 8,
+    yieldAmount: 8,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '8 порцій.',
+    prepMinutes: 0,
+    cookMinutes: 20,
+    timeNotesUk:
+      'Джерело не вказує окремого часу підготовки; після закипання є два послідовні етапи по 10 хвилин.',
+    ingredients: [
+      ingredient('white-rice-unspecified', 'Білий рис', 2, 'cup', 'grains', {
+        state: 'dry',
+        noteUk: 'Сорт білого рису джерелом не визначено.',
+      }),
+      ingredient('salt', 'Сіль', 0.5, 'tsp', 'spices', { state: 'dry' }),
+      ingredient('water', 'Вода', 8, 'cup', 'other', {
+        noteUk: 'Source total: 6 cups на першому етапі та 2 cups на другому.',
+      }),
+      ingredient('milk-low-fat', 'Нежирне молоко', 0.5, 'cup', 'dairy'),
+    ],
+    stepsUk: [
+      'З’єднати білий рис, сіль і 6 cups води у середній каструлі без кришки та довести до кипіння на середньо-сильному вогні.',
+      'Після закипання готувати 10 хвилин, час від часу перемішуючи.',
+      'Додати решту 2 cups води та нежирне молоко; готувати ще 10 хвилин, часто перемішуючи.',
+    ],
+    technologyNotesUk: [
+      'Optional 1 tsp sugar або sweetener на порцію та fruit/nut toppings прозоро не входять до обраної source-original гілки.',
+      'Source-native cups і teaspoon збережено без volume-to-mass conversion.',
+      'Endpoint джерела — завершення двох послідовних 10-хвилинних етапів після доведення суміші до кипіння.',
+    ],
+    warningsUk: [
+      'Оригінал містить коров’яче нежирне молоко; compatibility не є персональною медичною рекомендацією.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Розварений рафінований рис механічно м’який, але обов’язкове молоко лишається індивідуальним чинником.',
+      ],
+      [
+        'compatible',
+        'Варена, не смажена, нежирна формула з малою виміряною кількістю солі та без optional цукру.',
+      ],
+      [
+        'compatible',
+        'М’яка каша переважно на воді містить лише 1 tbsp нежирного молока на порцію, без підсмажування, спецій чи доданого жиру.',
+      ],
+      [
+        'individual_tolerance',
+        'Точна порція 1/8 допомагає, але рисовий крохмаль усе одно залежить від контексту прийому їжі.',
+      ],
+      [
+        'individual_tolerance',
+        'У фіксованій гілці немає доданого цукру, але 1/4 cup сухого білого рису на порцію є концентрованим крохмалем.',
+      ],
+      [
+        'compatible',
+        'На порцію припадає лише 1/16 tsp солі, без солоного бульйону чи соусу.',
+      ],
+      [
+        'compatible',
+        'Тепла проста варена каша не містить кофеїну, кислоти чи спецій.',
+      ],
+      [
+        'individual_tolerance',
+        'Рафінований м’який рис допомагає, але обов’язкове коров’яче молоко з лактозою не дає безумовного C під час загострення.',
+      ],
+      [
+        'compatible',
+        'Визначена м’яка низьковолокниста порція без optional цукру й toppings є нейтральною формулою для ремісії.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['tamu-better-living-basics-rice-porridge'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-scrambly-eggs-muffin-nhs',
+    slug: 'yaiechnia-z-bilym-mafinom',
+    titleUk: 'Яєчня з м’якими овочами та білим мафіном',
+    summaryUk:
+      'Оригінальна дитяча порція NHS: яйце, м’які помідори й гриби та смужки підсмаженого білого англійського мафіна.',
+    category: 'breakfast',
+    baseServings: 1,
+    yieldAmount: 1,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '1 порція для дитини віком 7–9 місяців.',
+    prepMinutes: 5,
+    cookMinutes: 10,
+    timeNotesUk:
+      'Джерело вказує 5 хвилин підготовки та 10 хвилин приготування.',
+    ingredients: [
+      ingredient('egg', 'Куряче яйце', 1, 'piece', 'eggs', { state: 'raw' }),
+      ingredient('milk-whole', 'Жирне молоко', 1, 'tbsp', 'dairy'),
+      ingredient('cherry-tomato', 'Помідори чері', 2, 'piece', 'vegetables', {
+        noteUk: 'Розрізати на чотири частини.',
+      }),
+      ingredient('mushroom-unspecified', 'Гриби', 2, 'piece', 'vegetables', {
+        noteUk: 'Нарізати; вид джерелом не визначено.',
+      }),
+      ingredient(
+        'vegetable-oil-spread',
+        'Спред на рослинній олії',
+        1,
+        'tsp',
+        'oils',
+        { noteUk: 'Половина для яйця, решта для мафіна.' },
+      ),
+      ingredient(
+        'yoghurt-plain-full-fat',
+        'Натуральний жирний йогурт',
+        0.5,
+        'tbsp',
+        'dairy',
+      ),
+      ingredient(
+        'english-muffin-white',
+        'Білий англійський мафін',
+        0.333333333333,
+        'piece',
+        'bakery',
+      ),
+      ingredient('water', 'Вода', 2, 'tbsp', 'other', {
+        noteUk: 'Виміряна технологічна вода для помідорів і грибів.',
+      }),
+    ],
+    stepsUk: [
+      'Розбити яйце в миску, додати жирне молоко й збити виделкою.',
+      'Налити 2 tbsp води в каструлю, додати помідори та гриби й обережно нагрівати 2–3 хвилини, часто перемішуючи, доки овочі не стануть м’якими; відкласти.',
+      'У сковороді з антипригарним покриттям розтопити половину спреду. Додати яйце й перемішувати на малому-середньому вогні 1–2 хвилини, доки яйце не приготується повністю.',
+      'Зняти яйце з вогню, вмішати йогурт до гладкої суміші та відкласти.',
+      'Злегка підсмажити мафін під грилем, намастити рештою спреду й нарізати смужками; подати з м’якими овочами та яйцем.',
+    ],
+    technologyNotesUk: [
+      'Source context — одна порція для дитини 7–9 місяців; цей контекст збережено.',
+      'Точний 1 tsp спреду ділиться навпіл між яйцем і мафіном.',
+      'Endpoints джерела: помідори й гриби м’які, яйце повністю приготовлене.',
+    ],
+    warningsUk: [
+      'Для дитячої порції джерело вимагає повністю приготувати яйце.',
+      'Рецепт містить яйце, молочні продукти та пшеницю.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Яйце м’яке, але гриби, помідори, молочні продукти й toast додають змішану текстуру та стимуляцію.',
+      ],
+      [
+        'individual_tolerance',
+        'Страва не смажиться у фритюрі, але ціле яйце, жирні молочні продукти й спред не дають безумовного C.',
+      ],
+      [
+        'individual_tolerance',
+        'Мала порція й м’яке яйце допомагають, але кілька жирних і молочних компонентів та підсмажений хліб потребують переносимості.',
+      ],
+      [
+        'compatible',
+        'Одна фіксована мала порція з яйцем, овочами й лише 1/3 мафіна підтримує контекстний контроль енергії.',
+      ],
+      [
+        'compatible',
+        'Контрольована частка хліба, білок і відсутність доданого цукру утворюють визначений змішаний прийом їжі.',
+      ],
+      [
+        'individual_tolerance',
+        'Доданої солі немає, але натрій конкретного мафіна джерелом не визначено.',
+      ],
+      [
+        'individual_tolerance',
+        'Помідор, гриб і підсмажений компонент можуть стимулювати індивідуально.',
+      ],
+      [
+        'individual_tolerance',
+        'М’яке яйце допомагає, але гриби, помідори, молочні продукти й toast не є однаково м’якою формулою для загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'Змішаний склад із молочних продуктів, яйця, пшениці й овочів лишається індивідуальним попри малу порцію.',
+      ],
+    ]),
+    allergens: ['глютен', 'молоко', 'яйця'],
+    lactoseStatus: 'contains',
+    sourceIds: ['nhs-scrambly-eggs-muffin'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-lime-coconut-chicken-msk',
+    slug: 'kuriache-file-laim-kokos',
+    titleUk: 'Куряче філе з лаймом і кокосовим молоком',
+    summaryUk:
+      'Оригінальне куряче філе Memorial Sloan Kettering Cancer Center у маринаді з лаймом, кокосовим молоком, соєвим соусом і спеціями.',
+    category: 'main',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції.',
+    prepMinutes: 0,
+    cookMinutes: 0,
+    timeNotesUk:
+      'Курятину маринують 1–2 години; джерело не вказує повного часу обсмажування.',
+    temperatureC: 74,
+    ingredients: [
+      ingredient(
+        'chicken-breast-boneless-skinless',
+        'Курячі грудки без кістки та шкіри',
+        907.18474,
+        'g',
+        'poultry',
+        {
+          state: 'raw',
+          noteUk:
+            'Source quantity: 2 lb; масу нормалізовано в межах mass family.',
+        },
+      ),
+      ingredient('vegetable-oil', 'Рослинна олія', 3, 'tbsp', 'oils'),
+      ingredient('lime', 'Лайм разом із цедрою', 1, 'piece', 'fruits', {
+        state: 'whole',
+        noteUk: 'Цедра й authored wedges походять з одного виміряного лайма.',
+      }),
+      ingredient('cumin-ground', 'Мелений кумин', 1, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('coriander-ground', 'Мелений коріандр', 1.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'soy-sauce-low-sodium',
+        'Соєвий соус зі зниженим вмістом натрію',
+        2,
+        'tbsp',
+        'other',
+      ),
+      ingredient('kosher-salt', 'Кошерна сіль', 1.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('sugar-unspecified', 'Цукор', 2, 'tbsp', 'other', {
+        state: 'dry',
+        noteUk: 'Вид цукру джерелом не визначено.',
+      }),
+      ingredient('curry-powder', 'Порошок карі', 2, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'coconut-milk-unspecified-fat',
+        'Кокосове молоко',
+        0.5,
+        'cup',
+        'dairy_alternatives',
+        { noteUk: 'Жирність джерелом не визначена.' },
+      ),
+      ingredient('coriander-fresh', 'Свіжий коріандр', 4, 'tbsp', 'herbs', {
+        state: 'raw',
+        noteUk: 'Подрібнити для garnish.',
+      }),
+    ],
+    stepsUk: [
+      'Відбити курячі грудки між аркушами вощеного паперу до товщини приблизно 1/8 inch.',
+      'Змішати курятину з олією, цедрою лайма, кумином, меленим коріандром, соєвим соусом, сіллю, цукром, карі та кокосовим молоком.',
+      'Накрити й поставити в холодильник на 1–2 години.',
+      'Відокремити курятину від маринаду, зберігши обидві частини.',
+      'На гарячій sauté pan, grill pan або чавунній сковороді підрум’янити курятину з обох боків до внутрішньої температури 165°F (74°C).',
+      'Перелити маринад у каструлю й довести до кипіння. Зменшити вогонь і кип’ятити на малому вогні 2 хвилини, перемішуючи, щоб не пригорів.',
+      'Подати із соусом, подрібненим свіжим коріандром і часточками виміряного лайма.',
+    ],
+    technologyNotesUk: [
+      'Source-native spoon/cup/piece quantities збережено; 2 lb курятини нормалізовано лише в межах mass family до 907.18474 г.',
+      'Food-safety endpoints збережено: центр курятини 165°F/74°C, зарезервований сирий маринад доведений до кипіння й simmered 2 хвилини.',
+    ],
+    warningsUk: [
+      'Сирий маринад після контакту з курятиною обов’язково потрібно прокип’ятити й готувати ще 2 хвилини.',
+      'Оригінал містить сою, кокосове молоко, сіль, доданий цукор, лайм і спеції; склад не адаптовано.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Лайм, карі, кумин, коріандр, соєвий соус і підрум’янена поверхня суперечать механічно та хімічно м’якому історичному патерну.',
+      ],
+      [
+        'individual_tolerance',
+        'Пісна курятина й безпечний endpoint допомагають, але олія, кокосове молоко, кислота та спеції обмежують універсальну сумісність.',
+      ],
+      [
+        'not_compatible',
+        'Олія й кокосовий жир, кислота, цукор, соєвий соус, спеції та підрум’янення істотно менш нейтральні за м’яку післягостру формулу.',
+      ],
+      [
+        'compatible',
+        'Визначена порція пісного білка й виміряний соус без кляру підтримують контекстне використання.',
+      ],
+      [
+        'individual_tolerance',
+        'Доданий цукор виміряний і поділений на порції, але солодкий соус із кокосом та соєю потрібно враховувати в прийомі їжі.',
+      ],
+      [
+        'not_compatible',
+        'Кошерна сіль разом із low-sodium соєвим соусом усе одно створюють концентрований натрієвий чинник.',
+      ],
+      [
+        'not_compatible',
+        'Карі, кумин, коріандр, лайм і соєвий соус є виразно стимулювальними.',
+      ],
+      [
+        'not_compatible',
+        'Підрум’янена курятина з кислотою, спеціями, соєю й кокосовим жиром не є нейтральною формулою для загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'Пісний білок може підходити, але лайм, спеції, соя й кокос лишаються особистими тригерами.',
+      ],
+    ]),
+    allergens: ['соя'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['msk-low-fiber-diet'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -6776,9 +7166,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 50) {
+  if (productionRecipes.length !== 53) {
     throw new Error(
-      'Production-каталог після batch 17 має містити рівно 50 рецептів.',
+      'Production-каталог після batch 18 має містити рівно 53 рецепти.',
     );
   }
 

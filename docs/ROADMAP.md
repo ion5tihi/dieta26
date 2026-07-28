@@ -676,6 +676,36 @@ RecipeSource registry, tests, UI, shopping, persistence і PWA не змінен
 Production Recipe Batch 18 для трьох accepts; Research Batch 19, push і deploy
 не починати.
 
+### Підетап 9AJ. Production-імпорт Recipe Batch 18
+
+Статус: завершено 2026-07-28. Append-only імпортовано B18-01 Rice Porridge,
+B18-03 Scrambly Eggs on Muffins і B18-07 Lime and Coconut Chicken як
+`recipe-rice-porridge-tamu`, `recipe-scrambly-eggs-muffin-nhs` і
+`recipe-lime-coconut-chicken-msk`. Exact source yields 8/1/4, quantities,
+process endpoints та research compatibility vectors збережено; усі recipes
+`original`, adaptations відсутні. Дев’ять hold candidates не імпортовано.
+
+Додано 11 exact ProductDefinition, reused 11. Лише `water` розширено на
+`cup`/`tbsp`, `milk-whole` на `tbsp`, `milk-low-fat` на `cup`; conversion між
+mass і volume не виконувалася. Додано дві `institutional_verified` sources
+Texas A&M AgriLife Extension і NHS; existing `msk-low-fiber-diet` reused exact.
+
+Production totals — 53 recipes і 477/477. Categories: main 15, breakfast 10,
+soup 6, dessert 6, side 7, snack 2, drink 5, bakery 2;
+vegetarian/chicken/fish = 40/6/7. Final C/I/N: №4 7/16/30, №5 14/30/9,
+№5п 2/21/30, №8 20/28/5, №9 13/29/11, №10 28/11/14, №12 11/21/21,
+НЯК-загострення 1/18/34, НЯК-ремісія 5/48/0. B18-01 створив другий C для №5п
+і перший compatible breakfast; flare C лишився 1 та лише у side.
+
+Structural fingerprints підтвердили незмінність previous 50 recipes, 450
+compatibility records, усіх старих sources і всіх products крім трьох exact
+allowed-unit expansions. Marker — `production-catalog-2026-07-27-batch-18`;
+persistence schema v1 і storage key `dieta26.shopping.v1` незмінні. Format,
+lint, 14 files / 243 tests, typecheck/build, catalog integrity і PWA precache
+10 entries / 698.59 KiB успішні; mobile/offline QA пропущено для append-only
+data import без regression signal. Production Batch 18 завершено. Research
+Batch 19, push, deploy і persistence migration не виконувалися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

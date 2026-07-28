@@ -1,32 +1,37 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-07-27.
+Останнє оновлення: 2026-07-28.
 
 ## Поточний етап
 
-Підетап 9AI. Документальне дослідження Recipe Batch 18.
+Підетап 9AJ. Production-імпорт Recipe Batch 18.
 
-Статус: завершено 2026-07-27. На baseline 50 production recipes і 450/450
-compatibility records перераховано category/dietary-direction/profile gaps.
-Перевірено 12 нових canonical identities на 11 distinct URL Texas A&M
-AgriLife Extension, NHS, UCLA Health, MSK, Mayo Clinic і USC. Результат:
-3 `accept`, 9 `hold`, 0 `reject`.
+Статус: завершено 2026-07-28. Append-only імпортовано рівно три accepts:
+B18-01 Rice Porridge, B18-03 Scrambly Eggs on Muffins і B18-07 Lime and
+Coconut Chicken. Усі три source-original, без adaptations; 9 hold candidates
+не імпортовано. Production — 53 recipes і 477/477 compatibility records.
 
-Shortlist: B18-01 Rice Porridge, B18-03 Scrambly Eggs on Muffins і B18-07
-Lime and Coconut Chicken. Prospective compatibility — 27/27, aggregate C/I/N
-= 8/14/5. B18-01 має vector I/C/C/I/I/C/C/I/C і єдиний додає critical C:
-№5п 1→2 та першу compatible category `breakfast`; mandatory reduced-fat milk
-лишає НЯК-загострення на I. Інші accepts не створюють нового C для №5п або
-flare.
+B18-01 створив другий №5п-compatible recipe та перший compatible `breakfast`
+цього профілю. НЯК-загострення лишилося на одному C, представленому тільки
+existing `side`. Categories: main 15, breakfast 10, soup 6, dessert 6, side 7,
+snack 2, drink 5, bakery 2; vegetarian/chicken/fish = 40/6/7. Marker —
+`production-catalog-2026-07-27-batch-18`; schema v1 і storage key
+`dieta26.shopping.v1` незмінні.
 
-Production лишився 50 recipes і 450/450; marker
-`production-catalog-2026-07-27-batch-17`, schema v1 і storage key
-`dieta26.shopping.v1` незмінні. Production Batch 18, Research Batch 19,
-production data/code, push і deploy не виконувалися. Наступним може бути лише
-окремо санкціонований Production Recipe Batch 18 для трьох accepts.
+Production Batch 18 завершено. Remaining gaps: НЯК-flare має лише один C у
+`side`; vegetarian main = 2/15, strict-legume-led main = 0/15,
+tofu/soy-led main = 0/15, tofu/soy catalog-wide = 2/53. Research Batch 19 не
+починався; push, deploy і persistence migration не виконувалися.
 
 ## Стартова точка
 
+- Старт 9AJ: чисте робоче дерево, гілка `master`, commit
+  `0a56546388ed20d39fd8c1b1f448235cdbc689e3`
+  (`docs: research eighteenth recipe batch`); production — 50 recipes,
+  compatibility — 450/450, останній recipe —
+  `recipe-banana-bread-muffins-msk`; marker —
+  `production-catalog-2026-07-27-batch-17`, schema v1, storage key
+  `dieta26.shopping.v1`.
 - Старт 9AI: чисте робоче дерево, гілка `master`, commit
   `e82a36ad550ed48fcd4e67bed3dc4bf4e169d459`
   (`feat: add seventeenth production recipe batch`); production — 50 recipes,
@@ -140,6 +145,48 @@ production data/code, push і deploy не виконувалися. Наступ
   adaptations, marker — `production-catalog-2026-07-27-batch-15`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9AJ — вісімнадцятий production-batch
+
+- Append-only у research-порядку додано B18-01
+  `recipe-rice-porridge-tamu` / `rysova-kasha-tamu`, B18-03
+  `recipe-scrambly-eggs-muffin-nhs` / `yaiechnia-z-bilym-mafinom` і B18-07
+  `recipe-lime-coconut-chicken-msk` / `kuriache-file-laim-kokos`. Збережено
+  exact yields 8/1/4, 4/8/11 ingredients, два 10-хвилинні етапи, NHS
+  cooked-through endpoint і MSK 165°F/74°C + boiled/simmered marinade.
+- Added ProductDefinition: `white-rice-unspecified`, `vegetable-oil-spread`,
+  `cherry-tomato`, `mushroom-unspecified`, `yoghurt-plain-full-fat`,
+  `english-muffin-white`, `coriander-ground`, `soy-sauce-low-sodium`,
+  `sugar-unspecified`, `curry-powder`, `coconut-milk-unspecified-fat`. Reused:
+  `water`, `salt`, `milk-low-fat`, `egg`, `milk-whole`,
+  `chicken-breast-boneless-skinless`, `vegetable-oil`, `lime`,
+  `cumin-ground`, `kosher-salt`, `coriander-fresh`.
+- Єдині allowed-unit expansions: `water` + `cup`/`tbsp`, `milk-whole` +
+  `tbsp`, `milk-low-fat` + `cup`. 2 lb курятини нормалізовано лише в mass
+  family до 907.18474 г; mass↔volume conversion не застосовано.
+- Added RecipeSource: `tamu-better-living-basics-rice-porridge` і
+  `nhs-scrambly-eggs-muffin`, обидва `institutional_verified` з exact
+  canonical URL. Existing `msk-low-fiber-diet` reused без зміни чи дубліката.
+- Exact vectors: I/C/C/I/I/C/C/I/C; I/I/I/C/C/I/I/I/I;
+  N/I/N/C/I/N/N/N/I. Final C/I/N: №4 7/16/30, №5 14/30/9,
+  №5п 2/21/30, №8 20/28/5, №9 13/29/11, №10 28/11/14,
+  №12 11/21/21, НЯК-загострення 1/18/34, НЯК-ремісія 5/48/0; кожен рядок = 53.
+- Production totals: 53 recipes, 477/477; categories — main 15, breakfast 10,
+  soup 6, dessert 6, side 7, snack 2, drink 5, bakery 2;
+  vegetarian/chicken/fish = 40/6/7. Marker —
+  `production-catalog-2026-07-27-batch-18`; persistence schema v1 і
+  `dieta26.shopping.v1` незмінні.
+- Structural fingerprints: previous 50 recipes `6462fd64`, 450 compatibility
+  `463571aa`, all previous RecipeSource `7569da7b`; normalized previous
+  ProductDefinition `8943c776` після віднімання лише трьох дозволених unit
+  expansions. Нові recipes/products/sources appended.
+- Format, format check, lint, focused catalog integrity 79/79, full suite
+  14 files / 243 tests, TypeScript/production build та PWA precache 10 entries
+  / 698.59 KiB успішні; main chunk 692.81 kB має той самий відомий
+  non-blocking large-chunk warning. Mobile/offline browser QA пропущено: зміна
+  append-only data/count assertions, повний suite, shopping/integrity та PWA
+  build не дали runtime regression signal.
+- Research Batch 19, push, deploy і persistence migration не виконувалися.
 
 ### Підетап 9AI — вісімнадцятий research-batch
 
