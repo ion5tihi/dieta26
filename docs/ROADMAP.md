@@ -837,6 +837,37 @@ I/I/I/C/C/C/I/I/I. Жоден accept не закриває critical gap для �
 інваріанти не змінено; Production Batch 20, Research Batch 22, push і deploy не
 виконувалися.
 
+### Підетап 9AP. Production-імпорт Recipe Batch 20
+
+Статус: завершено 2026-07-29. Після exact checkpoint і повторного відкриття
+canonical BWH/AHS/MSK sources підтверджено незмінність Research Batch 21
+formulas. Append-only імпортовано рівно accepted B21-01, B21-02 і B21-03 як
+source-original `main`, `side` і `soup`; 9 hold candidates не імпортовано.
+
+Додано 3 `institutional_verified` RecipeSource entries і 7 exact
+ProductDefinition identities. Reused 10 products; лише `onion-yellow` та
+`leek` отримали exact source-native `cup` і `tbsp`. Mass↔volume
+conversion, formula adaptations, duplicate products і schema expansion
+відсутні.
+
+Compatibility matrix перенесено 27/27 без reclassification: B21-01
+N/I/N/C/C/I/I/N/I, B21-02 I/N/N/N/I/N/I/I/I, B21-03
+I/I/I/C/C/C/I/I/I. Попереднє очікування №5п 2/25/30 було арифметичною
+помилкою: **2/23/29 + N + N + I = 2/24/31**. Жодного audited vector не
+змінено.
+
+Production totals — 57 recipes і 513/513. Categories: main 16, breakfast 10,
+soup 8, dessert 6, side 8, snack 2, drink 5, bakery 2. Final C/I/N: №4
+7/20/30, №5 15/32/10, №5п 2/24/31, №8 23/28/6, №9 16/30/11, №10 28/12/17,
+№12 11/25/21, НЯК-загострення 1/22/34, НЯК-ремісія 5/52/0.
+
+Marker — `production-catalog-2026-07-29-batch-20`; persistence schema v1 і
+storage key `dieta26.shopping.v1` незмінні. Format write/check, lint zero
+warnings, focused 2 files / 105 tests, full 14 files / 255 tests, production/PWA
+build, catalog integrity, shopping scaling/aggregation і 10-entry / 724.75 KiB
+precache успішні; large-chunk warning non-blocking. Research Batch 22, push,
+deploy і migration не виконувалися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

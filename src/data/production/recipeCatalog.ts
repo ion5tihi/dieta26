@@ -687,6 +687,48 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає source-original формулу на 2 порції без optional 1/4 tsp солі для супу та без адаптацій.',
   },
+  {
+    id: 'bwh-baked-stuffed-chicken-spinach-goat-cheese',
+    title: 'Baked Stuffed Chicken with Spinach and Goat Cheese',
+    publisher: 'Brigham and Women’s Hospital',
+    author: 'BWH Pavilion',
+    url: 'https://www.brighamandwomens.org/patients-and-families/meals-and-nutrition/bwh-nutrition-and-wellness-hub/recipes/baked-stuffed-chicken-with-spinach',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-29',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: BWH Pavilion, Brigham and Women’s Hospital.',
+    notesUk:
+      'Production зберігає source-original формулу на 2 порції, підрум’янення, 20-хвилинне запікання та endpoint 165°F без адаптацій.',
+  },
+  {
+    id: 'ahs-creamy-mashed-potatoes',
+    title: 'Creamy Mashed Potatoes',
+    publisher: 'Alberta Health Services',
+    author: 'Alberta Health Services Nutrition Services',
+    url: 'https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-hcp-creamy-mashed-potatoes.pdf',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-29',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Alberta Health Services Nutrition Services.',
+    notesUk:
+      'Production зберігає source-original формулу на 3 порції по 1 cup/268 г, one-pot cream cooking і cheddar endpoint без адаптацій.',
+  },
+  {
+    id: 'msk-sweet-potato-leek-soup',
+    title: 'Sweet Potato and Leek Soup',
+    publisher: 'Memorial Sloan Kettering Cancer Center',
+    author: 'Memorial Sloan Kettering Cancer Center',
+    url: 'https://www.mskcc.org/nutrition-cancer/recipes/sweet-potato-and-leek-soup',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-29',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Memorial Sloan Kettering Cancer Center.',
+    notesUk:
+      'Production зберігає source-original fresh-steamed sweet-potato formula на 6 порцій і double-purée sequence; optional pumpkin oil виключено.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -729,7 +771,10 @@ export const productionProducts = parseProductDefinitionCollection([
   product('nutmeg-ground', 'мелений мускатний горіх', 'spices', 'tsp'),
   product('ginger-fresh', 'свіжий імбир', 'spices', 'tsp', ['tsp', 'g']),
   product('water', 'вода', 'other', 'ml', ['ml', 'l', 'cup', 'tbsp']),
-  product('onion-yellow', 'ріпчаста цибуля', 'vegetables', 'piece'),
+  product('onion-yellow', 'ріпчаста цибуля', 'vegetables', 'piece', [
+    'piece',
+    'cup',
+  ]),
   product('pumpkin-puree', 'гарбузове пюре', 'vegetables', 'g'),
   product(
     'vegetable-broth-unsalted',
@@ -838,7 +883,7 @@ export const productionProducts = parseProductDefinitionCollection([
   ),
   product('capers', 'каперси', 'vegetables', 'tsp'),
   product('cauliflower-head', 'головка цвітної капусти', 'vegetables', 'piece'),
-  product('leek', 'цибуля-порей', 'vegetables', 'piece'),
+  product('leek', 'цибуля-порей', 'vegetables', 'piece', ['piece', 'tbsp']),
   product(
     'chicken-breast-bone-in-skinless',
     'куряча грудка без шкіри, на кістці',
@@ -1131,6 +1176,33 @@ export const productionProducts = parseProductDefinitionCollection([
     'cup',
     ['cup'],
     'Джерело визначає cooked diced chicken без уточнення частини туші; не агрегувати з сирою курячою грудкою.',
+  ),
+  product('goat-cheese', 'козячий сир', 'dairy', 'g'),
+  product(
+    'mrs-dash-seasoning-unspecified',
+    'суміш приправ Mrs. Dash (варіант не визначено)',
+    'spices',
+    'tsp',
+  ),
+  product('skim-milk-powder', 'сухе знежирене молоко', 'dairy', 'cup'),
+  product('half-and-half-cream', 'вершки half-and-half', 'dairy', 'cup'),
+  product(
+    'cheddar-cheese-grated-unspecified',
+    'тертий сир чедер (вид не визначено)',
+    'dairy',
+    'cup',
+  ),
+  product(
+    'sweet-potato-medium-steamed',
+    'середній батат, приготований на парі',
+    'vegetables',
+    'piece',
+  ),
+  product(
+    'vegetable-stock-unspecified',
+    'овочевий бульйон (вміст натрію не визначено)',
+    'other',
+    'cup',
   ),
 ] satisfies ProductDefinition[]);
 
@@ -7313,6 +7385,367 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-baked-stuffed-chicken-spinach-goat-cheese-bwh',
+    slug: 'zapechena-kuriacha-hrudka-zi-shpynatom-i-koziachym-syrom',
+    titleUk: 'Запечена куряча грудка зі шпинатом і козячим сиром',
+    summaryUk:
+      'Оригінальна фарширована куряча грудка Brigham and Women’s Hospital зі шпинатом, цибулею та козячим сиром.',
+    category: 'main',
+    baseServings: 2,
+    yieldAmount: 2,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '2 порції, по одній курячій грудці масою 6 oz.',
+    prepMinutes: 0,
+    cookMinutes: 20,
+    timeNotesUk:
+      'Джерело не вказує окремого часу підготовки; після підрум’янення грудки запікають приблизно 20 хвилин.',
+    temperatureC: 74,
+    ingredients: [
+      ingredient(
+        'chicken-breast-boneless-skinless',
+        'Курячі грудки без кістки та шкіри',
+        340.19424,
+        'g',
+        'poultry',
+        {
+          state: 'raw',
+          noteUk:
+            'Source quantity: 2 грудки по 6 oz; загальну масу нормалізовано в межах mass family.',
+        },
+      ),
+      ingredient('goat-cheese', 'Козячий сир', 28.34952, 'g', 'dairy', {
+        noteUk: 'Source quantity: 1 oz.',
+      }),
+      ingredient('spinach', 'Молодий шпинат', 85.04856, 'g', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Source quantity: 3 oz.',
+      }),
+      ingredient(
+        'onion-yellow',
+        'Нарізана ріпчаста цибуля',
+        0.125,
+        'cup',
+        'vegetables',
+        { state: 'raw' },
+      ),
+      ingredient(
+        'mrs-dash-seasoning-unspecified',
+        'Суміш приправ Mrs. Dash',
+        1,
+        'tsp',
+        'spices',
+        { state: 'dry', noteUk: 'Варіант суміші джерелом не визначено.' },
+      ),
+      ingredient('olive-oil', 'Оливкова олія', 2, 'tsp', 'oils'),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 375°F (приблизно 190°C). Відбити курячі грудки між шарами плівки до товщини 1/4 inch.',
+      'Пасерувати шпинат і цибулю в 1 tsp оливкової олії та охолодити до кімнатної температури.',
+      'Ретельно змішати шпинат із козячим сиром.',
+      'Викласти начинку в центр грудок і скласти курятину поверх начинки.',
+      'Нагріти решту 1 tsp оливкової олії на середньому вогні, покласти грудки швом донизу та швидко підрум’янити зверху й знизу.',
+      'Завершити приготування в духовці при 375°F приблизно 20 хвилин, доки внутрішня температура не досягне 165°F (74°C).',
+    ],
+    technologyNotesUk: [
+      'Source-native 6 oz, 1 oz і 3 oz нормалізовано лише в межах mass family за чинним точним коефіцієнтом 28.34952 г/oz.',
+      'Дві чайні ложки олії розподілено за source sequence: 1 tsp для шпинату й цибулі та 1 tsp для підрум’янення курятини.',
+    ],
+    warningsUk: [
+      'Курятина має досягти внутрішньої температури 165°F (74°C).',
+      'Оригінал містить козячий сир, цибулю, шпинат, приправу й підрум’янення; склад не адаптовано.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Ціла підрум’янена фарширована грудка зі шпинатом, цибулею, сиром і приправою не є механічно щадною паровою або пюреподібною формулою.',
+      ],
+      [
+        'individual_tolerance',
+        'Пісна птиця й виміряна олія допомагають, але підрум’янення, козячий сир, цибуля та приправа не дають безумовного C.',
+      ],
+      [
+        'not_compatible',
+        'Грудка 6 oz із підрум’яненням, сиром, шпинатом і цибулею істотно менш нейтральна за чинні м’які нежирні C-формули.',
+      ],
+      [
+        'compatible',
+        'Фіксована порція пісного білка, лише 1 tsp олії та 1/2 oz сиру на порцію утворюють відтворювану помірно жирну основну страву без цілі схуднення.',
+      ],
+      [
+        'compatible',
+        'Формула не має доданого цукру або крохмалю й містить фіксовану порцію білка.',
+      ],
+      [
+        'individual_tolerance',
+        'Доданої солі немає, але натрій козячого сиру й конкретного варіанта Mrs. Dash джерелом не визначено.',
+      ],
+      [
+        'individual_tolerance',
+        'Цибуля, proprietary seasoning, підрум’янена поверхня й козячий сир можуть стимулювати попри ніжну середину.',
+      ],
+      [
+        'not_compatible',
+        'Ціле підрум’янене м’ясо, шпинат, цибуля, сир і приправа не підтримують безумовний статус під час активного загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'Пісна курятина може підходити, тоді як шпинат, цибуля, сир і приправа лишаються індивідуальними чинниками.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['bwh-baked-stuffed-chicken-spinach-goat-cheese'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-creamy-mashed-potatoes-ahs',
+    slug: 'vershkove-kartopliane-piure',
+    titleUk: 'Вершкове картопляне пюре',
+    summaryUk:
+      'Оригінальне картопляне пюре Alberta Health Services, приготоване у вершках із сухим знежиреним молоком і чедером.',
+    category: 'side',
+    baseServings: 3,
+    yieldAmount: 3,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '3 порції по 1 cup (250 мл / 268 г).',
+    prepMinutes: 0,
+    cookMinutes: 40,
+    timeNotesUk:
+      'Окремого часу підготовки немає; джерело вказує 10 хвилин нагрівання та приблизно 30 хвилин під кришкою.',
+    ingredients: [
+      ingredient(
+        'skim-milk-powder',
+        'Сухе знежирене молоко',
+        0.25,
+        'cup',
+        'dairy',
+        {
+          state: 'dry',
+        },
+      ),
+      ingredient(
+        'half-and-half-cream',
+        'Вершки half-and-half',
+        1,
+        'cup',
+        'dairy',
+      ),
+      ingredient(
+        'potato-medium',
+        'Середні картоплини',
+        3,
+        'piece',
+        'vegetables',
+        {
+          state: 'peeled',
+          noteUk: 'Очистити й нарізати кубиками.',
+        },
+      ),
+      ingredient('salt', 'Сіль', 0.5, 'tsp', 'spices', { state: 'dry' }),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        0.125,
+        'tsp',
+        'spices',
+        {
+          state: 'dry',
+        },
+      ),
+      ingredient(
+        'cheddar-cheese-grated-unspecified',
+        'Тертий сир чедер',
+        0.25,
+        'cup',
+        'dairy',
+      ),
+    ],
+    stepsUk: [
+      'У каструлі з товстим дном змішати сухе знежирене молоко з невеликою частиною виміряних вершків до однорідної пасти.',
+      'Додати решту вершків, картоплю, сіль і чорний перець.',
+      'Нагрівати на слабкому вогні 10 хвилин, часто перемішуючи.',
+      'Накрити й тушкувати на слабкому вогні, часто перемішуючи, приблизно 30 хвилин до м’якості картоплі.',
+      'Розім’яти картоплю та посипати тертим чедером.',
+    ],
+    technologyNotesUk: [
+      'Усі cup, piece і tsp збережено source-native без mass↔volume conversion.',
+      'Опубліковано на порцію: 300 kcal, 12 г жиру, 7 г насиченого жиру, 40 г вуглеводів, 2 г клітковини, 10 г білка та 450 мг натрію.',
+    ],
+    warningsUk: [
+      'Оригінал містить вершки, сухе молоко, чедер, сіль і чорний перець; склад не адаптовано.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Гладке пюре допомагає механічно, але концентровані молочні продукти, 2 г клітковини й перець потребують переносимості.',
+      ],
+      [
+        'not_compatible',
+        'Half-and-half, сухе молоко, чедер і 7 г насиченого жиру на порцію роблять оригінальну формулу надто жирною для безумовного C.',
+      ],
+      [
+        'not_compatible',
+        'Жирні вершки й сир несумісні з консервативним нежирним критичним baseline попри гладку текстуру.',
+      ],
+      [
+        'not_compatible',
+        'Side на 300 kcal із вершками, сиром і 12 г жиру не є безумовно легкою за енергією формулою.',
+      ],
+      [
+        'individual_tolerance',
+        'Фіксовані 40 г вуглеводів відомі, але концентрована картопляна порція потребує контексту прийому їжі та глікемії.',
+      ],
+      [
+        'not_compatible',
+        '450 мг натрію та 7 г насиченого жиру в одній порції блокують безумовний серцево-судинний C.',
+      ],
+      [
+        'individual_tolerance',
+        'М’яка тепла текстура допомагає, але перець і насичені сиром та вершками компоненти лишаються індивідуальними стимуляторами.',
+      ],
+      [
+        'individual_tolerance',
+        'Очищена гладка картопля має сприятливу текстуру, але значна кількість молочних продуктів, жиру та 2 г клітковини не дають flare C.',
+      ],
+      [
+        'individual_tolerance',
+        'Картопля може підходити, тоді як переносимість лактози, жирних вершків і сиру лишається індивідуальною.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['ahs-creamy-mashed-potatoes'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-sweet-potato-leek-soup-msk',
+    slug: 'sup-piure-z-batatu-i-poreiu',
+    titleUk: 'Суп-пюре з батату й порею',
+    summaryUk:
+      'Оригінальний гладкий суп Memorial Sloan Kettering із батату, порею, цибулі та часнику на воді й овочевому бульйоні.',
+    category: 'soup',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '6 порцій.',
+    prepMinutes: 0,
+    cookMinutes: 0,
+    timeNotesUk:
+      'Джерело не вказує повного часу: часник пасерують 30 секунд, рідину готують 5–10 хвилин, готовий суп — ще 5 хвилин.',
+    ingredients: [
+      ingredient('olive-oil', 'Оливкова олія', 2, 'tbsp', 'oils'),
+      ingredient(
+        'garlic-clove',
+        'Подрібнений часник',
+        2,
+        'tbsp',
+        'vegetables',
+        {
+          state: 'raw',
+        },
+      ),
+      ingredient(
+        'onion-yellow',
+        'Тонко нарізана ріпчаста цибуля',
+        0.333333333333,
+        'cup',
+        'vegetables',
+        {
+          state: 'raw',
+        },
+      ),
+      ingredient('leek', 'Подрібнений порей', 3, 'tbsp', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Лише білі та світло-зелені частини.',
+      }),
+      ingredient('water', 'Вода', 5, 'cup', 'other'),
+      ingredient(
+        'vegetable-stock-unspecified',
+        'Овочевий бульйон',
+        0.5,
+        'cup',
+        'other',
+        {
+          noteUk: 'Вміст натрію джерелом не визначено.',
+        },
+      ),
+      ingredient(
+        'sweet-potato-medium-steamed',
+        'Середній батат, приготований на парі',
+        1,
+        'piece',
+        'vegetables',
+        {
+          state: 'cooked',
+        },
+      ),
+    ],
+    stepsUk: [
+      'Нагріти оливкову олію у великій каструлі на середньому вогні. Додати часник і пасерувати до аромату приблизно 30 секунд.',
+      'Додати цибулю та порей і пасерувати до прозорості.',
+      'Додати воду й овочевий бульйон, довести до кипіння, зменшити вогонь і готувати на слабкому кипінні приблизно 5–10 хвилин.',
+      'Зняти з вогню й охолодити. Збити суміш із цибулею в блендері до однорідності та повернути в каструлю.',
+      'Окремо подрібнити батат у блендері до гладкого пюре, додати в каструлю й перемішати.',
+      'Знову довести до кипіння, зменшити вогонь і готувати на слабкому кипінні 5 хвилин.',
+    ],
+    technologyNotesUk: [
+      'Optional pumpkin-flavoured oil є лише serving suggestion і не входить до формули або закупівель.',
+      'Jarred/canned sweet potato є альтернативою; production фіксує primary fresh medium steamed sweet potato.',
+      'Опубліковано на порцію: 80 kcal, 4 г жиру, 9 г вуглеводів, 1 г клітковини, 3 г цукрів і 65 мг натрію.',
+    ],
+    warningsUk: [
+      'Блендування не видаляє клітковину; оригінал містить часник, цибулю, порей і готовий бульйон без адаптацій.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Гладка низьковолокниста текстура допомагає, але часник, цибуля, порей і бульйон не дають безумовного bowel-sparing C.',
+      ],
+      [
+        'individual_tolerance',
+        'Низький жир і відсутність важких молочних продуктів допомагають, але пасеровані alliums і готовий бульйон лишаються чинниками переносимості.',
+      ],
+      [
+        'individual_tolerance',
+        'Лише 4 г жиру й гладка текстура допомагають, але три alliums, клітковина батату та бульйон менш нейтральні за чинні №5п C-формули.',
+      ],
+      [
+        'compatible',
+        'Фіксована порція на 80 kcal із 4 г жиру є відтворюваним легким супом без вершків або доданого цукру.',
+      ],
+      [
+        'compatible',
+        'Фіксовані 9 г вуглеводів і 3 г цукрів без доданого підсолоджувача дають мале аудоване вуглеводне навантаження.',
+      ],
+      [
+        'compatible',
+        'Опубліковані 65 мг натрію й виміряна ненасичена олія підтримують низьконатрієву фіксовану порцію.',
+      ],
+      [
+        'individual_tolerance',
+        'Часник, цибуля, порей і бульйон лишаються стимулювальними попри гладку теплу текстуру.',
+      ],
+      [
+        'individual_tolerance',
+        'Блендування не видаляє 1 г клітковини; три alliums і бульйон лишаються індивідуальними flare-чинниками.',
+      ],
+      [
+        'individual_tolerance',
+        'Гладкий готовий батат може підходити, тоді як переносимість alliums і бульйону лишається індивідуальною.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['msk-sweet-potato-leek-soup'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -7333,9 +7766,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 54) {
+  if (productionRecipes.length !== 57) {
     throw new Error(
-      'Production-каталог після batch 19 має містити рівно 54 рецепти.',
+      'Production-каталог після batch 20 має містити рівно 57 рецептів.',
     );
   }
 

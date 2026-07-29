@@ -1,8 +1,44 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-07-28.
+Останнє оновлення: 2026-07-29.
 
 ## Поточний етап
+
+Підетап 9AP. Production-імпорт Recipe Batch 20.
+
+Статус: завершено 2026-07-29. Після точного checkpoint на `master`,
+`b3ee9fe4d1461c73243717fff23cfbe5e37d3ddd` і чистому дереві повторно відкрито
+всі три canonical sources BWH, Alberta Health Services та Memorial Sloan
+Kettering. Їхні formulas, yield і methods досі збігаються з Research Batch 21;
+усі три recipes були відсутні з production.
+
+Append-only імпортовано рівно B21-01 Baked Stuffed Chicken with Spinach and Goat
+Cheese, B21-02 Creamy Mashed Potatoes і B21-03 Sweet Potato and Leek Soup.
+Усі три `original`, `adaptations: []`; жоден із 9 hold candidates не
+імпортовано. Додано 3 `institutional_verified` sources і 7 exact products;
+лише `onion-yellow` та `leek` отримали source-required `cup`/`tbsp`.
+
+Перенесено рівно 27/27 compatibility records без reclassification: vectors
+N/I/N/C/C/I/I/N/I, I/N/N/N/I/N/I/I/I та I/I/I/C/C/C/I/I/I. Колишнє очікування
+№5п `2/25/30` було арифметичною помилкою: baseline `2/23/29` + B21-01 N +
+B21-02 N + B21-03 I = **`2/24/31`**. Жоден audited vector або compatibility
+record не змінено заради старого неправильного total.
+
+Production totals: 57 recipes, 513/513 compatibility. Categories: main 16,
+breakfast 10, soup 8, dessert 6, side 8, snack 2, drink 5, bakery 2;
+vegetarian/chicken/fish = 42/8/7. Final C/I/N: №4 7/20/30, №5 15/32/10,
+№5п 2/24/31, №8 23/28/6, №9 16/30/11, №10 28/12/17, №12 11/25/21,
+НЯК-загострення 1/22/34, НЯК-ремісія 5/52/0. Marker —
+`production-catalog-2026-07-29-batch-20`; schema v1 і storage key
+`dieta26.shopping.v1` незмінні.
+
+Format write/check, ESLint zero warnings, focused catalog/UI 2 files / 105
+tests, full 14 files / 255 tests, TypeScript/Vite/PWA build, catalog integrity,
+shopping scaling/aggregation і 10-entry / 724.75 KiB precache успішні. Main
+chunk 719.59 kB має відомий non-blocking warning. Research Batch 22, push,
+deploy і persistence migration не виконувалися.
+
+## Попередній етап
 
 Підетап 9AO. Документаційне дослідження Recipe Candidate Batch 21.
 
@@ -31,7 +67,7 @@ Format write/check, ESLint zero warnings, focused 2 files / 91 tests, full 14
 files / 248 tests, production/PWA build із 10 precache entries успішні; відомий
 large-chunk warning non-blocking.
 
-## Попередній етап
+## Раніший етап
 
 Підетап 9AN. Dedicated source-fidelity і compatibility re-audit чинного
 `recipe-easy-carrot-soup-nhs`.
@@ -67,6 +103,13 @@ integrity успішні; відомий large-chunk warning non-blocking.
 
 ## Стартова точка
 
+- Старт 9AP: чисте робоче дерево, гілка `master`, commit
+  `b3ee9fe4d1461c73243717fff23cfbe5e37d3ddd`
+  (`docs: research twenty-first recipe batch`); production — 54 recipes,
+  compatibility — 486/486, marker
+  `production-catalog-2026-07-28-batch-19`, schema v1, storage key
+  `dieta26.shopping.v1`; Production Batch 20 і Research Batch 22 були
+  відсутні.
 - Старт 9AO: чисте робоче дерево, гілка `master`, commit
   `7500e8f82f2326dde022b598d7d173aaf60877ca`
   (`fix: re-audit NHS carrot soup`); production — 54 recipes, compatibility —
@@ -222,6 +265,24 @@ integrity успішні; відомий large-chunk warning non-blocking.
   adaptations, marker — `production-catalog-2026-07-27-batch-15`, schema — v1.
 
 ## Реалізовано
+
+### Підетап 9AP — двадцятий production-batch
+
+- Append-only у research-порядку імпортовано лише B21-01/B21-02/B21-03 як
+  `main`/`side`/`soup`; exact source-original formulas, yields, units,
+  sequences, endpoints, optional policy й `adaptations: []` збережено.
+- Додано 3 canonical institutional sources і 7 недубльованих products. Reused
+  chicken breast, spinach, onion, olive oil, potato, salt, black pepper, garlic,
+  leek і water; лише onion/leek розширено на source-native cup/tbsp.
+- Exact vectors N/I/N/C/C/I/I/N/I, I/N/N/N/I/N/I/I/I,
+  I/I/I/C/C/C/I/I/I перенесено без змін. №5п виправлено арифметично, а не
+  медично: `2/23/29 + N + N + I = 2/24/31`; superseded `2/25/30` не
+  відтворювали штучною зміною records.
+- Production: 57 recipes, 513/513 compatibility; categories 16/10/8/6/8/2/5/2
+  для main/breakfast/soup/dessert/side/snack/drink/bakery; marker batch 20,
+  schema v1 і shopping storage key незмінні.
+- Format, lint, focused 105, full 255, production/PWA build, shopping tests і
+  catalog integrity успішні. Research Batch 22, push і deploy не починалися.
 
 ### Підетап 9AN — re-audit чинного NHS carrot soup
 
