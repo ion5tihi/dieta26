@@ -4,41 +4,66 @@
 
 ## Поточний етап
 
-Підетап 9AQ. Дослідження кандидатів Recipe Candidate Batch 22.
+Підетап 9AR. Production-імпорт Recipe Batch 21.
 
-Статус: завершено 2026-07-29. На production baseline із 57 recipes, 170
-products, 53 sources і 513/513 compatibility records виконано
-compatibility-first funnel для №5п і НЯК-загострення. Corrected №5п total
-повторно підтверджено: **`2/23/29 + N + N + I = 2/24/31`**; попереднє
-`2/25/30` було арифметичною помилкою, Production Batch 20 vectors не змінено.
+Статус: завершено 2026-07-29. Checkpoint: чистий `master`,
+`df8e7325594b442ac41fb95a8acedbd4297a2a85`
+(`docs: research twenty-second recipe batch`). Canonical ADA Diabetes Food Hub
+та University of Illinois Extension pages відкрито напряму; live formulas,
+yields, methods і endpoints збігаються з Batch 22 audits. Duplicate result
+обох candidates повторно підтверджено як `unique`.
 
-Приблизно 67 canonical recipes screened; 55 відсіяно як непридатні, неповні
-або material duplicates production/B01–21. Рівно 12 нових B22 identities мають
-distribution 5 soup / 4 main / 3 side. Дві breakfast slots чесно
-перерозподілено: після duplicate і full-formula gates не лишилося двох genuinely
-new breakfast formulas із credible critical-C path, тому слабші або дубльовані
-джерела не підвищувалися.
+Append-only імпортовано рівно B22-01 як
+`recipe-easy-perfectly-poached-chicken-breast-ada` /
+`nizhno-prypushchena-kuriacha-hrudka` / «Ніжно припущена куряча грудка» та
+B22-10 як `recipe-white-rice-vegetables-illinois-extension` /
+`bilyi-rys-iz-tsybuleiu-ta-chasnykom` / «Білий рис із цибулею та часником».
+Обидва `original`, `adaptations: []`; B22-06, B22-08, усі reject і
+pre-numbering candidates не імпортовано.
 
-Результат: **2 accept / 2 hold / 8 reject**. Accepted B22-01 Easy Perfectly
-Poached Chicken Breast і B22-10 White Rice with Vegetables; prospective vectors
-**I/I/I/C/C/I/I/I/I** та **I/I/I/C/I/C/I/I/I**, matrix 18/18, C/I/N =
-4/14/0. Жоден accept не дає C для №5п або flare; critical gaps не закрито.
-Production Batch 21 eligibility — лише B22-01 і B22-10, обоє для catalog
-variety.
+B22-01: 4 порції по одній 4-oz грудці; 4 cup low-sodium chicken broth, 1 medium
+quartered onion, 2 chopped carrots, 2 chopped celery stalks, 3 smashed garlic
+cloves, 1 bay leaf, по 1/2 tsp kosher salt/black pepper і 4 boneless skinless
+breasts. Курка представлена як 4 `piece`; 4 oz лишається serving note без
+mass–piece conversion. Sequence: medium simmer, fully submerged chicken,
+covered low 15–20 хв до 165°F/74°C, rest, slice/shred.
 
-Додано звіти: `docs/RECIPE_CANDIDATES_BATCH_22.md`,
-`docs/RECIPE_SOURCE_AUDIT_BATCH_22.md` і
-`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_22.md`. Production data/code/tests не
-змінено: 57 recipes, 513/513 compatibility; marker
-`production-catalog-2026-07-29-batch-20`, schema v1 і storage key
-`dieta26.shopping.v1` незмінні. Production Batch 21, Research Batch 23, push і
-deploy не виконувалися.
+B22-10: 6 порцій по 1/2 cup; 1/2 tbsp vegetable oil, 1/2 medium chopped onion,
+1 tsp minced garlic, 1 cup dry long-grain white rice, 2 cups hot water, 1/2 tsp
+salt. Serving volume не є ingredient. Source-explicit optional 1/2 cup
+fresh/frozen corn, peas, carrots or peppers лишено поза fixed formula, але
+збережено в conditional step/note. Sequence: sauté, full boil, covered simmer
+15 хв without stirring, optional +5 хв, turn, heat off, covered rest 15 хв.
 
-Format write/check, ESLint zero warnings, focused catalog/UI 2 files / 105
-tests, full 14 files / 255 tests і TypeScript/Vite/PWA build успішні; PWA
-precache — 10 entries / 724.75 KiB. Main chunk 719.59 kB має відомий
-non-blocking warning. `git diff --check` і фінальні manual invariants успішні.
+Додано 2 `institutional_verified` sources і 2 products: `celery-stalk`
+(`piece`), `rice-long-grain-white-dry` (`cup`). Reused 11:
+`chicken-broth-reduced-sodium`, `onion-yellow`, `carrot`, `garlic-clove`,
+`bay-leaf`, `kosher-salt`, `black-pepper-ground`,
+`chicken-breast-boneless-skinless`, `vegetable-oil`, `water`, `salt`.
+Chicken breast отримала allowed `piece` поруч із `g`; `cup` має українську UI
+label «скл.». Нових units, duplicate products/sources або conversions немає.
 
+Compatibility — рівно 18/18: B22-01 **I/I/I/C/C/I/I/I/I**, B22-10
+**I/I/I/C/I/C/I/I/I**. Totals: 59 recipes, 172 products, 55 sources, 531/531
+compatibility. Categories: main 17, breakfast 10, soup 8, dessert 6, side 9,
+snack 2, drink 5, bakery 2; vegetarian/chicken/fish = 43/9/7. C/I/N: №4
+7/22/30, №5 15/34/10, №5п 2/26/31, №8 25/28/6, №9 17/31/11, №10 29/13/17,
+№12 11/27/21, flare 1/24/34, remission 5/54/0.
+
+Gaps незмінні: №5п має C лише Basic Polenta/Rice Porridge TAMU без
+C-`soup`/`main`; flare — лише Basic Polenta без
+C-`soup`/`breakfast`/`main`. Обидва imports мають I для цих profiles.
+
+Marker: `production-catalog-2026-07-29-batch-20` →
+`production-catalog-2026-07-29-batch-21`. Schema v1 і storage key
+`dieta26.shopping.v1` незмінні; current hydration і stale Batch 20
+data-preservation перевірено без migration/clear.
+
+Validation: Prettier write/check; ESLint zero warnings; focused catalog/UI/
+persistence 3 files / 138 tests; focused shopping/persistence 4 / 93; full 14 /
+268; TypeScript/Vite/PWA build, 10-entry / 737.09 KiB precache. Main chunk
+732.23 kB warning non-blocking. Research Batch 22 лишився 2/2/8; Research Batch
+23, push і deploy не виконувалися.
 ## Попередній етап
 
 Підетап 9AP. Production-імпорт Recipe Batch 20.
@@ -1581,10 +1606,9 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Підетап 9AQ завершено: Research Batch 22 має 2 accept / 2 hold / 8 reject;
-eligible future Production Batch 21 — лише B22-01 і B22-10. Critical C gaps
-для №5п та НЯК-загострення лишаються без змін.
+Підетап 9AR завершено: Production Batch 21 імпортував рівно B22-01 і B22-10;
+Research Batch 22 лишився 2 accept / 2 hold / 8 reject, а critical C gaps для
+№5п та НЯК-загострення не змінилися.
 
-Наступний крок потребує окремої прямої команди користувача. Не створювати
-Production Batch 21, не починати Research Batch 23, не виконувати push або
-deploy.
+Наступний крок потребує окремої прямої команди користувача. Не починати Research
+Batch 23, не виконувати push або deploy.

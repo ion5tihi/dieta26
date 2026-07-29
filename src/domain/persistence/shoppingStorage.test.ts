@@ -634,3 +634,76 @@ describe('shopping calculation signature', () => {
     ).not.toBe(signature);
   });
 });
+
+describe('production Batch 21 persistence marker', () => {
+  const batch21 = productionRecipes.slice(57);
+
+  it('hydrates both new selections with the current marker after reload', () => {
+    expect(batch21).toHaveLength(2);
+    const storage = new MemoryStorage();
+    const selections = batch21.map((item, index) => ({
+      recipeId: item.id,
+      servings: item.baseServings * 2,
+      selectedAt: '2026-07-29T12:1' + index + ':00.000Z',
+    }));
+    const itemKey = 'rice-long-grain-white-dry\u001fdry\u001fvolume';
+    expect(
+      createShoppingStorageAdapter(storage).save({
+        selectedRecipes: selections,
+        includeOptionalIngredients: false,
+        hasCalculated: true,
+        lastCalculationSignature: 'batch-21-signature',
+        itemMarks: {
+          [itemKey]: { pantryExcluded: false, purchased: true },
+        },
+        catalogVersion: CURRENT_CATALOG_VERSION,
+      }).ok,
+    ).toBe(true);
+
+    const loaded = createShoppingStorageAdapter(storage).loadOnce(
+      new Set(productionRecipes.map(({ id }) => id)),
+    );
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
+    expect(loaded.envelope.payload.itemMarks[itemKey]).toEqual({
+      pantryExcluded: false,
+      purchased: true,
+    });
+    expect(loaded.envelope.payload.catalogVersion).toBe(
+      'production-catalog-2026-07-29-batch-21',
+    );
+    expect(loaded.envelope.schemaVersion).toBe(1);
+  });
+
+  it('preserves user data while the saved Batch 20 marker is detected as stale', () => {
+    const storage = new MemoryStorage();
+    const selections = batch21.map((item) =>
+      selection(item.id, item.baseServings),
+    );
+    expect(
+      createShoppingStorageAdapter(storage).save({
+        selectedRecipes: selections,
+        includeOptionalIngredients: false,
+        hasCalculated: false,
+        lastCalculationSignature: null,
+        itemMarks: {},
+        catalogVersion: 'production-catalog-2026-07-29-batch-20',
+      }).ok,
+    ).toBe(true);
+
+    const loaded = createShoppingStorageAdapter(storage).loadOnce(
+      new Set(productionRecipes.map(({ id }) => id)),
+    );
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
+    expect(loaded.envelope.payload.catalogVersion).toBe(
+      'production-catalog-2026-07-29-batch-20',
+    );
+    expect(loaded.envelope.payload.catalogVersion).not.toBe(
+      CURRENT_CATALOG_VERSION,
+    );
+    expect(loaded.envelope.schemaVersion).toBe(1);
+  });
+});

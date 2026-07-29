@@ -729,6 +729,34 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає source-original fresh-steamed sweet-potato formula на 6 порцій і double-purée sequence; optional pumpkin oil виключено.',
   },
+  {
+    id: 'ada-easy-perfectly-poached-chicken-breast',
+    title: 'Easy Perfectly Poached Chicken Breast',
+    publisher: 'American Diabetes Association, Diabetes Food Hub',
+    author: 'Homemade',
+    url: 'https://diabetesfoodhub.org/recipes/easy-perfectly-poached-chicken-breast',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-29',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Homemade; опубліковано American Diabetes Association Diabetes Food Hub.',
+    notesUk:
+      'Production зберігає source-original формулу на 4 грудки по 4 oz, covered-low poaching sequence та endpoint 165°F без адаптацій.',
+  },
+  {
+    id: 'illinois-extension-white-rice-vegetables',
+    title: 'White Rice with Vegetables',
+    publisher: 'University of Illinois Extension',
+    author: 'University of Illinois Extension',
+    url: 'https://extension.illinois.edu/diabetes/recipes/white-rice-vegetables',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-29',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: University of Illinois Extension.',
+    notesUk:
+      'Production зберігає fixed source-original base на 6 порцій по 1/2 cup; source-explicit optional vegetables не входять до computational formula.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -941,6 +969,7 @@ export const productionProducts = parseProductDefinitionCollection([
     'куряча грудка без кістки та шкіри',
     'poultry',
     'g',
+    ['g', 'piece'],
   ),
   product('balsamic-vinegar', 'бальзамічний оцет', 'other', 'ml'),
   product('brown-sugar', 'коричневий цукор', 'other', 'tbsp', [
@@ -1203,6 +1232,22 @@ export const productionProducts = parseProductDefinitionCollection([
     'овочевий бульйон (вміст натрію не визначено)',
     'other',
     'cup',
+  ),
+  product(
+    'celery-stalk',
+    'стебло селери',
+    'vegetables',
+    'piece',
+    ['piece'],
+    'Підготовчий стан (нарізане стебло) зберігається на ingredient record.',
+  ),
+  product(
+    'rice-long-grain-white-dry',
+    'довгозернистий білий рис',
+    'grains',
+    'cup',
+    ['cup'],
+    'Суха long-grain white rice identity; не агрегувати з cooked або unspecified white rice.',
   ),
 ] satisfies ProductDefinition[]);
 
@@ -7746,6 +7791,237 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-easy-perfectly-poached-chicken-breast-ada',
+    slug: 'nizhno-prypushchena-kuriacha-hrudka',
+    titleUk: 'Ніжно припущена куряча грудка',
+    summaryUk:
+      'Оригінальна куряча грудка American Diabetes Association, припущена в бульйоні з овочами й ароматичними спеціями.',
+    category: 'main',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції, по одній курячій грудці масою 4 oz.',
+    prepMinutes: 5,
+    cookMinutes: 20,
+    temperatureC: 74,
+    ingredients: [
+      ingredient(
+        'chicken-broth-reduced-sodium',
+        'Курячий бульйон зі зниженим вмістом натрію',
+        4,
+        'cup',
+        'other',
+      ),
+      ingredient(
+        'onion-yellow',
+        'Середня ріпчаста цибулина',
+        1,
+        'piece',
+        'vegetables',
+        { state: 'raw', noteUk: 'Розрізати на чотири частини.' },
+      ),
+      ingredient('carrot', 'Середні морквини', 2, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Нарізати.',
+      }),
+      ingredient('celery-stalk', 'Стебла селери', 2, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Нарізати.',
+      }),
+      ingredient('garlic-clove', 'Зубчики часнику', 3, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Розчавити.',
+      }),
+      ingredient('bay-leaf', 'Лавровий лист', 1, 'piece', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('kosher-salt', 'Кошерна сіль', 0.5, 'tsp', 'spices', {
+        state: 'dry',
+      }),
+      ingredient(
+        'black-pepper-ground',
+        'Мелений чорний перець',
+        0.5,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+      ingredient(
+        'chicken-breast-boneless-skinless',
+        'Курячі грудки без кістки та шкіри',
+        4,
+        'piece',
+        'poultry',
+        {
+          state: 'raw',
+          noteUk:
+            'Кожна грудка має published serving mass 4 oz; масу не перетворено на computational quantity.',
+        },
+      ),
+    ],
+    stepsUk: [
+      'У великій каструлі з’єднати курячий бульйон, цибулю, моркву, селеру, часник, лавровий лист, кошерну сіль і чорний перець.',
+      'Нагріти бульйон на середньому вогні до слабкого кипіння.',
+      'Покласти курячі грудки в каструлю та переконатися, що вони повністю занурені в бульйон.',
+      'Зменшити вогонь до слабкого, накрити каструлю й готувати 15–20 хвилин, доки внутрішня температура курятини не досягне 165°F (74°C).',
+      'Вийняти готові грудки з бульйону й залишити відпочити на кілька хвилин.',
+      'Нарізати грудки скибками або розібрати двома виделками на волокна.',
+    ],
+    technologyNotesUk: [
+      'Published yield: 4 servings; serving size — 1 chicken breast (4 oz). Count і serving mass не перетворено на подвійну computational quantity.',
+      'Бульйон, овочі та спеції є повною measured poaching formula, а не serving suggestion.',
+      'Опубліковано на порцію: 180 kcal, 3 г жиру, 8 г вуглеводів, 2 г клітковини, 27 г білка та 420 мг натрію.',
+    ],
+    warningsUk: [
+      'Курятина має досягти внутрішньої температури 165°F (74°C).',
+      'Оригінал містить готовий бульйон, цибулю, часник, селеру, лавр і перець; склад не адаптовано.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Ніжне припускання й можливість подрібнити допомагають, але ціла білкова порція та настій цибулі, часнику, селери й перцю не є безумовно нейтральною протертою формулою.',
+      ],
+      [
+        'individual_tolerance',
+        'Пісна грудка й 3 г жиру сприятливі, проте ароматний комерційний бульйон, часник і перець лишаються чинниками переносимості.',
+      ],
+      [
+        'individual_tolerance',
+        'Нежирна припущена курка має сприятливий напрям, але ціла грудка 4 oz, бульйон, alliums і перець не відповідають консервативному C baseline без адаптації.',
+      ],
+      [
+        'compatible',
+        'Фіксована пісна порція на 180 kcal і 3 г жиру без смаження утворює відтворювану легку основну страву без цілі схуднення.',
+      ],
+      [
+        'compatible',
+        'Фіксовані 8 г вуглеводів і 1 г доданого цукру при 27 г білка дають контрольоване навантаження без солодкої або борошняної основи.',
+      ],
+      [
+        'individual_tolerance',
+        '420 мг натрію на одну грудку та склад конкретного бульйону зі зниженим вмістом натрію не підтримують безумовний C.',
+      ],
+      [
+        'individual_tolerance',
+        'М’яка волога курка допомагає, але часник, цибуля, селера, лавр і перець можуть стимулювати індивідуально.',
+      ],
+      [
+        'individual_tolerance',
+        'Ніжна нежирна курка сприятлива за текстурою, однак 2 г клітковини у published analysis та настій alliums, селери й перцю не дають unconditional flare C.',
+      ],
+      [
+        'individual_tolerance',
+        'Пісна курятина може підходити, а бульйон, часник, цибуля, селера й перець лишаються індивідуальними чинниками.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['ada-easy-perfectly-poached-chicken-breast'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-white-rice-vegetables-illinois-extension',
+    slug: 'bilyi-rys-iz-tsybuleiu-ta-chasnykom',
+    titleUk: 'Білий рис із цибулею та часником',
+    summaryUk:
+      'Оригінальний довгозернистий білий рис University of Illinois Extension із пасерованою цибулею та часником.',
+    category: 'side',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '6 порцій по 1/2 cup.',
+    prepMinutes: 0,
+    cookMinutes: 0,
+    timeNotesUk:
+      'Джерело не вказує окремого cook time: рис готують під кришкою 15 хвилин і витримують ще 15 хвилин без нагрівання; optional vegetables потребують додаткових 5 хвилин.',
+    ingredients: [
+      ingredient('vegetable-oil', 'Рослинна олія', 0.5, 'tbsp', 'oils'),
+      ingredient(
+        'onion-yellow',
+        'Середня ріпчаста цибулина',
+        0.5,
+        'piece',
+        'vegetables',
+        { state: 'raw', noteUk: 'Нарізати.' },
+      ),
+      ingredient('garlic-clove', 'Подрібнений часник', 1, 'tsp', 'vegetables', {
+        state: 'raw',
+      }),
+      ingredient(
+        'rice-long-grain-white-dry',
+        'Довгозернистий білий рис',
+        1,
+        'cup',
+        'grains',
+        { state: 'dry' },
+      ),
+      ingredient('water', 'Гаряча вода', 2, 'cup', 'other'),
+      ingredient('salt', 'Сіль', 0.5, 'tsp', 'spices', { state: 'dry' }),
+    ],
+    stepsUk: [
+      'У середній каструлі нагріти рослинну олію та пасерувати цибулю, часник і сухий рис.',
+      'Додати гарячу воду й сіль та довести до повного кипіння.',
+      'Накрити й готувати на слабкому кипінні 15 хвилин, не перемішуючи.',
+      'За бажання додати 1/2 cup свіжої або замороженої кукурудзи, горошку, моркви чи перцю, знову накрити й готувати ще 5 хвилин.',
+      'Відкрити каструлю, один раз повністю перевернути рис, знову накрити та вимкнути нагрівання.',
+      'Витримати під кришкою 15 хвилин перед подаванням.',
+    ],
+    technologyNotesUk: [
+      'Source-explicit optional 1/2 cup fresh/frozen corn, peas, carrots or peppers має відкриту product branch і source-faithfully не входить до fixed computational formula.',
+      'Serving volume 1/2 cup описує одну з шести порцій і не є додатковою ingredient quantity.',
+      'Опубліковано на порцію: 140 kcal, 0.5 г жиру, 30 г вуглеводів, 1 г клітковини та 200 мг натрію.',
+    ],
+    warningsUk: [
+      'Оригінальна fixed base містить пасеровану цибулю та часник; склад не адаптовано.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'М’який білий рис має щадну основу, але пасеровані цибуля й часник та непротерті зерна не дають unconditional mechanically gentle C.',
+      ],
+      [
+        'individual_tolerance',
+        'Жиру лише 0.5 г, проте пасерована ароматична основа з цибулі й часнику потребує переносимості.',
+      ],
+      [
+        'individual_tolerance',
+        'Рафінований рис і мала жирність сприятливі, але пасеровані цибуля й часник відрізняють формулу від нейтральної Rice Porridge TAMU; gap не закрито.',
+      ],
+      [
+        'compatible',
+        '140 kcal, 0.5 г жиру й фіксована порція 1/2 cup утворюють відтворюваний помірний гарнір.',
+      ],
+      [
+        'individual_tolerance',
+        '30 г вуглеводів на гарнір потребують контексту всього прийому їжі та глікемії, попри відсутність доданого цукру.',
+      ],
+      [
+        'compatible',
+        'Фіксовані 200 мг натрію й мінімум жиру в опублікованій порції підтримують контрольований side result.',
+      ],
+      [
+        'individual_tolerance',
+        'Теплий м’який рис допомагає, але пасеровані цибуля й часник можуть бути стимулювальними.',
+      ],
+      [
+        'individual_tolerance',
+        '1 г клітковини й м’який рафінований рис є promising, однак цибуля, часник і пасерування не утворюють unconditional flare formula.',
+      ],
+      [
+        'individual_tolerance',
+        'Білий рис може підходити, а пасеровані alliums лишаються особистим чинником.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['illinois-extension-white-rice-vegetables'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -7766,9 +8042,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 57) {
+  if (productionRecipes.length !== 59) {
     throw new Error(
-      'Production-каталог після batch 20 має містити рівно 57 рецептів.',
+      'Production-каталог після batch 21 має містити рівно 59 рецептів.',
     );
   }
 

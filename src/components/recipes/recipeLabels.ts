@@ -36,4 +36,5 @@ export const unitLabels: Record<string, string> = {
   bunch: 'пучок',
   tsp: 'ч. л.',
   tbsp: 'ст. л.',
+  cup: 'скл.',
 };

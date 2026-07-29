@@ -15,13 +15,13 @@ function renderRoute(route = '/recipes') {
 }
 
 describe('production recipe catalog UI', () => {
-  it('показує рівно п’ятдесят сім production-рецептів без demo fixtures', () => {
+  it('показує рівно п’ятдесят дев’ять production-рецептів без demo fixtures', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(57);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(57);
-    expect(screen.getByText('57 перевірених рецептів')).toBeInTheDocument();
+    ).toHaveLength(59);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(59);
+    expect(screen.getByText('59 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(
@@ -500,5 +500,53 @@ describe('production recipe detail UI', () => {
     expect(
       screen.getByRole('table', { name: 'Таблиця сумісності' }),
     ).toBeInTheDocument();
+  });
+});
+
+describe('production recipe Batch 21 UI', () => {
+  it('показує source-faithful B22-01 ingredients, count і endpoint', () => {
+    renderRoute('/recipes/nizhno-prypushchena-kuriacha-hrudka');
+    expect(
+      screen.getByRole('heading', { name: 'Ніжно припущена куряча грудка' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Курячі грудки без кістки та шкіри').closest('li'),
+    ).toHaveTextContent('4 шт.');
+    expect(screen.getByText('Стебла селери').closest('li')).toHaveTextContent(
+      '2 шт.',
+    );
+    expect(screen.getAllByText(/165°F.*74°C/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('link', {
+        name: 'Easy Perfectly Poached Chicken Breast',
+      }),
+    ).toHaveAttribute(
+      'href',
+      'https://diabetesfoodhub.org/recipes/easy-perfectly-poached-chicken-breast',
+    );
+  });
+
+  it('показує fixed B22-10 formula, serving yield, optional note і source', () => {
+    renderRoute('/recipes/bilyi-rys-iz-tsybuleiu-ta-chasnykom');
+    expect(
+      screen.getByRole('heading', {
+        name: 'Білий рис із цибулею та часником',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Довгозернистий білий рис').closest('li'),
+    ).toHaveTextContent('1 скл.');
+    expect(screen.getByText('Гаряча вода').closest('li')).toHaveTextContent(
+      '2 скл.',
+    );
+    expect(
+      screen.getByText(/optional 1\/2 cup.*corn, peas, carrots or peppers/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'White Rice with Vegetables' }),
+    ).toHaveAttribute(
+      'href',
+      'https://extension.illinois.edu/diabetes/recipes/white-rice-vegetables',
+    );
   });
 });

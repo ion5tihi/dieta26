@@ -890,6 +890,39 @@ compatibility, marker `production-catalog-2026-07-29-batch-20`, schema v1,
 storage key `dieta26.shopping.v1`. Production Batch 21, Research Batch 23, push
 і deploy не виконувалися.
 
+### Підетап 9AR. Production-імпорт Recipe Batch 21
+
+Статус: завершено 2026-07-29. Після exact checkpoint і direct live source check
+append-only імпортовано лише B22-01 і B22-10 як source-original `main` і
+`side`. Identities:
+`recipe-easy-perfectly-poached-chicken-breast-ada` /
+`nizhno-prypushchena-kuriacha-hrudka` та
+`recipe-white-rice-vegetables-illinois-extension` /
+`bilyi-rys-iz-tsybuleiu-ta-chasnykom`. Holds/rejects не імпортовано.
+
+Збережено yields 4 × 4-oz breast і 6 × 1/2 cup, усі fixed quantities/states,
+covered-low 15–20 min poaching до 165°F з rest і rice sauté/boil/covered 15
+min/off-heat 15 min sequence. Chicken — 4 `piece` без mass conversion; serving
+volume рису не є ingredient. Optional corn/peas/carrots/peppers branch лишено
+поза fixed formula/закупами.
+
+Додано 2 verified sources і 2 products: `celery-stalk`,
+`rice-long-grain-white-dry`; reused 11, chicken breast отримала allowed
+`piece`. Compatibility 18/18 без reclassification:
+I/I/I/C/C/I/I/I/I та I/I/I/C/I/C/I/I/I.
+
+Totals: 59 recipes, 172 products, 55 sources, 531/531 compatibility.
+Categories main/breakfast/soup/dessert/side/snack/drink/bakery =
+17/10/8/6/9/2/5/2. C/I/N: №4 7/22/30, №5 15/34/10, №5п 2/26/31, №8
+25/28/6, №9 17/31/11, №10 29/13/17, №12 11/27/21, flare 1/24/34, remission
+5/54/0. Critical gaps не закрито.
+
+Marker `production-catalog-2026-07-29-batch-20` →
+`production-catalog-2026-07-29-batch-21`; schema v1 і
+`dieta26.shopping.v1` незмінні. Format/lint, focused 138 + shopping 93, full
+14 files / 268 tests і production/PWA build успішні; 10 entries / 737.09 KiB,
+large-chunk warning non-blocking. Research Batch 22 лишився 2/2/8; Research
+Batch 23, push і deploy не виконувалися.
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
