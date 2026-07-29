@@ -948,6 +948,29 @@ none. Документаційний пакет: `docs/RECIPE_CANDIDATES_BATCH_2
 історичні висновки не змінено; Production Batch 22, Research Batch 24, push і
 deploy не виконувалися.
 
+### Підетап 9AT. Recipe Batch 23 hold resolution
+
+Статус: завершено 2026-07-29. Actual production contract і 59 production
+recipes показали, що missing prep metadata, bounded range та approximate time
+із physical endpoint не є самостійними blockers. Historical result Research
+Batch 23 **0 accept / 9 hold / 3 reject** лишився незмінним; окремий post-audit
+result для holds — **6 accept / 2 hold / 1 reject**.
+
+`accept after re-audit`: B23-01, B23-05, B23-06, B23-08, B23-09, B23-11.
+`remain hold`: B23-02 (unbounded generic fish + no endpoint), B23-12 (generic
+pasta з variant-dependent packet directions). `reject after re-audit`: B23-07,
+бо historical Hecker's Farina не має authoritative unambiguous current product
+mapping. Eligibility для можливого Production Batch 22 мають рівно шість
+accepts.
+
+Prospective gap closure після окремо дозволеного production import: №5п
+`main`/`soup` через B23-01/B23-05; flare `main`/`soup`/`breakfast` через
+B23-01/B23-06/B23-08 або B23-09. Production data не змінено: 59 recipes, 172
+products, 55 sources, 531/531 compatibility, marker
+`production-catalog-2026-07-29-batch-21`, schema v1, key
+`dieta26.shopping.v1`. Production Batch 22, Research Batch 24, push і deploy не
+виконувалися. Resolution:
+`docs/RECIPE_BATCH_23_HOLD_RESOLUTION.md`.
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

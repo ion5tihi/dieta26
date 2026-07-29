@@ -4,6 +4,45 @@
 
 ## Поточний етап
 
+Підетап 9AT. Повторний аудит дев'яти hold-кандидатів Research Batch 23.
+
+Статус: завершено 2026-07-29. На exact clean checkpoint `master`,
+`c1468caf9faf173a98360130a4e41e26c228caa3` (`docs: research twenty-third
+recipe batch`) перевірено actual recipe/product/source/compatibility schemas,
+усі 59 production recipes, recent precedents і кожне canonical Batch 23 source.
+
+Початковий historical result **0 accept / 9 hold / 3 reject** не змінено.
+Окремий post-audit result для дев'яти holds: **6 accept / 2 hold / 1 reject**.
+`accept after re-audit`: B23-01, B23-05, B23-06, B23-08, B23-09, B23-11;
+`remain hold`: B23-02, B23-12; `reject after re-audit`: B23-07. Production
+Batch 22 governance eligibility мають рівно шість accepts.
+
+Встановлено, що `prepMinutes`/`cookMinutes` — required non-negative integer,
+але total-time поля немає, temperature optional, а endpoint зберігається в
+steps/notes. Production уже має 31 `prepMinutes: 0`, 28 bounded-range і 37
+approximate-time recipes. Тому missing prep і bounded/approximate time з
+endpoint не є самостійними blockers. Historical saltspoon доказово переведено
+як 1/4 tsp; B23-02 лишився unbounded fish identity без endpoint, B23-12 —
+generic brand-dependent pasta, B23-07 не має сучасного Hecker's Farina mapping.
+
+Prospective critical closures після окремо дозволеного імпорту: №5п `main`
+(B23-01) і `soup` (B23-05); flare `main` (B23-01), `soup` (B23-06),
+`breakfast` (B23-08 або B23-09). B23-11 додає лише вже покритий `side`.
+Документ: `docs/RECIPE_BATCH_23_HOLD_RESOLUTION.md`.
+
+Production data/code/tests не змінено: 59/172/55/531, marker
+`production-catalog-2026-07-29-batch-21`, schema v1 і
+`dieta26.shopping.v1`. Production Batch 22, Research Batch 24, push і deploy
+не виконувалися.
+
+Validation: Prettier write/check; ESLint zero warnings; focused production
+catalog/compatibility integrity 1 file / 100 tests; full 14 files / 268 tests;
+TypeScript/Vite/PWA build із 10 precache entries / 737.09 KiB; repository
+catalog validation і `git diff --check` успішні. Main chunk 732.23 kB warning
+лишається non-blocking.
+
+## Попередній етап
+
 Підетап 9AS. Документаційне дослідження Recipe Candidate Batch 23 як
 critical-compatibility rescue для №5п і НЯК-загострення.
 
@@ -41,7 +80,7 @@ TypeScript/Vite/PWA build із 10 precache entries / 737.09 KiB; repository
 catalog validation і `git diff --check` успішні. Main chunk 732.23 kB warning
 лишається non-blocking.
 
-## Попередній етап
+## Раніший етап
 Підетап 9AR. Production-імпорт Recipe Batch 21.
 
 Статус: завершено 2026-07-29. Checkpoint: чистий `master`,
@@ -1645,9 +1684,10 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Підетап 9AR завершено: Production Batch 21 імпортував рівно B22-01 і B22-10;
-Research Batch 22 лишився 2 accept / 2 hold / 8 reject, а critical C gaps для
-№5п та НЯК-загострення не змінилися.
+Підетап 9AT завершено: рівно B23-01, B23-05, B23-06, B23-08, B23-09 і B23-11
+мають governance eligibility для можливого Production Batch 22. B23-02 і
+B23-12 лишаються hold; B23-07 відхилено після повторного аудиту.
 
-Наступний крок потребує окремої прямої команди користувача. Не починати Research
-Batch 23, не виконувати push або deploy.
+Наступний крок потребує окремої прямої команди користувача. Не імпортувати
+Production Batch 22, не починати Research Batch 24, не виконувати push або
+deploy.
