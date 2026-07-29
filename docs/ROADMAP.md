@@ -868,6 +868,28 @@ build, catalog integrity, shopping scaling/aggregation і 10-entry / 724.75 KiB
 precache успішні; large-chunk warning non-blocking. Research Batch 22, push,
 deploy і migration не виконувалися.
 
+### Підетап 9AQ. Recipe Candidate Batch 22
+
+Статус: завершено 2026-07-29. Compatibility-first funnel перевірив приблизно
+67 canonical recipes проти 57 production і Research Batches 01–21. Як
+непридатні відсіяно 55 duplicate, incomplete або medically implausible formulas;
+рівно B22-01–B22-12 мають нові source identities.
+
+Distribution: 5 soup / 4 main / 3 side. Breakfast target не форсовано після
+duplicate/formula gate: plain rice/egg identities вже були production або prior
+research, а інші formulas не мали credible critical-C path без adaptations.
+
+Результат: **2 accept / 2 hold / 8 reject**. Accepted B22-01 Easy Perfectly
+Poached Chicken Breast і B22-10 White Rice with Vegetables; vectors
+I/I/I/C/C/I/I/I/I та I/I/I/C/I/C/I/I/I. Жоден не дає unconditional C для
+№5п або flare; критичні gaps не закрито. Future Production Batch 21 eligibility
+— лише B22-01 і B22-10, обоє заради catalog variety only.
+
+Baseline не змінювався: 57 recipes, 170 products, 53 sources, 513/513
+compatibility, marker `production-catalog-2026-07-29-batch-20`, schema v1,
+storage key `dieta26.shopping.v1`. Production Batch 21, Research Batch 23, push
+і deploy не виконувалися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

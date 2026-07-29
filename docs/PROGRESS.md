@@ -4,6 +4,43 @@
 
 ## Поточний етап
 
+Підетап 9AQ. Дослідження кандидатів Recipe Candidate Batch 22.
+
+Статус: завершено 2026-07-29. На production baseline із 57 recipes, 170
+products, 53 sources і 513/513 compatibility records виконано
+compatibility-first funnel для №5п і НЯК-загострення. Corrected №5п total
+повторно підтверджено: **`2/23/29 + N + N + I = 2/24/31`**; попереднє
+`2/25/30` було арифметичною помилкою, Production Batch 20 vectors не змінено.
+
+Приблизно 67 canonical recipes screened; 55 відсіяно як непридатні, неповні
+або material duplicates production/B01–21. Рівно 12 нових B22 identities мають
+distribution 5 soup / 4 main / 3 side. Дві breakfast slots чесно
+перерозподілено: після duplicate і full-formula gates не лишилося двох genuinely
+new breakfast formulas із credible critical-C path, тому слабші або дубльовані
+джерела не підвищувалися.
+
+Результат: **2 accept / 2 hold / 8 reject**. Accepted B22-01 Easy Perfectly
+Poached Chicken Breast і B22-10 White Rice with Vegetables; prospective vectors
+**I/I/I/C/C/I/I/I/I** та **I/I/I/C/I/C/I/I/I**, matrix 18/18, C/I/N =
+4/14/0. Жоден accept не дає C для №5п або flare; critical gaps не закрито.
+Production Batch 21 eligibility — лише B22-01 і B22-10, обоє для catalog
+variety.
+
+Додано звіти: `docs/RECIPE_CANDIDATES_BATCH_22.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_22.md` і
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_22.md`. Production data/code/tests не
+змінено: 57 recipes, 513/513 compatibility; marker
+`production-catalog-2026-07-29-batch-20`, schema v1 і storage key
+`dieta26.shopping.v1` незмінні. Production Batch 21, Research Batch 23, push і
+deploy не виконувалися.
+
+Format write/check, ESLint zero warnings, focused catalog/UI 2 files / 105
+tests, full 14 files / 255 tests і TypeScript/Vite/PWA build успішні; PWA
+precache — 10 entries / 724.75 KiB. Main chunk 719.59 kB має відомий
+non-blocking warning. `git diff --check` і фінальні manual invariants успішні.
+
+## Попередній етап
+
 Підетап 9AP. Production-імпорт Recipe Batch 20.
 
 Статус: завершено 2026-07-29. Після точного checkpoint на `master`,
@@ -38,7 +75,7 @@ shopping scaling/aggregation і 10-entry / 724.75 KiB precache успішні. M
 chunk 719.59 kB має відомий non-blocking warning. Research Batch 22, push,
 deploy і persistence migration не виконувалися.
 
-## Попередній етап
+## Раніший етап
 
 Підетап 9AO. Документаційне дослідження Recipe Candidate Batch 21.
 
@@ -67,7 +104,7 @@ Format write/check, ESLint zero warnings, focused 2 files / 91 tests, full 14
 files / 248 tests, production/PWA build із 10 precache entries успішні; відомий
 large-chunk warning non-blocking.
 
-## Раніший етап
+## Ще раніший етап
 
 Підетап 9AN. Dedicated source-fidelity і compatibility re-audit чинного
 `recipe-easy-carrot-soup-nhs`.
@@ -103,6 +140,12 @@ integrity успішні; відомий large-chunk warning non-blocking.
 
 ## Стартова точка
 
+- Старт 9AQ: чисте робоче дерево, гілка `master`, commit
+  `f52d495259a424065aa5870ddb30941239f1e578`
+  (`feat: add twentieth production recipe batch`); production — 57 recipes,
+  170 products, 53 sources, compatibility — 513/513; marker
+  `production-catalog-2026-07-29-batch-20`, schema v1, storage key
+  `dieta26.shopping.v1`; Production Batch 21 і Research Batch 23 не починалися.
 - Старт 9AP: чисте робоче дерево, гілка `master`, commit
   `b3ee9fe4d1461c73243717fff23cfbe5e37d3ddd`
   (`docs: research twenty-first recipe batch`); production — 54 recipes,
@@ -1538,10 +1581,10 @@ Batch 06 production-імпорт не розпочато. Не починати 
 
 ## Наступний крок
 
-Підетап 9AN завершено: dedicated NHS carrot-soup audit debt закрито. Production
-лишається 54 recipes і 486/486 compatibility з marker Batch 19; Research Batch
-20 лишається 0 accept / 11 hold / 2 reject без eligible Production Batch 20.
+Підетап 9AQ завершено: Research Batch 22 має 2 accept / 2 hold / 8 reject;
+eligible future Production Batch 21 — лише B22-01 і B22-10. Critical C gaps
+для №5п та НЯК-загострення лишаються без змін.
 
 Наступний крок потребує окремої прямої команди користувача. Не створювати
-Production Batch 20, не починати Research Batch 21, не виконувати push або
+Production Batch 21, не починати Research Batch 23, не виконувати push або
 deploy.
