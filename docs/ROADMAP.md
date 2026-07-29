@@ -923,6 +923,31 @@ Marker `production-catalog-2026-07-29-batch-20` →
 14 files / 268 tests і production/PWA build успішні; 10 entries / 737.09 KiB,
 large-chunk warning non-blocking. Research Batch 22 лишився 2/2/8; Research
 Batch 23, push і deploy не виконувалися.
+
+### Підетап 9AS. Recipe Candidate Batch 23 — critical rescue
+
+Статус: завершено 2026-07-29. На exact clean checkpoint Production Batch 21
+повторно підтверджено baseline 59 recipes / 172 products / 55 sources / 531
+compatibility, marker `production-catalog-2026-07-29-batch-21`, schema v1 і
+storage key `dieta26.shopping.v1`.
+
+Compatibility-first funnel повністю перевірив 103 canonical recipes у 18
+institutional/professional collections. До нумерації відсіяно 91 formula;
+рівно 12 unique identities мають distribution 4 main / 3 soup / 3 breakfast /
+2 side. Результат: **0 accept / 9 hold / 3 reject**. Жодного general-variety
+accept не створено: усі найкращі critical-C formulas мають один невирішений
+canonical metadata/product blocker, а три near misses провалили full formula
+gate.
+
+Prospective compatibility задокументовано лише для семи fixed-composition
+holds; hold-C не закриває gap. №5п далі не має accepted C-`soup`/`main`,
+flare — C-`soup`/`breakfast`/`main`; Production Batch 22 eligibility =
+none. Документаційний пакет: `docs/RECIPE_CANDIDATES_BATCH_23.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_23.md`,
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_23.md`. Production data/code/tests і
+історичні висновки не змінено; Production Batch 22, Research Batch 24, push і
+deploy не виконувалися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

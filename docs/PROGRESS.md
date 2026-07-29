@@ -4,6 +4,44 @@
 
 ## Поточний етап
 
+Підетап 9AS. Документаційне дослідження Recipe Candidate Batch 23 як
+critical-compatibility rescue для №5п і НЯК-загострення.
+
+Статус: завершено 2026-07-29. Exact checkpoint: чистий `master`,
+`ea54aca44b2dd604ae9509bc94ec8c7ecede280f` (`feat: add twenty-first
+production recipe batch`). Repository baseline повторно підтверджено: 59
+recipes, 172 products, 55 sources, 531/531 compatibility; marker
+`production-catalog-2026-07-29-batch-21`, schema v1 і
+`dieta26.shopping.v1`.
+
+Перевірено 103 canonical recipes у 18 institutional/professional collections,
+включно з pancreatic/low-fat, low-fibre/low-residue, bland/soft,
+texture-modified, GI/IBD/post-operative sources. Pre-numbering відсіяно 91:
+19 duplicates, 32 без critical-C path, 22 incomplete, 18 з quantity/formula/
+method branches. Рівно B23-01…B23-12 — unique; distribution 4 main / 3 soup /
+3 breakfast / 2 side.
+
+Результат: **0 accept / 9 hold / 3 reject**. Holds мають рівно один source
+або schema blocker; rejects B23-03/B23-04/B23-10 — три near misses, що
+провалили complete-formula audit. Fixed-composition holds B23-01/B23-05/B23-06/
+B23-08/B23-09/B23-11/B23-12 отримали prospective vectors, але hold-C не
+рахується gap closure. Accepted C для №5п і flare = 0; Production Batch 22
+eligibility = none. №5п далі не має C-`soup`/`main`, flare —
+C-`soup`/`breakfast`/`main`.
+
+Пакет: `docs/RECIPE_CANDIDATES_BATCH_23.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_23.md`,
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_23.md`. Production data/code/tests,
+Research Batch 22 2/2/8 і Production Batch 21 не змінено. Production Batch 22,
+Research Batch 24, push і deploy не виконувалися.
+
+Validation: Prettier write/check; ESLint zero warnings; focused production
+catalog/compatibility integrity 1 file / 100 tests; full 14 files / 268 tests;
+TypeScript/Vite/PWA build із 10 precache entries / 737.09 KiB; repository
+catalog validation і `git diff --check` успішні. Main chunk 732.23 kB warning
+лишається non-blocking.
+
+## Попередній етап
 Підетап 9AR. Production-імпорт Recipe Batch 21.
 
 Статус: завершено 2026-07-29. Checkpoint: чистий `master`,
@@ -64,6 +102,7 @@ persistence 3 files / 138 tests; focused shopping/persistence 4 / 93; full 14 /
 268; TypeScript/Vite/PWA build, 10-entry / 737.09 KiB precache. Main chunk
 732.23 kB warning non-blocking. Research Batch 22 лишився 2/2/8; Research Batch
 23, push і deploy не виконувалися.
+
 ## Попередній етап
 
 Підетап 9AP. Production-імпорт Recipe Batch 20.
