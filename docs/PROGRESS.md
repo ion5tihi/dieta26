@@ -4,6 +4,80 @@
 
 ## Поточний етап
 
+Підетап 9AW. Production Recipe Batch 23.
+
+Статус: завершено 2026-07-30. На exact clean checkpoint `master`,
+`89bf8abd9a39f87758dc51f862d9c90172b56a1a` (`docs: research twenty-fourth
+recipe batch`) append-only імпортовано рівно чотири accepted Research Batch 24
+candidates; B24-01/02/03/05/08/10/11/12 і будь-які інші batches не
+імпортовано. Mapping:
+
+- B24-04 → `recipe-black-bean-burgers-chipotle-ketchup-mayo` /
+  `burhery-z-chornoi-kvasoli-z-ketchupom-chypotle` / «Бургери з чорної
+  квасолі з кетчупом чипотле» / `main` / 6;
+- B24-06 → `recipe-watermelon-cooler-medlineplus` /
+  `kavunovyi-napii-z-apelsynovym-sokom` / «Кавуновий напій з апельсиновим
+  соком» / `drink` / 3 порції по 1 cup;
+- B24-07 → `recipe-mini-apple-banana-muffins-nhs` /
+  `mini-mafiny-z-yablukom-i-bananom` / «Мінімафіни з яблуком і бананом» /
+  `bakery` / 12;
+- B24-09 → `recipe-watermelon-cranberry-agua-fresca-mayo` /
+  `kavunovo-zhuravlynna-agua-freska` / «Кавуново-журавлинна аґуа-фреска» /
+  `drink` / 6 порцій приблизно по 3/4 cup.
+
+Canonical sources: Mayo Clinic Black bean burgers with chipotle ketchup,
+MedlinePlus Watermelon Cooler, NHS Healthier Families Mini apple and banana
+muffins і Mayo Clinic Watermelon-cranberry agua fresca. MedlinePlus/NHS direct
+live pages збіглися з audit; Mayo canonical URLs лишилися edge-protected для
+automation, тому їхній поточний canonical text повторно звірено через text
+rendering із тими самими URL й сьогоднішнім direct-access Batch 24 audit —
+формула не змінилася.
+
+Усі recipes `original`, `adaptations: []`. Burger зберігає sauce, 22 required
+ingredients, поділ seasonings/fat, toppings, 60–70 і 7–9 хвилин та endpoints.
+Cooler лишився exact two-component formula без води/цукру/льоду. Muffins мають
+fixed base; vanilla та mixed-spice-or-cinnamon choice лишилися optional. Agua
+fresca зберігає source-primary 2 1/2 lb і source-authored about-7-cup
+computational equivalent, fine sieve, very-cold endpoint та approximate
+serving без derived total volume. `prepMinutes: 0` використано лише де source
+не має окремого duration; bounded/approximate wording лишилося у steps/notes.
+
+Додано 17 exact ProductDefinition: dry black beans, tomato paste, wine
+vinegar, chipotle in adobo, canola oil, cooked brown rice, pecan, fresh
+whole-grain breadcrumbs, whole-grain bun, tomato slice, red-onion slice, Bibb
+leaf, prepared seedless watermelon, medium banana, optional mixed-spice-or-
+cinnamon, fruit-sweetened cranberry juice/nectar і fresh lime juice. Reused 19
+existing identities; лише `orange-juice` розширено `ml`→`ml/cup`, а
+`all-purpose-flour` — `tbsp/cup`→`tbsp/cup/g`. Unsupported conversions,
+placeholder/package units і synonymous duplicates відсутні. Додано 4
+recipe-specific institutional RecipeSource, отже products/sources = 193/64.
+
+Compatibility додано рівно 36 records; vectors:
+B24-04 N/I/N/I/I/I/I/N/I, B24-06 I/C/I/C/I/C/I/C/C, B24-07
+I/C/I/C/I/C/I/C/C, B24-09 I/C/I/C/I/C/I/C/C. Final C/I/N: №4 10/28/31,
+№5 23/36/10, №5п 7/30/32, №8 34/29/6, №9 19/39/11, №10 35/17/17, №12
+16/32/21, flare 9/25/35, remission 14/55/0. Flare отримав два compatible
+`drink` і один compatible `bakery`; burger не оголошено gap closure.
+
+Final totals: 69 recipes / 193 products / 64 recipe sources / 621
+compatibility. Categories main/breakfast/soup/side/dessert/snack/drink/bakery =
+19/12/10/10/6/2/7/3; vegetarian/chicken/fish = 51/9/9. Main = 3 vegetarian /
+8 chicken / 8 fish; legume/tofu/egg/grain-led vegetarian main = 2/0/1/0.
+Marker `production-catalog-2026-07-30-batch-22` →
+`production-catalog-2026-07-30-batch-23`; persistence schema v1, storage key
+`dieta26.shopping.v1`, payload shape і stale recovery незмінні. Research Batch
+24 лишається 4 accept / 0 hold / 8 reject; Research Batch 25, push і deploy не
+виконувалися.
+
+Validation: Prettier write/check, ESLint zero warnings, focused production/
+profile/persistence/recipe-page/shopping 6 files / 195 tests, isolated full 14
+files / 303 tests, TypeScript, production PWA build, runtime catalog integrity
+і structural totals пройдено. PWA precache: 10 entries / 786.62 KiB. Main chunk
+782.95 kB warning лишається non-blocking. `git diff --check` і final
+append-only audit пройдено.
+
+## Попередній етап
+
 Підетап 9AV. Recipe Candidate Batch 24.
 
 Статус: завершено 2026-07-30. На exact clean checkpoint `master`,

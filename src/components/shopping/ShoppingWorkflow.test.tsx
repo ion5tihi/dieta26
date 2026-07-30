@@ -349,3 +349,43 @@ describe('shopping workflow', () => {
     expect(screen.getByText(/придбати щонайменше 2 шт./)).toBeInTheDocument();
   });
 });
+describe('production Batch 23 shopping UI', () => {
+  it('додає рівно чотири recipes, агрегує кавун і не включає optional flavours', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const titles = [
+      'Бургери з чорної квасолі з кетчупом чипотле',
+      'Кавуновий напій з апельсиновим соком',
+      'Мінімафіни з яблуком і бананом',
+      'Кавуново-журавлинна аґуа-фреска',
+    ];
+    for (const title of titles) {
+      const card = screen
+        .getByRole('heading', { name: title })
+        .closest('article');
+      await user.click(
+        within(card!).getByRole('button', {
+          name: `Додати «${title}» в закупи`,
+        }),
+      );
+    }
+    expect(screen.getByLabelText('4 вибраних рецептів')).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: /Закупи/ }));
+    for (const title of titles)
+      expect(screen.getByText(title)).toBeInTheDocument();
+    await user.click(
+      screen.getByRole('button', { name: 'Розрахувати продукти' }),
+    );
+    expect(screen.getByText('Список продуктів')).toBeInTheDocument();
+    expect(
+      screen.getByText('підготовлений кавун без насіння').closest('li'),
+    ).toHaveTextContent('10 скл.');
+    expect(
+      screen.getByText('пшеничне борошно загального призначення').closest('li'),
+    ).toHaveTextContent('150 г');
+    expect(screen.queryByText('ванільний екстракт')).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('мелена суміш спецій або мелена кориця'),
+    ).not.toBeInTheDocument();
+  }, 20_000);
+});

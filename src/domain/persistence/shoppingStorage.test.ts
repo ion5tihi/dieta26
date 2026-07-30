@@ -671,7 +671,7 @@ describe('production Batch 21 persistence marker', () => {
       purchased: true,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-30-batch-22',
+      'production-catalog-2026-07-30-batch-23',
     );
     expect(loaded.envelope.schemaVersion).toBe(1);
   });
@@ -709,7 +709,7 @@ describe('production Batch 21 persistence marker', () => {
 });
 
 describe('production Batch 22 persistence marker', () => {
-  const batch22 = productionRecipes.slice(59);
+  const batch22 = productionRecipes.slice(59, 65);
   const knownProductionIds = new Set(productionRecipes.map(({ id }) => id));
 
   it('hydrates all six new selections and valid current selections after reload', () => {
@@ -739,7 +739,7 @@ describe('production Batch 22 persistence marker', () => {
     if (loaded.status !== 'loaded') return;
     expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-30-batch-22',
+      'production-catalog-2026-07-30-batch-23',
     );
     expect(loaded.envelope.schemaVersion).toBe(1);
   });
@@ -804,6 +804,106 @@ describe('production Batch 22 persistence marker', () => {
         selectedAt: '2026-07-30T12:00:00.000Z',
       },
     ]);
+    expect(raw).not.toContain('ingredients');
+    expect(raw).not.toContain('productDefinitions');
+    expect(raw).not.toContain('shoppingItems');
+    expect(raw).not.toContain('exactAmount');
+    expect(Object.keys(parsed.payload).sort()).toEqual([
+      'catalogVersion',
+      'hasCalculated',
+      'includeOptionalIngredients',
+      'itemMarks',
+      'lastCalculationSignature',
+      'selectedRecipes',
+    ]);
+  });
+});
+describe('production Batch 23 persistence marker', () => {
+  const batch23 = productionRecipes.slice(65);
+  const knownProductionIds = new Set(productionRecipes.map(({ id }) => id));
+
+  it('hydrates all four new selections and current Batch 23 marker after reload', () => {
+    expect(batch23).toHaveLength(4);
+    const storage = new MemoryStorage();
+    const selections = batch23.map((item, index) => ({
+      recipeId: item.id,
+      servings: item.baseServings,
+      selectedAt: new Date(Date.UTC(2026, 6, 30, 15, 0, index)).toISOString(),
+    }));
+    expect(
+      createShoppingStorageAdapter(storage).save({
+        selectedRecipes: selections,
+        includeOptionalIngredients: true,
+        hasCalculated: false,
+        lastCalculationSignature: null,
+        itemMarks: {},
+        catalogVersion: CURRENT_CATALOG_VERSION,
+      }).ok,
+    ).toBe(true);
+
+    const loaded =
+      createShoppingStorageAdapter(storage).loadOnce(knownProductionIds);
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
+    expect(loaded.envelope.payload.catalogVersion).toBe(
+      'production-catalog-2026-07-30-batch-23',
+    );
+    expect(loaded.envelope.schemaVersion).toBe(1);
+  });
+
+  it('treats saved Batch 22 marker as stale while keeping all recoverable selections', () => {
+    const storage = new MemoryStorage();
+    const selections = batch23.map((item, index) => ({
+      recipeId: item.id,
+      servings: item.baseServings * 2,
+      selectedAt: new Date(Date.UTC(2026, 6, 30, 16, 0, index)).toISOString(),
+    }));
+    expect(
+      createShoppingStorageAdapter(storage).save({
+        selectedRecipes: selections,
+        includeOptionalIngredients: false,
+        hasCalculated: true,
+        lastCalculationSignature: 'batch-22-calculation-signature',
+        itemMarks: {},
+        catalogVersion: 'production-catalog-2026-07-30-batch-22',
+      }).ok,
+    ).toBe(true);
+
+    const loaded =
+      createShoppingStorageAdapter(storage).loadOnce(knownProductionIds);
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
+    expect(loaded.envelope.payload.catalogVersion).toBe(
+      'production-catalog-2026-07-30-batch-22',
+    );
+    expect(loaded.envelope.payload.catalogVersion).not.toBe(
+      CURRENT_CATALOG_VERSION,
+    );
+    expect(loaded.envelope.schemaVersion).toBe(1);
+  });
+
+  it('persists only the four selections and user state, never catalog or computed data', () => {
+    const storage = new MemoryStorage();
+    const selections = batch23.map((item, index) => ({
+      recipeId: item.id,
+      servings: item.baseServings,
+      selectedAt: new Date(Date.UTC(2026, 6, 30, 17, 0, index)).toISOString(),
+    }));
+    expect(
+      createShoppingStorageAdapter(storage).save({
+        selectedRecipes: selections,
+        includeOptionalIngredients: false,
+        hasCalculated: false,
+        lastCalculationSignature: null,
+        itemMarks: {},
+        catalogVersion: CURRENT_CATALOG_VERSION,
+      }).ok,
+    ).toBe(true);
+    const raw = storage.values.get(SHOPPING_STORAGE_KEY) ?? '';
+    const parsed = JSON.parse(raw);
+    expect(parsed.payload.selectedRecipes).toEqual(selections);
     expect(raw).not.toContain('ingredients');
     expect(raw).not.toContain('productDefinitions');
     expect(raw).not.toContain('shoppingItems');

@@ -825,6 +825,59 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає Boiled Potatoes на 2 порції: 3 peeled quartered medium potatoes, 1 litre water, around 15 minutes until soft through.',
   },
+  {
+    id: 'mayo-black-bean-burgers-chipotle-ketchup',
+    title: 'Black bean burgers with chipotle ketchup',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/black-bean-burgers-with-chipotle-ketchup/rcp-20049605',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production зберігає повну source-original формулу шести бургерів, включно з chipotle ketchup, усіма toppings і bounded 60–70/7–9-minute stages.',
+  },
+  {
+    id: 'medlineplus-watermelon-cooler',
+    title: 'Watermelon Cooler',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine',
+    author: 'Food Hero',
+    url: 'https://medlineplus.gov/recipes/watermelon-cooler/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Food Hero; опубліковано MedlinePlus, U.S. National Library of Medicine.',
+    notesUk:
+      'Production зберігає точну двокомпонентну формулу, 3 порції по 1 cup, smooth endpoint і правило охолодити залишки протягом 2 годин.',
+  },
+  {
+    id: 'nhs-mini-apple-banana-muffins',
+    title: 'Mini apple and banana muffins recipe',
+    publisher: 'NHS Healthier Families',
+    author: 'NHS editorial team',
+    url: 'https://www.nhs.uk/healthier-families/recipes/mini-apple-and-banana-muffins/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: NHS Healthier Families.',
+    notesUk:
+      'Production зберігає fixed base на 12 мафінів; vanilla та mixed-spice-or-cinnamon choice лишаються optional, а 20–25-minute range і risen/golden endpoint не скорочені.',
+  },
+  {
+    id: 'mayo-watermelon-cranberry-agua-fresca',
+    title: 'Watermelon-cranberry agua fresca',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/watermeloncranberry-agua-fresca/rcp-20049628',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production зберігає 2 1/2 lb watermelon із source-authored about-7-cup equivalent, fine-sieve process і 6 servings about 3/4 cup без false precision.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -976,7 +1029,7 @@ export const productionProducts = parseProductDefinitionCollection([
     'пшеничне борошно загального призначення',
     'grains',
     'tbsp',
-    ['tbsp', 'cup'],
+    ['tbsp', 'cup', 'g'],
   ),
   product('capers', 'каперси', 'vegetables', 'tsp'),
   product('cauliflower-head', 'головка цвітної капусти', 'vegetables', 'piece'),
@@ -997,7 +1050,7 @@ export const productionProducts = parseProductDefinitionCollection([
     ['g'],
     'Source quantity: 3 ніжки зі стегном по 8 oz; не агрегувати з грудкою.',
   ),
-  product('orange-juice', 'апельсиновий сік', 'fruits', 'ml'),
+  product('orange-juice', 'апельсиновий сік', 'fruits', 'ml', ['ml', 'cup']),
   product('rosemary-fresh', 'свіжий розмарин', 'herbs', 'tsp', [
     'tsp',
     'tbsp',
@@ -1350,6 +1403,71 @@ export const productionProducts = parseProductDefinitionCollection([
     ['cup'],
     'Branded old-fashioned hominy grits; не агрегувати з cornmeal, polenta або quick grits.',
   ),
+  product(
+    'black-beans-dry',
+    'суха чорна квасоля',
+    'vegetables',
+    'cup',
+    ['cup'],
+    'Source-native dry black beans; не агрегувати з cooked, canned або drained beans.',
+  ),
+  product('tomato-paste', 'томатна паста', 'vegetables', 'tbsp'),
+  product('wine-vinegar', 'винний оцет', 'other', 'tbsp'),
+  product(
+    'chipotle-chili-adobo',
+    'перець чипотле в соусі адобо',
+    'spices',
+    'piece',
+  ),
+  product('canola-oil', 'канолова олія', 'oils', 'tbsp'),
+  product(
+    'brown-rice-cooked',
+    'готовий коричневий рис',
+    'grains',
+    'cup',
+    ['cup'],
+    'Cooked brown-rice identity; не агрегувати із dry або white rice.',
+  ),
+  product('pecan', 'горіх пекан', 'other', 'cup'),
+  product(
+    'whole-grain-breadcrumbs-fresh',
+    'свіжі цільнозернові хлібні крихти',
+    'bakery',
+    'cup',
+  ),
+  product(
+    'whole-grain-hamburger-bun',
+    'цільнозернова булочка для бургера',
+    'bakery',
+    'piece',
+  ),
+  product('tomato-slice', 'скибочка помідора', 'vegetables', 'piece'),
+  product('red-onion-slice', 'скибочка червоної цибулі', 'vegetables', 'piece'),
+  product('bibb-lettuce-leaf', 'лист салату Bibb', 'vegetables', 'piece'),
+  product(
+    'watermelon-seedless-prepared',
+    'підготовлений кавун без насіння',
+    'fruits',
+    'cup',
+    ['cup'],
+    'Cup-based source quantity після видалення шкірки/насіння; mass-volume conversion не застосовувати.',
+  ),
+  product('banana-medium', 'середній банан', 'fruits', 'piece'),
+  product(
+    'mixed-spice-or-cinnamon-ground',
+    'мелена суміш спецій або мелена кориця',
+    'spices',
+    'tsp',
+    ['tsp'],
+    'Source-authored optional choice; не перетворювати на required ingredient і не вибирати одну гілку.',
+  ),
+  product(
+    'cranberry-juice-fruit-sweetened',
+    'підсолоджений фруктами журавлинний сік або нектар',
+    'fruits',
+    'cup',
+  ),
+  product('lime-juice-fresh', 'свіжий сік лайма', 'fruits', 'cup'),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -8598,6 +8716,497 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-black-bean-burgers-chipotle-ketchup-mayo',
+    slug: 'burhery-z-chornoi-kvasoli-z-ketchupom-chypotle',
+    titleUk: 'Бургери з чорної квасолі з кетчупом чипотле',
+    summaryUk:
+      'Оригінальні бургери Mayo Clinic із чорної квасолі, коричневого рису й пекану з повною формулою кетчупу чипотле та всіма toppings.',
+    category: 'main',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '6 готових бургерів: по одній котлеті з булочкою, toppings і кетчупом.',
+    prepMinutes: 0,
+    cookMinutes: 70,
+    timeNotesUk:
+      'Джерело не публікує окремого prep/total time. Structured 70 хвилин є верхньою межею найдовшого 60–70-minute bean stage; окремі приблизно 5, 4, 3 і 7–9-minute stages та їхні endpoints повністю збережено у кроках.',
+    ingredients: [
+      ingredient(
+        'black-beans-dry',
+        'Суха чорна квасоля',
+        1.25,
+        'cup',
+        'vegetables',
+        {
+          state: 'drained',
+          noteUk:
+            'Перебрати, промити, замочити на ніч і відцідити; 1 1/4 cups є dry source quantity.',
+        },
+      ),
+      ingredient('water', 'Вода', 3, 'cup', 'other'),
+      ingredient('bay-leaf', 'Лавровий лист', 1, 'piece', 'spices', {
+        state: 'dry',
+      }),
+      ingredient('tomato-roma', 'Помідори Roma', 2, 'piece', 'vegetables', {
+        state: 'peeled',
+        noteUk: 'Очистити від шкірки й насіння та нарізати кубиками.',
+      }),
+      ingredient('onion-yellow', 'Жовта цибулина', 1, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Нарізати; половина для кетчупу, половина для котлет.',
+      }),
+      ingredient('garlic-clove', 'Зубчики часнику', 4, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Подрібнити; половина для кетчупу, половина для котлет.',
+      }),
+      ingredient('tomato-paste', 'Томатна паста', 1, 'tbsp', 'vegetables'),
+      ingredient('wine-vinegar', 'Винний оцет', 1, 'tbsp', 'other'),
+      ingredient(
+        'chipotle-chili-adobo',
+        'Перець чипотле в соусі адобо',
+        1,
+        'piece',
+        'spices',
+        {
+          noteUk: 'Подрібнити; identity не замінювати generic chilli.',
+        },
+      ),
+      ingredient('cumin-ground', 'Мелений кумин', 1.75, 'tsp', 'spices', {
+        state: 'dry',
+        noteUk: '3/4 tsp у кетчуп і 1 tsp у котлети.',
+      }),
+      ingredient('salt', 'Сіль', 0.5, 'tsp', 'spices', {
+        state: 'dry',
+        noteUk: '1/4 tsp у кетчуп і 1/4 tsp до обсмажених овочів.',
+      }),
+      ingredient('canola-oil', 'Канолова олія', 1.5, 'tbsp', 'oils', {
+        noteUk: '1/2 tbsp для овочів і 1 tbsp для котлет.',
+      }),
+      ingredient(
+        'bell-pepper-red',
+        'Червоний солодкий перець',
+        0.5,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk: 'Видалити насіння й нарізати.',
+        },
+      ),
+      ingredient(
+        'brown-rice-cooked',
+        'Готовий коричневий рис',
+        0.5,
+        'cup',
+        'grains',
+        {
+          state: 'cooked',
+        },
+      ),
+      ingredient('pecan', 'Горіхи пекан', 0.25, 'cup', 'other', {
+        state: 'raw',
+        noteUk: 'Подрібнити.',
+      }),
+      ingredient('green-onion-top', 'Зелена цибуля', 1, 'piece', 'herbs', {
+        state: 'raw',
+        noteUk: 'Тонко нарізати.',
+      }),
+      ingredient('egg', 'Куряче яйце', 1, 'piece', 'eggs', {
+        state: 'raw',
+        noteUk: 'Злегка збити.',
+      }),
+      ingredient(
+        'whole-grain-breadcrumbs-fresh',
+        'Свіжі цільнозернові хлібні крихти',
+        0.75,
+        'cup',
+        'bakery',
+      ),
+      ingredient(
+        'whole-grain-hamburger-bun',
+        'Цільнозернові булочки для бургерів',
+        6,
+        'piece',
+        'bakery',
+      ),
+      ingredient(
+        'tomato-slice',
+        'Скибочки помідора',
+        6,
+        'piece',
+        'vegetables',
+        { state: 'raw' },
+      ),
+      ingredient(
+        'red-onion-slice',
+        'Скибочки червоної цибулі',
+        6,
+        'piece',
+        'vegetables',
+        { state: 'raw' },
+      ),
+      ingredient(
+        'bibb-lettuce-leaf',
+        'Листки салату Bibb',
+        3,
+        'piece',
+        'vegetables',
+        {
+          state: 'raw',
+          noteUk: 'Кожен лист розрізати навпіл, щоб отримати 6 половинок.',
+        },
+      ),
+    ],
+    stepsUk: [
+      'Перебрати й промити суху чорну квасолю, замочити її на ніч, а потім відцідити.',
+      'У великій каструлі з’єднати квасолю, 3 cups води й лавровий лист, довести на сильному вогні до кипіння, зменшити вогонь, частково накрити та варити 60–70 хвилин до м’якості. Відцідити й викинути лавровий лист.',
+      'Поки вариться квасоля, з’єднати помідори Roma, половину жовтої цибулі, половину часнику, томатну пасту, винний оцет, чипотле, 3/4 tsp кумину й 1/4 tsp солі. Довести до кипіння, зменшити вогонь до середнього та варити без кришки, час від часу помішуючи, приблизно 5 хвилин, доки рідина не випарується, а соус не загусне. Відставити охолоджуватися.',
+      'У сковороді нагріти 1/2 tbsp канолової олії на середньому вогні. Додати решту жовтої цибулі й пасерувати приблизно 4 хвилини до м’якості та прозорості. Додати червоний перець і решту часнику та пасерувати приблизно 3 хвилини до початку розм’якшення. Вмішати 1/4 tsp солі, перекласти в миску й охолодити, сковороду залишити.',
+      'У кухонному комбайні з’єднати відціджену квасолю, обсмажені овочі, готовий коричневий рис, пекан, зелену цибулю й решту 1 tsp кумину. Кількома імпульсами переробити на грубе пюре, вмішати збите яйце та хлібні крихти. Сформувати 6 котлет завтовшки приблизно 3/4 inch.',
+      'У тій самій сковороді нагріти решту 1 tbsp канолової олії на середньо-сильному вогні. Готувати котлети, перевернувши один раз, загалом 7–9 хвилин, доки обидва боки добре підрум’яняться, а середина повністю прогріється.',
+      'Покласти кожну котлету в цільнозернову булочку та додати по 1 скибочці помідора, 1 скибочці червоної цибулі, 1/2 листка Bibb і порції кетчупу чипотле.',
+    ],
+    technologyNotesUk: [
+      'Повна source formula містить sauce і всі toppings; їх не вилучено з computational ingredients або compatibility.',
+      'Bounded 60–70 і 7–9-minute windows, approximate 5/4/3-minute stages, once-turned instruction та tender/thick/translucent/browned/heated-through endpoints збережено без midpoint.',
+    ],
+    warningsUk: [
+      'Квасоля, горіхи, цільнозернові крихти, чипотле, оцет і сирі toppings оцінені в повній compatibility formula; статус не є персональною рекомендацією.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Квасоля, цільнозернові крихти, горіхи, сирі toppings і чипотле суперечать механічному та хімічному щадінню.',
+      ],
+      [
+        'individual_tolerance',
+        'Рослинний білок корисний, але смаження, горіхи, чилі, оцет і сирий garnish залежать від переносимості.',
+      ],
+      [
+        'not_compatible',
+        '10 г клітковини, 12 г жиру та гостра кисла повна формула не є консервативною після гострого стану.',
+      ],
+      [
+        'individual_tolerance',
+        'Бургер із булочкою та соусом має 432 ккал і потребує індивідуального енергетичного порціонування.',
+      ],
+      [
+        'individual_tolerance',
+        '64 г вуглеводів і поєднання булочки з квасолею потребують індивідуального розподілу.',
+      ],
+      [
+        'individual_tolerance',
+        '538 мг натрію на повний бургер не дають безумовної сумісності.',
+      ],
+      [
+        'individual_tolerance',
+        'Чипотле, часник, оцет і підрум’янена котлета можуть стимулювати.',
+      ],
+      [
+        'not_compatible',
+        'Квасоля, цільнозернові компоненти, пекан і сирі овочі мають високу залишковість.',
+      ],
+      [
+        'individual_tolerance',
+        'Клітковину, спеції, жир і сирі toppings у ремісії вводять лише за індивідуальною переносимістю.',
+      ],
+    ]),
+    allergens: ['яйця', 'горіхи', 'глютен'],
+    lactoseStatus: 'unknown',
+    sourceIds: ['mayo-black-bean-burgers-chipotle-ketchup'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-watermelon-cooler-medlineplus',
+    slug: 'kavunovyi-napii-z-apelsynovym-sokom',
+    titleUk: 'Кавуновий напій з апельсиновим соком',
+    summaryUk:
+      'Оригінальний двокомпонентний Watermelon Cooler Food Hero, опублікований MedlinePlus: кавун без насіння й апельсиновий сік.',
+    category: 'drink',
+    baseServings: 3,
+    yieldAmount: 3,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '3 порції по 1 cup (194 г).',
+    prepMinutes: 5,
+    cookMinutes: 0,
+    timeNotesUk: 'Джерело публікує prep/total 5 хвилин і cook time 0 хвилин.',
+    ingredients: [
+      ingredient(
+        'watermelon-seedless-prepared',
+        'Кавун кубиками без насіння',
+        3,
+        'cup',
+        'fruits',
+        {
+          state: 'raw',
+          noteUk:
+            'Насіння видалити; serving volume не використано як ingredient quantity.',
+        },
+      ),
+      ingredient('orange-juice', 'Апельсиновий сік', 0.5, 'cup', 'fruits'),
+    ],
+    stepsUk: [
+      'Покласти 3 cups кавуна без насіння та 1/2 cup апельсинового соку в блендер і щільно закрити кришкою.',
+      'Збити до повністю однорідної гладкої консистенції та випити одразу.',
+      'Залишки поставити в холодильник не пізніше ніж через 2 години.',
+    ],
+    technologyNotesUk: [
+      'Примітка джерела, що сік двох апельсинів дає приблизно 1/2 cup, не створює другої ingredient quantity або conversion.',
+      'Воду, цукор, лід, garnish чи інші компоненти не додано.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Сирий blended fruit і сік не є класичною вареною щадною їжею.',
+      ],
+      [
+        'compatible',
+        'Двокомпонентний напій без жиру, алкоголю або доданого цукру.',
+      ],
+      [
+        'individual_tolerance',
+        'Апельсинова кислотність і фруктові цукри залежать від переносимості після гострого стану.',
+      ],
+      ['compatible', 'Порція має 70 ккал і не містить доданих цукру або жиру.'],
+      [
+        'individual_tolerance',
+        '16 г природних цукрів на cup потребують індивідуального вуглеводного розподілу.',
+      ],
+      ['compatible', 'Напій має 0 мг натрію і 0 г жиру.'],
+      [
+        'individual_tolerance',
+        'Холодні сирі фрукти й цитрус можуть переноситися не всіма.',
+      ],
+      [
+        'compatible',
+        'Гладкий напій без насіння має 1 г клітковини на порцію й не містить твердого residue.',
+      ],
+      [
+        'compatible',
+        'Простий фруктовий напій без доданого цукру не має загального blocker для ремісії.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['medlineplus-watermelon-cooler'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-mini-apple-banana-muffins-nhs',
+    slug: 'mini-mafiny-z-yablukom-i-bananom',
+    titleUk: 'Мінімафіни з яблуком і бананом',
+    summaryUk:
+      'Оригінальні мінімафіни NHS Healthier Families з очищеним яблуком, розім’ятим бананом і фіксованою lower-fat base.',
+    category: 'bakery',
+    baseServings: 12,
+    yieldAmount: 12,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '12 мінімафінів.',
+    prepMinutes: 20,
+    cookMinutes: 25,
+    timeNotesUk:
+      'Published summary: prep 20 хвилин, cook 25 хвилин. Source step має bounded bake window 20–25 хвилин; structured cookMinutes зберігає published summary/верхню межу, а повний range і endpoint лишаються у кроці.',
+    temperatureC: 200,
+    ingredients: [
+      ingredient(
+        'all-purpose-flour',
+        'Пшеничне борошно загального призначення',
+        150,
+        'g',
+        'grains',
+        { state: 'dry' },
+      ),
+      ingredient('baking-powder', 'Розпушувач', 1.5, 'tsp', 'other', {
+        state: 'dry',
+      }),
+      ingredient('sugar-caster', 'Дрібний цукор', 50, 'g', 'other', {
+        state: 'dry',
+      }),
+      ingredient('milk-low-fat', 'Напівзнежирене молоко', 100, 'ml', 'dairy'),
+      ingredient('egg', 'Куряче яйце', 1, 'piece', 'eggs', { state: 'raw' }),
+      ingredient('vanilla-extract', 'Ванільний екстракт', 1, 'tsp', 'spices', {
+        optional: true,
+        noteUk: 'Source прямо позначає vanilla extract optional.',
+      }),
+      ingredient(
+        'spread-lower-fat',
+        'Спред зі зниженим вмістом жиру',
+        40,
+        'g',
+        'oils',
+        {
+          noteUk: 'Розтопити.',
+        },
+      ),
+      ingredient('apple', 'Середнє яблуко', 1, 'piece', 'fruits', {
+        state: 'peeled',
+        noteUk: 'Очистити, видалити серцевину й нарізати.',
+      }),
+      ingredient('banana-medium', 'Середній банан', 1, 'piece', 'fruits', {
+        state: 'mashed',
+        noteUk: 'Розім’яти.',
+      }),
+      ingredient(
+        'mixed-spice-or-cinnamon-ground',
+        'Мелена суміш спецій або мелена кориця',
+        0.5,
+        'tsp',
+        'spices',
+        {
+          state: 'dry',
+          optional: true,
+          noteUk:
+            'Source-authored optional choice: mixed spice або cinnamon; жодну гілку не зроблено required.',
+        },
+      ),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 200°C (вентилятор 180°C, gas mark 6) і поставити 12 паперових формочок у форму для булочок.',
+      'Просіяти борошно й розпушувач у миску, вмішати цукор і, за бажанням, 1/2 tsp меленої суміші спецій або меленої кориці.',
+      'В окремій посудині вінчиком збити молоко, яйце, optional vanilla extract і розтоплений lower-fat spread.',
+      'Додати рідку суміш до сухої, покласти нарізане очищене яблуко й розім’ятий банан. Перемішати лише до поєднання, не вимішуючи надмірно.',
+      'Розподілити тісто між 12 паперовими формочками й випікати 20–25 хвилин, доки мафіни не піднімуться та не стануть золотистими.',
+      'Обережно вийняти мафіни разом із паперовими формочками та повністю охолодити на решітці.',
+    ],
+    technologyNotesUk: [
+      'Vanilla extract і 1/2 tsp mixed-spice-or-cinnamon choice лишаються optional та за замовчуванням не входять до shopping.',
+      'Для заморожування source радить повністю охолодити мафіни, покласти в freezer bag і витиснути якомога більше повітря.',
+      'Paper cases є process equipment, а не food ingredient; вигаданої greasing quantity немає.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Очищені фрукти й дрібне борошно сприяють м’якості, але baked crumb і жир залежать від переносимості.',
+      ],
+      [
+        'compatible',
+        'Lower-fat spread, напівзнежирене молоко та випікання замість смаження.',
+      ],
+      [
+        'individual_tolerance',
+        'Фруктові цукри й spread роблять використання після гострого стану індивідуальним.',
+      ],
+      ['compatible', 'Один мінімафін має визначену порцію 99 ккал.'],
+      [
+        'individual_tolerance',
+        '16,2 г вуглеводів і 6,3 г цукрів потребують індивідуального розподілу.',
+      ],
+      ['compatible', '0,2 г солі на мафін і виміряні lower-fat ingredients.'],
+      [
+        'individual_tolerance',
+        'Солодка випічка та шматочки фруктів можуть переноситися не всіма.',
+      ],
+      [
+        'compatible',
+        '0,7 г клітковини, очищене яблуко, розім’ятий банан і рафіноване борошно дають м’яку low-residue порцію.',
+      ],
+      [
+        'compatible',
+        'Мала м’яка порція й фіксована формула не мають загального blocker для ремісії.',
+      ],
+    ]),
+    allergens: ['глютен', 'молоко', 'яйця'],
+    lactoseStatus: 'contains',
+    sourceIds: ['nhs-mini-apple-banana-muffins'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-watermelon-cranberry-agua-fresca-mayo',
+    slug: 'kavunovo-zhuravlynna-agua-freska',
+    titleUk: 'Кавуново-журавлинна аґуа-фреска',
+    summaryUk:
+      'Оригінальна проціджена agua fresca Mayo Clinic із кавуна без насіння, підсолодженого фруктами журавлинного соку та свіжого лайма.',
+    category: 'drink',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '6 порцій приблизно по 3/4 cup.',
+    prepMinutes: 0,
+    cookMinutes: 0,
+    timeNotesUk:
+      'Джерело не публікує числового prep/cook time; structured fields лишаються 0, а source endpoint «охолодити до дуже холодного стану» збережено без вигаданої тривалості.',
+    ingredients: [
+      ingredient(
+        'watermelon-seedless-prepared',
+        'Кавун без насіння, без шкірки, кубиками',
+        7,
+        'cup',
+        'fruits',
+        {
+          state: 'raw',
+          noteUk:
+            'Source-primary 2 1/2 lb і source-authored equivalent about 7 cups; використано лише опублікований cup equivalent, не власну mass-volume conversion.',
+        },
+      ),
+      ingredient(
+        'cranberry-juice-fruit-sweetened',
+        'Підсолоджений фруктами журавлинний сік або нектар',
+        1,
+        'cup',
+        'fruits',
+      ),
+      ingredient('lime-juice-fresh', 'Свіжий сік лайма', 0.25, 'cup', 'fruits'),
+      ingredient('lime', 'Лайм', 1, 'piece', 'fruits', {
+        state: 'raw',
+        noteUk: 'Розрізати на 6 скибочок для шести порцій.',
+      }),
+    ],
+    stepsUk: [
+      'Покласти підготовлений кавун у блендер або кухонний комбайн і збити до однорідності.',
+      'Пропустити кавунове пюре через дрібне сито над мискою, щоб повністю видалити м’якоть і зробити сік прозорішим.',
+      'Перелити проціджений сік у великий глечик, додати журавлинний і свіжий лаймовий соки та перемішати.',
+      'Поставити в холодильник і охолодити до дуже холодного стану.',
+      'Розлити в охолоджені високі склянки й прикрасити кожну однією з 6 скибочок лайма.',
+    ],
+    technologyNotesUk: [
+      'Published serving size about 3/4 cup збережено у yieldDescriptionUk; false-precision total volume з шести порцій не обчислено.',
+      'Ingredient watermelon використовує source-authored about-7-cup equivalent до source-primary 2 1/2 lb; serving size не перетворено на ingredient quantity.',
+      'Воду не додано: Mayo прямо описує цю версію як undiluted.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Сирий кислий фруктовий напій не є класичною вареною щадною їжею.',
+      ],
+      ['compatible', 'Проціджений безалкогольний напій не містить жиру.'],
+      [
+        'individual_tolerance',
+        'Журавлинна та лаймова кислотність і фруктові цукри лишаються індивідуальними.',
+      ],
+      ['compatible', 'Порція має 84 ккал і не містить доданих цукру або жиру.'],
+      [
+        'individual_tolerance',
+        '20 г вуглеводів на порцію потребують індивідуального розподілу.',
+      ],
+      ['compatible', 'Напій має 9 мг натрію й не містить жиру.'],
+      [
+        'individual_tolerance',
+        'Терпкий холодний напій може стимулювати в окремих користувачів.',
+      ],
+      [
+        'compatible',
+        'Source-tagged low-fibre напій без насіння проходить крізь дрібне сито й має 1 г клітковини.',
+      ],
+      [
+        'compatible',
+        'Проціджений фруктовий напій не має загального blocker для ремісії.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-watermelon-cranberry-agua-fresca'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -8618,9 +9227,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 65) {
+  if (productionRecipes.length !== 69) {
     throw new Error(
-      'Production-каталог після batch 22 має містити рівно 65 рецептів.',
+      'Production-каталог після batch 23 має містити рівно 69 рецептів.',
     );
   }
 

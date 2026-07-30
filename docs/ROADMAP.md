@@ -1029,6 +1029,44 @@ Prettier write/check, lint zero warnings, focused 115 tests, isolated full
 `git diff --check` пройдено. Перший concurrent full run мав лише 3 timeout;
 окремий rerun — 284/284. Known 756.46 kB chunk warning non-blocking.
 
+### Підетап 9AW. Production Recipe Batch 23
+
+Статус: завершено 2026-07-30. На clean checkpoint
+`89bf8abd9a39f87758dc51f862d9c90172b56a1a` append-only імпортовано лише
+B24-04/06/07/09 як чотири source-original recipes; 8 rejects і кандидати інших
+batches не імпортовано. Production mappings:
+
+- B24-04 → `recipe-black-bean-burgers-chipotle-ketchup-mayo` /
+  `burhery-z-chornoi-kvasoli-z-ketchupom-chypotle` / main / 6;
+- B24-06 → `recipe-watermelon-cooler-medlineplus` /
+  `kavunovyi-napii-z-apelsynovym-sokom` / drink / 3 × 1 cup;
+- B24-07 → `recipe-mini-apple-banana-muffins-nhs` /
+  `mini-mafiny-z-yablukom-i-bananom` / bakery / 12;
+- B24-09 → `recipe-watermelon-cranberry-agua-fresca-mayo` /
+  `kavunovo-zhuravlynna-agua-freska` / drink / 6 × about 3/4 cup.
+
+Mayo/MedlinePlus/NHS source formulas, full burger ketchup/toppings, exact
+cooler pair, muffin optional vanilla/spice choice, agua-fresca sieve/chill,
+bounded times й approximate yields збережено без adaptations або false
+precision. Додано 17 exact products, reused 19, розширено лише orange-juice cup
+і all-purpose-flour g; додано 4 recipe-specific institutional sources.
+
+Перенесено exact 36-record matrix: N/I/N/I/I/I/I/N/I та тричі
+I/C/I/C/I/C/I/C/C. Final C/I/N: №4 10/28/31, №5 23/36/10, №5п 7/30/32, №8
+34/29/6, №9 19/39/11, №10 35/17/17, №12 16/32/21, flare 9/25/35, remission
+14/55/0. Flare-compatible additions = 2 drink + 1 bakery; burger не має C.
+
+Totals = 69 recipes / 193 products / 64 sources / 621 compatibility;
+categories = 19/12/10/10/6/2/7/3; vegetarian/chicken/fish = 51/9/9; mains =
+3/8/8, vegetarian-main legume/tofu/egg/grain = 2/0/1/0. Marker Batch 22 →
+Batch 23; schema v1/key `dieta26.shopping.v1` і minimal persistence payload
+незмінні. Prettier write/check, lint zero warnings, focused 6 files / 195
+tests, isolated full 14 files / 303 tests, TypeScript, runtime integrity і
+production PWA build (10 entries / 786.62 KiB) пройдено. Main chunk 782.95 kB
+warning non-blocking; final `git diff --check` і append-only audit пройдено.
+Research Batch 25, push/deploy не виконано.
+
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

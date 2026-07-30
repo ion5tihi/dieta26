@@ -15,13 +15,13 @@ function renderRoute(route = '/recipes') {
 }
 
 describe('production recipe catalog UI', () => {
-  it('показує рівно шістдесят п’ять production-рецептів без demo fixtures', () => {
+  it('показує рівно 69 production-рецептів без demo fixtures', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(65);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(65);
-    expect(screen.getByText('65 перевірених рецептів')).toBeInTheDocument();
+    ).toHaveLength(69);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(69);
+    expect(screen.getByText('69 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(
@@ -659,5 +659,147 @@ describe('production recipe Batch 22 UI', () => {
     expect(
       screen.getAllByText(/приблизно 15 хвилин.*м’якою наскрізь/i).length,
     ).toBeGreaterThan(0);
+  });
+});
+describe('production recipe Batch 23 UI', () => {
+  const pages = [
+    [
+      'burhery-z-chornoi-kvasoli-z-ketchupom-chypotle',
+      'Бургери з чорної квасолі з кетчупом чипотле',
+      'Black bean burgers with chipotle ketchup',
+    ],
+    [
+      'kavunovyi-napii-z-apelsynovym-sokom',
+      'Кавуновий напій з апельсиновим соком',
+      'Watermelon Cooler',
+    ],
+    [
+      'mini-mafiny-z-yablukom-i-bananom',
+      'Мінімафіни з яблуком і бананом',
+      'Mini apple and banana muffins recipe',
+    ],
+    [
+      'kavunovo-zhuravlynna-agua-freska',
+      'Кавуново-журавлинна аґуа-фреска',
+      'Watermelon-cranberry agua fresca',
+    ],
+  ] as const;
+
+  it('знаходить нові recipes пошуком і category filters', async () => {
+    const user = userEvent.setup();
+    const searchView = renderRoute();
+    await user.type(
+      screen.getByRole('searchbox', { name: /Пошук за назвою/i }),
+      'журавлинна',
+    );
+    expect(
+      screen.getByRole('heading', { name: 'Кавуново-журавлинна аґуа-фреска' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: 'Мінімафіни з яблуком і бананом' }),
+    ).not.toBeInTheDocument();
+    searchView.unmount();
+
+    const filterView = renderRoute();
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Категорія' }),
+      'drink',
+    );
+    expect(
+      screen.getByRole('heading', {
+        name: 'Кавуновий напій з апельсиновим соком',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Кавуново-журавлинна аґуа-фреска' }),
+    ).toBeInTheDocument();
+    filterView.unmount();
+  });
+  it('відкриває всі чотири detail routes із yield, source і compatibility', () => {
+    for (const [slug, title, sourceTitle] of pages) {
+      const rendered = renderRoute(`/recipes/${slug}`);
+      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+      expect(screen.getByText('Інгредієнти')).toBeInTheDocument();
+      expect(screen.getByText('Приготування')).toBeInTheDocument();
+      expect(
+        screen.getByRole('link', { name: sourceTitle }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole('table', { name: 'Таблиця сумісності' }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: 'Додати в закупи' }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByText('individual_tolerance'),
+      ).not.toBeInTheDocument();
+      rendered.unmount();
+    }
+  });
+
+  it('показує повну burger/sauce formula і bounded endpoints', () => {
+    renderRoute('/recipes/burhery-z-chornoi-kvasoli-z-ketchupom-chypotle');
+    expect(
+      screen.getByText('Суха чорна квасоля').closest('li'),
+    ).toHaveTextContent('1.25 скл.');
+    expect(
+      screen.getByText('Перець чипотле в соусі адобо').closest('li'),
+    ).toHaveTextContent('1 шт.');
+    expect(
+      screen.getByText('Цільнозернові булочки для бургерів').closest('li'),
+    ).toHaveTextContent('6 шт.');
+    expect(screen.getAllByText(/60–70 хвилин/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/7–9 хвилин/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/кетчуп/i).length).toBeGreaterThan(0);
+  });
+
+  it('показує exact two-component cooler formula без вигаданих additions', () => {
+    renderRoute('/recipes/kavunovyi-napii-z-apelsynovym-sokom');
+    expect(
+      screen.getByText('Кавун кубиками без насіння').closest('li'),
+    ).toHaveTextContent('3 скл.');
+    expect(
+      screen.getByText('Апельсиновий сік').closest('li'),
+    ).toHaveTextContent('0.5 скл.');
+    expect(screen.getByText(/3 порції по 1 cup/i)).toBeInTheDocument();
+    expect(screen.queryByText(/^Цукор$/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Лід$/)).not.toBeInTheDocument();
+  });
+
+  it('показує optional muffin flavours, temperature, range і golden endpoint', () => {
+    renderRoute('/recipes/mini-mafiny-z-yablukom-i-bananom');
+    expect(
+      screen.getByText('Ванільний екстракт').closest('li'),
+    ).toHaveTextContent('1 ч. л. (необов’язковий гарнір)');
+    expect(
+      screen.getByText('Мелена суміш спецій або мелена кориця').closest('li'),
+    ).toHaveTextContent('0.5 ч. л. (необов’язковий гарнір)');
+    expect(screen.getAllByText(/200°C.*180°C/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/20–25 хвилин/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(/піднімуться.*золотистими/i).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('показує source-authored watermelon equivalent і approximate serving wording', () => {
+    renderRoute('/recipes/kavunovo-zhuravlynna-agua-freska');
+    expect(
+      screen.getByText('Кавун без насіння, без шкірки, кубиками').closest('li'),
+    ).toHaveTextContent('7 скл.');
+    expect(
+      screen
+        .getByText('Підсолоджений фруктами журавлинний сік або нектар')
+        .closest('li'),
+    ).toHaveTextContent('1 скл.');
+    expect(
+      screen.getByText('Свіжий сік лайма').closest('li'),
+    ).toHaveTextContent('0.25 скл.');
+    expect(
+      screen.getAllByText(/2 1\/2 lb.*about 7 cups/i).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getByText(/6 порцій приблизно по 3\/4 cup/i),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/дрібне сито/i).length).toBeGreaterThan(0);
   });
 });
