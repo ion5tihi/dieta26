@@ -4,6 +4,53 @@
 
 ## Поточний етап
 
+Підетап 9AV. Recipe Candidate Batch 24.
+
+Статус: завершено 2026-07-30. На exact clean checkpoint `master`,
+`e2e28eee61071985f55c7ecbbb17479d08137dea` (`feat: add twenty-second
+production recipe batch`) live audit повторно підтвердив 65 recipes, 176
+products, 60 sources, 585/585 compatibility, marker
+`production-catalog-2026-07-30-batch-22`, schema v1 і storage key
+`dieta26.shopping.v1`.
+
+Поточні categories main/breakfast/soup/side/dessert/snack/drink/bakery =
+18/12/10/10/6/2/5/2; vegetarian/chicken/fish = 47/9/9. Із 18 mains лише 2
+vegetarian проти 8 chicken і 8 fish; functional vegetarian-main coverage:
+legume-led 1, tofu/soy-led 0, egg-led 1, grain-led 0. Live C/I/N: №4
+10/25/30, №5 20/35/10, №5п 7/27/31, №8 31/28/6, №9 19/35/11, №10
+32/16/17, №12 16/28/21, flare 6/25/34, remission 11/54/0. №5п і flare
+мають C-main/soup/breakfast/side, але не мають
+C-dessert/snack/drink/bakery.
+
+Після duplicate/source/formula/product gate задокументовано рівно 12 нових
+canonical identities B24-01…B24-12: 4 vegetarian mains і 8 candidates для
+underrepresented non-main categories. Результат першого й повторного decision
+audit однаковий: **4 accept / 0 hold / 8 reject**. Accept: B24-04 Black bean
+burgers with chipotle ketchup, B24-06 Watermelon Cooler, B24-07 Mini apple and
+banana muffins, B24-09 Watermelon-cranberry agua fresca. Rejects мають
+source-authored ingredient branches, package-dependent process або unmeasured
+pan fat; жоден range, approximate endpoint або відсутній окремий prep total не
+трактовано як blocker.
+
+Пакет:
+`docs/RECIPE_CANDIDATES_BATCH_24.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_24.md`,
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_24.md`. Prospective matrix 108/108,
+C/I/N = 29/61/18; `I` не рахувалося gap closure. Production Batch 23
+eligibility мають B24-04/06/07/09. Production data/code/tests/marker/schema
+не змінено; Production Batch 23, Research Batch 25, push і deploy не
+виконувалися.
+
+Validation: Prettier write/check; ESLint zero warnings; focused catalog/profile
+2 files / 115 tests; окремий full 14 files / 284 tests; TypeScript; Vite/PWA
+production build із 10 precache entries / 760.75 KiB; catalog integrity,
+manual 12-ID/12-vector audit і `git diff --check` успішні. Перший
+паралельний full-suite run мав 3 UI timeouts під одночасним build/lint/test
+навантаженням; isolated rerun пройшов 284/284. Main chunk 756.46 kB warning
+лишається non-blocking.
+
+## Попередній етап
+
 Підетап 9AU. Production-імпорт Recipe Batch 22.
 
 Статус: завершено 2026-07-30. На exact clean checkpoint `master`,

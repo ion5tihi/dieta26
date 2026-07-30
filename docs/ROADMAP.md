@@ -995,6 +995,40 @@ shopping scaling/aggregation, recipe UI, full 14-file / 284-test suite,
 TypeScript, lint, format, production PWA build і catalog integrity пройдено.
 Research Batch 24, push і deploy не виконувалися.
 
+### Підетап 9AV. Recipe Candidate Batch 24
+
+Статус: завершено 2026-07-30. На clean `master`,
+`e2e28eee61071985f55c7ecbbb17479d08137dea`, з production baseline
+65/176/60/585 і marker
+`production-catalog-2026-07-30-batch-22` виконано live gap analysis та
+research-only аудит рівно 12 нових canonical candidates.
+
+Live categories main/breakfast/soup/side/dessert/snack/drink/bakery =
+18/12/10/10/6/2/5/2; principal types = 47 vegetarian / 9 chicken / 9 fish.
+Main composition = 2 vegetarian / 8 chicken / 8 fish; legume/tofu/egg/grain-led
+vegetarian-main coverage = 1/0/1/0. Live C/I/N: №4 10/25/30, №5 20/35/10,
+№5п 7/27/31, №8 31/28/6, №9 19/35/11, №10 32/16/17, №12 16/28/21,
+flare 6/25/34, remission 11/54/0. №5п і flare вже мають C у
+main/soup/breakfast/side; обидва ще порожні в dessert/snack/drink/bakery.
+
+Portfolio: 4 vegetarian mains, з них 3 protein-bearing, і 8 underrepresented
+non-main recipes; max two per publisher/narrow family. Результат і після
+обов’язкового second audit: **4 accept / 0 hold / 8 reject**. Eligible для
+можливого Production Batch 23: B24-04, B24-06, B24-07, B24-09. Prospective
+matrix 108/108, C/I/N = 29/61/18; `individual_tolerance` не закриває gap.
+
+Документи:
+`docs/RECIPE_CANDIDATES_BATCH_24.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_24.md`,
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_24.md`. Production data, products,
+sources, compatibility, marker, schema, key, code і tests не змінено.
+Production Batch 23, Research Batch 25, push і deploy не виконувалися.
+
+Prettier write/check, lint zero warnings, focused 115 tests, isolated full
+14-file/284-test suite, TypeScript, production PWA build, catalog integrity і
+`git diff --check` пройдено. Перший concurrent full run мав лише 3 timeout;
+окремий rerun — 284/284. Known 756.46 kB chunk warning non-blocking.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
