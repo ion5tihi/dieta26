@@ -111,7 +111,7 @@ grits are a separately specified processed product and method.
 
 Four servings: 1 cup Old Fashioned Standard Grits + 4 cups water; optional
 salt excluded. Covered 15–20 min to thickened. Vector:
-**C/C/C/C/C/C/C/C/C**.
+**C/C/C/C/I/C/C/C/C**.
 
 The nine rationales are the same ingredient-level controls as B23-08:
 water-only refined hominy, no sodium/fat/sugar/dairy/acid/spice, smooth
