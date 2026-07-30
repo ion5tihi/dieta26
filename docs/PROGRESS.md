@@ -1,45 +1,74 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-07-29.
+Останнє оновлення: 2026-07-30.
 
 ## Поточний етап
 
-Підетап 9AT. Повторний аудит дев'яти hold-кандидатів Research Batch 23.
+Підетап 9AU. Production-імпорт Recipe Batch 22.
 
-Статус: завершено 2026-07-29. На exact clean checkpoint `master`,
-`c1468caf9faf173a98360130a4e41e26c228caa3` (`docs: research twenty-third
-recipe batch`) перевірено actual recipe/product/source/compatibility schemas,
-усі 59 production recipes, recent precedents і кожне canonical Batch 23 source.
+Статус: завершено 2026-07-30. На exact clean checkpoint `master`,
+`4b2a914467e8d4b996ea1bfc6a03883a91c0a69e` (`docs: correct batch 23
+compatibility vector`) повторно підтверджено baseline 59 recipes, 172 products,
+55 sources, 531 compatibility records, marker
+`production-catalog-2026-07-29-batch-21`, schema v1 і storage key
+`dieta26.shopping.v1`.
 
-Початковий historical result **0 accept / 9 hold / 3 reject** не змінено.
-Окремий post-audit result для дев'яти holds: **6 accept / 2 hold / 1 reject**.
-`accept after re-audit`: B23-01, B23-05, B23-06, B23-08, B23-09, B23-11;
-`remain hold`: B23-02, B23-12; `reject after re-audit`: B23-07. Production
-Batch 22 governance eligibility мають рівно шість accepts.
+Append-only імпортовано рівно шість `accept after re-audit` із Research Batch
+23: B23-01 `recipe-steamed-cod-nmfs` / «Тріска на парі під тиском» (`main`, 6
+порцій); B23-05 `recipe-arrowroot-gruel-boland` / «Рідка каша з ароруту»
+(`soup`, 1); B23-06 `recipe-oyster-tea-no-1-boland` / «Проціджений устричний
+відвар» (`soup`, 1); B23-08 `recipe-quick-grits-quaker` / «Швидка каша з
+гоміні» (`breakfast`, 4); B23-09
+`recipe-old-fashioned-standard-grits-quaker` / «Класична каша з гоміні»
+(`breakfast`, 4); B23-11 `recipe-boiled-potatoes-act` / «Відварена очищена
+картопля» (`side`, 2). Усі 59 попередніх recipes і historical
+candidate/audit/resolution documents лишилися незмінними; B23-02, B23-07,
+B23-12 та Research Batch 24 не імпортовано.
 
-Встановлено, що `prepMinutes`/`cookMinutes` — required non-negative integer,
-але total-time поля немає, temperature optional, а endpoint зберігається в
-steps/notes. Production уже має 31 `prepMinutes: 0`, 28 bounded-range і 37
-approximate-time recipes. Тому missing prep і bounded/approximate time з
-endpoint не є самостійними blockers. Historical saltspoon доказово переведено
-як 1/4 tsp; B23-02 лишився unbounded fish identity без endpoint, B23-12 —
-generic brand-dependent pasta, B23-07 не має сучасного Hecker's Farina mapping.
+Canonical formulas і процес перенесено без довільних замін. B23-01: 2 lb =
+907.18474 g cod, 1 tsp salt, 1 cup boiling water, 8 хв при 15 lb pressure із
+повним спадом тиску. B23-05: 1 tbsp arrowroot, 1 saltspoon = 0.25 tsp salt,
+scant 1 tsp sugar, 1 cup hot water, 1 cup milk, 2 tbsp cold water; 20 хв,
+кипіння, молоко до boiling point і проціджування. B23-06: 8 oysters, 1 cup
+water, 1/2 saltspoon = 0.125 tsp salt; 5 хв, slow boil/simmer і
+проціджування. B23-08 зберігає 5–7 хв до загустіння, B23-09 — 15–20 хв до
+загустіння; summary `cookMinutes` використовує верхню межу 7/20. B23-11:
+3 medium peeled/quartered potatoes, 1 litre water, приблизно 15 хв до повної
+м'якості; approximate характер лишився в notes/steps.
 
-Prospective critical closures після окремо дозволеного імпорту: №5п `main`
-(B23-01) і `soup` (B23-05); flare `main` (B23-01), `soup` (B23-06),
-`breakfast` (B23-08 або B23-09). B23-11 додає лише вже покритий `side`.
-Документ: `docs/RECIPE_BATCH_23_HOLD_RESOLUTION.md`.
+Додано 5 verified sources: `institutional_verified` NOAA/NMFS Fishery Leaflet 269 і ACT Health Mixing Bowl; `professional_verified`
+Boland *Handbook of Invalid Cooking*, Quaker Quick Grits, Quaker Old Fashioned
+Standard Grits і ACT Health Mixing Bowl. Додано 4 products:
+`arrowroot-starch-dry`, `oyster-fresh`, `quaker-quick-grits-dry`,
+`quaker-old-fashioned-standard-grits-dry`; reused `cod-fillet`, `salt`,
+`water`, `sugar-granulated`, `milk-unspecified`, `potato-medium`. Для
+`milk-unspecified` append-only розширено allowed units на `cup`; Quick і Old
+Fashioned grits лишилися різними branded products. Нових conversions немає;
+історичні saltspoon значення збережено як audited exact teaspoon amounts.
 
-Production data/code/tests не змінено: 59/172/55/531, marker
-`production-catalog-2026-07-29-batch-21`, schema v1 і
-`dieta26.shopping.v1`. Production Batch 22, Research Batch 24, push і deploy
-не виконувалися.
+Compatibility перенесено рівно 54/54 без reclassification: B23-01
+**I/I/I/I/C/C/I/C/C**, B23-05 **I/I/I/I/C/C/I/I/C**, B23-06
+**I/I/I/I/I/I/I/C/C**, B23-08 **I/I/I/I/C/C/I/C/C**, B23-09
+**C/C/C/C/I/C/C/C/C**, B23-11 **C/C/C/C/I/C/C/C/C**. Final C/I/N: №4
+10/25/30, №5 20/35/10, №5п 7/27/31, №8 31/28/6, №9 19/35/11, №10
+32/16/17, №12 16/28/21, flare 6/25/34, remission 11/54/0. Critical gaps
+закрито unconditional C: №5п `main` B23-01 і `soup` B23-05; flare `main`
+B23-01, `soup` B23-06, `breakfast` B23-08/B23-09. B23-11 додає вже покритий
+`side`.
 
-Validation: Prettier write/check; ESLint zero warnings; focused production
-catalog/compatibility integrity 1 file / 100 tests; full 14 files / 268 tests;
-TypeScript/Vite/PWA build із 10 precache entries / 737.09 KiB; repository
-catalog validation і `git diff --check` успішні. Main chunk 732.23 kB warning
-лишається non-blocking.
+Production totals: 65 recipes, 176 products, 60 sources, 585/585
+compatibility. Categories: dessert 6, main 18, side 10, breakfast 12, soup 10,
+drink 5, snack 2, bakery 2; vegetarian/chicken/fish = 47/9/9. Marker оновлено
+до `production-catalog-2026-07-30-batch-22`; schema v1 і
+`dieta26.shopping.v1` незмінні. Перевірено current hydration, stale Batch 21
+selection preservation, minimal user-only payload, scaling, aggregation і UI
+усіх шести рецептів.
+
+Validation: Prettier write/check; ESLint zero warnings; focused catalog/UI/
+shopping/persistence 4 files / 162 tests; full 14 files / 284 tests; окремий `tsc -b`;
+production Vite/PWA build із 10 precache entries / 760.75 KiB; catalog
+integrity і `git diff --check` успішні. Main chunk 756.46 kB warning лишається
+non-blocking. Research Batch 24, push і deploy не виконувалися.
 
 ## Попередній етап
 

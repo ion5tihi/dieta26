@@ -971,6 +971,30 @@ products, 55 sources, 531/531 compatibility, marker
 `dieta26.shopping.v1`. Production Batch 22, Research Batch 24, push і deploy не
 виконувалися. Resolution:
 `docs/RECIPE_BATCH_23_HOLD_RESOLUTION.md`.
+### Підетап 9AU. Production Recipe Batch 22
+
+Статус: завершено 2026-07-30. На exact clean checkpoint
+`4b2a914467e8d4b996ea1bfc6a03883a91c0a69e` append-only імпортовано рівно
+B23-01, B23-05, B23-06, B23-08, B23-09 і B23-11 — шість `accept after
+re-audit` із Batch 23 hold resolution. Не імпортовано жодного hold/reject;
+59 попередніх recipes та historical audit documents не змінено.
+
+Перенесено source-exact formulas, yields, pressure/boil/simmer/strain methods,
+5–7 і 15–20 хв ranges з endpoint, приблизні 15 хв до м'якості, historical
+saltspoon 1/4 tsp і exact 2 lb = 907.18474 g. Додано 5 verified sources і 4
+products, перевикористано 6 products; лише `milk-unspecified` отримав allowed
+`cup`. Quick та Old Fashioned grits мають окремі branded identities.
+
+Додано рівно 54/54 audited compatibility records без reclassification.
+Production totals: 65 recipes, 176 products, 60 sources, 585/585 compatibility.
+Закрито critical C-gaps №5п для `main`/`soup` і flare для
+`main`/`soup`/`breakfast`. Marker —
+`production-catalog-2026-07-30-batch-22`; schema v1 і storage key
+`dieta26.shopping.v1` незмінні. Current/stale persistence, minimal payload,
+shopping scaling/aggregation, recipe UI, full 14-file / 284-test suite,
+TypeScript, lint, format, production PWA build і catalog integrity пройдено.
+Research Batch 24, push і deploy не виконувалися.
+
 ## Етап 10. Розширення бази
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.

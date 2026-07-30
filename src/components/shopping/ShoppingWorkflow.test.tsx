@@ -262,6 +262,50 @@ describe('shopping workflow', () => {
     ).toHaveTextContent('145 г');
   });
 
+  it('додає всі шість Batch 22 recipes і розраховує distinct source-native products', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const titles = [
+      'Тріска на парі під тиском',
+      'Рідка каша з ароруту',
+      'Проціджений устричний відвар',
+      'Швидка каша з гоміні',
+      'Класична каша з гоміні',
+      'Відварена очищена картопля',
+    ];
+    for (const title of titles) {
+      const card = screen
+        .getByRole('heading', { name: title })
+        .closest('article');
+      await user.click(
+        within(card!).getByRole('button', {
+          name: `Додати «${title}» в закупи`,
+        }),
+      );
+    }
+    expect(screen.getByLabelText('6 вибраних рецептів')).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: /Закупи/ }));
+    for (const title of titles)
+      expect(screen.getByText(title)).toBeInTheDocument();
+    await user.click(
+      screen.getByRole('button', { name: 'Розрахувати продукти' }),
+    );
+    expect(screen.getByText('Список продуктів')).toBeInTheDocument();
+    expect(
+      screen.getByText('суха крупа Quaker Quick Grits').closest('li'),
+    ).toHaveTextContent('1 скл.');
+    expect(
+      screen
+        .getByText('суха крупа Quaker Old Fashioned Standard Grits')
+        .closest('li'),
+    ).toHaveTextContent('1 скл.');
+    expect(screen.getByText('свіжа устриця').closest('li')).toHaveTextContent(
+      '8 шт.',
+    );
+    expect(screen.getByText('філе тріски').closest('li')).toHaveTextContent(
+      '907,18474 г',
+    );
+  });
   it('distinguishes exact need from a rounded suggestion and shows its warning', () => {
     const roundedItem = {
       ...testShoppingItem,

@@ -757,6 +757,74 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає fixed source-original base на 6 порцій по 1/2 cup; source-explicit optional vegetables не входять до computational formula.',
   },
+  {
+    id: 'nmfs-fishery-leaflet-269-steamed-cod',
+    title: 'Steamed Cod',
+    publisher:
+      'National Marine Fisheries Service, U.S. Fish and Wildlife Service',
+    author: 'Rose G. Kerr',
+    url: 'https://spo.nmfs.noaa.gov/Fishery%20Leaflets/leaflet269.pdf',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Fishery Leaflet 269, U.S. Fish and Wildlife Service.',
+    notesUk:
+      'Production зберігає 2 lb cod як NIST-supported 907.18474 г, exact pressure-steam process 8 хвилин при 15 lb pressure і zero-pressure endpoint.',
+  },
+  {
+    id: 'boland-handbook-invalid-cooking',
+    title: 'A Handbook of Invalid Cooking',
+    publisher: 'The Century Co.; Project Gutenberg',
+    author: 'Mary A. Boland',
+    url: 'https://www.gutenberg.org/cache/epub/54568/pg54568-images.html',
+    sourceType: 'historical',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'professional_verified',
+    attribution:
+      'Оригінальні рецепти й кількості: Mary A. Boland, instructor in cooking at the Johns Hopkins Hospital Training-School for Nurses.',
+    notesUk:
+      'Production зберігає source-original Arrowroot Gruel і Oyster-Tea No. 1; historical saltspoon нормалізовано за перевіреною таблицею 4 saltspoonfuls = 1 teaspoonful.',
+  },
+  {
+    id: 'quaker-quick-grits',
+    title: 'Quick Grits: Original',
+    publisher: 'Quaker Oats',
+    author: 'Quaker Oats',
+    url: 'https://www.quakeroats.com/products/hot-cereals/grits/quick-grits',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'professional_verified',
+    attribution: 'Оригінальна формула й інструкція: Quaker Oats.',
+    notesUk:
+      'Production зберігає окрему Quick Grits identity, 4-serving water formula, 5–7-minute window і thickened endpoint; optional salt виключено.',
+  },
+  {
+    id: 'quaker-old-fashioned-standard-grits',
+    title: 'Old Fashioned: Standard Grits',
+    publisher: 'Quaker Oats',
+    author: 'Quaker Oats',
+    url: 'https://www.quakeroats.com/products/hot-cereals/grits/grits-old-fashioned',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'professional_verified',
+    attribution: 'Оригінальна формула й інструкція: Quaker Oats.',
+    notesUk:
+      'Production зберігає окрему Old Fashioned Standard Grits identity, 4-serving water formula, 15–20-minute window і thickened endpoint; optional salt виключено.',
+  },
+  {
+    id: 'act-mixing-bowl-healthy-recipes',
+    title: 'The Mixing Bowl — Healthy Recipes for One or Two',
+    publisher: 'ACT Government',
+    author: 'ACT Government',
+    url: 'https://www.act.gov.au/__data/assets/pdf_file/0004/2163388/The-Mixing-Bowl_-Healthy-Recipes-for-One-or-Two.pdf',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: ACT Government.',
+    notesUk:
+      'Production зберігає Boiled Potatoes на 2 порції: 3 peeled quartered medium potatoes, 1 litre water, around 15 minutes until soft through.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -833,6 +901,7 @@ export const productionProducts = parseProductDefinitionCollection([
   product('milk-unspecified', 'молоко (жирність не визначена)', 'dairy', 'ml', [
     'ml',
     'l',
+    'cup',
   ]),
   product('carrot', 'морква', 'vegetables', 'g', ['g', 'kg', 'piece']),
   product(
@@ -1248,6 +1317,38 @@ export const productionProducts = parseProductDefinitionCollection([
     'cup',
     ['cup'],
     'Суха long-grain white rice identity; не агрегувати з cooked або unspecified white rice.',
+  ),
+  product(
+    'arrowroot-starch-dry',
+    'сухий арорутовий крохмаль',
+    'grains',
+    'tbsp',
+    ['tbsp'],
+    'Source-native dry arrowroot identity; не агрегувати з кукурудзяним або іншим крохмалем.',
+  ),
+  product(
+    'oyster-fresh',
+    'свіжа устриця',
+    'fish',
+    'piece',
+    ['piece'],
+    'Count-based fresh oyster identity; масу з кількості не виводити.',
+  ),
+  product(
+    'quaker-quick-grits-dry',
+    'суха крупа Quaker Quick Grits',
+    'grains',
+    'cup',
+    ['cup'],
+    'Branded quick hominy grits; не агрегувати з cornmeal, polenta або old-fashioned grits.',
+  ),
+  product(
+    'quaker-old-fashioned-standard-grits-dry',
+    'суха крупа Quaker Old Fashioned Standard Grits',
+    'grains',
+    'cup',
+    ['cup'],
+    'Branded old-fashioned hominy grits; не агрегувати з cornmeal, polenta або quick grits.',
   ),
 ] satisfies ProductDefinition[]);
 
@@ -8022,6 +8123,481 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-steamed-cod-nmfs',
+    slug: 'triska-na-pari-pid-tyskom',
+    titleUk: 'Тріска на парі під тиском',
+    summaryUk:
+      'Оригінальне філе тріски NMFS, приготоване з водою та сіллю на парі під тиском.',
+    category: 'main',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '6 порцій із 2 lb філе тріски.',
+    prepMinutes: 0,
+    cookMinutes: 8,
+    timeNotesUk:
+      'Джерело не публікує окремого часу підготовки; готування — рівно 8 хвилин при 15 lb pressure, після чого тиск має повернутися до нуля.',
+    ingredients: [
+      ingredient('cod-fillet', 'Філе тріски', 907.18474, 'g', 'fish', {
+        state: 'fillet',
+        noteUk:
+          'Source quantity 2 lb; точна repository-approved конверсія NIST: 907.18474 г.',
+      }),
+      ingredient('salt', 'Сіль', 1, 'tsp', 'spices', { state: 'dry' }),
+      ingredient('water', 'Окріп', 1, 'cup', 'other'),
+    ],
+    stepsUk: [
+      'Посипати філе тріски сіллю з обох боків.',
+      'Налити 1 cup окропу в скороварку й покласти рибу на решітку над водою.',
+      'Закрити скороварку та дати парі виходити з вентиляційної трубки, щоб випустити все повітря.',
+      'Готувати на парі 8 хвилин при тиску 15 lb.',
+      'Дочекатися, доки тиск повернеться до нуля, і лише тоді відкрити скороварку.',
+      'Подати гарячі цілі приготовані філе; запропонований соус не входить до формули.',
+    ],
+    technologyNotesUk: [
+      '2 lb збережено у traceability note й нормалізовано лише до exact 907.18474 г за NIST.',
+      '15 lb у кроці є source-native pressure, а не маса інгредієнта.',
+      'Повний pressure-release endpoint є частиною оригінального процесу.',
+    ],
+    warningsUk: [
+      'Не відкривати скороварку, доки тиск повністю не повернеться до нуля.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Пісна парова риба сприятлива, але білкова порція потребує індивідуального ниркового плану.',
+      ],
+      [
+        'compatible',
+        'Пісна тріска, волога пара, без смаження, жиру, кислоти й спецій.',
+      ],
+      [
+        'compatible',
+        'Пісна біла риба на водяній парі без доданого жиру, клітковини чи кислоти.',
+      ],
+      [
+        'compatible',
+        'Немає смаження або доданого жиру; порція білка визначена.',
+      ],
+      ['compatible', 'Формула не містить вуглеводів або доданого цукру.'],
+      [
+        'individual_tolerance',
+        'Риба та виміряна сіль потребують узгодження з індивідуальною межею натрію.',
+      ],
+      [
+        'compatible',
+        'Волога пісна риба без екстрактивного соусу, спецій або смаження.',
+      ],
+      [
+        'compatible',
+        'М’який вологий білок без рослинної клітковини, молока, жиру чи спецій.',
+      ],
+      [
+        'compatible',
+        'Щадна проста формула не має загального blocker для ремісії.',
+      ],
+    ]),
+    allergens: ['риба'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['nmfs-fishery-leaflet-269-steamed-cod'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-arrowroot-gruel-boland',
+    slug: 'ridka-kasha-z-arorutu',
+    titleUk: 'Рідка каша з ароруту',
+    summaryUk:
+      'Оригінальна гладка каша Mary A. Boland з ароруту, води й молока, проціджена перед подаванням.',
+    category: 'soup',
+    baseServings: 1,
+    yieldAmount: 1,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '1 невелика порція за one-person context джерела.',
+    prepMinutes: 0,
+    cookMinutes: 20,
+    timeNotesUk:
+      'Джерело не публікує окремого часу підготовки; арорут кип’ятять рівно 20 хвилин, потім із молоком лише доводять до точки кипіння.',
+    ingredients: [
+      ingredient('arrowroot-starch-dry', 'Сухий арорут', 1, 'tbsp', 'grains', {
+        state: 'dry',
+      }),
+      ingredient('salt', 'Сіль', 0.25, 'tsp', 'spices', {
+        state: 'dry',
+        noteUk: 'Source quantity 1 saltspoon; 1 saltspoon = 0.25 tsp.',
+      }),
+      ingredient('sugar-granulated', 'Цукор-пісок', 1, 'tsp', 'other', {
+        state: 'dry',
+        noteUk:
+          'Source wording: 1 scant teaspoon; не округляти до heaped measure.',
+      }),
+      ingredient('water', 'Гаряча вода', 1, 'cup', 'other'),
+      ingredient('milk-unspecified', 'Молоко', 1, 'cup', 'dairy', {
+        state: 'raw',
+        noteUk: 'Жирність джерелом не визначена.',
+      }),
+      ingredient('water', 'Холодна вода', 2, 'tbsp', 'other'),
+    ],
+    stepsUk: [
+      'Змочити арорут, цукор і сіль у 2 tbsp холодної води.',
+      'Влити 1 cup гарячої води, постійно помішуючи.',
+      'Кип’ятити 20 хвилин.',
+      'Додати молоко й довести суміш лише до точки кипіння.',
+      'Процідити й одразу подати.',
+    ],
+    technologyNotesUk: [
+      'Historical 1 saltspoon доказово нормалізовано як 0.25 tsp за таблицею 4 saltspoonfuls = 1 teaspoonful; це не adaptation.',
+      'Cinnamon, nutmeg, lemon і sherry є окремими source variations та не входять до fixed formula.',
+      'Structured cookMinutes відображає точну 20-minute boil; milk-to-boiling-point stage та endpoint авторитетно збережені у кроках.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Молоко й додана сіль потребують індивідуального узгодження білка, мінералів і натрію.',
+      ],
+      [
+        'compatible',
+        'Проціджений гладкий крохмаль, варіння, помірний цукор і без доданого жиру чи спецій.',
+      ],
+      [
+        'compatible',
+        'Дрібний крохмаль повністю проціджують; немає грубої клітковини або доданого жиру.',
+      ],
+      [
+        'compatible',
+        'Немає смаження або доданого жиру; молоко є єдиним внутрішнім джерелом жиру.',
+      ],
+      [
+        'individual_tolerance',
+        'Молочні вуглеводи й scant teaspoon цукру потребують індивідуального глікемічного плану.',
+      ],
+      [
+        'individual_tolerance',
+        'Навіть виміряна historical saltspoon потребує індивідуального натрієвого ліміту.',
+      ],
+      [
+        'compatible',
+        'Тепла проціджена м’яка страва без скоринки або сильних приправ.',
+      ],
+      [
+        'individual_tolerance',
+        'Текстура сприятлива, але повна cup молока під час загострення може переноситися індивідуально.',
+      ],
+      [
+        'compatible',
+        'Проціджена low-residue texture і фіксовані м’які інгредієнти не мають загального blocker.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['boland-handbook-invalid-cooking'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-oyster-tea-no-1-boland',
+    slug: 'protsidzhenyi-ustrychnyi-vidvar',
+    titleUk: 'Проціджений устричний відвар',
+    summaryUk:
+      'Оригінальний повністю проціджений Oyster-Tea No. 1 Mary A. Boland зі свіжих устриць, води й солі.',
+    category: 'soup',
+    baseServings: 1,
+    yieldAmount: 1,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '1 невелика порція за one-person context джерела.',
+    prepMinutes: 0,
+    cookMinutes: 5,
+    timeNotesUk:
+      'Джерело не публікує окремого часу підготовки; після повільного доведення до кипіння відвар кипить на слабкому вогні рівно 5 хвилин.',
+    ingredients: [
+      ingredient('oyster-fresh', 'Свіжі устриці', 8, 'piece', 'fish', {
+        state: 'raw',
+        noteUk:
+          'Дрібно посікти; count-based quantity не перетворювати на mass.',
+      }),
+      ingredient('water', 'Холодна вода', 1, 'cup', 'other'),
+      ingredient('salt', 'Сіль', 0.125, 'tsp', 'spices', {
+        state: 'dry',
+        noteUk: 'Source quantity 1/2 saltspoon; 1/2 saltspoon = 0.125 tsp.',
+      }),
+    ],
+    stepsUk: [
+      'Відібрати 8 свіжих устриць і дрібно посікти їх.',
+      'Перекласти устриці в каструлю з 1 cup холодної води.',
+      'Повільно довести воду до точки кипіння.',
+      'Варити на слабкому вогні 5 хвилин.',
+      'Повністю процідити рідину в миску, додати виміряну сіль і подати гарячою.',
+    ],
+    technologyNotesUk: [
+      'Historical 1/2 saltspoon доказово нормалізовано як 0.125 tsp за таблицею 4 saltspoonfuls = 1 teaspoonful; це не adaptation.',
+      'Small piece of dry toast або toasted cream-cracker є explicitly optional та не входить до computational formula.',
+      'Structured cookMinutes зберігає exact 5-minute simmer; повільне доведення до кипіння й повне проціджування лишаються у кроках.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Вісім устриць утворюють концентровану shellfish/mineral порцію для індивідуального ниркового плану.',
+      ],
+      [
+        'individual_tolerance',
+        'Проціджування щадне, але устричні екстрактивні речовини не дають безумовної сумісності.',
+      ],
+      [
+        'individual_tolerance',
+        'Без жиру й клітковини, проте концентрований устричний відвар є екстрактивною рідиною.',
+      ],
+      ['compatible', 'Немає смаження або доданого жиру.'],
+      ['compatible', 'Немає вуглеводів або доданого цукру.'],
+      [
+        'individual_tolerance',
+        'Устриці мають власний натрій, а формула також містить сіль.',
+      ],
+      [
+        'individual_tolerance',
+        'Концентрований seafood extract не дає unconditional C попри гладку рідку форму.',
+      ],
+      [
+        'compatible',
+        'Повністю проціджена безклітковинна рідина без молока, жиру, alliums або garnish.',
+      ],
+      [
+        'compatible',
+        'Фіксована проціджена формула не має загального blocker для ремісії.',
+      ],
+    ]),
+    allergens: ['молюски'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['boland-handbook-invalid-cooking'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-quick-grits-quaker',
+    slug: 'shvydka-kasha-z-homini',
+    titleUk: 'Швидка каша з гоміні',
+    summaryUk:
+      'Оригінальна чотирипорційна водяна формула Quaker Quick Grits без optional salt і serving suggestions.',
+    category: 'breakfast',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції.',
+    prepMinutes: 0,
+    cookMinutes: 7,
+    timeNotesUk:
+      'Джерело не відокремлює prep time; structured 7 хвилин є верхньою межею published 5–7-minute window, а повний діапазон і endpoint «до загустіння» збережено в кроці.',
+    ingredients: [
+      ingredient(
+        'quaker-quick-grits-dry',
+        'Суха крупа Quaker Quick Grits',
+        1,
+        'cup',
+        'grains',
+        { state: 'dry' },
+      ),
+      ingredient('water', 'Вода', 4, 'cup', 'other'),
+    ],
+    stepsUk: [
+      'Довести 4 cups води до активного кипіння.',
+      'Повільно всипати Quick Grits у киплячу воду, помішуючи.',
+      'Зменшити вогонь до середньо-слабкого та накрити.',
+      'Готувати 5–7 хвилин або до загустіння, час від часу помішуючи.',
+      'Зняти з вогню.',
+    ],
+    technologyNotesUk: [
+      'Published optional 1/4 tsp salt source-faithfully виключено; milk, butter, cheese, gravy та milk/sugar є serving suggestions.',
+      'Quick Grits — окрема branded processed identity з власним 5–7-minute process; її не замінено cornmeal, polenta або old-fashioned grits.',
+      'Повний 5–7-minute window та until-thickened endpoint є авторитетними; integer cookMinutes не замінює source wording.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'compatible',
+        'Водяна рафінована hominy-крупа без доданих солі або жиру й із визначеною порцією.',
+      ],
+      ['compatible', 'Гладка варена крупа без жиру, кислоти або приправ.'],
+      [
+        'compatible',
+        'Дрібний водяний крохмаль і гладкий загущений endpoint відповідають plain-polenta logic.',
+      ],
+      ['compatible', 'Немає доданого жиру або смаження.'],
+      [
+        'individual_tolerance',
+        'Рафінований кукурудзяний крохмаль потребує індивідуального вуглеводного плану.',
+      ],
+      [
+        'compatible',
+        'Optional salt виключено; водяна формула не має доданого натрію.',
+      ],
+      ['compatible', 'М’яка тепла каша без подразнювальних приправ.'],
+      [
+        'compatible',
+        'Гладка рафінована крупа без молока, жиру, грубої клітковини, насіння чи garnish.',
+      ],
+      [
+        'compatible',
+        'Проста гладка формула не має загального blocker для ремісії.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['quaker-quick-grits'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-old-fashioned-standard-grits-quaker',
+    slug: 'klasychna-kasha-z-homini',
+    titleUk: 'Класична каша з гоміні',
+    summaryUk:
+      'Оригінальна чотирипорційна водяна формула Quaker Old Fashioned Standard Grits без optional salt.',
+    category: 'breakfast',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '4 порції.',
+    prepMinutes: 0,
+    cookMinutes: 20,
+    timeNotesUk:
+      'Джерело не відокремлює prep time; structured 20 хвилин є верхньою межею published 15–20-minute window, а повний діапазон і endpoint «до загустіння» збережено в кроці.',
+    ingredients: [
+      ingredient(
+        'quaker-old-fashioned-standard-grits-dry',
+        'Суха крупа Quaker Old Fashioned Standard Grits',
+        1,
+        'cup',
+        'grains',
+        { state: 'dry' },
+      ),
+      ingredient('water', 'Вода', 4, 'cup', 'other'),
+    ],
+    stepsUk: [
+      'Довести 4 cups води до активного кипіння.',
+      'Повільно всипати Old Fashioned Standard Grits у киплячу воду, помішуючи.',
+      'Зменшити вогонь до слабкого та накрити.',
+      'Готувати 15–20 хвилин або до загустіння, час від часу помішуючи.',
+      'Зняти з вогню.',
+    ],
+    technologyNotesUk: [
+      'Published optional 1/4 tsp salt source-faithfully виключено.',
+      'Old Fashioned Standard Grits — окрема branded processed identity з власним 15–20-minute process; її не замінено cornmeal, polenta або quick grits.',
+      'Повний 15–20-minute window та until-thickened endpoint є авторитетними; integer cookMinutes не замінює source wording.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'compatible',
+        'Водяна рафінована hominy-крупа без доданих солі або жиру й із визначеною порцією.',
+      ],
+      ['compatible', 'Гладка варена крупа без жиру, кислоти або приправ.'],
+      [
+        'compatible',
+        'Дрібний водяний крохмаль і гладкий загущений endpoint відповідають plain-polenta logic.',
+      ],
+      ['compatible', 'Немає доданого жиру або смаження.'],
+      [
+        'individual_tolerance',
+        'Рафінований кукурудзяний крохмаль потребує індивідуального вуглеводного плану.',
+      ],
+      [
+        'compatible',
+        'Optional salt виключено; водяна формула не має доданого натрію.',
+      ],
+      ['compatible', 'М’яка тепла каша без подразнювальних приправ.'],
+      [
+        'compatible',
+        'Гладка рафінована крупа без молока, жиру, грубої клітковини, насіння чи garnish.',
+      ],
+      [
+        'compatible',
+        'Проста гладка формула не має загального blocker для ремісії.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['quaker-old-fashioned-standard-grits'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-boiled-potatoes-act',
+    slug: 'vidvarena-ochyshchena-kartoplia',
+    titleUk: 'Відварена очищена картопля',
+    summaryUk:
+      'Оригінальна очищена картопля ACT Government, відварена у воді до повної м’якості.',
+    category: 'side',
+    baseServings: 2,
+    yieldAmount: 2,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '2 порції з 3 середніх картоплин.',
+    prepMinutes: 0,
+    cookMinutes: 15,
+    timeNotesUk:
+      'Джерело не відокремлює prep time; structured 15 хвилин є approximate summary source wording «around 15 minutes», а завершення контролює endpoint «until soft through».',
+    ingredients: [
+      ingredient(
+        'potato-medium',
+        'Середні картоплини',
+        3,
+        'piece',
+        'vegetables',
+        {
+          state: 'peeled',
+          noteUk: 'Очистити й розрізати кожну на чотири частини.',
+        },
+      ),
+      ingredient('water', 'Холодна вода', 1, 'l', 'other'),
+    ],
+    stepsUk: [
+      'Покласти очищені й розрізані на чотири частини картоплини у велику каструлю та залити 1 litre холодної води.',
+      'Довести до кипіння, потім зменшити вогонь.',
+      'Варити на слабкому кипінні приблизно 15 хвилин, доки картопля не стане м’якою наскрізь.',
+      'Обережно відцідити через сито.',
+    ],
+    technologyNotesUk: [
+      'Картопля лишається source-native count-based quantity: 3 medium pieces; масу з serving information не виведено.',
+      'Approximate wording around 15 minutes і endpoint until soft through збережено без false precision.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      ['compatible', 'Очищена картопля без солі, молока або білкових добавок.'],
+      [
+        'compatible',
+        'М’які відварені четвертинки без смаження, жиру або спецій.',
+      ],
+      [
+        'compatible',
+        'Очищена, відварена у воді й м’яка картопля без шкірки, жиру або приправ.',
+      ],
+      ['compatible', 'Метод не містить доданого жиру.'],
+      [
+        'individual_tolerance',
+        'Півтори середні картоплини на порцію потребують індивідуального вуглеводного плану.',
+      ],
+      [
+        'compatible',
+        'Формула не містить доданої солі або іншого джерела натрію.',
+      ],
+      ['compatible', 'М’який вологий гарнір без скоринки або спецій.'],
+      [
+        'compatible',
+        'Шкірку видалено; текстура м’яка, low-residue, без молока або жиру.',
+      ],
+      [
+        'compatible',
+        'Проста м’яка формула не має загального blocker для ремісії.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['act-mixing-bowl-healthy-recipes'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -8042,9 +8618,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 59) {
+  if (productionRecipes.length !== 65) {
     throw new Error(
-      'Production-каталог після batch 21 має містити рівно 59 рецептів.',
+      'Production-каталог після batch 22 має містити рівно 65 рецептів.',
     );
   }
 

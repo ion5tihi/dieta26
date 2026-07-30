@@ -15,13 +15,13 @@ function renderRoute(route = '/recipes') {
 }
 
 describe('production recipe catalog UI', () => {
-  it('показує рівно п’ятдесят дев’ять production-рецептів без demo fixtures', () => {
+  it('показує рівно шістдесят п’ять production-рецептів без demo fixtures', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(59);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(59);
-    expect(screen.getByText('59 перевірених рецептів')).toBeInTheDocument();
+    ).toHaveLength(65);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(65);
+    expect(screen.getByText('65 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(
@@ -548,5 +548,116 @@ describe('production recipe Batch 21 UI', () => {
       'href',
       'https://extension.illinois.edu/diabetes/recipes/white-rice-vegetables',
     );
+  });
+});
+
+describe('production recipe Batch 22 UI', () => {
+  const pages = [
+    ['triska-na-pari-pid-tyskom', 'Тріска на парі під тиском', 'Steamed Cod'],
+    [
+      'ridka-kasha-z-arorutu',
+      'Рідка каша з ароруту',
+      'A Handbook of Invalid Cooking',
+    ],
+    [
+      'protsidzhenyi-ustrychnyi-vidvar',
+      'Проціджений устричний відвар',
+      'A Handbook of Invalid Cooking',
+    ],
+    ['shvydka-kasha-z-homini', 'Швидка каша з гоміні', 'Quick Grits: Original'],
+    [
+      'klasychna-kasha-z-homini',
+      'Класична каша з гоміні',
+      'Old Fashioned: Standard Grits',
+    ],
+    [
+      'vidvarena-ochyshchena-kartoplia',
+      'Відварена очищена картопля',
+      'The Mixing Bowl — Healthy Recipes for One or Two',
+    ],
+  ] as const;
+
+  it('відкриває всі шість detail pages із yield, ingredients, steps, source і compatibility', () => {
+    for (const [slug, title, sourceTitle] of pages) {
+      const rendered = renderRoute(`/recipes/${slug}`);
+      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+      expect(screen.getByText('Інгредієнти')).toBeInTheDocument();
+      expect(screen.getByText('Приготування')).toBeInTheDocument();
+      expect(
+        screen.getByRole('link', { name: sourceTitle }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole('table', { name: 'Таблиця сумісності' }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: 'Додати в закупи' }),
+      ).toBeInTheDocument();
+      rendered.unmount();
+    }
+  });
+
+  it('показує exact conversion і pressure endpoint для B23-01', () => {
+    renderRoute('/recipes/triska-na-pari-pid-tyskom');
+    expect(screen.getByText('Філе тріски').closest('li')).toHaveTextContent(
+      '907.18474 г',
+    );
+    expect(screen.getAllByText(/2 lb.*907\.18474 г/i).length).toBeGreaterThan(
+      0,
+    );
+    expect(screen.getAllByText(/8 хвилин.*15 lb/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/тиск.*нуля/i).length).toBeGreaterThan(0);
+  });
+
+  it('показує saltspoon traceability, full ranges і distinct grits names без raw enum', () => {
+    const arrowroot = renderRoute('/recipes/ridka-kasha-z-arorutu');
+    expect(screen.getByText('Сіль').closest('li')).toHaveTextContent(
+      '0.25 ч. л.',
+    );
+    expect(
+      screen.getAllByText(/1 saltspoon.*0\.25 tsp/i).length,
+    ).toBeGreaterThan(0);
+    arrowroot.unmount();
+
+    const oyster = renderRoute('/recipes/protsidzhenyi-ustrychnyi-vidvar');
+    expect(screen.getByText('Свіжі устриці').closest('li')).toHaveTextContent(
+      '8 шт.',
+    );
+    expect(
+      screen.getAllByText(/1\/2 saltspoon.*0\.125 tsp/i).length,
+    ).toBeGreaterThan(0);
+    oyster.unmount();
+
+    const quick = renderRoute('/recipes/shvydka-kasha-z-homini');
+    expect(
+      screen.getByText('Суха крупа Quaker Quick Grits').closest('li'),
+    ).toHaveTextContent('1 скл.');
+    expect(
+      screen.getAllByText(/5–7 хвилин.*загустіння/i).length,
+    ).toBeGreaterThan(0);
+    expect(screen.queryByText('individual_tolerance')).not.toBeInTheDocument();
+    quick.unmount();
+
+    renderRoute('/recipes/klasychna-kasha-z-homini');
+    expect(
+      screen
+        .getByText('Суха крупа Quaker Old Fashioned Standard Grits')
+        .closest('li'),
+    ).toHaveTextContent('1 скл.');
+    expect(
+      screen.getAllByText(/15–20 хвилин.*загустіння/i).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('показує approximate B23-11 wording і soft-through endpoint', () => {
+    renderRoute('/recipes/vidvarena-ochyshchena-kartoplia');
+    expect(
+      screen.getByText('Середні картоплини').closest('li'),
+    ).toHaveTextContent('3 шт.');
+    expect(screen.getByText('Холодна вода').closest('li')).toHaveTextContent(
+      '1 л',
+    );
+    expect(
+      screen.getAllByText(/приблизно 15 хвилин.*м’якою наскрізь/i).length,
+    ).toBeGreaterThan(0);
   });
 });
