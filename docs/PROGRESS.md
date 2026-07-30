@@ -4,6 +4,61 @@
 
 ## Поточний етап
 
+Підетап 9AX. Research Recipe Batch 25 — targeted catalog gaps.
+
+Статус: завершено 2026-07-30. На exact clean checkpoint `master`,
+`b97977b76296957830b249eb91763eefeb7cb238` (`feat: add twenty-third
+production recipe batch`) виконано research-only аудит рівно 12 нових
+canonical identities B25-01…B25-12. Baseline повторно підтверджено: 69 recipes,
+193 products, 64 sources, 621/621 compatibility; categories
+main/breakfast/soup/side/dessert/snack/drink/bakery =
+19/12/10/10/6/2/7/3; vegetarian/chicken/fish = 51/9/9; mains = 3/8/8;
+vegetarian-main legume/tofu/egg/grain = 2/0/1/0. Marker
+`production-catalog-2026-07-30-batch-23`, schema v1 і key
+`dieta26.shopping.v1` незмінні.
+
+Target portfolio = 4 tofu/soy-led vegetarian mains, 3 grain-led vegetarian
+mains, 4 required genuine snacks і 1 flexible snack; один candidate має лише
+одну target group. Result: **5 accept / 1 hold / 6 reject**. Accept B25-04
+Tofu with bok choy, B25-06 Quinoa risotto with arugula and Parmesan, B25-08
+Baked Apple Chips, B25-09 Baked Tortilla Chips і B25-11 Banana Boats. Hold
+B25-10 Dried Bananas через unresolved representation двох mutually exclusive
+oven/dehydrator paths і конфліктного total-time metadata. Reject B25-01/03
+через unmeasured required cooking spray, B25-02 через mandatory sesame-or-
+canola oil, B25-05 через unquantified required basil/Parmesan garnish, B25-07
+через package-dependent quinoa water/time, B25-12 через mandatory butter/
+margarine/unmeasured-spray branch.
+
+Duplicate gate звірив URL, title, recipe identity, ingredient/process
+fingerprint, production ID/slug та всі B01–B24 decisions. До нумерації
+відсіяно Apple Sandwiches (already production після B12-06) і Dry Roasted
+Garbanzo Beans (prior B11-09 hold); усі 12 B25 identities нові. Mayo canonical
+pages перевірено через reliable text rendering тих самих edge-protected URL;
+MedlinePlus — direct live HTML. Фактична formula кожного candidate доступна.
+
+Accepted-only projection: 74 recipes / 666 compatibility; categories =
+21/12/10/10/6/5/7/3; vegetarian/chicken/fish = 56/9/9; mains = 5/8/8;
+vegetarian-main legume/tofu/egg/grain = 2/1/1/1. B25-04 закриває tofu-main,
+B25-06 grain-main, B25-08/09/11 піднімають snack 2→5. Accepted increment
+matrix = 11 C / 22 I / 12 N. Projected C/I/N: №4 10/29/35, №5 25/39/10,
+№5п 7/31/36, №8 39/29/6, №9 19/44/11, №10 39/18/17, №12 16/37/21,
+flare 9/26/39, remission 14/60/0. №5п і flare не отримують нового C.
+
+Документи: `docs/RECIPE_CANDIDATES_BATCH_25.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_25.md`,
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_25.md`. Production recipe/product/
+source/compatibility definitions, tests, marker, persistence, schema/key не
+змінено; Production Recipe Batch 24, push і deploy не виконувалися.
+
+Validation: Prettier write/check для 5 changed docs, machine audit 12 candidate
+sections / 12 source rows / 12 vectors, decision totals 5/1/6, full prospective
+matrix 19/56/33 = 108 і accepted matrix 11/22/12 = 45 пройдено. `git diff
+--check`, docs-only changed-path gate та HEAD grep для marker Batch 23, schema
+v1 і `dieta26.shopping.v1` пройдено. Code/tests/build не запускалися:
+змінено лише Markdown; production runtime files відсутні в diff.
+
+## Попередній етап
+
 Підетап 9AW. Production Recipe Batch 23.
 
 Статус: завершено 2026-07-30. На exact clean checkpoint `master`,

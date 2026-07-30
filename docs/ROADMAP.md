@@ -1066,6 +1066,27 @@ production PWA build (10 entries / 786.62 KiB) пройдено. Main chunk 782.
 warning non-blocking; final `git diff --check` і append-only audit пройдено.
 Research Batch 25, push/deploy не виконано.
 
+### Підетап 9AX. Research Recipe Batch 25 — targeted catalog gaps
+
+Статус: завершено 2026-07-30. На clean `master`,
+`b97977b76296957830b249eb91763eefeb7cb238`, research-only аудит перевірив
+рівно 12 нових canonical identities: 4 tofu/soy-led vegetarian mains, 3
+grain-led vegetarian mains, 4 required snacks і 1 flexible snack.
+
+Результат: **5 accept / 1 hold / 6 reject**. Accepted B25-04/06/08/09/11;
+B25-10 hold через mutually exclusive oven/dehydrator metadata; rejects мають
+unmeasured required fat/garnish, mandatory ingredient identity branch або
+package-dependent quinoa process. Duplicate gate до нумерації усунув already-
+production Apple Sandwiches та prior-audited Dry Roasted Garbanzo Beans.
+
+Accepted-only projection: recipes 69→74, compatibility 621→666, main 19→21,
+snack 2→5, vegetarian main 3→5, tofu-led 0→1, grain-led 0→1. Accepted matrix
+= 11 C / 22 I / 12 N; №5п і flare не отримують C. Документи:
+`docs/RECIPE_CANDIDATES_BATCH_25.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_25.md`,
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_25.md`. Production catalog, marker
+Batch 23, schema v1, key `dieta26.shopping.v1`, code/tests не змінено;
+Production Recipe Batch 24, push/deploy не виконувалися.
 
 ## Етап 10. Розширення бази
 
