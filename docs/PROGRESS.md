@@ -1,10 +1,39 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-07-30.
+Останнє оновлення: 2026-08-13.
 
 ## Поточний етап
 
-Підетап 9AY. Production Recipe Batch 24.
+Підетап 9BA. Research Recipe Batch 27.
+
+Статус: завершено 2026-08-13. На clean `master`,
+`df438071ae072c140ba494f7063c9e502c6a7129` виконано research-only broad
+institutional screening 40 raw leads для №5п / НЯК-загострення. Hard
+pre-screen залишив **0 final candidates**: 0 accept / 0 hold / 0 reject;
+стабільні B27 ID не присвоювалися, бо жоден lead не пройшов одночасно
+duplicate, formula-completeness і target-compatibility gates.
+
+Найближчий exact lead AHS Oven Cooked Eggs виключено як near-duplicate live
+hard-cooked egg і як `I`, не `C`, для обох targets; найближчий non-duplicate
+Toshima steamed cod мав mandatory vegetable sauce без credible target `C`.
+Нові `C`: №5п **0**, flare **0**, both **0**. Мета не досягнута.
+
+B27-only projection незмінна: 74 recipes / 666 records. Combined deferred
+queue містить лише B26-11 (`I/C/I/C/I/C/I/I/I`) і проєктує 75/675, але не
+є live production. Production лишається 74 recipes / 209 products / 69
+sources / 666 compatibility; marker Batch 24, schema v1 і
+`dieta26.shopping.v1` незмінні. Production Batch 25, push/deploy/PR не
+виконано. Документи: `docs/RECIPE_CANDIDATES_BATCH_27.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_27.md`,
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_27.md`.
+
+Recommended next step: не починати Production Batch 25 лише заради B26-11;
+спершу отримати quantitative primary джерело від hospital dietetics program
+з повними adult low-fat pancreatic або acute low-residue formulas.
+
+### Попередній завершений етап: 9AY
+
+Production Recipe Batch 24 завершено; деталі нижче.
 
 Статус: завершено 2026-08-13. На `master`,
 `b5206ac861112fa49330846de8ffb26305ae913c` (`docs: research twenty-fifth

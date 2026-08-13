@@ -1096,6 +1096,22 @@ flexible. Result 1 accept / 0 hold / 11 reject; B26-11 не є C для №5п �
 flare, тому gaps не оголошено закритими. Production data, marker Batch 24,
 schema v1 і storage key незмінні.
 
+### Підетап 9BA. Research Recipe Batch 27 — institutional hard pre-screen
+
+Статус: завершено 2026-08-13. На baseline 74/209/69/666 research-only
+перевірено 40 raw leads із hospital low-fibre/low-residue, GI-soft,
+pancreatic, IBD і post-operative collections. Після duplicate,
+formula-completeness та preliminary target gates лишилося 0 final B27
+candidates; 0 accept / 0 hold / 0 reject, матриця 0×9=0. Нові `C` для №5п,
+flare і обох = 0/0/0; мета не досягнута.
+
+B27 accepted-only projection лишається 74/666. Combined deferred queue
+містить тільки B26-11 і проєктує 75/675; це не production. Production catalog,
+products, sources, compatibility, marker Batch 24, schema v1 і
+`dieta26.shopping.v1` не змінено; Production Batch 25 не розпочато.
+Recommended next step — отримати новий quantitative hospital recipe manual
+або прямі формули від dietetics program, не послаблюючи hard gates.
+
 ## Етап 10. Розширення бази
 ### Підетап 9AY. Production Recipe Batch 24
 
