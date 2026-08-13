@@ -4,7 +4,17 @@
 
 ## Поточний етап
 
-Підетап 9BA. Research Recipe Batch 27 — evidence correction.
+Підетап 9BB. Target Recipe Blueprint Audit for №5п and UC flare.
+
+Статус: завершено 2026-08-13 на clean `master`, `185be3e0aeb4700eb537b81dda718e2dfd9361ba` (`docs: correct twenty-seventh recipe audit`). Docs-only аудит live baseline 74 recipes / 209 products / 69 sources / 666 compatibility визначив точні множини: №5п `C` = 7, НЯК-загострення `C` = 9, перетин = 5, різниці = 2 і 4, union = 11; `7 + 9 − 5 = 11`. Перевірено всі 16 target `C` records; blueprint anomalies = 0. Повністю промаплено №5п non-`C` 31 `I` + 36 `N` = 67 і flare non-`C` 26 `I` + 39 `N` = 65.
+
+Найвищий пріоритет для майбутнього дослідження: точно порціонована пісна біла риба на парі/припущена без соусу; water-only refined cereal до smooth thickened endpoint; очищений коренеплід, відварений у воді до м’якості. Документ: `docs/TARGET_RECIPE_BLUEPRINT_5P_UC_FLARE.md`. B26-11 лишається єдиним deferred candidate; no B27 recipe accepted. Research Batch 28 і Production Batch 25 не розпочато; production data, compatibility, marker, schema/key не змінено.
+
+Recommended next action: окремо авторизувати Research Batch 28 лише для послідовного застосування hard evidence gate до найпріоритетніших архетипів і зупинитися, коли credible `№5п C OR flare C` leads вичерпано.
+
+### Попередній завершений етап: 9BA
+
+Research Recipe Batch 27 — evidence correction.
 
 Статус: виправлено 2026-08-13 на стартовому clean `master`, `6c07be8be2cd403d8ce144c7e13ea9f8ea53102b` (`docs: research twenty-seventh recipe batch`). Повторно аудитовано рівно ті самі 40 raw leads; додано stable ledger `R27-L01`–`R27-L40`. Gate виправлено й зафіксовано як OR: `№5п = C OR НЯК-загострення = C`, не AND.
 

@@ -1104,6 +1104,12 @@ Duplicate findings: чотири UCLH smoothies exact duplicate live recipes; AH
 
 B27 accepted-only projection = live 74/666. Combined deferred queue = лише B26-11 і 75/675; це не production. Production catalog 74/209/69/666, marker Batch 24, schema v1 і `dieta26.shopping.v1` незмінні; Production Batch 25 і Batch 28 не розпочато. Next step — отримати quantitative primary hospital formulas, не послаблюючи evidence, formula, duplicate або OR gates.
 
+### Підетап 9BB. Target Recipe Blueprint Audit — №5п / НЯК-загострення
+
+Статус: завершено 2026-08-13 від clean checkpoint `master`, `185be3e0aeb4700eb537b81dda718e2dfd9361ba`. Docs-only аналіз усіх 74 live recipes і 666 compatibility records підтвердив №5п `C=7`, flare `C=9`, intersection `5`, differences `2/4`, union `11`; усі 16 target `C` records підтримані, anomalies = 0. Primary blocker mappings покривають рівно 31/36 №5п `I/N` і 26/39 flare `I/N`.
+
+Найвищі archetypes: precise lean white fish steamed/poached without sauce; water-only refined cereal to smooth endpoint; peeled root boiled soft without dairy/fat. Blueprint, evidence levels, hard gate, stop rules і decision table: `docs/TARGET_RECIPE_BLUEPRINT_5P_UC_FLARE.md`. B26-11 лишається єдиним deferred; B27 accepted = 0; Research Batch 28 і Production Batch 25 не розпочато. Наступна дія — лише окремо авторизований Research Batch 28 із medical OR gate `№5п C OR flare C`, без вимоги штучно набрати 12 candidates.
+
 ## Етап 10. Розширення бази
 ### Підетап 9AY. Production Recipe Batch 24
 
