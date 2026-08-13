@@ -1088,6 +1088,14 @@ snack 2→5, vegetarian main 3→5, tofu-led 0→1, grain-led 0→1. Accepted ma
 Batch 23, schema v1, key `dieta26.shopping.v1`, code/tests не змінено;
 Production Recipe Batch 24, push/deploy не виконувалися.
 
+### Підетап 9AZ. Research Recipe Batch 26 — №5п / НЯК-загострення
+
+Статус: завершено 2026-08-13. На baseline 74/209/69/666 виконано docs-only
+аудит 12 нових institutional identities: 4 main / 3 soup / 3 snack / 2
+flexible. Result 1 accept / 0 hold / 11 reject; B26-11 не є C для №5п чи
+flare, тому gaps не оголошено закритими. Production data, marker Batch 24,
+schema v1 і storage key незмінні.
+
 ## Етап 10. Розширення бази
 ### Підетап 9AY. Production Recipe Batch 24
 

@@ -1982,3 +1982,20 @@ B23-12 лишаються hold; B23-07 відхилено після повто�
 Наступний крок потребує окремої прямої команди користувача. Не імпортувати
 Production Batch 22, не починати Research Batch 24, не виконувати push або
 deploy.
+
+## Research Recipe Batch 26 — №5п / НЯК-загострення
+
+Завершено 2026-08-13 на clean `master`,
+`00635b30212f67ee76d899930a8943529068f1c1`. Provenance preflight повного
+Batch 24 diff: п’ять imports append-only; prior 69 recipes/621 records
+незмінні; `lb` у schema потрібен лише canonical 1 lb tofu й проведений через
+UI/shopping без conversion; сторонньої domain/persistence зміни немає.
+
+Audit B26-01…12: 4 vegetarian mains, 3 soups, 3 genuine snacks, 2 flexible.
+Result **1 accept / 0 hold / 11 reject**; accept B26-11 Frozen Strawberry
+Yogurt. №5п і flare не отримують C. Projection 75 recipes / 675 records;
+dessert 6→7; increment 3 C / 6 I / 0 N. Production лишається 74/209/69/666,
+marker Batch 24, schema v1, `dieta26.shopping.v1`. Production Batch 25,
+push/deploy/PR не виконано. Документи: `docs/RECIPE_CANDIDATES_BATCH_26.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_26.md`,
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_26.md`.
