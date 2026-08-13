@@ -4,32 +4,19 @@
 
 ## Поточний етап
 
-Підетап 9BA. Research Recipe Batch 27.
+Підетап 9BA. Research Recipe Batch 27 — evidence correction.
 
-Статус: завершено 2026-08-13. На clean `master`,
-`df438071ae072c140ba494f7063c9e502c6a7129` виконано research-only broad
-institutional screening 40 raw leads для №5п / НЯК-загострення. Hard
-pre-screen залишив **0 final candidates**: 0 accept / 0 hold / 0 reject;
-стабільні B27 ID не присвоювалися, бо жоден lead не пройшов одночасно
-duplicate, formula-completeness і target-compatibility gates.
+Статус: виправлено 2026-08-13 на стартовому clean `master`, `6c07be8be2cd403d8ce144c7e13ea9f8ea53102b` (`docs: research twenty-seventh recipe batch`). Повторно аудитовано рівно ті самі 40 raw leads; додано stable ledger `R27-L01`–`R27-L40`. Gate виправлено й зафіксовано як OR: `№5п = C OR НЯК-загострення = C`, не AND.
 
-Найближчий exact lead AHS Oven Cooked Eggs виключено як near-duplicate live
-hard-cooked egg і як `I`, не `C`, для обох targets; найближчий non-duplicate
-Toshima steamed cod мав mandatory vegetable sauce без credible target `C`.
-Нові `C`: №5п **0**, flare **0**, both **0**. Мета не досягнута.
+Target cross-tab дає 0 OR pass / 34 fail / 6 unresolved. Шість unresolved (`R27-L18`, `R27-L36`–`R27-L40`) незалежно виключені через втрату exact identity/formula/yield/process evidence; медичний результат їм не вигадано. До final B27 audit увійшло 0 leads, тому 0 accept / 0 hold / 0 reject і `0×9=0` decisions. Виправлені докази підтримують **0 final candidates**.
 
-B27-only projection незмінна: 74 recipes / 666 records. Combined deferred
-queue містить лише B26-11 (`I/C/I/C/I/C/I/I/I`) і проєктує 75/675, але не
-є live production. Production лишається 74 recipes / 209 products / 69
-sources / 666 compatibility; marker Batch 24, schema v1 і
-`dieta26.shopping.v1` незмінні. Production Batch 25, push/deploy/PR не
-виконано. Документи: `docs/RECIPE_CANDIDATES_BATCH_27.md`,
-`docs/RECIPE_SOURCE_AUDIT_BATCH_27.md`,
-`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_27.md`.
+Duplicate audit виявив чотири exact UCLH duplicates: Mango and Banana, Avocado and Pineapple, Beetroot Apple and Ginger, Spiced Peach and Yoghurt smoothies. AHS Oven Cooked Eggs — near-duplicate live hard-cooked egg; його exact 12 eggs / shells / 165°C / 25 min / 6×2 eggs формула має №5п `I`, flare `I`, OR fail. Toshima Steamed Fish with Vegetable Sauce — complete unique formula, але `I/I`, OR fail.
 
-Recommended next step: не починати Production Batch 25 лише заради B26-11;
-спершу отримати quantitative primary джерело від hospital dietetics program
-з повними adult low-fat pancreatic або acute low-residue formulas.
+B27 accepted-only projection незмінна: 74 recipes / 666 records. Combined deferred queue містить лише B26-11 (`I/C/I/C/I/C/I/I/I`) і проєктує 75/675, але не є live production. Production лишається 74 recipes / 209 products / 69 sources / 666 compatibility; marker Batch 24, schema v1 і `dieta26.shopping.v1` незмінні. Production Batch 25, Batch 28, push/deploy/PR не виконано.
+
+Документи: `docs/RECIPE_CANDIDATES_BATCH_27.md`, `docs/RECIPE_SOURCE_AUDIT_BATCH_27.md`, `docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_27.md`.
+
+Recommended next step: не починати Production Batch 25 лише заради B26-11; спершу отримати quantitative primary джерело від hospital dietetics program з повними adult low-fat pancreatic або acute low-residue formulas.
 
 ### Попередній завершений етап: 9AY
 

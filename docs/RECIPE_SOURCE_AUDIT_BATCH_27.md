@@ -1,91 +1,78 @@
-# Recipe Source Audit — Research Batch 27
+# Recipe Source Audit — Research Batch 27 correction
 
-Access date: **2026-08-13**. Only primary institutional pages and PDFs were
-used as evidence. Search snippets, mirrors, blogs, commercial sites and AI
-summaries were discovery-only, not canonical evidence.
+Access and correction date: **2026-08-13**. This reconstructs the same 40 raw leads screened in Batch 27; it is not a new search. `R27-L01` through `R27-L40` are screening IDs only. The medical gate is explicitly OR: `№5п = C OR UC flare = C`.
 
-## Result
+Formula completeness and medical compatibility are independent axes. `FC` means formula completeness; `Ev` means independently reproducible exact identity, formula, yield and process. `—` under PDF page means HTML evidence. Duplicate checks compared canonical URL, title, source identity and ingredient/process fingerprint with all 74 live recipes.
 
-**40 raw leads** were screened across ten institutional source paths. Final
-Batch 27 has **0 numbered candidates** because every lead failed at least one
-mandatory gate. Known failures were not assigned IDs to fill the batch.
+## Stable 40-lead ledger
 
-## Exhausted source paths
+| Raw ID | Exact retained identity; institution; canonical evidence | PDF page; published yield / process | FC; specific blocker | Duplicate result | №5п | №5п rationale | UC flare | UC flare rationale | OR | Ev | Correct hard pre-screen outcome |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R27-L01 | Mango and Banana Smoothie; UCLH; <https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/low-fibre-diet-sheet> | —; 1 portion; blend 1 min | complete | exact duplicate `recipe-mango-banana-smoothie-uclh`: same title, 160 ml orange juice, 80 g banana, 80 g mango, 30 ml water, source and process | I | smooth/fat-free, but orange acidity and fruit sugars remain tolerance-dependent | I | peeled/smooth helps, but citrus acidity and fruit sugars remain tolerance-dependent | fail | pass | exclude: exact live duplicate and OR fail |
+| R27-L02 | Avocado and Pineapple Smoothie; UCLH; <https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/low-fibre-diet-sheet> | —; 1 portion; blend 1 min | complete | exact duplicate `recipe-avocado-pineapple-smoothie-uclh`: same 70 g avocado, 40 g fresh pineapple, 150 ml coconut water and process | N | avocado fat plus acidic raw pineapple is not a conservative post-acute formula | N | avocado fat plus acidic raw pineapple is not conservative during active symptoms | fail | pass | exclude: exact live duplicate and OR fail |
+| R27-L03 | Beetroot, Apple and Ginger Smoothie; UCLH; <https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/low-fibre-diet-sheet> | —; 1 portion; blend 1 min | complete | exact duplicate `recipe-beetroot-apple-ginger-smoothie-uclh`: same raw peeled 80 g beetroot, 75 g apple, 2 g ginger, 200 ml water and process | N | raw fibrous beet/apple and fresh ginger remain despite blending | N | raw fibre and fresh ginger conflict with conservative flare determinants | fail | pass | exclude: exact live duplicate and OR fail |
+| R27-L04 | Spiced Peach and Yoghurt Smoothie; UCLH; <https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/low-fibre-diet-sheet> | —; 1 portion; blend 1 min | complete | exact duplicate `recipe-spiced-peach-yoghurt-smoothie-uclh`: same 120 g canned peach, 125 g unspecified-fat plain yoghurt, 1/2 tsp cinnamon and process | I | smooth form helps, but yoghurt fat/lactose identity is unspecified | I | dairy tolerance and cinnamon remain individual during a flare | fail | pass | exclude: exact live duplicate and OR fail |
+| R27-L05 | Roasted Red Pepper and Tomato Soup; UCLH; <https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/low-fibre-diet-sheet> | —; 5 portions; roast 30 min, sauté, blend, simmer | incomplete; mandatory salt/pepper unmeasured | unique | N | 2 tbsp oil, 25 g butter, chilli, tomato, onion/garlic and roasting block C | N | chilli, tomato acidity, celery/onion and fat block C | fail | failed | exclude: formula failure and OR fail |
+| R27-L06 | Chicken and Vegetable Soup; UCLH; <https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/low-fibre-diet-sheet> | —; 8 portions; fry, boil/simmer about 120 min, blend | incomplete; whole-chicken mass and 400 g vegetable identity are open | unique | N | whole-chicken fat, frying, onion/garlic, cumin and coriander block C | N | onion/garlic, spices and open fibrous vegetable identity block C | fail | failed | exclude: formula failure and OR fail |
+| R27-L07 | Fish Chowder; UCLH; <https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/low-fibre-diet-sheet> | —; 5 portions; bacon path choice, simmer 30 min, reheat | incomplete; salt/pepper unmeasured, potato size and bacon cooking path open | unique | N | bacon, tomato juice, milk, cloves and open seasoning block C | N | bacon, tomato acidity, cloves, dairy and open seasoning block C | fail | failed | exclude: formula failure and OR fail |
+| R27-L08 | Chicken Soup; Leeds Teaching Hospitals; <https://www.leedsth.nhs.uk/patients/resources/soup-recipes-dietetics-nutrition-adult-therapies/> | —; 5 × about 200 ml; simmer 30–40 min, liquidise | incomplete; stock, milk-or-double-cream, butter-or-margarine and pepper branches | unique | N | 60 g fat plus full-fat milk/double cream and branches block C | N | dairy/fat, leek/onion/celery and pepper block C | fail | failed | exclude: formula failure and OR fail |
+| R27-L09 | Minestrone Soup; Leeds Teaching Hospitals; <https://www.leedsth.nhs.uk/patients/resources/soup-recipes-dietetics-nutrition-adult-therapies/> | —; 5 × about 200 ml; simmer, bacon about 5 min | incomplete; parsley/pepper unmeasured and stock identity branch | unique | N | peas, beans, bacon, tomato and open seasoning block C | N | legumes/whole vegetables, bacon, tomato and pepper block C | fail | failed | exclude: formula failure and OR fail |
+| R27-L10 | Chicken, pea and noodle soup; Leeds Teaching Hospitals; <https://www.leedsth.nhs.uk/patients/resources/soup-recipes-dietetics-nutrition-adult-therapies/> | —; 5 × about 200 ml; cook until pasta tender | incomplete; parsley bunch/pepper unmeasured and stock branch | unique | N | peas, sweetcorn and open seasoning prevent C | N | peas, sweetcorn, parsley and pepper prevent conservative flare C | fail | failed | exclude: formula failure and OR fail |
+| R27-L11 | Carrot and Coriander soup; Leeds Teaching Hospitals; <https://www.leedsth.nhs.uk/patients/resources/soup-recipes-dietetics-nutrition-adult-therapies/> | —; 5 × about 200 ml; boil 15 min, simmer 40 min, liquidise | incomplete; fat/stock branches, unmeasured pepper and desired consistency | unique | N | 60 g added fat plus onion/leek/celery and coriander block C | N | fat, alliums, coriander and pepper block C | fail | failed | exclude: formula failure and OR fail |
+| R27-L12 | Lentil and roasted pepper soup; Leeds Teaching Hospitals; <https://www.leedsth.nhs.uk/patients/resources/soup-recipes-dietetics-nutrition-adult-therapies/> | —; 5 × about 200 ml; simmer 20 + 10 min; optional liquidise | incomplete; stock branch, pepper unmeasured and final texture optional | unique | N | 180 g lentils, oil, milk and pepper block C | N | lentils, roasted pepper, garlic/onion and pepper block C | fail | failed | exclude: formula failure and OR fail |
+| R27-L13 | Cream of watercress soup; Leeds Teaching Hospitals; <https://www.leedsth.nhs.uk/patients/resources/soup-recipes-dietetics-nutrition-adult-therapies/> | —; 5 × about 200 ml; fry 10 min, simmer 15 min, liquidise | incomplete; stock branch, bouquet garni/pepper unmeasured and garnish unspecified | unique | N | double cream, frying oil, onions and pepper block C | N | watercress/onion, cream, frying and open seasoning block C | fail | failed | exclude: formula failure and OR fail |
+| R27-L14 | Mulligatawny soup; Leeds Teaching Hospitals; <https://www.leedsth.nhs.uk/patients/resources/soup-recipes-dietetics-nutrition-adult-therapies/> | —; 5 × about 200 ml; simmer 30–40 min; optional liquidise | incomplete; lemon “squeeze”, stock branch and optional texture/crème fraîche | unique | N | curry, ginger, garlic, onion, oil and lemon block C | N | spice, alliums, lemon and optional coarse texture block C | fail | failed | exclude: formula failure and OR fail |
+| R27-L15 | Tomato Chicken Stew (トマト煮); Toshima Hospital; <https://www.tmhp.jp/toshima/guide/files/4004/004004/att_0000020.pdf> | PDF 1; 1 serving; boil until soft and chicken cooked | incomplete; water “appropriate amount” and vegetable-stock-or-consommé branch | unique | I | lean chicken helps, but tomato/onion, stock branch and uncertain dilution prevent C | I | soft cooking helps, but tomato/onion and uncertain dilution remain tolerance-dependent | fail | failed | exclude: formula failure and OR fail |
+| R27-L16 | Steamed Fish with Vegetable Sauce (蒸し魚の野菜あんかけ); Toshima Hospital; <https://www.tmhp.jp/toshima/guide/files/4004/004004/att_0000007.pdf> | PDF 1; 1 serving; cod 600 W/4 min to fully cooked, sauce cooked/thickened | complete; slurry water fixed by published 1:2 ratio | unique | I | cod is lean/steamed, but mandatory onion, green pepper, shiitake, soy sauce and sugar prevent C | I | gentle fish helps, but mandatory unstrained vegetable/soy sauce remains tolerance-dependent | fail | pass | exclude: OR fail |
+| R27-L17 | Potato Bake with Boiled Broccoli (ポテト焼き／茹でブロッコリー添え); Toshima Hospital; <https://www.tmhp.jp/toshima/guide/files/4004/004004/att_0000009.pdf> | PDF 1; 1 serving; published bake/boil path | incomplete; original reconstruction did not preserve all conditional water/product-path quantities | unique | I | soft potato/low-fat context helps, but bake/component uncertainty prevents C | I | soft components may fit, but broccoli and unresolved path remain tolerance-dependent | fail | failed | exclude: formula failure and OR fail |
+| R27-L18 | Simmered Tuna with Grated Daikon (ツナのおろし煮); Toshima Hospital; <https://www.tmhp.jp/toshima/guide/files/4004/004004/att_0000012.pdf> | PDF 1; 1 serving; simmered dish | incomplete; tuna product identity/branch and all incorporated-liquid quantities were not preserved | unique | indeterminate | tuna fat/product identity and liquid evidence can change №5п status | indeterminate | unresolved tuna/product and daikon/liquid evidence can change flare status | unresolved | failed | exclude: formula/evidence failure |
+| R27-L19 | Tofu and Chicken Miso Stew (豆腐と鶏肉のみそ煮); Toshima Hospital; <https://www.tmhp.jp/toshima/guide/files/4004/004004/att_0000015.pdf> | PDF 1; 1 serving; parboil, simmer, thicken | incomplete; red-miso-or-miso branch, conditional water and preferred thickness | unique | I | 4 g reported fat is moderate, but tofu/miso/soy and open water path prevent C | I | soft stew helps, but daikon, miso/soy and open thickness remain tolerance-dependent | fail | failed | exclude: formula failure and OR fail |
+| R27-L20 | Simmered Chicken Tsukune with Sweet Carrot and Broccoli (つくね煮); Toshima Hospital; <https://www.tmhp.jp/toshima/guide/files/4004/004004/att_0000018.pdf> | PDF 1; 1 serving; simmer until cooked, thicken, cook sides soft | incomplete; salt/water “a little/as needed”; optional mince/extra-starch branches | unique | I | lean chicken/simmering help, but onion, egg, soy/mirin/sugar and open salt/water prevent C | I | soft cooking helps, but onion, broccoli and sauce remain tolerance-dependent | fail | failed | exclude: formula failure and OR fail |
+| R27-L21 | Chicken Tenderloin and Vegetable Stir-fry (ささみと野菜の炒め物); Gifu Red Cross Hospital; <https://www.gifu-med.jrc.or.jp/department/eiyo/meal/low_residue_diet.html> | —; 2 servings; stir-fry and thicken | incomplete; mandatory salt in step 4 has no quantity | unique | I | lean chicken and 3 g oil/serving help, but frying and oyster/soy sauce prevent C | I | trimmed cabbage leaf helps, but frying, carrot and sauces remain tolerance-dependent | fail | failed | exclude: formula failure and OR fail |
+| R27-L22 | Oven Cooked Eggs; Alberta Health Services; <https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-oven-cooked-eggs.pdf> | PDF 1, yield continues p. 2; 6 × 2 eggs/100 g; 165°C, 25 min in shell | complete | near-duplicate `recipe-perfect-hard-cooked-egg-medlineplus`: same one-component hard-cooked egg identity/use, different heat method | I | 10 g fat per serving and firm whole egg remain tolerance-dependent | I | zero fibre helps, but firm egg/yolk fat remain tolerance-dependent | fail | pass | exclude: near-duplicate and OR fail |
+| R27-L23 | Creamy Hot Wheat Cereal; Alberta Health Services; <https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-hcp-creamy-hot-wheat-cereal.pdf> | PDF 1; 1 × 175 ml/218 g; cook until no hard granules, then 1 min | incomplete; mandatory margarine-or-butter product branch | unique | N | 3.25% milk, added fat and 12 g fat/serving block C | I | smooth 1 g-fibre cereal helps, but full-fat dairy/fat remain tolerance-dependent | fail | failed | exclude: formula failure and OR fail |
+| R27-L24 | Creamy Mashed Potatoes; Alberta Health Services; <https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-hcp-creamy-mashed-potatoes.pdf> | PDF 1; 3 × 250 ml/268 g; simmer about 30 min until tender, mash | complete | unique; distinct from live garlic mashed potatoes by cream/milk-powder/cheddar formula/source | N | half-and-half, milk powder and cheddar make an energy-dense high-fat formula | I | peeled mashed texture helps, but cream/cheese, lactose and pepper remain tolerance-dependent | fail | pass | exclude: OR fail |
+| R27-L25 | Easy Oven Omelette; Alberta Health Services; <https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-easy-oven-omelette.pdf> | PDF 1; 4 × 220 g; 165°C for 60–65 min | incomplete; mandatory non-stick spray unquantified | unique | N | 15 g fat/serving, cheese, whole-grain flour/bread and vegetables block C | N | onion, tomato, mushrooms, whole-grain bread, fat and spray block C | fail | failed | exclude: formula failure and OR fail |
+| R27-L26 | Caribbean Avocado Soup; UMass Chan IBD-AID; <https://www.umassmed.edu/nutrition/ibd-aid/soups/caribbean-avocado-soup/> | —; about 3.5 cups / 7 servings; blend, chill 5–10 min | complete | unique | N | avocado/yoghurt make a high-fat formula and curry/pepper stimulate | N | source flags high fat/fibre; curry, pepper and raw avocado garnish block C | fail | pass | exclude: OR fail |
+| R27-L27 | Carrot and Coriander Soup; UMass Chan IBD-AID; <https://www.umassmed.edu/nutrition/add-to-lose-weight/addtolose/soups/carrot-and-coriander-soup/> | —; approximately 6; soften, simmer, blend | incomplete; stock branch and salt/pepper unmeasured | unique | I | modest oil/blending help, but onion/coriander/stock and open seasoning prevent C | I | smooth carrot helps, but onion, coriander and seasoning remain tolerance-dependent | fail | failed | exclude: formula failure and OR fail |
+| R27-L28 | Spinach Soup; UMass Chan IBD-AID; <https://www.umassmed.edu/nutrition/add-to-lose-weight/addtolose/soups/spinach-soup/> | —; yield not published; boil/blend, sauté spices, add about 4 cups water | incomplete; garlic range, water “as necessary/desired”, salt/pepper unmeasured | unique | N | spinach load, sautéed alliums, cumin/turmeric and open water block C | N | fibrous spinach plus alliums/spices and open dilution block C | fail | failed | exclude: formula/yield failure and OR fail |
+| R27-L29 | Banana Oat Smoothie; UMass Chan IBD-AID; <https://www.umassmed.edu/nutrition/ibd-aid/beverages/banana-oat-smoothie/> | —; 2–3 servings; blend smooth | incomplete; milk/yoghurt branch, optional water and non-fixed yield | unique | I | smooth form helps, but oats and product/fat branch prevent C | I | blended banana/oats may be tolerated, but fibre and dairy branch remain individual | fail | failed | exclude: formula/yield failure and OR fail |
+| R27-L30 | Nonnie’s Zucchini Omelette; UMass Chan IBD-AID; <https://www.umassmed.edu/globalassets/behavioral-medicine/documents/ibd-aid-phase-i.pdf> | PDF p. 11; 2 servings; sauté, bake 350°F to browned/clean-knife endpoint | incomplete; oil branch and salt/pepper “to taste” | unique | N | 19 g fat/serving, cheese, onion and frying block C | N | onion/zucchini, dairy fat and open seasoning block C | fail | failed | exclude: formula failure and OR fail |
+| R27-L31 | Baked Fish in a Parcel with Miso Sauce; UMass Chan IBD-AID; <https://www.umassmed.edu/nutrition/ibd-aid/entrees/baked-fish-in-a-parcel-with-miso-sauce/> | —; 4; 425°F for 15–20 min to flaking endpoint | incomplete; fish/herb branches, salt/pepper dash, lemon range and sauce water “to taste” | unique | N | fish may be fatty and mandatory tahini/miso sauce plus citrus blocks C | N | lemon, herbs, miso/tamari and tahini block conservative flare C | fail | failed | exclude: formula failure and OR fail |
+| R27-L32 | Microwave Cooked Anti-inflammatory Power Oatmeal; UMass Chan IBD-AID; <https://www.umassmed.edu/nutrition/ibd-aid/breakfast/microwave-cooked-anti-inflammatory-power-oatmeal/> | —; yield not published; about 1:20 microwave, wattage-dependent | incomplete; handful/dash/shot/pour measures plus milk/fruit/topping branches | unique | I | oats may be soft, but fat/dairy/fruit choices and unmeasured formula prevent C | N | oats, raw fruit/raisins, cinnamon and optional nut butter/honey block C | fail | failed | exclude: formula/yield failure and OR fail |
+| R27-L33 | Leftover Roast Chicken Soup; UMass Chan IBD-AID; <https://www.umassmed.edu/nutrition/ibd-aid/soups/leftover-roast-chicken-soup/> | —; yield not published; roast 20 min; chicken 15/45 min; simmer 5–10 min | incomplete; stock and chicken branches, 2–3 cup range and seasoning adjustment | unique | N | oil, roasting, alliums/herbs and unresolved chicken/stock block C | N | whole vegetables/spinach, alliums/herbs and open seasoning block C | fail | failed | exclude: formula/yield failure and OR fail |
+| R27-L34 | Egg in a Cup; UCC / Breakthrough Cancer Research; <https://breakthroughcancerresearch.ie/wp-content/uploads/2018/04/PancreaticCookbook_online.pdf> | printed p. 71; 1; 180°C for 10 min | incomplete; salt/pepper “to taste” | unique | N | 54 g fat from butter, double cream, egg and cheddar blocks C | N | extreme fat/dairy plus open seasoning block flare C | fail | failed | exclude: formula failure and OR fail |
+| R27-L35 | Scrambled Eggs; UCC / Breakthrough Cancer Research; <https://breakthroughcancerresearch.ie/wp-content/uploads/2018/04/PancreaticCookbook_online.pdf> | printed p. 73; 1; medium-low about 5 min | incomplete; salt/pepper unmeasured | unique | N | 68 g fat from eggs/yolk, double cream and butter blocks C | N | extreme fat/dairy and open seasoning block flare C | fail | failed | exclude: formula failure and OR fail |
+| R27-L36 | “one smooth soup” retained by the original UCC / Breakthrough Cancer Research audit; exact identity not preserved; <https://breakthroughcancerresearch.ie/wp-content/uploads/2018/04/PancreaticCookbook_online.pdf> | exact page/yield not recoverable without arbitrary choice | incomplete; exact title/formula/page lost | unresolved | indeterminate | unknown soup identity/fat/seasoning can change status | indeterminate | unknown fibre/dairy/spice/process can change status | unresolved | failed | exclude: identity/formula/evidence failure; no arbitrary substitute |
+| R27-L37 | “first of two closest puréed meals” retained by the original North Tees and Hartlepool NHS Foundation Trust audit; exact identity not preserved; <https://www.nth.nhs.uk/resources/puree-meal-ideas-following-bariatric-surgery/> | —; “small meal”, no reproducible yield retained | incomplete; exact slot, seasoning/product branch and enrichment path not recoverable | unresolved | indeterminate | unknown product/fat/enrichment can change status | indeterminate | unknown dairy/fibre/seasoning can change status | unresolved | failed | exclude: identity/formula/yield/evidence failure |
+| R27-L38 | “second of two closest puréed meals” retained by the original North Tees and Hartlepool NHS Foundation Trust audit; exact identity not preserved; <https://www.nth.nhs.uk/resources/puree-meal-ideas-following-bariatric-surgery/> | —; “small meal”, no reproducible yield retained | incomplete; exact slot, seasoning/product branch and enrichment path not recoverable | unresolved | indeterminate | unknown product/fat/enrichment can change status | indeterminate | unknown dairy/fibre/seasoning can change status | unresolved | failed | exclude: identity/formula/yield/evidence failure |
+| R27-L39 | “lean protein plus refined starch pattern”; NSW ACI adult fibre-low specification; <https://aci.health.nsw.gov.au/projects/diet-specifications/adult/fibre-modified-diets/low-10g> | —; no recipe yield/process | incomplete; authoritative menu specification, not a recipe | unresolved as recipe identity | indeterminate | pattern does not fix fat, portion, seasoning or process | indeterminate | low-fibre intent does not fix a dish/process | unresolved | failed | exclude: identity/formula/yield/process failure |
+| R27-L40 | “closest post-gastrectomy soft-menu entry” retained by Hofu audit; exact entry not preserved; <https://www.hofu-icho.or.jp/recipe/> | —; menu quantities noted, exact yield/process not retained | incomplete; exact title/formula/process cannot be recovered without arbitrary choice | unresolved | indeterminate | missing identity/process can change fat/stimulation determinants | indeterminate | missing identity/process can change texture/fibre/stimulation determinants | unresolved | failed | exclude: identity/process/evidence failure |
 
-| Institution / collection | Leads | Inspected | Exclusion result |
-| --- | ---: | --- | --- |
-| [UCLH — Low fibre diet](https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/low-fibre-diet-sheet) | 7 | 4 measured smoothies; roasted pepper/tomato, chicken/vegetable and fish chowder | fibre/acidity, avocado fat, raw beet/ginger or dairy/spice block target C; soups have unmeasured seasoning, open identity or size/path gaps |
-| [Leeds Teaching Hospitals — Soup Recipes](https://www.leedsth.nhs.uk/patients/resources/soup-recipes-dietetics-nutrition-adult-therapies/) | 7 | chicken; minestrone; chicken-pea-noodle; carrot-coriander; lentil-pepper; watercress; mulligatawny | stock/fat/dairy branches, unmeasured herb/pepper, variable blending; often high fat, legumes, whole vegetables or spices |
-| [Tokyo Toshima Hospital — pancreatic recipes](https://www.tmhp.jp/toshima/section/co_medical/nutrition_subject/dietary_cure/pancreas.html) | 6 | tomato chicken stew; steamed fish sauce; potato bake; tuna simmer; tofu/chicken miso; chicken tsukune | unmeasured water/salt, identity branch, conditional water, or mandatory sauce without target C |
-| [Gifu Red Cross — low-residue diet](https://www.gifu-med.jrc.or.jp/department/eiyo/meal/low_residue_diet.html) | 1 | chicken and vegetable stir-fry | required salt has no quantity; pan-frying and sauce also need caution |
-| [Alberta Health Services](https://www.albertahealthservices.ca/nutrition/Page11115.aspx) | 4 | Oven Cooked Eggs; Creamy Hot Wheat Cereal; mashed potatoes; oven omelette | eggs are near-duplicate and target I; cereal branches fat; potato/omelette retain fat, pepper, spray or completeness blockers |
-| [UMass Chan — IBD-AID](https://www.umassmed.edu/nutrition/ibd-aid/) | 8 | avocado/carrot/spinach soups; Banana Oat Smoothie; zucchini omelette; fish parcel; oatmeal; chicken | oil/stock/herb/seasoning or product branches, missing quantities, variable water, fibre/fat/spice without target C |
-| [UCC / Breakthrough — pancreatic cookbook](https://breakthroughcancerresearch.ie/wp-content/uploads/2018/04/PancreaticCookbook_online.pdf) | 3 | Egg in a Cup; Scrambled Eggs; one smooth soup | high-calorie collection; closest formulas are high-fat and require unmeasured salt/pepper |
-| [North Tees NHS — purée meal ideas](https://www.nth.nhs.uk/resources/puree-meal-ideas-following-bariatric-surgery/) | 2 | two closest puréed meals | seasoning to taste, product branches or open enrichment |
-| [NSW ACI — Adult fibre-low specification](https://aci.health.nsw.gov.au/projects/diet-specifications/adult/fibre-modified-diets/low-10g) | 1 | lean protein plus refined starch pattern | authoritative template, not a complete recipe |
-| [Hofu Institute — GI recipes](https://www.hofu-icho.or.jp/recipe/) | 1 | closest post-gastrectomy soft-menu entry | menu quantities lack reproducible process |
-| **Total** | **40** |  | **0 survived** |
+Machine count: **40 ledger rows**, unique `R27-L01` through `R27-L40`, no gaps.
 
-Count reconciliation: `7+7+6+1+4+8+3+2+1+1 = 40`.
+## Target reconciliation
 
-## PDF evidence
+Rows are №5п; columns are UC flare.
 
-### Alberta Health Services
+| №5п \ UC flare | C | I | N | indeterminate | Row sum |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| C | 0 | 0 | 0 | 0 | 0 |
+| I | 0 | 11 | 1 | 0 | 12 |
+| N | 0 | 2 | 20 | 0 | 22 |
+| indeterminate | 0 | 0 | 0 | 6 | 6 |
+| **Column sum** | **0** | **13** | **21** | **6** | **40** |
 
-- Document: *Oven Cooked Eggs*.
-- Institution: Alberta Health Services, Nutrition Services.
-- Canonical PDF:
-  <https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-oven-cooked-eggs.pdf>.
-- Exact recipe page: PDF page 1; yield bridges pages 1–2; nutrition page 2.
-- Actual PDF inspected. Page 1 fixes 12 large eggs, 325°F/165°C, 25 minutes,
-  6 servings and storage; page 2 fixes 2 eggs/100 g and 10 g fat. Source
-  quality passes; duplicate and target gates fail.
+- confirmed OR-gate passes: **0**;
+- confirmed OR-gate failures: **34**;
+- unresolved medical gates: **6** (`R27-L18`, `R27-L36`–`R27-L40`);
+- OR passes excluded for formula/evidence failures: **0**;
+- OR passes excluded as duplicates: **0**;
+- raw leads entering final B27 audit: **0**;
+- final accept/hold/reject: **0/0/0**.
 
-### University College Cork / Breakthrough Cancer Research
+The four UCLH smoothies are exact live duplicates. AHS Oven Cooked Eggs is a near-duplicate, not an exact formula duplicate: it preserves 12 large eggs in shells, 165°C, 25 minutes and 6 servings of two eggs, versus the live single-egg hot-water method. Its separate target result is `I/I`, so its OR result is `fail` independently of duplication.
 
-- Document: *Nourishing Your Body During Pancreatic Cancer Treatment: High
-  Protein High Calorie Recipes for Those Experiencing Cancer-Induced Weight
-  Loss*.
-- Institutions: University College Cork and Breakthrough Cancer Research;
-  funded by Pancreatic Cancer Action.
-- Canonical PDF:
-  <https://breakthroughcancerresearch.ie/wp-content/uploads/2018/04/PancreaticCookbook_online.pdf>.
-- Relevant section: Light Meals, printed pages beginning at 67. Closest egg
-  formulas and nutrition panels were inspected in the actual 184-page PDF.
-- The document targets cancer-induced weight loss with energy-dense food.
-  Closest eggs have high fat plus required unmeasured salt/pepper. Disease
-  context does not override formula-level №5п determinants.
+## Corrected conclusion
 
-### Tokyo Metropolitan Toshima Hospital
-
-- Collection: pancreatic-disease recipes, Nutrition Department.
-- Canonical collection:
-  <https://www.tmhp.jp/toshima/section/co_medical/nutrition_subject/dietary_cure/pancreas.html>.
-- Six linked PDFs were inspected. The closest fish formula fixes one serving
-  and 600 W/4-minute steaming, but mandatory vegetable sauce blocks target C.
-
-## Exclusion themes
-
-Issues overlap:
-
-- unmeasured mandatory salt, pepper, herbs, greasing fat or spray;
-- unresolved stock, fat, dairy, protein or produce identity;
-- variable incorporated water, dilution, package process or blending;
-- open meal pattern rather than formula, process and yield;
-- duplicate or near-duplicate;
-- fixed formula whose fat, frying, fibre, skins/seeds, legumes, acidity,
-  lactose, sugar or spice leaves no credible target `C`.
-
-Most frequent: unmeasured seasoning with a stock/fat branch. In fixed formulas,
-required fat or irritating/fibrous sauce components most often blocked `C`.
-
-## Candidate count cross-check
-
-- candidate-audit B27 IDs: **0**;
-- source-audit B27 IDs: **0**;
-- compatibility matrix rows: **0**;
-- accept/hold/reject: **0/0/0**;
-- raw discovery exclusions: **40**, deliberately unnumbered.
-
-B26-11 remains accepted and deferred under its B26 identity. Batch 27 is
-docs-only; Production Batch 25 was not started.
+The completed ledger supports **0 final candidates**. It does not rely on an AND gate or collection-level labels. Thirty-four leads have a confirmed OR failure; six cannot receive a medical decision because exact evidence is missing and are independently excluded by identity/formula/yield/process failure. No excluded lead received a B27 candidate ID.

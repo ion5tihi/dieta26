@@ -1096,21 +1096,13 @@ flexible. Result 1 accept / 0 hold / 11 reject; B26-11 не є C для №5п �
 flare, тому gaps не оголошено закритими. Production data, marker Batch 24,
 schema v1 і storage key незмінні.
 
-### Підетап 9BA. Research Recipe Batch 27 — institutional hard pre-screen
+### Підетап 9BA. Research Recipe Batch 27 — corrected evidence audit
 
-Статус: завершено 2026-08-13. На baseline 74/209/69/666 research-only
-перевірено 40 raw leads із hospital low-fibre/low-residue, GI-soft,
-pancreatic, IBD і post-operative collections. Після duplicate,
-formula-completeness та preliminary target gates лишилося 0 final B27
-candidates; 0 accept / 0 hold / 0 reject, матриця 0×9=0. Нові `C` для №5п,
-flare і обох = 0/0/0; мета не досягнута.
+Статус: виправлено 2026-08-13 від checkpoint `6c07be8be2cd403d8ce144c7e13ea9f8ea53102b`. Для рівно тих самих 40 raw leads додано stable ledger `R27-L01`–`R27-L40`; медичний gate є OR (`№5п C OR flare C`), не AND. Cross-tab: 0 pass / 34 fail / 6 unresolved. Unresolved slots незалежно fail через відсутню exact identity/formula/yield/process evidence. Final B27 = 0 candidates, 0/0/0, matrix `0×9=0`.
 
-B27 accepted-only projection лишається 74/666. Combined deferred queue
-містить тільки B26-11 і проєктує 75/675; це не production. Production catalog,
-products, sources, compatibility, marker Batch 24, schema v1 і
-`dieta26.shopping.v1` не змінено; Production Batch 25 не розпочато.
-Recommended next step — отримати новий quantitative hospital recipe manual
-або прямі формули від dietetics program, не послаблюючи hard gates.
+Duplicate findings: чотири UCLH smoothies exact duplicate live recipes; AHS Oven Cooked Eggs near-duplicate і окремо `I/I`; Toshima steamed fish complete/unique, але `I/I`. Отже corrected evidence підтримує 0 final candidates без collection-level inference.
+
+B27 accepted-only projection = live 74/666. Combined deferred queue = лише B26-11 і 75/675; це не production. Production catalog 74/209/69/666, marker Batch 24, schema v1 і `dieta26.shopping.v1` незмінні; Production Batch 25 і Batch 28 не розпочато. Next step — отримати quantitative primary hospital formulas, не послаблюючи evidence, formula, duplicate або OR gates.
 
 ## Етап 10. Розширення бази
 ### Підетап 9AY. Production Recipe Batch 24
