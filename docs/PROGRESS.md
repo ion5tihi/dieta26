@@ -4,6 +4,92 @@
 
 ## Поточний етап
 
+Підетап 9AY. Production Recipe Batch 24.
+
+Статус: завершено 2026-08-13. На `master`,
+`b5206ac861112fa49330846de8ffb26305ae913c` (`docs: research twenty-fifth
+recipe batch`) append-only імпортовано рівно п’ять accepted Research Batch 25
+candidates: B25-04/06/08/09/11. B25-10 лишився hold; B25-01/02/03/05/07/12
+та кандидати інших batches не імпортовано.
+
+Production mappings:
+
+- B25-04 → `recipe-tofu-bok-choy-mayo` / `tofu-z-bok-choi` /
+  «Тофу з бок-чой» / `main` / tofu/soy-led / 4 plated servings;
+- B25-06 → `recipe-quinoa-risotto-arugula-parmesan-mayo` /
+  `rizoto-z-kinoa-rukoloiu-ta-parmezanom` / «Ризото з кіноа, руколою та
+  пармезаном» / `main` / grain-led / 6 порцій приблизно по 1 cup;
+- B25-08 → `recipe-baked-apple-chips-medlineplus` /
+  `zapecheni-yabluchni-chypsy` / «Запечені яблучні чипси» / `snack` /
+  2 порції по 1 apple;
+- B25-09 → `recipe-baked-tortilla-chips-medlineplus` /
+  `zapecheni-chypsy-z-tortyli` / «Запечені чипси з тортильї» / `snack` /
+  2 порції по 8 chips;
+- B25-11 → `recipe-banana-boats-medlineplus` / `bananovi-chovnyky` /
+  «Бананові човники» / `snack` / 1 banana.
+
+Canonical Mayo й MedlinePlus URLs повторно відкрито 2026-08-13; усі п’ять
+формул збіглися з Batch 25 audit. Усі recipes мають `originStatus: original`
+і `adaptations: []`. Збережено 10-minute tofu press, 450°F/10–15-minute bake,
+6–8-minute steam і exact plating; quinoa stages 4/1/12/2 minutes та
+soft/translucent endpoints; apple optional core/cinnamon, 200°F, 1 hour +
+turn + 1 hour or more до no-centre-moisture, cooling/storage; tortilla plain,
+optional measured oil-or-unmeasured spray, optional salt/seasoning choices,
+375–450°F і 5–10 minutes; banana primary grill/campfire path, medium-high
+about 5 minutes until warm, cooling і two-hour leftover rule, з optional oven
+note 350°F/about 15 minutes. Equipment, foil, packaging і process water не
+стали products; невиміряним optional cinnamon/spray/fillings не вигадано
+shopping quantities.
+
+Structured time: B25-04 `prepMinutes: 0`, `cookMinutes: 15`; B25-06
+`0/12` — верхня межа найдовшої source stage без invented summed total;
+B25-08 `10/120`, B25-09 `5/10`, B25-11 `5/5` — exact published metadata.
+Усі ranges, approximate wording, parallel stages та physical endpoints
+лишилися у steps/time notes.
+
+Додано 16 exact ProductDefinition: firm drained tofu, hoisin, rice vinegar,
+Dijon mustard, chilli-garlic sauce, baby bok choy heads, sesame oil, dry
+quinoa, fresh arugula, fresh shiitake, whole-grain corn tortilla 6–8 inch,
+unspecified optional oil, optional tortilla-seasoning choice, banana with
+unspecified size/ripeness, crushed pineapple with unspecified fresh/canned
+identity і coconut flakes. Розширено лише
+`vegetable-stock-reduced-salt` `ml→ml/cup` і `parmesan-grated`
+`tbsp→tbsp/cup`. Important reuse: brown sugar, low-sodium soy sauce, garlic,
+olive oil, yellow onion, carrot, salt, black pepper, apple і cinnamon.
+Додано 5 recipe-specific institutional sources; totals products/sources =
+209/69.
+
+Compatibility перенесено рівно 45 records: B25-04
+N/I/N/C/I/I/I/N/I; B25-06 N/I/N/C/I/C/I/N/I; B25-08
+N/C/N/C/I/C/I/N/I; B25-09 I/C/I/C/I/C/I/I/I; B25-11
+N/I/N/C/I/C/I/N/I. Final C/I/N: №4 10/29/35, №5 25/39/10, №5п 7/31/36,
+№8 39/29/6, №9 19/44/11, №10 39/18/17, №12 16/37/21, flare 9/26/39,
+remission 14/60/0.
+
+Final totals: 74 recipes / 209 products / 69 recipe sources / 666
+compatibility. Categories main/breakfast/soup/side/dessert/snack/drink/bakery
+= 21/12/10/10/6/5/7/3; vegetarian/chicken/fish = 56/9/9; mains = 5/8/8;
+vegetarian-main legume/tofu/egg/grain = 2/1/1/1. Tofu/soy-led і grain-led
+main gaps закрито; snack зріс 2→5.
+
+Marker `production-catalog-2026-07-30-batch-23` →
+`production-catalog-2026-07-30-batch-24`; schema v1, key
+`dieta26.shopping.v1`, persisted payload shape та stale recovery незмінні.
+Research Batch 26, push, deploy і pull request не виконувалися.
+
+Validation: Prettier write/check; ESLint zero warnings; focused catalog/profile/
+persistence/recipe-page/shopping 6 files / 203 tests; isolated exhaustive
+recipe-page 26/26; full 14 files / 311 tests; TypeScript; production PWA build;
+runtime integrity, unique recipe ID/slug, unique ProductDefinition/source
+identity, 74×9=666 compatibility, category/type/main/subtype й nine-profile
+C/I/N assertions пройдено. PWA precache = 10 entries / 813.77 KiB. Main chunk
+810.75 kB warning лишається non-blocking. `git diff --check`, changed-diff
+secret scan та append-only historical fingerprint/slice audit пройдено.
+CodeRabbit CLI був відсутній; ручний review не виявив critical/warning
+findings.
+
+## Попередній етап
+
 Підетап 9AX. Research Recipe Batch 25 — targeted catalog gaps.
 
 Статус: завершено 2026-07-30. На exact clean checkpoint `master`,

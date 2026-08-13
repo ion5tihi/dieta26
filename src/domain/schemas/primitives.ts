@@ -19,6 +19,7 @@ export const shoppingCategories = [
 export const ingredientUnits = [
   'g',
   'kg',
+  'lb',
   'ml',
   'l',
   'piece',

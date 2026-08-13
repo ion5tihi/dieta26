@@ -92,6 +92,7 @@ export function formatUnit(unit: ShoppingItem['suggestedPurchaseUnit']) {
     g: 'г',
     kg: 'кг',
     ml: 'мл',
+    lb: 'lb',
     l: 'л',
     piece: 'шт.',
     pinch: 'щіпка',

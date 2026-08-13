@@ -671,7 +671,7 @@ describe('production Batch 21 persistence marker', () => {
       purchased: true,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-30-batch-23',
+      'production-catalog-2026-07-30-batch-24',
     );
     expect(loaded.envelope.schemaVersion).toBe(1);
   });
@@ -739,7 +739,7 @@ describe('production Batch 22 persistence marker', () => {
     if (loaded.status !== 'loaded') return;
     expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-30-batch-23',
+      'production-catalog-2026-07-30-batch-24',
     );
     expect(loaded.envelope.schemaVersion).toBe(1);
   });
@@ -819,7 +819,7 @@ describe('production Batch 22 persistence marker', () => {
   });
 });
 describe('production Batch 23 persistence marker', () => {
-  const batch23 = productionRecipes.slice(65);
+  const batch23 = productionRecipes.slice(65, 69);
   const knownProductionIds = new Set(productionRecipes.map(({ id }) => id));
 
   it('hydrates all four new selections and current Batch 23 marker after reload', () => {
@@ -847,7 +847,7 @@ describe('production Batch 23 persistence marker', () => {
     if (loaded.status !== 'loaded') return;
     expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-30-batch-23',
+      'production-catalog-2026-07-30-batch-24',
     );
     expect(loaded.envelope.schemaVersion).toBe(1);
   });
@@ -916,5 +916,69 @@ describe('production Batch 23 persistence marker', () => {
       'lastCalculationSignature',
       'selectedRecipes',
     ]);
+  });
+});
+
+describe('production Batch 24 persistence marker', () => {
+  const batch24 = productionRecipes.slice(69);
+  const knownProductionIds = new Set(productionRecipes.map(({ id }) => id));
+
+  it('hydrates all five new selections with marker Batch 24 after reload', () => {
+    expect(batch24).toHaveLength(5);
+    const storage = new MemoryStorage();
+    const selections = batch24.map((item, index) => ({
+      recipeId: item.id,
+      servings: item.baseServings,
+      selectedAt: new Date(Date.UTC(2026, 6, 30, 17, 0, index)).toISOString(),
+    }));
+    expect(
+      createShoppingStorageAdapter(storage).save({
+        selectedRecipes: selections,
+        includeOptionalIngredients: false,
+        hasCalculated: true,
+        lastCalculationSignature: 'batch-24-signature',
+        itemMarks: {},
+        catalogVersion: CURRENT_CATALOG_VERSION,
+      }).ok,
+    ).toBe(true);
+    const loaded =
+      createShoppingStorageAdapter(storage).loadOnce(knownProductionIds);
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
+    expect(loaded.envelope.payload.catalogVersion).toBe(
+      'production-catalog-2026-07-30-batch-24',
+    );
+    expect(loaded.envelope.schemaVersion).toBe(1);
+  });
+
+  it('treats saved Batch 23 marker as stale without losing recoverable selections', () => {
+    const storage = new MemoryStorage();
+    const selections = batch24.map((item, index) => ({
+      recipeId: item.id,
+      servings: item.baseServings * 2,
+      selectedAt: new Date(Date.UTC(2026, 6, 30, 18, 0, index)).toISOString(),
+    }));
+    expect(
+      createShoppingStorageAdapter(storage).save({
+        selectedRecipes: selections,
+        includeOptionalIngredients: true,
+        hasCalculated: true,
+        lastCalculationSignature: 'batch-23-signature',
+        itemMarks: {},
+        catalogVersion: 'production-catalog-2026-07-30-batch-23',
+      }).ok,
+    ).toBe(true);
+    const loaded =
+      createShoppingStorageAdapter(storage).loadOnce(knownProductionIds);
+    expect(loaded.status).toBe('loaded');
+    if (loaded.status !== 'loaded') return;
+    expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
+    expect(loaded.envelope.payload.catalogVersion).toBe(
+      'production-catalog-2026-07-30-batch-23',
+    );
+    expect(loaded.envelope.payload.catalogVersion).not.toBe(
+      CURRENT_CATALOG_VERSION,
+    );
   });
 });

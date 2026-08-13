@@ -21,6 +21,7 @@ const unitDefinitions: Record<
   kg: { family: 'mass', canonicalUnit: 'g', multiplier: 1000 },
   ml: { family: 'volume', canonicalUnit: 'ml', multiplier: 1 },
   l: { family: 'volume', canonicalUnit: 'ml', multiplier: 1000 },
+  lb: { family: 'mass', canonicalUnit: 'lb', multiplier: 1 },
   piece: { family: 'piece', canonicalUnit: 'piece', multiplier: 1 },
   pinch: { family: 'pinch', canonicalUnit: 'pinch', multiplier: 1 },
   bunch: { family: 'bunch', canonicalUnit: 'bunch', multiplier: 1 },

@@ -878,6 +878,74 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає 2 1/2 lb watermelon із source-authored about-7-cup equivalent, fine-sieve process і 6 servings about 3/4 cup без false precision.',
   },
+  {
+    id: 'mayo-tofu-bok-choy',
+    title: 'Tofu with bok choy',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/tofu-hoisin-with-baby-bok-choy/rcp-20049904',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production зберігає fixed formula на 4 тарілки, 10-хвилинне пресування, 450°F, 10–15 хвилин запікання та 6–8 хвилин готування bok choy на парі.',
+  },
+  {
+    id: 'mayo-quinoa-risotto-arugula-parmesan',
+    title: 'Quinoa risotto with arugula and Parmesan',
+    publisher: 'Mayo Clinic',
+    author: 'Mayo Clinic Staff',
+    url: 'https://www.mayoclinic.org/healthy-lifestyle/recipes/quinoa-risotto-with-arugula-and-parmesan/rcp-20049874',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'institutional_verified',
+    attribution: 'Оригінальний рецепт і кількості: Mayo Clinic Staff.',
+    notesUk:
+      'Production зберігає всі 11 ingredients, approximately-one-cup serving, повну послідовність і endpoints quinoa without adaptation.',
+  },
+  {
+    id: 'medlineplus-baked-apple-chips',
+    title: 'Baked Apple Chips',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine',
+    author: 'Food Hero',
+    url: 'https://medlineplus.gov/recipes/baked-apple-chips/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Food Hero; опубліковано MedlinePlus, U.S. National Library of Medicine.',
+    notesUk:
+      'Production зберігає 2 large apples, optional cinnamon/core handling, 200°F, two one-hour stages plus open-ended dryness endpoint and storage guidance.',
+  },
+  {
+    id: 'medlineplus-baked-tortilla-chips',
+    title: 'Baked Tortilla Chips',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine',
+    author: 'Food Hero',
+    url: 'https://medlineplus.gov/recipes/baked-tortilla-chips/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Food Hero; опубліковано MedlinePlus, U.S. National Library of Medicine.',
+    notesUk:
+      'Production зберігає plain baseline і всі optional salt/oil-or-spray/seasoning branches, authored 375–450°F та 5–10-minute ranges.',
+  },
+  {
+    id: 'medlineplus-banana-boats',
+    title: 'Banana Boats',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine',
+    author: 'Food Hero',
+    url: 'https://medlineplus.gov/recipes/banana-boats/',
+    sourceType: 'culinary',
+    accessedAt: '2026-07-30',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Food Hero; опубліковано MedlinePlus, U.S. National Library of Medicine.',
+    notesUk:
+      'Production зберігає primary grill/campfire formula, medium-high heat about 5 minutes until warm, cooling and two-hour leftover rule; foil is equipment.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -962,6 +1030,7 @@ export const productionProducts = parseProductDefinitionCollection([
     'овочевий бульйон зі зниженим вмістом солі',
     'other',
     'ml',
+    ['ml', 'cup'],
   ),
   product(
     'soft-cheese-lower-fat',
@@ -1016,7 +1085,10 @@ export const productionProducts = parseProductDefinitionCollection([
     'g',
   ),
   product('chicken-breast-ground', 'фарш із курячої грудки', 'poultry', 'g'),
-  product('parmesan-grated', 'тертий пармезан', 'dairy', 'tbsp'),
+  product('parmesan-grated', 'тертий пармезан', 'dairy', 'tbsp', [
+    'tbsp',
+    'cup',
+  ]),
   product('italian-seasoning', 'італійська суміш трав', 'spices', 'tsp'),
   product(
     'chicken-bouillon-low-sodium-granules',
@@ -1468,6 +1540,74 @@ export const productionProducts = parseProductDefinitionCollection([
     'cup',
   ),
   product('lime-juice-fresh', 'свіжий сік лайма', 'fruits', 'cup'),
+  product(
+    'tofu-firm-drained',
+    'твердий тофу, відціджений',
+    'dairy_alternatives',
+    'lb',
+    ['lb'],
+    'Firm drained tofu; не агрегувати із silken tofu або extra-firm tofu.',
+  ),
+  product('hoisin-sauce', 'соус хойсін', 'other', 'tbsp'),
+  product('rice-vinegar', 'рисовий оцет', 'other', 'tbsp'),
+  product('dijon-mustard', 'діжонська гірчиця', 'spices', 'tsp'),
+  product('chili-garlic-sauce', 'чилі-часниковий соус', 'spices', 'tsp'),
+  product('baby-bok-choy-head', 'головка бейбі бок-чой', 'vegetables', 'piece'),
+  product('sesame-oil', 'кунжутна олія', 'oils', 'tsp'),
+  product(
+    'quinoa-dry',
+    'суха кіноа',
+    'grains',
+    'cup',
+    ['cup'],
+    'Source quantity виміряно до варіння; добре промити перед приготуванням.',
+  ),
+  product('arugula-fresh', 'свіжа рукола', 'vegetables', 'cup'),
+  product(
+    'shiitake-fresh',
+    'свіжі гриби шіїтаке',
+    'vegetables',
+    'cup',
+    ['cup'],
+    'Fresh sliced shiitake; не агрегувати із dried shiitake.',
+  ),
+  product(
+    'whole-grain-corn-tortilla-6-to-8-inch',
+    'цільнозернова кукурудзяна тортилья 6–8 inch',
+    'bakery',
+    'piece',
+  ),
+  product(
+    'oil-unspecified',
+    'олія (вид не визначено)',
+    'oils',
+    'tsp',
+    ['tsp'],
+    'Source optional branch називає oil без уточнення виду; не підміняти vegetable, olive або canola oil.',
+  ),
+  product(
+    'tortilla-chip-seasoning-choice',
+    'приправа для тортилья-чипсів (варіант не визначено)',
+    'spices',
+    'tsp',
+    ['tsp'],
+    'Source-authored optional choice: garlic powder, onion powder, cumin, chili powder або їхня суміш.',
+  ),
+  product(
+    'banana-unspecified',
+    'банан (розмір і стиглість не визначені)',
+    'fruits',
+    'piece',
+  ),
+  product(
+    'pineapple-crushed-unspecified',
+    'подрібнений ананас (вид не визначено)',
+    'fruits',
+    'tbsp',
+    ['tbsp'],
+    'Source не уточнює fresh або canned identity; не агрегувати з fresh pineapple.',
+  ),
+  product('coconut-flakes', 'кокосові пластівці', 'other', 'tbsp'),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -9207,6 +9347,514 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-tofu-bok-choy-mayo',
+    slug: 'tofu-z-bok-choi',
+    titleUk: 'Тофу з бок-чой',
+    summaryUk:
+      'Оригінальна основна страва Mayo Clinic із запеченого твердого тофу в соусі хойсін і бейбі бок-чой на парі.',
+    category: 'main',
+    baseServings: 4,
+    yieldAmount: 4,
+    yieldUnit: 'piece',
+    yieldDescriptionUk:
+      '4 тарілки: по 2 трикутники тофу та 2 половинки бейбі бок-чой.',
+    prepMinutes: 0,
+    cookMinutes: 15,
+    timeNotesUk:
+      'Джерело не публікує окремих prep/cook totals. Structured cookMinutes зберігає верхню межу найдовшого 10–15-minute baking stage; 10 хвилин пресування та паралельні 6–8 хвилин готування на парі лишаються у кроках.',
+    ingredients: [
+      ingredient(
+        'tofu-firm-drained',
+        'Твердий тофу, відціджений',
+        1,
+        'lb',
+        'dairy_alternatives',
+        { state: 'drained' },
+      ),
+      ingredient('hoisin-sauce', 'Соус хойсін', 2, 'tbsp', 'other'),
+      ingredient('rice-vinegar', 'Рисовий оцет', 2, 'tbsp', 'other'),
+      ingredient(
+        'brown-sugar',
+        'Щільно утрамбований коричневий цукор',
+        1,
+        'tbsp',
+        'other',
+      ),
+      ingredient(
+        'soy-sauce-low-sodium',
+        'Соєвий соус зі зниженим вмістом натрію',
+        1,
+        'tbsp',
+        'other',
+      ),
+      ingredient('dijon-mustard', 'Діжонська гірчиця', 1, 'tsp', 'spices'),
+      ingredient(
+        'chili-garlic-sauce',
+        'Чилі-часниковий соус',
+        0.5,
+        'tsp',
+        'spices',
+      ),
+      ingredient('garlic-clove', 'Зубчик часнику', 1, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Подрібнити.',
+      }),
+      ingredient(
+        'baby-bok-choy-head',
+        'Головки бейбі бок-чой',
+        4,
+        'piece',
+        'vegetables',
+        { state: 'raw', noteUk: 'Розрізати навпіл.' },
+      ),
+      ingredient('sesame-oil', 'Кунжутна олія', 1, 'tsp', 'oils'),
+    ],
+    stepsUk: [
+      'Розігріти духовку до 450°F. Розрізати тофу вздовж на 4 скибки, а кожну скибку — на 2 трикутники.',
+      'Покласти трикутники тофу на тарілку, накрити plastic wrap, зверху поставити другу тарілку й важкий вантаж; залишити на 10 хвилин.',
+      'У малій мисці вінчиком змішати соус хойсін, рисовий оцет, щільно утрамбований коричневий цукор, соєвий соус, діжонську гірчицю, чилі-часниковий соус і подрібнений часник.',
+      'Розподілити одну третину суміші в довгастій формі для запікання. Відцідити тофу, викласти трикутники у форму й покрити рештою суміші.',
+      'Запікати 10–15 хвилин, доки тофу повністю прогріється.',
+      'Поки тофу запікається, довести до кипіння 1 inch води у великій каструлі з кошиком для пароварки. Додати бок-чой, накрити й готувати на парі 6–8 хвилин до м’якості.',
+      'Перекласти бок-чой на тарілку й скропити кунжутною олією. На кожну з 4 тарілок подати по 2 половинки бок-чой і 2 трикутники тофу.',
+    ],
+    technologyNotesUk: [
+      'Plastic wrap, тарілки, вантаж, форма, каструля та steamer basket є обладнанням і не входять до food ingredients.',
+      '1 inch boiling water є невиміряним process water для пароварки й не входить до shopping.',
+      'One-third sauce split, паралельне steaming і точне plating збережено без адаптації.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Цілий бок-чой, часник, чилі-часниковий соус і оцет не відповідають суворо щадній формулі.',
+      ],
+      [
+        'individual_tolerance',
+        'Запікання й пара допомагають, але соєві соуси, allium і гострота залежать від переносимості.',
+      ],
+      [
+        'not_compatible',
+        'Волокниста зелень і гостро-кислий соус не є post-acute sparing food.',
+      ],
+      [
+        'compatible',
+        'Визначена рослинна основна страва має 145 ккал і 5 г жиру на порцію.',
+      ],
+      [
+        'individual_tolerance',
+        'Хойсін і коричневий цукор потребують вуглеводного контексту.',
+      ],
+      [
+        'individual_tolerance',
+        '456 мг натрію з хойсіну й соєвого соусу не дають unconditional compatibility.',
+      ],
+      [
+        'individual_tolerance',
+        'Чилі, часник, оцет і зелень можуть стимулювати.',
+      ],
+      [
+        'not_compatible',
+        'Ціла листова зелень, чилі й allium не є low-residue під час загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'Соя, зелень і гострий соус у ремісії залежать від переносимості.',
+      ],
+    ]),
+    allergens: ['соя', 'кунжут', 'гірчиця'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['mayo-tofu-bok-choy'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-quinoa-risotto-arugula-parmesan-mayo',
+    slug: 'rizoto-z-kinoa-rukoloiu-ta-parmezanom',
+    titleUk: 'Ризото з кіноа, руколою та пармезаном',
+    summaryUk:
+      'Оригінальна основна страва Mayo Clinic із кіноа, руколою, морквою, свіжими шіїтаке та пармезаном.',
+    category: 'main',
+    baseServings: 6,
+    yieldAmount: 6,
+    yieldUnit: 'cup',
+    yieldDescriptionUk: '6 порцій приблизно по 1 cup.',
+    prepMinutes: 0,
+    cookMinutes: 12,
+    timeNotesUk:
+      'Джерело не публікує окремих prep/cook totals. Structured cookMinutes зберігає найдовший приблизно 12-minute timed stage, не складаючи 4 + 1 + 12 + 2 хвилини у вигаданий exact total; усі стадії й endpoints є у кроках.',
+    ingredients: [
+      ingredient('olive-oil', 'Оливкова олія', 1, 'tbsp', 'oils'),
+      ingredient('onion-yellow', 'Жовта цибулина', 0.5, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Нарізати; source equivalent — приблизно 1/2 cup.',
+      }),
+      ingredient('garlic-clove', 'Зубчик часнику', 1, 'piece', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Подрібнити.',
+      }),
+      ingredient('quinoa-dry', 'Кіноа', 1, 'cup', 'grains', {
+        state: 'dry',
+        noteUk: 'Добре промити.',
+      }),
+      ingredient(
+        'vegetable-stock-reduced-salt',
+        'Овочевий stock або broth зі зниженим вмістом натрію',
+        2.25,
+        'cup',
+        'other',
+        { noteUk: 'Source-authored stock-or-broth wording збережено.' },
+      ),
+      ingredient('arugula-fresh', 'Свіжа рукола', 2, 'cup', 'vegetables', {
+        state: 'raw',
+        noteUk: 'Видалити стебла й нарізати.',
+      }),
+      ingredient('carrot', 'Мала морква', 1, 'piece', 'vegetables', {
+        state: 'peeled',
+        noteUk: 'Очистити й дрібно натерти.',
+      }),
+      ingredient(
+        'shiitake-fresh',
+        'Свіжі гриби шіїтаке',
+        0.5,
+        'cup',
+        'vegetables',
+        { state: 'raw', noteUk: 'Тонко нарізати.' },
+      ),
+      ingredient('parmesan-grated', 'Тертий пармезан', 0.25, 'cup', 'dairy'),
+      ingredient('salt', 'Сіль', 0.25, 'tsp', 'spices', { state: 'dry' }),
+      ingredient(
+        'black-pepper-ground',
+        'Свіжомелений чорний перець',
+        0.25,
+        'tsp',
+        'spices',
+        { state: 'dry' },
+      ),
+    ],
+    stepsUk: [
+      'У великій каструлі нагріти оливкову олію на середньому вогні. Додати цибулю й готувати приблизно 4 хвилини до м’якості та прозорості.',
+      'Додати подрібнений часник і добре промиту кіноа; готувати приблизно 1 хвилину, час від часу помішуючи й не даючи часнику підрум’янитися.',
+      'Додати stock або broth і довести до кипіння. Зменшити вогонь до слабкого та варити приблизно 12 хвилин, доки кіноа стане майже ніжною при надкушуванні, але лишатиметься трохи твердою в центрі; суміш має залишатися бульйонною.',
+      'Вмішати руколу, моркву та свіжі шіїтаке й варити ще приблизно 2 хвилини, доки зерна кіноа не зміняться з білих на прозорі.',
+      'Вмішати пармезан, приправити відміряними сіллю та чорним перцем і подати негайно.',
+    ],
+    technologyNotesUk: [
+      'Published serving size «about 1 cup» лишається approximate; точний total volume не виведено.',
+      'Source-authored low-sodium vegetable stock-or-broth identity збережено без вибору однієї назви.',
+      'Не вигадано prep duration, total time або mass conversions для кіноа, руколою, грибів чи сиру.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Кіноа, гриби, рукола, цибуля, часник і перець не є щадною основою №4.',
+      ],
+      [
+        'individual_tolerance',
+        'Олія виміряна, але allium, гриби та сир залежать від переносимості.',
+      ],
+      [
+        'not_compatible',
+        'Груба насіннєва крупа й цілі волокнисті овочі не підходять post-acutely.',
+      ],
+      ['compatible', 'Визначена порція має 161 ккал і 5 г жиру.'],
+      [
+        'individual_tolerance',
+        '22 г вуглеводів потребують розподілу в межах прийому їжі.',
+      ],
+      [
+        'compatible',
+        '211 мг натрію й виміряний жир відповідають lower-sodium pattern.',
+      ],
+      [
+        'individual_tolerance',
+        'Allium, перець, рукола та гриби можуть стимулювати.',
+      ],
+      [
+        'not_compatible',
+        'Кіноа й цілі волокнисті овочі не є low-residue під час загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'Переносимість крупи, грибів та allium у ремісії індивідуальна.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['mayo-quinoa-risotto-arugula-parmesan'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-baked-apple-chips-medlineplus',
+    slug: 'zapecheni-yabluchni-chypsy',
+    titleUk: 'Запечені яблучні чипси',
+    summaryUk:
+      'Оригінальні яблучні чипси Food Hero з двох великих яблук, опубліковані MedlinePlus.',
+    category: 'snack',
+    baseServings: 2,
+    yieldAmount: 2,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '2 порції по 1 apple; джерело показує 49 г на порцію.',
+    prepMinutes: 10,
+    cookMinutes: 120,
+    timeNotesUk:
+      'Structured 10/120 хвилин походять із published prep/cook metadata. Кроки зберігають about 1 hour, перевертання та ще 1 hour or more залежно від товщини до відсутності вологи в центрі.',
+    ingredients: [
+      ingredient('apple', 'Великі яблука', 2, 'piece', 'fruits', {
+        state: 'raw',
+      }),
+    ],
+    stepsUk: [
+      'Промити яблука й нарізати їх упоперек тонкими скибками. За бажанням вирізати серцевину.',
+      'Розкласти скибки в один шар на деках. За бажанням легко посипати корицею.',
+      'Запікати при 200°F приблизно 1 годину. Перевернути скибки й продовжувати запікати ще 1 годину або довше залежно від товщини, доки вони не стануть сухими без вологи в центрі.',
+      'Вийняти з духовки й охолодити. Зберігати в airtight container до одного року.',
+    ],
+    technologyNotesUk: [
+      'Cinnamon є source-authored optional ingredient без опублікованої кількості; вона збережена у кроці, але не отримує вигаданої shopping amount.',
+      'Видалення серцевини optional; peel лишається, бо джерело не вимагає очищення.',
+      'Дека й airtight container є обладнанням/пакуванням, а не food ingredients.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Неочищене сухе яблуко й хрустка текстура механічно грубі.',
+      ],
+      [
+        'compatible',
+        'Запечений фрукт без required spice, жиру або доданого цукру.',
+      ],
+      [
+        'not_compatible',
+        '4 г клітковини й дегідрована текстура не є post-acute sparing.',
+      ],
+      [
+        'compatible',
+        'Визначена 100-kcal fruit portion без жиру й доданого цукру.',
+      ],
+      [
+        'individual_tolerance',
+        '25 г вуглеводів і 19 г цукрів потребують індивідуального розподілу.',
+      ],
+      ['compatible', '0 мг натрію й 0 г жиру.'],
+      [
+        'individual_tolerance',
+        'Сухий хрусткий фрукт і природна солодкість можуть стимулювати.',
+      ],
+      [
+        'not_compatible',
+        'Шкірка, клітковина й дегідрація суперечать low-residue під час загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'Яблучна шкірка й концентрований фруктовий цукор залежать від переносимості.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['medlineplus-baked-apple-chips'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-baked-tortilla-chips-medlineplus',
+    slug: 'zapecheni-chypsy-z-tortyli',
+    titleUk: 'Запечені чипси з тортильї',
+    summaryUk:
+      'Оригінальні plain запечені чипси Food Hero із цільнозернових кукурудзяних тортильй, опубліковані MedlinePlus.',
+    category: 'snack',
+    baseServings: 2,
+    yieldAmount: 16,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '2 порції по 8 chips; джерело показує 33 г на порцію.',
+    prepMinutes: 5,
+    cookMinutes: 10,
+    timeNotesUk:
+      'Structured 5/10 хвилин походять із published prep/cook metadata; authored ranges 375–450°F і 5–10 хвилин повністю збережено у кроках.',
+    ingredients: [
+      ingredient(
+        'whole-grain-corn-tortilla-6-to-8-inch',
+        'Цільнозернові кукурудзяні тортильї 6–8 inch',
+        2,
+        'piece',
+        'bakery',
+      ),
+      ingredient('salt', 'Сіль', 0.125, 'tsp', 'spices', {
+        state: 'dry',
+        optional: true,
+      }),
+      ingredient(
+        'oil-unspecified',
+        'Олія (вид не визначено)',
+        0.25,
+        'tsp',
+        'oils',
+        {
+          optional: true,
+          noteUk:
+            'Optional measured-oil branch; source alternative — unmeasured cooking spray.',
+        },
+      ),
+      ingredient(
+        'tortilla-chip-seasoning-choice',
+        'Приправа: garlic powder, onion powder, cumin, chili powder або суміш',
+        0.125,
+        'tsp',
+        'spices',
+        { state: 'dry', optional: true },
+      ),
+    ],
+    stepsUk: [
+      'Вимити руки з милом і водою. Розігріти духовку до будь-якої температури в опублікованому діапазоні 375–450°F.',
+      'Обрати source-authored version: plain — за бажанням посипати сіллю або іншою відміряною приправою; cooking spray — легко розпилити spray і за бажанням додати сіль/приправу; oil — змастити один бік кожної тортильї 1/4 tsp олії total і за бажанням додати сіль/приправу.',
+      'Розрізати кожну тортилью на 8 клинів і розкласти в один шар на деку.',
+      'Запікати 5–10 хвилин залежно від температури духовки, уважно стежачи, щоб чипси не згоріли.',
+    ],
+    technologyNotesUk: [
+      'Plain branch є complete published baseline; усі fat/seasoning additions optional.',
+      'Cooking spray не має published amount, тому його branch збережено у кроці без ProductDefinition або вигаданої quantity.',
+      'Seasoning choice зберігає всі source examples і mixture branch без вибору однієї приправи.',
+    ],
+    warningsUk: [
+      'Під час 5–10-minute baking потрібно уважно стежити, щоб чипси не згоріли.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Plain formula м’яка за смаком, але цільнозернова хрустка текстура груба.',
+      ],
+      [
+        'compatible',
+        'Plain baked baseline не має required frying fat або спецій.',
+      ],
+      [
+        'individual_tolerance',
+        'Цільнозернові сухі чипси потребують post-acute tolerance.',
+      ],
+      ['compatible', 'Визначена порція 8 chips має 70 ккал.'],
+      ['individual_tolerance', '14 г вуглеводів потребують розподілу.'],
+      [
+        'compatible',
+        'Plain required formula не має доданої солі чи жиру; nutrition card показує 150 мг натрію.',
+      ],
+      [
+        'individual_tolerance',
+        'Суха хрустка текстура може стимулювати попри mild ingredients.',
+      ],
+      [
+        'individual_tolerance',
+        'Лише 2 г клітковини, але whole-grain corn і crisp texture не дають unconditional C.',
+      ],
+      [
+        'individual_tolerance',
+        'Цільнозернова суха текстура в ремісії залежить від переносимості.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['medlineplus-baked-tortilla-chips'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-banana-boats-medlineplus',
+    slug: 'bananovi-chovnyky',
+    titleUk: 'Бананові човники',
+    summaryUk:
+      'Оригінальний теплий банановий snack Food Hero з подрібненим ананасом і кокосовими пластівцями, опублікований MedlinePlus.',
+    category: 'snack',
+    baseServings: 1,
+    yieldAmount: 1,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '1 порція — 1 banana; джерело показує 136 г.',
+    prepMinutes: 5,
+    cookMinutes: 5,
+    timeNotesUk:
+      'Structured 5/5 хвилин походять із published prep/cook metadata primary grill path. Medium-high heat, approximately 5 minutes і warm endpoint збережено; optional oven path 350°F approximately 15 minutes лишається окремою note.',
+    ingredients: [
+      ingredient(
+        'banana-unspecified',
+        'Банан зі шкіркою',
+        1,
+        'piece',
+        'fruits',
+        { state: 'whole', noteUk: 'Шкірку залишити для primary method.' },
+      ),
+      ingredient(
+        'pineapple-crushed-unspecified',
+        'Подрібнений ананас',
+        1,
+        'tbsp',
+        'fruits',
+      ),
+      ingredient('coconut-flakes', 'Кокосові пластівці', 1, 'tbsp', 'other'),
+    ],
+    stepsUk: [
+      'Вимити руки з милом і водою. Не знімаючи шкірку, зробити глибокий поздовжній надріз крізь шкірку в банан, але не прорізати його наскрізь.',
+      'Обережно розкрити банан уздовж надрізу, утворивши кишеню. Наповнити її 1 tablespoon подрібненого ананаса й зверху додати 1 tablespoon кокосових пластівців.',
+      'Загорнути банан у фольгу й покласти на гриль або біля вугілля багаття.',
+      'Нагрівати на medium-high heat приблизно 5 хвилин, доки начинка й банан не стануть теплими.',
+      'Обережно зняти пакет із вогню, дати трохи охолонути й видалити фольгу. Шкірка може почорніти, але середина має бути теплою.',
+      'Залишки поставити в холодильник не пізніше ніж через 2 години.',
+    ],
+    servingSuggestionsUk: [
+      'Source optional fillings: peanut butter, chopped nuts, other fruit, drizzle of honey або sprinkle of cinnamon; кількості не опубліковано, тому вони не входять до base formula чи shopping.',
+      'Honey не рекомендований дітям до 1 року.',
+    ],
+    technologyNotesUk: [
+      'Primary grill/campfire path імпортовано без адаптації. Source optional oven path: запікати foil packet при 350°F приблизно 15 хвилин.',
+      'Фольга є пакуванням/обладнанням і не входить до food ingredients.',
+      'Не вигадано вид ананаса, розмір/стиглість банана або quantities для optional fillings.',
+    ],
+    warningsUk: [
+      'Обережно знімати гарячий foil packet і дати йому трохи охолонути.',
+      'Залишки охолодити в холодильнику протягом 2 годин.',
+      'Honey з optional filling note не рекомендований дітям до 1 року.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'not_compatible',
+        'Кокос і кислий ананас лишаються волокнистими та грубими.',
+      ],
+      [
+        'individual_tolerance',
+        'Смаження відсутнє, але coconut fat і fruit load залежать від переносимості.',
+      ],
+      [
+        'not_compatible',
+        '4 г клітковини, кокос і ананас не є conservative post-acute formula.',
+      ],
+      ['compatible', 'Одна виміряна порція має 140 ккал.'],
+      [
+        'individual_tolerance',
+        '32 г вуглеводів і 18 г цукрів потребують розподілу.',
+      ],
+      ['compatible', '15 мг натрію й 2 г жиру.'],
+      [
+        'individual_tolerance',
+        'Кислотність ананаса й текстура кокосу можуть стимулювати.',
+      ],
+      [
+        'not_compatible',
+        'Кокос і fruit fibre не є low-residue під час загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'Переносимість фруктів і кокосу в ремісії індивідуальна.',
+      ],
+    ]),
+    allergens: ['кокос'],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['medlineplus-banana-boats'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -9227,9 +9875,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 69) {
+  if (productionRecipes.length !== 74) {
     throw new Error(
-      'Production-каталог після batch 23 має містити рівно 69 рецептів.',
+      'Production-каталог після batch 24 має містити рівно 74 рецепти.',
     );
   }
 

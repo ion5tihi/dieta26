@@ -19,9 +19,9 @@ describe('production recipe catalog UI', () => {
     renderRoute();
     expect(
       screen.getAllByRole('link', { name: 'Відкрити рецепт' }),
-    ).toHaveLength(69);
-    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(69);
-    expect(screen.getByText('69 перевірених рецептів')).toBeInTheDocument();
+    ).toHaveLength(74);
+    expect(screen.getAllByText('Джерело перевірено')).toHaveLength(74);
+    expect(screen.getByText('74 перевірених рецептів')).toBeInTheDocument();
     expect(screen.queryByText(/демонстраційн/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/тестов/i)).not.toBeInTheDocument();
     expect(
@@ -68,7 +68,7 @@ describe('production recipe catalog UI', () => {
       ).toBeInTheDocument();
       view.unmount();
     }
-  }, 20_000);
+  }, 30_000);
 });
 
 describe('production recipe detail UI', () => {

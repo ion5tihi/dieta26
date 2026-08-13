@@ -30,6 +30,7 @@ export const unitLabels: Record<string, string> = {
   g: 'г',
   kg: 'кг',
   ml: 'мл',
+  lb: 'lb',
   l: 'л',
   piece: 'шт.',
   pinch: 'щіпка',

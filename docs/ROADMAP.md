@@ -1089,6 +1089,34 @@ Batch 23, schema v1, key `dieta26.shopping.v1`, code/tests не змінено;
 Production Recipe Batch 24, push/deploy не виконувалися.
 
 ## Етап 10. Розширення бази
+### Підетап 9AY. Production Recipe Batch 24
+
+Статус: завершено 2026-08-13. На checkpoint
+`b5206ac861112fa49330846de8ffb26305ae913c` append-only імпортовано лише
+B25-04/06/08/09/11: два vegetarian mains (tofu/soy-led і grain-led) та три
+snacks. B25-10 hold і шість rejects не імпортовано.
+
+Production IDs: `recipe-tofu-bok-choy-mayo`,
+`recipe-quinoa-risotto-arugula-parmesan-mayo`,
+`recipe-baked-apple-chips-medlineplus`,
+`recipe-baked-tortilla-chips-medlineplus` і
+`recipe-banana-boats-medlineplus`. Усі canonical formulas, optional branches,
+approximate yields, time/temperature ranges, endpoints, cooling/storage та
+serving instructions збережено без adaptations.
+
+Додано 16 exact products і 5 recipe-specific institutional sources;
+`vegetable-stock-reduced-salt` і `parmesan-grated` розширено лише на source-
+required `cup`. Compatibility додано 45/45: accepted matrix 11 C / 22 I /
+12 N. Totals = 74 recipes / 209 products / 69 sources / 666 compatibility;
+categories = 21/12/10/10/6/5/7/3; vegetarian/chicken/fish = 56/9/9; mains =
+5/8/8; vegetarian-main legume/tofu/egg/grain = 2/1/1/1. Final C/I/N:
+№4 10/29/35, №5 25/39/10, №5п 7/31/36, №8 39/29/6, №9 19/44/11,
+№10 39/18/17, №12 16/37/21, flare 9/26/39, remission 14/60/0.
+
+Marker Batch 23 → Batch 24; schema v1, `dieta26.shopping.v1`, payload і stale
+recovery незмінні. Production validation зафіксовано у `docs/PROGRESS.md`.
+Research Batch 26, push/deploy/PR не виконано.
+
 
 Додавати рецепти партіями по 10–15. Після кожної партії створювати звіт аудиту. Ціль першої повної версії — 60–70 унікальних рецептів із перехресними тегами.
 
