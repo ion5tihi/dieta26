@@ -1,16 +1,28 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-08-13.
+Останнє оновлення: 2026-08-14.
 
 ## Поточний етап
 
-Підетап 9BB. Target Recipe Blueprint Audit for №5п and UC flare.
+Підетап 9BC. Research Recipe Batch 28 — targeted blueprint archetypes.
+
+Статус: завершено 2026-08-14 від exact clean checkpoint `master`, `099d78b6bb15e0530e8e5f05d9ae91967a44c22e` (`docs: define target recipe blueprint`). Досліджено рівно 40 raw leads: 10 precise lean-white-fish, 14 water-only refined-cereal і 16 peeled-root archetypes. Target cross-tab: №5п/flare `C/C=7`, `I/I=10`, `N/I=4`, `N/N=16`, indeterminate/indeterminate = 3; отже medical OR gate дав 7 pass / 30 fail / 3 unresolved.
+
+Після незалежних formula, evidence, adult-appropriateness і duplicate gates до final audit увійшов рівно один кандидат: B28-01 Boland «Farina», accept, vector `C/C/C/C/I/C/C/C/C`. Інші шість OR-pass leads відсіяно через неповну evidence chain або live duplicate. Final matrix = 1 candidate × 9 profiles = 9 decisions: 8 `C`, 1 `I`, 0 `N`; accepted target counts = №5п `C` 1, flare `C` 1, both 1.
+
+Accepted-only projection: 75 recipes / 675 compatibility; categories 21/13/10/10/6/5/7/3; vegetarian/chicken/fish 57/9/9; mains 5/8/8; vegetarian-main subtypes 2/1/1/1. Combined deferred B26-11 + B28-01 projection: 76 recipes / 684 compatibility; categories 21/13/10/10/7/5/7/3; vegetarian/chicken/fish 58/9/9. Це лише research projection: production лишається 74 recipes / 209 products / 69 sources / 666 compatibility; marker `production-catalog-2026-07-30-batch-24`, schema v1 і `dieta26.shopping.v1` не змінено.
+
+Документи: `docs/RECIPE_CANDIDATES_BATCH_28.md`, `docs/RECIPE_SOURCE_AUDIT_BATCH_28.md`, `docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_28.md`.
+
+Recommended next action: лише за окремою авторизацією розпочати Production Batch 25 для combined deferred queue B26-11 + B28-01; перед імпортом повторно відкрити live canonical sources і узгодити exact product identities. Push/deploy/PR не виконувати.
+
+### Попередній завершений етап: 9BB
+
+Target Recipe Blueprint Audit for №5п and UC flare.
 
 Статус: завершено 2026-08-13 на clean `master`, `185be3e0aeb4700eb537b81dda718e2dfd9361ba` (`docs: correct twenty-seventh recipe audit`). Docs-only аудит live baseline 74 recipes / 209 products / 69 sources / 666 compatibility визначив точні множини: №5п `C` = 7, НЯК-загострення `C` = 9, перетин = 5, різниці = 2 і 4, union = 11; `7 + 9 − 5 = 11`. Перевірено всі 16 target `C` records; blueprint anomalies = 0. Повністю промаплено №5п non-`C` 31 `I` + 36 `N` = 67 і flare non-`C` 26 `I` + 39 `N` = 65.
 
-Найвищий пріоритет для майбутнього дослідження: точно порціонована пісна біла риба на парі/припущена без соусу; water-only refined cereal до smooth thickened endpoint; очищений коренеплід, відварений у воді до м’якості. Документ: `docs/TARGET_RECIPE_BLUEPRINT_5P_UC_FLARE.md`. B26-11 лишається єдиним deferred candidate; no B27 recipe accepted. Research Batch 28 і Production Batch 25 не розпочато; production data, compatibility, marker, schema/key не змінено.
-
-Recommended next action: окремо авторизувати Research Batch 28 лише для послідовного застосування hard evidence gate до найпріоритетніших архетипів і зупинитися, коли credible `№5п C OR flare C` leads вичерпано.
+Найвищий пріоритет для майбутнього дослідження: точно порціонована пісна біла риба на парі/припущена без соусу; water-only refined cereal до smooth thickened endpoint; очищений коренеплід, відварений у воді до м’якості. Документ: `docs/TARGET_RECIPE_BLUEPRINT_5P_UC_FLARE.md`. B26-11 лишався єдиним deferred candidate; no B27 recipe accepted. Production data, compatibility, marker, schema/key не змінено.
 
 ### Попередній завершений етап: 9BA
 

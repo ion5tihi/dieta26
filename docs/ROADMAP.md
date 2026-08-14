@@ -1110,6 +1110,12 @@ B27 accepted-only projection = live 74/666. Combined deferred queue = лише B
 
 Найвищі archetypes: precise lean white fish steamed/poached without sauce; water-only refined cereal to smooth endpoint; peeled root boiled soft without dairy/fat. Blueprint, evidence levels, hard gate, stop rules і decision table: `docs/TARGET_RECIPE_BLUEPRINT_5P_UC_FLARE.md`. B26-11 лишається єдиним deferred; B27 accepted = 0; Research Batch 28 і Production Batch 25 не розпочато. Наступна дія — лише окремо авторизований Research Batch 28 із medical OR gate `№5п C OR flare C`, без вимоги штучно набрати 12 candidates.
 
+### Підетап 9BC. Research Recipe Batch 28 — targeted blueprint archetypes
+
+Статус: завершено 2026-08-14 від exact clean checkpoint `master`, `099d78b6bb15e0530e8e5f05d9ae91967a44c22e`. Опрацьовано 40 raw leads у трьох blueprint archetypes: 10 lean-white-fish, 14 water-only refined-cereal, 16 peeled-root. Medical OR gate: 7 pass / 30 fail / 3 unresolved; target cross-tab повністю reconciled до 40.
+
+Final audit містить один accept — B28-01 Boland «Farina» з vector `C/C/C/C/I/C/C/C/C`; 1×9 = 9 decisions, 8 `C` / 1 `I` / 0 `N`. Accepted-only projection = 75 recipes / 675 compatibility. Combined deferred projection B26-11 + B28-01 = 76 / 684. Production не змінено: 74 recipes / 209 products / 69 sources / 666 compatibility, Batch 24 marker, schema v1, `dieta26.shopping.v1`. Production Batch 25 потребує окремої авторизації й повторної live-source/product-identity перевірки.
+
 ## Етап 10. Розширення бази
 ### Підетап 9AY. Production Recipe Batch 24
 
