@@ -1,8 +1,9 @@
 # Source Audit — Research Recipe Batch 28
 
-Дата: **2026-08-14**. Research-only. Search-result snippets were used only for
-discovery; decisions below use canonical institutional pages/PDFs or the
-established canonical Boland digitization. Procedures are paraphrased.
+Дата: **2026-08-14**. Виправлено **2026-08-15** після read-only exact-yield
+verification. Research-only. Search-result snippets were used only for
+discovery; decisions below use canonical institutional pages/PDFs or stable
+digitizations. Procedures are paraphrased.
 
 ## Raw-lead ledger
 
@@ -22,7 +23,7 @@ evidence is insufficient.
 | R28-L08 | Steamed Cod with Ginger and Scallions; World Liver Day recipe book; <https://worldliverday.org/wp-content/uploads/2025/12/WLD-2025-recipe-book-1_compressed-1.pdf> | PDF recipe page; fish; one 200 g fillet | incomplete: white pepper `pinch`; mandatory soy, sesame/olive oil, ginger/scallion | unique | N — oils and stimulating sauce | N — alliums/ginger/pepper/fat | fail | failed | exclude: open measure and OR failure |
 | R28-L09 | Fish and Spinach Bake; MedlinePlus/NLM / Food Hero; <https://medlineplus.gov/recipes/fish-and-spinach-bake/> | web; fish; 4 | incomplete: generic fish identity and optional species/substitution branches; exact mandatory seasoning otherwise | unique | N — Creole/Cajun seasoning and vegetables | N — spinach, tomato, onion and seasoning | fail | failed | exclude: identity branch and OR failure |
 | R28-L10 | Poached Fish and Peppers in Tomato Broth; American Kidney Fund / Satellite Healthcare; <https://kitchen.kidneyfund.org/recipe/poached-fish-and-peppers-in-tomato-broth/> | web; fish; 4 | incomplete: cod-or-halibut branch; formula otherwise exact | unique | N — oil, capers, tomato/lemon and pepper | N — peppers, garlic, acid and spice | fail | failed | exclude: identity branch and OR failure |
-| R28-L11 | Farina; Johns Hopkins Hospital Training-School / Boland; <https://www.gutenberg.org/cache/epub/54568/pg54568-images.html> | printed pp. 92–93; cereal; one-person small-formula context | complete: 3 tbsp farina, 1/2 saltspoon salt, 1 pint water; primary saucepan path 20 min | unique; not B23-07 Farina Gruel | C — refined water-only smooth cereal | C — no dairy/fat/coarse residue | pass | passed | **B28-01 accept** |
+| R28-L11 | Farina; Mary A. Boland (Johns Hopkins Hospital Training-School author affiliation); Project Gutenberg stable digitization; <https://www.gutenberg.org/cache/epub/54568/pg54568-images.html> | printed pp. 92–93; cereal; no recipe-specific serving count or exact finished yield | mandatory base complete: 3 tbsp farina, 1/2 saltspoon salt, 1 pint boiling water; reproducible saucepan 20 min or double-boiler 1 h paths; milk/cream/sugar are absent from base proportions but appear as unmeasured serving suggestions | unique; not B23-07 Farina Gruel | C — refined water-only smooth cereal base | C — no dairy/fat/coarse residue in mandatory base | pass | failed: exact yield absent | exclude: hard complete-yield failure; former B28-01 withdrawn and retired |
 | R28-L12 | Barley Gruel, water-only branch; Boland; same source | printed pp. 84–85; cereal; one-person context | incomplete: historical Robinson's barley-flour identity unresolved; sugar mandatory | unique | I — product identity/sweetness | I — barley identity and sweetness | fail | failed | exclude: identity and OR failure |
 | R28-L13 | Farina Gruel; Boland; same source | printed pp. 87–88; cereal; one-person context | incomplete: historical Hecker's farina lacks current product mapping | exact prior B23-07 | indeterminate | indeterminate | unresolved | failed | exclude: prior identity/product failure |
 | R28-L14 | Flour Gruel; Boland; same source | printed pp. 86–87; cereal; one-person context | complete fixed flour/milk/sugar/cinnamon formula | unique | I — milk/sugar/spice | I — lactose/sweetness/spice | fail | passed | exclude: OR fail |
@@ -73,8 +74,19 @@ Rows are №5п; columns are UC flare.
 - Duplicate/prior-audit/near-duplicate findings across the ledger: **11**
   (`R28-L04`, `L13`, `L17`, `L22`–`L25`, `L27`, `L28`, `L36`, `L37`), plus
   `R28-L26` as a near-duplicate; 12 total identity-history flags.
-- Sequential OR-pass funnel: 7 pass → 5 evidence failures (`L18`–`L21`,
-  `L26`) → 1 live duplicate (`L25`) → **1 final audit lead** (`L11`).
-- Final B28 candidate decisions: **1 accept / 0 hold / 0 reject**.
+- Sequential OR-pass funnel: 7 pass → 6 formula/evidence failures (L11,
+  L18–L21, L26) → 1 live duplicate (L25) → **0 final audit leads**.
+- Final B28 candidate decisions: **0 accept / 0 hold / 0 reject**; final
+  compatibility matrix is empty and proposes 0 records.
+
+For R28-L11, the preface statement that **most** small formulas are intended
+for one person is not a recipe-specific exact yield. Project Gutenberg is the
+stable digitization host, Mary A. Boland is the original author, and Johns
+Hopkins Hospital Training-School is her affiliation; neither Project Gutenberg
+nor The Century Co. is treated as a medical institution. The historical book
+supports formula/process facts, not modern clinical evidence. Exact-yield
+failure independently excludes the lead regardless of broader source-policy
+interpretation. Former ID B28-01 is retired and must not be reused; it is not
+a hold/reject candidate because it should not have passed pre-numbering gates.
 
 The search reached 40 leads, so no minimum candidate count was manufactured.

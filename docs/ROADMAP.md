@@ -1112,10 +1112,11 @@ B27 accepted-only projection = live 74/666. Combined deferred queue = лише B
 
 ### Підетап 9BC. Research Recipe Batch 28 — targeted blueprint archetypes
 
-Статус: завершено 2026-08-14 від exact clean checkpoint `master`, `099d78b6bb15e0530e8e5f05d9ae91967a44c22e`. Опрацьовано 40 raw leads у трьох blueprint archetypes: 10 lean-white-fish, 14 water-only refined-cereal, 16 peeled-root. Medical OR gate: 7 pass / 30 fail / 3 unresolved; target cross-tab повністю reconciled до 40.
+Статус: завершено 2026-08-14 і виправлено 2026-08-15 після read-only exact-yield verification. Опрацьовано незмінні 40 raw leads у трьох blueprint archetypes: 10 lean-white-fish, 14 water-only refined-cereal, 16 peeled-root. Medical OR gate і cross-tab незмінні: 7 pass / 30 fail / 3 unresolved, 40/40 reconciled.
 
-Final audit містить один accept — B28-01 Boland «Farina» з vector `C/C/C/C/I/C/C/C/C`; 1×9 = 9 decisions, 8 `C` / 1 `I` / 0 `N`. Accepted-only projection = 75 recipes / 675 compatibility. Combined deferred projection B26-11 + B28-01 = 76 / 684. Production не змінено: 74 recipes / 209 products / 69 sources / 666 compatibility, Batch 24 marker, schema v1, `dieta26.shopping.v1`. Production Batch 25 потребує окремої авторизації й повторної live-source/product-identity перевірки.
+Усі 7 OR passes відсіяно downstream: 6 formula/evidence failures і 1 live duplicate. R28-L11 Farina лишається medically qualifying raw lead C/C, але не має recipe-specific serving count або exact finished yield; загальна згадка, що most small formulas intended for one person, hard yield gate не проходить. Колишній B28-01 відкликано й retired без повторного використання. Final candidates = 0, accept/hold/reject = 0/0/0, final matrix empty, proposed compatibility = 0.
 
+B28-only projection дорівнює live baseline 74 recipes / 209 products / 69 sources / 666 compatibility; categories 21/12/10/10/6/5/7/3, types 56/9/9. Combined deferred queue містить лише B26-11 і проєктує 75 recipes / 675 compatibility; categories 21/12/10/10/7/5/7/3, types 57/9/9. Обидва набори чисел — projections, не production. Production marker production-catalog-2026-07-30-batch-24, schema v1 і dieta26.shopping.v1 незмінні. Production Batch 25 не авторизовано; новий research batch не розпочато.
 ## Етап 10. Розширення бази
 ### Підетап 9AY. Production Recipe Batch 24
 

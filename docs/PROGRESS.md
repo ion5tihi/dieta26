@@ -1,21 +1,22 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-08-14.
+Останнє оновлення: 2026-08-15.
 
 ## Поточний етап
 
-Підетап 9BC. Research Recipe Batch 28 — targeted blueprint archetypes.
+Підетап 9BC. Research Recipe Batch 28 — corrected after exact-yield verification.
 
-Статус: завершено 2026-08-14 від exact clean checkpoint `master`, `099d78b6bb15e0530e8e5f05d9ae91967a44c22e` (`docs: define target recipe blueprint`). Досліджено рівно 40 raw leads: 10 precise lean-white-fish, 14 water-only refined-cereal і 16 peeled-root archetypes. Target cross-tab: №5п/flare `C/C=7`, `I/I=10`, `N/I=4`, `N/N=16`, indeterminate/indeterminate = 3; отже medical OR gate дав 7 pass / 30 fail / 3 unresolved.
+Статус: завершено 2026-08-14 і виправлено 2026-08-15 після read-only verification. Незмінно досліджено рівно 40 raw leads: 10 precise lean-white-fish, 14 water-only refined-cereal і 16 peeled-root archetypes. Target cross-tab: №5п/flare C/C=7, I/I=10, N/I=4, N/N=16, indeterminate/indeterminate = 3; medical OR gate = 7 pass / 30 fail / 3 unresolved.
 
-Після незалежних formula, evidence, adult-appropriateness і duplicate gates до final audit увійшов рівно один кандидат: B28-01 Boland «Farina», accept, vector `C/C/C/C/I/C/C/C/C`. Інші шість OR-pass leads відсіяно через неповну evidence chain або live duplicate. Final matrix = 1 candidate × 9 profiles = 9 decisions: 8 `C`, 1 `I`, 0 `N`; accepted target counts = №5п `C` 1, flare `C` 1, both 1.
+Усі сім OR-pass leads відсіяно downstream: шість formula/evidence failures і один live duplicate. R28-L11 Farina лишається корисним medically qualifying raw lead C/C: mandatory base має exact three-item formula і два reproducible cooking paths, але recipe-specific serving count та exact finished yield відсутні. Загальна передмова про **most** small formulas не утворює exact one-person yield. Тому former B28-01 withdrawn and retired, без повторного використання; final candidates = 0, accept/hold/reject = 0/0/0, final matrix empty, proposed compatibility records = 0.
 
-Accepted-only projection: 75 recipes / 675 compatibility; categories 21/13/10/10/6/5/7/3; vegetarian/chicken/fish 57/9/9; mains 5/8/8; vegetarian-main subtypes 2/1/1/1. Combined deferred B26-11 + B28-01 projection: 76 recipes / 684 compatibility; categories 21/13/10/10/7/5/7/3; vegetarian/chicken/fish 58/9/9. Це лише research projection: production лишається 74 recipes / 209 products / 69 sources / 666 compatibility; marker `production-catalog-2026-07-30-batch-24`, schema v1 і `dieta26.shopping.v1` не змінено.
+B28-only projection дорівнює live baseline: 74 recipes / 209 products / 69 sources / 666 compatibility; categories 21/12/10/10/6/5/7/3; vegetarian/chicken/fish 56/9/9. Combined deferred queue містить лише B26-11 і проєктує 75 recipes / 675 compatibility; categories 21/12/10/10/7/5/7/3; vegetarian/chicken/fish 57/9/9. Це projections, не live production. Production лишається 74/209/69/666; marker production-catalog-2026-07-30-batch-24, schema v1 і dieta26.shopping.v1 не змінено.
 
-Документи: `docs/RECIPE_CANDIDATES_BATCH_28.md`, `docs/RECIPE_SOURCE_AUDIT_BATCH_28.md`, `docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_28.md`.
+Документи: docs/RECIPE_CANDIDATES_BATCH_28.md, docs/RECIPE_SOURCE_AUDIT_BATCH_28.md, docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_28.md.
 
-Recommended next action: лише за окремою авторизацією розпочати Production Batch 25 для combined deferred queue B26-11 + B28-01; перед імпортом повторно відкрити live canonical sources і узгодити exact product identities. Push/deploy/PR не виконувати.
+Validation: Prettier write/check для п’яти Markdown-файлів; machine ledger/cross-tab/funnel/projection arithmetic; git diff --check; changed/staged scope; stale-contradiction scan; complete proposed-diff secret scan — успішно. CodeRabbit CLI не встановлений, тому виконано ручний full-diff review без critical/warning findings. Tests, lint і build не запускалися, бо diff docs-only; production/runtime/tests/config/generated assets не змінено.
 
+Recommended next action: Production Batch 25 для єдиного deferred B26-11 лишається неавторизованим; новий research batch цим виправленням не розпочато. Push/deploy/PR не виконувати.
 ### Попередній завершений етап: 9BB
 
 Target Recipe Blueprint Audit for №5п and UC flare.
