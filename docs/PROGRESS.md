@@ -1,10 +1,41 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-08-15.
+Останнє оновлення: 2026-08-24.
 
 ## Поточний етап
 
-Підетап 9BC. Research Recipe Batch 28 — corrected after exact-yield verification.
+Підетап 9BD. Research Recipe Batch 29 — yield-first institutional funnel.
+
+Статус: завершено 2026-08-24 на exact clean checkpoint `master`,
+`f8ca7a3b10de79acd6a1cc8d1267248b8aa8aa5b` (`docs: correct twenty-eighth
+recipe audit`). Перевірено 20 distinct raw leads `R29-L01`–`R29-L20` у трьох
+дозволених сімействах: 6 plain-lean-chicken paths, 7 refined-cereal paths і 7
+smooth-peeled-vegetable paths. Stop condition застосовано після exhaustion
+нових viable institutional paths, без штучного заповнення allowance 40.
+
+Yield-first funnel: raw 20 → source 16 → identity 8 → adult 6 → formula 0 →
+exact yield 0 → process/safety 0 → duplicate 0 → medically screened 0 →
+medical OR 0 → final 0. Primary blockers: source 4, identity 8, adult 2,
+formula 6. Medical cross-tab denominator = 0; жодному early-gate failure не
+присвоєно C/I/N/Indeterminate. Final candidates = 0, accept/hold/reject =
+0/0/0, final matrix `0×9=0`.
+
+Batch 29-only non-live projection дорівнює baseline: 74 recipes / 209 products
+/ 69 sources / 666 compatibility; categories 21/12/10/10/6/5/7/3; types
+56/9/9. Combined deferred non-live projection містить лише B26-11 і лишається
+75/675; categories 21/12/10/10/7/5/7/3; types 57/9/9. Former B28-01 не
+повернуто: withdrawn/retired record виключений із projections.
+
+Production baseline, marker `production-catalog-2026-07-30-batch-24`, schema
+v1 і `dieta26.shopping.v1` незмінні. Документи:
+`docs/RECIPE_CANDIDATES_BATCH_29.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_29.md`,
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_29.md`. Production Batch 25,
+production imports і Research Batch 30 не авторизовано й не розпочато.
+
+### Попередній завершений етап: 9BC
+
+Research Recipe Batch 28 — corrected after exact-yield verification.
 
 Статус: завершено 2026-08-14 і виправлено 2026-08-15 після read-only verification. Незмінно досліджено рівно 40 raw leads: 10 precise lean-white-fish, 14 water-only refined-cereal і 16 peeled-root archetypes. Target cross-tab: №5п/flare C/C=7, I/I=10, N/I=4, N/N=16, indeterminate/indeterminate = 3; medical OR gate = 7 pass / 30 fail / 3 unresolved.
 

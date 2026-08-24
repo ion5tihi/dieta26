@@ -1117,6 +1117,26 @@ B27 accepted-only projection = live 74/666. Combined deferred queue = лише B
 Усі 7 OR passes відсіяно downstream: 6 formula/evidence failures і 1 live duplicate. R28-L11 Farina лишається medically qualifying raw lead C/C, але не має recipe-specific serving count або exact finished yield; загальна згадка, що most small formulas intended for one person, hard yield gate не проходить. Колишній B28-01 відкликано й retired без повторного використання. Final candidates = 0, accept/hold/reject = 0/0/0, final matrix empty, proposed compatibility = 0.
 
 B28-only projection дорівнює live baseline 74 recipes / 209 products / 69 sources / 666 compatibility; categories 21/12/10/10/6/5/7/3, types 56/9/9. Combined deferred queue містить лише B26-11 і проєктує 75 recipes / 675 compatibility; categories 21/12/10/10/7/5/7/3, types 57/9/9. Обидва набори чисел — projections, не production. Production marker production-catalog-2026-07-30-batch-24, schema v1 і dieta26.shopping.v1 незмінні. Production Batch 25 не авторизовано; новий research batch не розпочато.
+
+### Підетап 9BD. Research Recipe Batch 29 — yield-first institutional funnel
+
+Статус: завершено 2026-08-24 від clean checkpoint `master`,
+`f8ca7a3b10de79acd6a1cc8d1267248b8aa8aa5b`. Досліджено 20 stable raw leads
+`R29-L01`–`R29-L20`: 6 family A plain-chicken paths, 7 family B refined-cereal
+paths і 7 family C smooth-vegetable paths. Нові viable institutional paths
+вичерпано до allowance 40.
+
+Gate funnel: 20 raw → 16 source → 8 identity → 6 adult → 0 formula → 0
+yield/process/duplicate/medical/final. Primary blockers = 4 source + 8
+identity + 2 adult + 6 formula = 20. Medically screened denominator = 0,
+medical OR passes = 0, final candidates = 0, accept/hold/reject = 0/0/0,
+matrix `0×9=0`.
+
+Batch 29-only projection лишається live baseline 74/209/69/666; combined
+deferred projection містить лише B26-11 і лишається 75/675. B28-01 не
+відновлено й не включено. Production data, marker Batch 24, schema v1 і
+`dieta26.shopping.v1` незмінні. Production Batch 25, production import і
+Research Batch 30 не авторизовано.
 ## Етап 10. Розширення бази
 ### Підетап 9AY. Production Recipe Batch 24
 
