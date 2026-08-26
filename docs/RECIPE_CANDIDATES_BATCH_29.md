@@ -42,10 +42,14 @@ mandatory formula → exact recipe-specific yield → reproducible process/safet
 → duplicate check → target medical screen → B29-ID. Lead, який не пройшов
 будь-який із перших семи gates, не отримував медичної класифікації.
 
-Пошук зупинено після **20 distinct raw leads** (`R29-L01`–`R29-L20`), коли
-нові перевірені paths у всіх трьох сімействах зводилися до menu/advice entries,
-ingredient branches, package-controlled methods, дитячих formulas або
-неповних purée instructions. Жоден lead не пройшов formula gate; тому exact
+Batch 29 є bounded screen **20 distinct raw leads** (`R29-L01`–`R29-L20`) у
+задокументованих source collections і трьох query families. Серед записаних
+leads знайдено нуль кандидатів. Збережений audit record не містить повного
+query-by-query ledger, execution dates, result counts, reviewed-result ranges
+або remaining eligible results, тому не доводить відтворюване вичерпання
+повного eligible source space. Ретроспективні дані не вигадувалися, додаткове
+дослідження цим виправленням не виконувалося; продовження потребує окремо
+авторизованого research stage. Жоден lead не пройшов formula gate; тому exact
 yield, process/safety, duplicate і medical gates мають нульовий downstream
 набір.
 
@@ -69,7 +73,9 @@ yield, process/safety, duplicate і medical gates мають нульовий do
 
 ## Висновок
 
-Batch 29 не дав production-ready candidate: **20 raw leads → 0 formula passes
-→ 0 final candidates**. Нуль кандидатів є результатом незмінного hard gate, а
-не штучного заповнення партії. Production baseline лишився 74/209/69/666.
-Production Batch 25, production import і Research Batch 30 не розпочато.
+Batch 29 не дав production-ready candidate у recorded corpus: **20 raw leads →
+16 source passes → 9 identity passes → 7 adult passes → 0 formula passes → 0
+final candidates**. Нуль кандидатів є валідним результатом hard gates для цих
+20 leads, але не доказом відсутності candidate у всьому source space.
+Production baseline лишився 74/209/69/666. Production Batch 25, production
+import і Research Batch 30 не розпочато й не авторизовано цим виправленням.

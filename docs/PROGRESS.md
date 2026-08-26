@@ -1,24 +1,33 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-08-24.
+Останнє оновлення: 2026-08-26.
 
 ## Поточний етап
 
-Підетап 9BD. Research Recipe Batch 29 — yield-first institutional funnel.
+Підетап 9BD. Research Recipe Batch 29 — corrected bounded institutional
+screen.
 
-Статус: завершено 2026-08-24 на exact clean checkpoint `master`,
-`f8ca7a3b10de79acd6a1cc8d1267248b8aa8aa5b` (`docs: correct twenty-eighth
-recipe audit`). Перевірено 20 distinct raw leads `R29-L01`–`R29-L20` у трьох
-дозволених сімействах: 6 plain-lean-chicken paths, 7 refined-cereal paths і 7
-smooth-peeled-vegetable paths. Stop condition застосовано після exhaustion
-нових viable institutional paths, без штучного заповнення allowance 40.
+Статус: завершено 2026-08-24 і документаційно виправлено 2026-08-26. Recorded
+corpus містить 20 distinct raw leads `R29-L01`–`R29-L20` у трьох сімействах:
+6 plain-lean-chicken, 7 refined-cereal і 7 smooth-peeled-vegetable. Це bounded
+20-lead screen у задокументованих collections/query families; він дав нуль
+кандидатів серед recorded leads. Збережений audit record не доводить
+reproducible exhaustion повного eligible source space: повного query ledger,
+execution dates, result counts і reviewed ranges немає, їх ретроспективно не
+вигадано. Додаткового research не виконано; продовження потребує окремої
+авторизації.
 
-Yield-first funnel: raw 20 → source 16 → identity 8 → adult 6 → formula 0 →
+Corrected funnel: raw 20 → source 16 → identity 9 → adult 7 → formula 0 →
 exact yield 0 → process/safety 0 → duplicate 0 → medically screened 0 →
-medical OR 0 → final 0. Primary blockers: source 4, identity 8, adult 2,
-formula 6. Medical cross-tab denominator = 0; жодному early-gate failure не
-присвоєно C/I/N/Indeterminate. Final candidates = 0, accept/hold/reject =
-0/0/0, final matrix `0×9=0`.
+medical OR 0 → final 0. Primary blockers: source 4, identity 7, adult 2,
+formula 7 (`4+7+2+7=20`). `R29-L09` проходить source, identity та adult gates,
+але fails formula через unresolved stone-ground/quick-cooking/regular grits
+branch; package directions є secondary process issue. `R29-L15` fails formula
+через unquantified mandatory pan grease; drained boiling water є process water,
+а не consumed formula ingredient. Обидва leads не проходили medical screen.
+Medical denominator = 0; жодному early-gate failure не присвоєно
+C/I/N/Indeterminate. Final candidates = 0, accept/hold/reject = 0/0/0, final
+matrix `0×9=0`.
 
 Batch 29-only non-live projection дорівнює baseline: 74 recipes / 209 products
 / 69 sources / 666 compatibility; categories 21/12/10/10/6/5/7/3; types
@@ -30,8 +39,9 @@ Production baseline, marker `production-catalog-2026-07-30-batch-24`, schema
 v1 і `dieta26.shopping.v1` незмінні. Документи:
 `docs/RECIPE_CANDIDATES_BATCH_29.md`,
 `docs/RECIPE_SOURCE_AUDIT_BATCH_29.md`,
-`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_29.md`. Production Batch 25,
-production imports і Research Batch 30 не авторизовано й не розпочато.
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_29.md`. Production Batch 25 лишається
+неавторизованим; production imports і Research Batch 30 не розпочато й не
+авторизовано цим виправленням.
 
 ### Попередній завершений етап: 9BC
 

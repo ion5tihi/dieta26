@@ -5,21 +5,26 @@ discovery. Рішення спираються на прямі institutional HTM
 перевірено rendered page, а не лише extracted text. Stable ledger створено в
 порядку discovery; IDs не перенумеровувалися.
 
-## Institutional collections і exhaustion log
+## Institutional collections і bounded-search log
 
-| Family | Collections / query paths | Exhaustion result |
+| Family | Collections / query paths | Recorded 20-lead result |
 | --- | --- | --- |
 | A — plain lean chicken | Smithsonian Asian Pacific American Center; archived USDA/Let's Move; Imperial College Healthcare NHS; United Lincolnshire Hospitals NHS; South Tees Hospitals NHS; Dorset County Hospital | Smithsonian cultural publisher був ineligible; Imperial PDF повернув live 404; решта були salad quick-tip або advice-only meal choices без exact chicken formula. |
 | B — refined cereal in water | Utah State Extension; Iowa State Extension; Mississippi State Extension; Queensland Health NEMO; Metro South Health Queensland; St. Norbert College dining; Alberta Health Services | Exact-yield pages залежали від package directions, open cereal/fat/sweetener branches або dairy; college dining не є eligible university medical/extension publisher. Нові результати далі повторювали manufacturer/package paths або prior-audited AHS identity. |
-| C — smooth peeled vegetable | Atrium Health Wake Forest Baptist; NDSU Extension; Maine Department of Education; Alberta Health Services; UF/IFAS Extension; Illinois Extension; Institute of Culinary Education | Hospital formula мала unmeasured pepper; extension recipes мали unmeasured water/grease or non-target fat/egg/sugar; school/infant sources не мали adult applicability; menu/advice entries не були recipes; culinary-school path не відповідав eligible source classes. |
+| C — smooth peeled vegetable | Atrium Health Wake Forest Baptist; NDSU Extension; Maine Department of Education; Alberta Health Services; UF/IFAS Extension; Illinois Extension; Institute of Culinary Education | Hospital formula мала unmeasured pepper; extension recipes мали unmeasured grease or non-target fat/egg/sugar; school/infant sources не мали adult applicability; menu/advice entries не були recipes; culinary-school path не відповідав eligible source classes. |
 
 Representative bounded queries: `site:edu extension poached chicken recipe
 servings`, `site:gov poached chicken servings breast`, `site:edu extension
 farina recipe water servings`, `site:health.qld.gov.au semolina recipe`,
 `site:albertahealthservices.ca pureed carrots recipe`, `site:gov vegetable
-puree recipe serves peeled`. Після цих paths viable new institutional result
-не лишився в жодній сімейній черзі; stop condition 1 застосовано до 20 leads,
-не витрачено штучно allowance 40.
+puree recipe serves peeled`. Це bounded 20-lead screen у наведених collections
+і query families; серед recorded leads кандидатів немає. Збережений record не
+містить повного query-by-query ledger, execution dates, result counts,
+reviewed-result ranges, remaining eligible results або доказу, що viable path
+не лишився. Тому повне source-space exhaustion і reproducible exhaustion stop
+не доведені. Ретроспективні search details не вигадувалися, allowance не
+збільшено до 40, нових leads не додано й додаткового research не виконано.
+Будь-яке продовження потребує окремо авторизованого research stage.
 
 ## Stable raw-lead ledger
 
@@ -36,13 +41,13 @@ puree recipe serves peeled`. Після цих paths viable new institutional re
 | R29-L06 | A | [Plenvu and Oral Antibiotic Bowel Preparation](https://dchft.nhs.uk/leaflets/plenvu-and-oral-antibiotic-bowel-preparation-for-patients-before-surgery/); Dorset County Hospital | pass | pass | fail: small portion of grilled-or-poached white fish-or-chicken is advice, not exact identity | not reached | none | not reached | not reached | not reached | canonical identity | not performed — failed earlier gate | — | — | exclude |
 | R29-L07 | B | [Cooking Dried Corn Products — Grits/Cornmeal/Polenta](https://extension.usu.edu/fscreate/files/handout_cornmeal.pdf); Utah State University Extension, PDF p. 1 rendered | pass | pass | fail: choose grits, cornmeal or polenta | not reached | 4 servings | not reached | not reached | not reached | canonical identity | not performed — failed earlier gate | — | — | exclude |
 | R29-L08 | B | [Single Serve Breakfast Bowls](https://www.extension.iastate.edu/allamakee/files/documents/October%202021%20NEWS%20Extension.pdf); Iowa State University Extension, PDF p. 2 rendered | pass | pass | pass | fail: one unspecified packet and package-controlled cereal process; mandatory egg/sausage | 1 bowl | not reached | package directions | not reached | formula completeness | not performed — failed earlier gate | — | — | exclude |
-| R29-L09 | B | [Easy Cheese Grits](https://happyhealthy.extension.msstate.edu/recipes/easy-cheese-grits); Mississippi State University Extension | pass | pass | fail: stone-ground, quick or regular grits branch | not reached | 6 × ½ cup | not reached | package directions | not reached | canonical identity | not performed — failed earlier gate | — | — | exclude |
+| R29-L09 | B | [Easy Cheese Grits](https://happyhealthy.extension.msstate.edu/recipes/easy-cheese-grits); Mississippi State University Extension | pass | pass | pass: named self-contained recipe | fail: unresolved stone-ground, quick-cooking or regular grits branch | 6 × ½ cup | not reached | package directions are a secondary process problem | not reached | formula completeness | not performed — failed earlier gate | — | — | exclude |
 | R29-L10 | B | [Creamy Semolina](https://www.health.qld.gov.au/__data/assets/pdf_file/0031/1065865/txt-mod-hehp.pdf); Queensland Health NEMO, PDF p. 2 rendered | pass | pass | pass | fail: butter-or-margarine and honey-or-sugar-or-maple branches; sweeten to taste | 1 serving | not reached | two process branches | not reached | formula completeness | not performed — failed earlier gate | — | — | exclude |
 | R29-L11 | B | [Ugali/Fufu](https://www.metrosouth.health.qld.gov.au/__data/assets/pdf_file/0020/470243/cookbook-chapter-2-skills.pdf); Metro South Health Queensland, PDF p. 6 rendered | pass | pass | fail: semolina-or-maize/cornmeal/polenta branch | not reached | 6 | not reached | added flour/water and oil are variable | not reached | canonical identity | not performed — failed earlier gate | — | — | exclude |
 | R29-L12 | B | [Cream of Wheat](https://m.snc.edu/dining/menu/item/creamofwheat/); St. Norbert College dining | fail: general college dining page, not university medical/extension or eligible professional publisher | not reached | not reached | not reached | 1 × 188.25 g | not reached | not reached | not reached | source policy | not performed — failed earlier gate | — | — | exclude |
 | R29-L13 | B | [Creamy Hot Wheat Cereal](https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-hcp-creamy-hot-wheat-cereal.pdf); Alberta Health Services, PDF p. 1 rechecked | pass | pass | pass | fail: mandatory margarine-or-butter branch | 1 × 175 ml / 218 g | not reached | fixed smooth endpoint, but downstream not reached | exact prior `R27-L23` / `R28-L24` recorded | formula completeness | not performed — failed earlier gate | — | — | exclude |
 | R29-L14 | C | [Butternut Squash and Carrot Puree with Ginger](https://www.wakehealth.edu/stories/recipes/butternut-squash-and-carrot-puree); Atrium Health Wake Forest Baptist | pass | pass | pass | fail: mandatory freshly ground black pepper unquantified | none | not reached | steam-or-boil branch; no fixed time | near B26-12 but materially different ginger/maple/oil formula; no exact duplicate | formula completeness | not performed — failed earlier gate | — | — | exclude |
-| R29-L15 | C | [Carrot Souffle](https://www.ndsu.edu/agriculture/sites/default/files/2023-12/fn2043.pdf); NDSU Extension, PDF p. 97 rendered | pass | pass | pass | fail: boiling water and pan grease unquantified | 8 | not reached | 45 min / clean-knife endpoint | unique title/formula | formula completeness | not performed — failed earlier gate | — | — | exclude |
+| R29-L15 | C | [Carrot Souffle](https://www.ndsu.edu/agriculture/sites/default/files/2023-12/fn2043.pdf); NDSU Extension, PDF p. 97 rendered | pass | pass | pass | fail: mandatory pan grease is unquantified; drained boiling water is process water, not part of the finished formula | 8 | not reached | 45 min / clean-knife endpoint | unique title/formula | formula completeness | not performed — failed earlier gate | — | — | exclude |
 | R29-L16 | C | [Curried Carrot Soup](https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/Child%20Nutrition%20-%20Harvest%20of%20the%20Month%20Root%20Vegetable%20Recipes%20for%20Schools%20-%2012.17.2024.pdf); Maine Department of Education, PDF p. 1 rendered | pass | fail: school foodservice formula, not adult/general | pass | not reached | 50 × ½ cup | not reached | not reached | not reached | adult applicability | not performed — failed earlier gate | — | — | exclude |
 | R29-L17 | C | [Sample Pureed Menu Plan — Pureed carrots](https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-5g-pureed-menu.pdf); Alberta Health Services, PDF p. 2 rendered | pass | pass | fail: menu item with portion, not a recipe identity | not reached | ½ cup menu portion | not reached | not reached | not reached | canonical identity | not performed — failed earlier gate | — | — | exclude |
 | R29-L18 | C | [Puréed Foods for Swallowing Problems — Honey-Dijon Carrot Purée](https://ask.ifas.ufl.edu/publication/FS168); UF/IFAS Extension | pass | pass | pass as named sample dish | fail: page publishes no recipe formula | none | not reached | none | not reached | formula completeness | not performed — failed earlier gate | — | — | exclude |
@@ -55,8 +60,8 @@ puree recipe serves peeled`. Після цих paths viable new institutional re
 | --- | ---: | --- |
 | Raw leads | 20 | R29-L01–R29-L20 |
 | Source passes | 16 | R29-L02, L04–L11, L13–L19 |
-| Identity passes | 8 | R29-L08, L10, L13–L16, L18, L19 |
-| Adult-applicability passes | 6 | R29-L08, L10, L13–L15, L18 |
+| Identity passes | 9 | R29-L08–L10, L13–L16, L18, L19 |
+| Adult-applicability passes | 7 | R29-L08–L10, L13–L15, L18 |
 | Formula passes | 0 | ∅ |
 | Exact-yield passes | 0 | ∅ |
 | Process/safety passes | 0 | ∅ |
@@ -73,9 +78,9 @@ puree recipe serves peeled`. Після цих paths viable new institutional re
 | Primary failure gate | Count | IDs |
 | --- | ---: | --- |
 | Source policy | 4 | R29-L01, L03, L12, L20 |
-| Canonical identity | 8 | R29-L02, L04–L07, L09, L11, L17 |
+| Canonical identity | 7 | R29-L02, L04–L07, L11, L17 |
 | Adult applicability | 2 | R29-L16, L19 |
-| Formula completeness | 6 | R29-L08, L10, L13–L15, L18 |
+| Formula completeness | 7 | R29-L08–L10, L13–L15, L18 |
 | Yield / process / duplicate / medical | 0 | ∅ |
 | **Total** | **20** | **R29-L01–R29-L20** |
 

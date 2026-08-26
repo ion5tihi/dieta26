@@ -1118,26 +1118,33 @@ B27 accepted-only projection = live 74/666. Combined deferred queue = лише B
 
 B28-only projection дорівнює live baseline 74 recipes / 209 products / 69 sources / 666 compatibility; categories 21/12/10/10/6/5/7/3, types 56/9/9. Combined deferred queue містить лише B26-11 і проєктує 75 recipes / 675 compatibility; categories 21/12/10/10/7/5/7/3, types 57/9/9. Обидва набори чисел — projections, не production. Production marker production-catalog-2026-07-30-batch-24, schema v1 і dieta26.shopping.v1 незмінні. Production Batch 25 не авторизовано; новий research batch не розпочато.
 
-### Підетап 9BD. Research Recipe Batch 29 — yield-first institutional funnel
+### Підетап 9BD. Research Recipe Batch 29 — corrected bounded screen
 
-Статус: завершено 2026-08-24 від clean checkpoint `master`,
-`f8ca7a3b10de79acd6a1cc8d1267248b8aa8aa5b`. Досліджено 20 stable raw leads
-`R29-L01`–`R29-L20`: 6 family A plain-chicken paths, 7 family B refined-cereal
-paths і 7 family C smooth-vegetable paths. Нові viable institutional paths
-вичерпано до allowance 40.
+Статус: завершено 2026-08-24 і документаційно виправлено 2026-08-26. Recorded
+corpus = 20 stable raw leads `R29-L01`–`R29-L20`: family totals A/B/C = 6/7/7.
+Bounded screen задокументованих collections/query families дав нуль кандидатів
+серед цих leads, але surviving record не доводить exhaustion повного eligible
+source space. Повного query ledger, execution dates, result counts або
+reviewed ranges немає; їх не вигадано й додаткового research не виконано.
 
-Gate funnel: 20 raw → 16 source → 8 identity → 6 adult → 0 formula → 0
-yield/process/duplicate/medical/final. Primary blockers = 4 source + 8
-identity + 2 adult + 6 formula = 20. Medically screened denominator = 0,
-medical OR passes = 0, final candidates = 0, accept/hold/reject = 0/0/0,
-matrix `0×9=0`.
+Corrected gate funnel: 20 raw → 16 source → 9 identity → 7 adult → 0 formula
+→ 0 yield/process/duplicate/medical/final. Primary blockers = 4 source + 7
+identity + 2 adult + 7 formula = 20. R29-L09 fails formula, not identity, через
+unresolved grits branch; package directions — secondary process issue. R29-L15
+fails formula через unquantified mandatory pan grease; drained boiling water
+не є consumed ingredient. Medically screened denominator = 0, medical OR
+passes = 0, final candidates = 0, accept/hold/reject = 0/0/0, matrix `0×9=0`.
 
 Batch 29-only projection лишається live baseline 74/209/69/666; combined
 deferred projection містить лише B26-11 і лишається 75/675. B28-01 не
 відновлено й не включено. Production data, marker Batch 24, schema v1 і
-`dieta26.shopping.v1` незмінні. Production Batch 25, production import і
-Research Batch 30 не авторизовано.
+`dieta26.shopping.v1` незмінні. Production Batch 25 лишається
+неавторизованим; production import і Research Batch 30 не розпочато й не
+авторизовано цим виправленням. Будь-яке продовження source research потребує
+окремого етапу.
+
 ## Етап 10. Розширення бази
+
 ### Підетап 9AY. Production Recipe Batch 24
 
 Статус: завершено 2026-08-13. На checkpoint

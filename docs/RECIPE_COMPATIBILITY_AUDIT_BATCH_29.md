@@ -14,10 +14,9 @@ entry rule: `№5п C OR UC flare C`.
 IDs by primary earlier failure gate:
 
 - source policy: `R29-L01`, `R29-L03`, `R29-L12`, `R29-L20`;
-- canonical identity: `R29-L02`, `R29-L04`–`R29-L07`, `R29-L09`,
-  `R29-L11`, `R29-L17`;
+- canonical identity: `R29-L02`, `R29-L04`–`R29-L07`, `R29-L11`, `R29-L17`;
 - adult applicability: `R29-L16`, `R29-L19`;
-- formula completeness: `R29-L08`, `R29-L10`, `R29-L13`–`R29-L15`, `R29-L18`.
+- formula completeness: `R29-L08`–`R29-L10`, `R29-L13`–`R29-L15`, `R29-L18`.
 
 ## №5п × UC-flare cross-tab
 
@@ -95,8 +94,8 @@ Queue = лише B26-11 plus zero accepted B29. Former B28-01, raw leads, holds
 
 ## Arithmetic reconciliation
 
-- Raw exclusions: `4 + 8 + 2 + 6 = 20`.
-- Funnel: `20 → 16 → 8 → 6 → 0 → 0 → 0 → 0 → 0 → 0 → 0`.
+- Raw exclusions: `4 + 7 + 2 + 7 = 20`.
+- Funnel: `20 → 16 → 9 → 7 → 0 → 0 → 0 → 0 → 0 → 0 → 0`.
 - Final matrix: `0 × 9 = 0`; Batch 29 records: `666 + 0 = 666`.
 - Deferred queue: `74 + 1 + 0 = 75`; `666 + 9 + 0 = 675`.
 - Every category, type and profile row equals its projected recipe count.
