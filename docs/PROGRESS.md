@@ -1,8 +1,44 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-08-26.
+Останнє оновлення: 2026-08-28.
 
 ## Поточний етап
+
+Підетап 9BE. Research Recipe Batch 30 — bounded institutional screen.
+
+Статус: завершено 2026-08-28 на clean `master`,
+`c7f1246c29e0c2d71d7705630323d826ec15d1fd`. Preflight і targeted production
+integrity test підтвердили live 74 recipes / 209 products / 69 recipe sources /
+666 compatibility, categories `21/12/10/10/6/5/7/3`, types `56/9/9`, усі
+дев’ять C/I/N totals, marker `production-catalog-2026-07-30-batch-24`, schema
+v1 і key `dieta26.shopping.v1`.
+
+Contemporaneous bounded-search ledger містить 11 continuous queries
+`Q30-01`–`Q30-11`, family queries A/B/C = `3/3/5`, і один continuous raw lead
+`R30-L01`, family leads `0/0/1`. A і B зупинено після трьох consecutive
+zero-lead queries; C дала один lead і зупинена після трьох наступних zeros.
+Complete institutional source-space exhaustion не доведено й не заявлено.
+
+Funnel: raw/source/identity/adult/formula/yield/process/duplicate/medical
+denominator/medical OR/final = `1/1/1/1/1/1/1/1/1/1/1`. Єдиний lead Spectrum
+Health `Sweet Potato and Carrot Puree` проходить exact formula, 8 × 1/2-cup
+yield, deterministic peeled-root water process, duplicate audit і medical
+`C/C`; mapping `R30-L01 → B30-01`. Result = **1 accept / 0 hold / 0 reject**;
+matrix `1×9=9`, vector `C/C/C/C/I/C/C/C/C`, totals 8 C / 1 I / 0 N.
+
+Batch 30-only non-live projection: 75 recipes / 675 compatibility; categories
+`21/12/10/11/6/5/7/3`; types `57/9/9`. Combined deferred non-live projection
+містить exactly B26-11 + accepted B30-01: 76/684, categories
+`21/12/10/11/7/5/7/3`, types `58/9/9`. B26-11 лишається єдиним previous
+deferred recipe; B28-01 лишається retired і виключеним. Product/source totals
+не projected без exact deduplicated production mapping.
+
+Документи: `docs/RECIPE_CANDIDATES_BATCH_30.md`,
+`docs/RECIPE_SOURCE_AUDIT_BATCH_30.md`,
+`docs/RECIPE_COMPATIBILITY_AUDIT_BATCH_30.md`. Live production не змінено;
+Production Batch 25 і Research Batch 31 не авторизовано й не розпочато.
+
+### Попередній завершений етап: 9BD
 
 Підетап 9BD. Research Recipe Batch 29 — corrected bounded institutional
 screen.

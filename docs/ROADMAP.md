@@ -1143,6 +1143,34 @@ deferred projection містить лише B26-11 і лишається 75/675.
 авторизовано цим виправленням. Будь-яке продовження source research потребує
 окремого етапу.
 
+### Підетап 9BE. Research Recipe Batch 30 — bounded institutional screen
+
+Статус: завершено 2026-08-28 від clean `master`,
+`c7f1246c29e0c2d71d7705630323d826ec15d1fd`. Pre-search exact exclusion
+manifest охопив 343 normalized historical URL, 417 historical identity
+locators і 74 live production identities; B26-11 не переоцінювався, B28-01 не
+відновлювався.
+
+Contemporaneous ledger: 11 queries `Q30-01`–`Q30-11`, A/B/C = `3/3/5`; raw
+leads = `0/0/1`, лише `R30-L01`. A і B зупинено за 3-zero rule; C після нового
+lead зупинено за трьома наступними zero-lead queries. Це bounded screen, не
+доказ повного exhaustion institutional source space.
+
+Exact funnel `1→1→1→1→1→1→1→1=1→1=1`; primary-blocker partition порожній,
+бо excluded registered leads немає. `R30-L01` Spectrum Health `Sweet Potato
+and Carrot Puree` має complete exact formula, exact 8 × 1/2-cup yield,
+reproducible process, no duplicate і medical `C/C`; mapping to accepted
+`B30-01`. Result **1 accept / 0 hold / 0 reject**; complete matrix `1×9=9`,
+vector `C/C/C/C/I/C/C/C/C`.
+
+Batch 30-only projection = 75 recipes / 675 compatibility, categories
+`21/12/10/11/6/5/7/3`, types `57/9/9`. Combined deferred projection includes
+exactly B26-11 + B30-01 = 76/684, categories `21/12/10/11/7/5/7/3`, types
+`58/9/9`. B26-11 лишається only previous deferred recipe; B28-01 retired and
+excluded. Live production залишається 74/209/69/666, marker Batch 24, schema
+v1, key `dieta26.shopping.v1`. Production Batch 25, Research Batch 31, push,
+deploy і PR не виконано та не авторизовано.
+
 ## Етап 10. Розширення бази
 
 ### Підетап 9AY. Production Recipe Batch 24
