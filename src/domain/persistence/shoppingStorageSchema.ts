@@ -5,6 +5,7 @@ import {
   ingredientStateSchema,
   selectedRecipeSchema,
 } from '../schemas';
+import { unitFamilies } from '../shopping/normalizeUnits';
 import { CURRENT_SHOPPING_STORAGE_SCHEMA_VERSION } from './storageKeys';
 
 export const persistedItemMarkSchema = z
@@ -14,14 +15,7 @@ export const persistedItemMarkSchema = z
   })
   .strict();
 
-const unitFamilies = new Set([
-  'mass',
-  'volume',
-  'piece',
-  'spoon',
-  'pinch',
-  'bunch',
-]);
+const persistedUnitFamilies = new Set<string>(unitFamilies);
 
 export const persistedAggregationKeySchema = z.string().refine((key) => {
   const parts = key.split('\u001f');
@@ -29,7 +23,7 @@ export const persistedAggregationKeySchema = z.string().refine((key) => {
     parts.length === 3 &&
     idSchema.safeParse(parts[0]).success &&
     ingredientStateSchema.safeParse(parts[1]).success &&
-    unitFamilies.has(parts[2])
+    persistedUnitFamilies.has(parts[2])
   );
 }, 'Невалідний aggregation key.');
 

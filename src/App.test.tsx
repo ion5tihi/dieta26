@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { HashRouter, MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 
 import { App } from './App';
@@ -106,4 +106,22 @@ describe('App navigation', () => {
       expect(link).toHaveAttribute('rel', 'noreferrer noopener');
     }
   });
+});
+
+it('skip link focuses main without changing a hash route', async () => {
+  window.location.hash = '#/recipes';
+  const user = userEvent.setup();
+  const view = render(
+    <HashRouter>
+      <App />
+    </HashRouter>,
+  );
+  await user.click(screen.getByRole('link', { name: 'До основного вмісту' }));
+  expect(screen.getByRole('main')).toHaveFocus();
+  expect(window.location.hash).toBe('#/recipes');
+  expect(
+    screen.getByRole('heading', { name: 'Каталог рецептів' }),
+  ).toBeInTheDocument();
+  view.unmount();
+  window.location.hash = '';
 });

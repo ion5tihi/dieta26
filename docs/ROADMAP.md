@@ -1,5 +1,22 @@
 # DIETA26 — дорожня карта
 
+## Активний план v1 (2026-09-07)
+
+Обсяг v1 заморожено: наявні 74 рецепти, AND-фільтрація, пояснення
+сумісності, порції/optional, закупи, локальні дані та offline PWA.
+Research batches, pending imports, diversity, нові модулі й редизайн —
+post-v1; історичні наступні кроки нижче не є поточною авторизацією.
+
+Локальний closure етапів 11–14: виправлення persistence cup, skip-link,
+lb display, ручний Pages workflow та acceptance checks.
+Докази й remaining NOT VERIFIED наведено в `docs/PROGRESS.md`.
+
+Наступний крок: physical-phone acceptance; після прямого дозволу —
+налаштування remote/Pages, push і ручний workflow, потім deployed smoke test.
+Публікацію, PR, tag і post-v1 роботу closure не авторизує.
+
+## Історичний план і завершені етапи
+
 ## Етап 0. Документація та керування роботою
 
 Створити файли з першого запуску, зафіксувати вимоги, рішення і статус. Жодного прикладного коду.

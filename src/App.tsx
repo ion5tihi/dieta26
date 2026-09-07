@@ -264,7 +264,14 @@ function AppContent() {
   const { state } = useShopping();
   return (
     <div className="app-shell">
-      <a className="skip-link" href="#main-content">
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById('main-content')?.focus();
+        }}
+      >
         До основного вмісту
       </a>
 
@@ -272,7 +279,7 @@ function AppContent() {
         <span className="brand">DIETA26</span>
       </header>
 
-      <main id="main-content" className="main-content">
+      <main id="main-content" className="main-content" tabIndex={-1}>
         <PersistenceNotice />
         <Routes>
           <Route path="/" element={<Page {...pages.home} />} />

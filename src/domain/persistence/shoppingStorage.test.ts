@@ -982,3 +982,30 @@ describe('production Batch 24 persistence marker', () => {
     );
   });
 });
+
+it.each([
+  { pantryExcluded: true, purchased: false },
+  { pantryExcluded: false, purchased: true },
+])('preserves cup marks and subsequent edits across restart: %j', (mark) => {
+  const storage = new MemoryStorage();
+  const cupKey = 'banana-ripe-mashed\u001fraw\u001fcup';
+  const saved = payload({ itemMarks: { [cupKey]: mark } }) as Parameters<
+    typeof writeShoppingStorage
+  >[1];
+  expect(writeShoppingStorage(storage, saved).ok).toBe(true);
+  const restarted = createShoppingStorageAdapter(storage).loadOnce(knownIds);
+  expect(restarted.status).toBe('loaded');
+  if (restarted.status !== 'loaded') return;
+  expect(restarted.envelope.payload.itemMarks[cupKey]).toEqual(mark);
+  expect(
+    writeShoppingStorage(storage, {
+      ...restarted.envelope.payload,
+      selectedRecipes: [selection(recipe.id, 3)],
+    }).ok,
+  ).toBe(true);
+  const edited = createShoppingStorageAdapter(storage).loadOnce(knownIds);
+  expect(edited.status).toBe('loaded');
+  if (edited.status !== 'loaded') return;
+  expect(edited.envelope.payload.selectedRecipes[0].servings).toBe(3);
+  expect(edited.envelope.payload.itemMarks[cupKey]).toEqual(mark);
+});

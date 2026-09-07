@@ -2,11 +2,10 @@
 
 Україномовний mobile-first застосунок-довідник лікувальних режимів харчування.
 
-Поточний стан: завершено Етап 9F. Production-каталог містить 12 вручну
-погоджених рецептів із перевіреними HTTPS-джерелами, повними матрицями дев’яти
-профілів, розрахунком закупів і локальним збереженням стану. Одинадцять рецептів
-збережено як оригінали; пашотована тріска в нежирному молоці має видиму
-редакційну minor adaptation DIETA26.
+Поточний стан: v1 release candidate готовий до phone acceptance.
+Production-каталог містить 74 рецепти, 209 products, 69 recipe sources і 666
+compatibility records. Обсяг каталогу заморожено до post-v1.
+Актуальні докази та phone acceptance — у `docs/PROGRESS.md`.
 
 Production-каталог доступний на hash-маршруті `#/recipes`. Demo-fixtures
 залишилися ізольованими у `src/data/demo/` тільки для unit-тестів і розробки та
@@ -91,15 +90,18 @@ Service worker кешує лише локальний app shell. Зовнішн�
   головний екран».
 - iPhone/Safari: «Поширити», потім «На початковий екран».
 
-Публічного HTTPS-деплою на цьому етапі немає; GitHub Actions і Pages ще не
-налаштовані.
+Публічного HTTPS-деплою не виконано. Ручний workflow
+`.github/workflows/pages.yml` перевіряє код, збирає `dist` і публікує Pages
+лише через `workflow_dispatch`. Перед запуском потрібні прямий дозвіл,
+Git remote до repository `dieta26` і Pages Source = GitHub Actions.
+Production route: `/dieta26/`; вкладені сторінки: `/dieta26/#/recipes/<slug>`.
 
 ## Перевірки коду
 
 ```bash
 npm run format:check
 npm run lint
-npm run test
+npm run test -- --maxWorkers=1
 npm run build
 ```
 

@@ -1,7 +1,94 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-08-28.
+Останнє оновлення: 2026-09-07.
 
+## v1 release candidate — READY FOR PHONE ACCEPTANCE
+
+Фінальні локальні перевірки: PASS — 14 test files / 315 tests
+(`npm test -- --maxWorkers=1`, 73.92 s), lint, format:check, TypeScript,
+production PWA build і data integrity. Fresh QA додатково виконала
+103 persistence/shopping/recovery tests — PASS. Невирішених блокерів у
+локально перевіреному scope не знайдено. Фізичний телефон і live deployment
+залишаються NOT VERIFIED за наведеним нижче checklist.
+
+Поточний напрям замінює всі історичні «наступні кроки» нижче: лише phone
+acceptance і окремо дозволена публікація. Research/import Batch 26–30,
+розширення каталогу, нові модулі та редизайн відкладено до post-v1.
+
+Старт: clean `master`, `ad4b2bd2e2aa093821f78742d7e1cee61e5bfeed`,
+`docs: research thirtieth recipe batch`; index порожній. HEAD збігався із
+заданим reference checkpoint, intervening changes відсутні.
+
+Перевірений production baseline: 74 recipes / 209 products / 69 recipe sources /
+666 compatibility records. Marker `production-catalog-2026-07-30-batch-24`;
+persistence schema v1; єдиний application storage key `dieta26.shopping.v1`.
+Canonical IDs, quantities, provenance, classifications і AND semantics незмінні;
+`individual_tolerance` вимкнено за замовчуванням.
+
+Три незалежні read-only аудити перевірили core/domain, shopping/persistence,
+PWA/release. Core/domain блокерів не виявив: 161 targeted tests, включно з
+усіма 74 переходами картка → деталі. Shopping audit: 103 targeted tests.
+
+Виправлені блокери:
+
+- Cup-позначки відхилялися persistence-схемою і блокували наступні saves.
+  Схема тепер використовує наявний спільний список unit families; нові тести
+  перевіряють pantry/purchased, reload і наступну зміну порцій. Version/key
+  не змінено, міграція не потрібна.
+- Skip-link змінював HashRouter route і повертав на головну. Тепер фокусує
+  main без зміни URL; регресійний тест перевіряє hash route.
+- 1000 lb помилково відображалися як 1 kg. Metric display застосовується
+  лише до g; тест захищає native lb без вигаданої конверсії.
+- Pages workflow був відсутній. Додано `.github/workflows/pages.yml` із
+  виключно ручним `workflow_dispatch`, build/checks та upload/deploy Pages.
+
+Перевірки: production `npm run build` (включає `tsc -b`) проходить;
+Workbox precache 10 entries / 813.87 KiB. Попередження про chunk >500 kB
+неблокувальне. Початковий concurrent test run мав таймаути; приймальний
+повторний запуск пройшов із `npm test -- --maxWorkers=1` без зміни timeout.
+
+Browser evidence: локальний production preview `/dieta26/`, Chromium,
+390×844, touch/mobile. Пройдено фільтр №4 (10 рецептів), додавання другого
+профілю, tolerance off, порожній пошук і reset, деталі бананових мафінів,
+12→24 порції, optional toggle, розрахунок (банан 1 скл.), purchased cup і
+pantry, reload із збереженими 24 порціями/позначками/optional, відновлення
+через storageState у новому контексті. Offline reload закупів, перехід до
+каталогу й деталей та deep hash reload проходять; page errors = 0.
+Перевірені shopping/detail не мають горизонтального overflow.
+Тимчасовий Playwright probe і screenshot лежать в ignored `.vite/`; нової
+тестової платформи або залежностей не додано. CUA/Node REPL не стартували
+через sandbox ACL helper, використано bundled Playwright та встановлений Chromium.
+
+Fresh read-only diff review: блокерів, domain drift чи зайвих змін не знайдено.
+CodeRabbit CLI відсутній; автоматичного CodeRabbit review не заявлено.
+
+NOT VERIFIED: фізичне встановлення Android/iPhone, live HTTPS/Pages routing,
+реальне оновлення service worker між двома опублікованими версіями і збереження
+даних через це оновлення. Локальні migration/recovery/reload тести не є
+доказом реального SW upgrade.
+
+Phone acceptance (після окремо дозволеного HTTPS preview/publication):
+
+1. Android Chrome та iPhone Safari: відкрити `/dieta26/`, встановити на
+   головний екран; перевірити навігацію й читабельність контролів.
+2. Вибрати два профілі, перевірити tolerance off, порожній пошук та reset;
+   відкрити рецепт, інгредієнти, пояснення і посилання джерела.
+3. Додати кілька рецептів, змінити порції/optional, розрахувати, позначити
+   cup як куплене й інший продукт як pantry; закрити та відкрити застосунок.
+4. Після першого caching увімкнути airplane mode: перезапустити PWA,
+   відкрити каталог, деталі й закупи; перевірити збереження позначок.
+5. На наступній дозволеній версії натиснути «Оновити»: переконатися, що
+   порції/pantry/purchased збереглися; reload `/dieta26/#/recipes/...` без 404.
+
+Deployment prerequisite: отримати прямий дозвіл користувача, налаштувати Git
+remote (на старті відсутній), repository `dieta26` і Pages Source = GitHub
+Actions. Після дозволеного push запустити вручну Publish GitHub Pages;
+artifact `dist`, route `/dieta26/`, detail route `/dieta26/#/recipes/<slug>`.
+Hostname не відомий і не вигаданий. Після deployment перевірити workflow URL,
+manifest/icons/assets, deep-link reload, core journey та offline caching.
+Push, deploy, PR і tag у цій задачі не виконуються. RC не є опублікованим релізом.
+
+## Історичний стан до v1 closure
 ## Поточний етап
 
 Підетап 9BE. Research Recipe Batch 30 — bounded institutional screen.

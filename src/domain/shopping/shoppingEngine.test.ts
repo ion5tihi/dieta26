@@ -675,3 +675,12 @@ describe('видалення і стабільний порядок', () => {
     ).toEqual(['fruit', 'grain']);
   });
 });
+
+it('keeps large pound quantities in pounds without invented metric conversion', () => {
+  expect(formatQuantity(1000, 'lb', 'mass')).toMatchObject({
+    displayAmount: 1000,
+    displayUnit: 'lb',
+    suggestedPurchaseAmount: 1000,
+    suggestedPurchaseUnit: 'lb',
+  });
+});

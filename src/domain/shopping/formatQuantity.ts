@@ -21,7 +21,7 @@ export function formatQuantity(
     'точна кількість для форматування',
   );
 
-  if (family === 'mass' && controlledExactAmount >= 1000) {
+  if (family === 'mass' && exactUnit === 'g' && controlledExactAmount >= 1000) {
     const amount = toControlledPrecision(
       controlledExactAmount / 1000,
       'display mass',
