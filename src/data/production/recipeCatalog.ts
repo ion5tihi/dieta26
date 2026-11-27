@@ -946,6 +946,34 @@ export const productionRecipeSources = parseRecipeSourceCollection([
     notesUk:
       'Production зберігає primary grill/campfire formula, medium-high heat about 5 minutes until warm, cooling and two-hour leftover rule; foil is equipment.',
   },
+  {
+    id: 'medlineplus-frozen-strawberry-yogurt',
+    title: 'Frozen Strawberry Yogurt',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine',
+    author: 'Food Hero',
+    url: 'https://medlineplus.gov/recipes/frozen-strawberry-yogurt/',
+    sourceType: 'culinary',
+    accessedAt: '2026-11-27',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Food Hero; опубліковано MedlinePlus, U.S. National Library of Medicine.',
+    notesUk:
+      'Production зберігає fixed formula на 7 порцій по 1/2 cup (126 г), blend 2–4 хвилини та правило зберігання в морозильнику до 1 місяця.',
+  },
+  {
+    id: 'spectrum-sweet-potato-carrot-puree',
+    title: 'Sweet Potato and Carrot Puree',
+    publisher: 'Spectrum Health Culinary Medicine',
+    author: 'Health Meets Food',
+    url: 'https://assets.contentstack.io/v3/assets/blt7b132cfc09cf5e18/bltf6444cc5e24ef654/Sweet_Potato_and_Carrot_Puree.pdf',
+    sourceType: 'culinary',
+    accessedAt: '2026-11-27',
+    verificationStatus: 'institutional_verified',
+    attribution:
+      'Оригінальний рецепт і кількості: Health Meets Food; представлено Spectrum Health Culinary Medicine (© Spectrum Health 09.2018).',
+    notesUk:
+      'Production зберігає 1 1/2 lb батату, 1 cup моркви та 1/4 cup води на 8 порцій по 1/2 cup; 3 quarts води для варіння є process water без закупівельної позиції.',
+  },
 ] satisfies RecipeSource[]);
 
 function product(
@@ -1024,7 +1052,7 @@ export const productionProducts = parseProductDefinitionCollection([
     'l',
     'cup',
   ]),
-  product('carrot', 'морква', 'vegetables', 'g', ['g', 'kg', 'piece']),
+  product('carrot', 'морква', 'vegetables', 'g', ['g', 'kg', 'piece', 'cup']),
   product(
     'vegetable-stock-reduced-salt',
     'овочевий бульйон зі зниженим вмістом солі',
@@ -1608,6 +1636,29 @@ export const productionProducts = parseProductDefinitionCollection([
     'Source не уточнює fresh або canned identity; не агрегувати з fresh pineapple.',
   ),
   product('coconut-flakes', 'кокосові пластівці', 'other', 'tbsp'),
+  product(
+    'strawberries-frozen-unsweetened',
+    'заморожена полуниця без цукру',
+    'fruits',
+    'cup',
+    ['cup'],
+    'Frozen unsweetened strawberries; не агрегувати зі свіжою полуницею.',
+  ),
+  product(
+    'yogurt-nonfat-plain',
+    'натуральний знежирений йогурт',
+    'dairy',
+    'cup',
+    ['cup'],
+  ),
+  product(
+    'sweet-potato-raw',
+    'батат сирий',
+    'vegetables',
+    'lb',
+    ['lb'],
+    'Source quantity у фунтах до очищення; не конвертувати і не агрегувати з бататом на парі.',
+  ),
 ] satisfies ProductDefinition[]);
 
 const profiles = {
@@ -9855,6 +9906,161 @@ const rawRecipes = [
     adaptations: [],
     reviewStatus: 'medically_checked',
   },
+  {
+    id: 'recipe-frozen-strawberry-yogurt-medlineplus',
+    slug: 'zamorozhenyi-polunychnyi-yohurt',
+    titleUk: 'Заморожений полуничний йогурт',
+    summaryUk:
+      'Оригінальний десерт Food Hero із замороженої полуниці без цукру, знежиреного йогурту й цукру, опублікований MedlinePlus.',
+    category: 'dessert',
+    baseServings: 7,
+    yieldAmount: 7,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '7 порцій по 1/2 cup (126 г).',
+    prepMinutes: 10,
+    cookMinutes: 0,
+    ingredients: [
+      ingredient(
+        'strawberries-frozen-unsweetened',
+        'Заморожена полуниця без цукру',
+        4,
+        'cup',
+        'fruits',
+      ),
+      ingredient(
+        'yogurt-nonfat-plain',
+        'Натуральний знежирений йогурт',
+        1,
+        'cup',
+        'dairy',
+      ),
+      ingredient('sugar-unspecified', 'Цукор', 3, 'tbsp', 'other'),
+    ],
+    stepsUk: [
+      'Вимити руки з милом і водою.',
+      'Покласти заморожену полуницю, йогурт і цукор у блендер або кухонний комбайн. Збивати приблизно 2–4 хвилини до кремової консистенції.',
+      'Подати одразу або заморозити в герметичному контейнері чи формочках до 1 місяця. Заморожені залишки стають дуже твердими, тому їх вибирають ложкою в миски.',
+    ],
+    technologyNotesUk: [
+      'Джерело радить обирати заморожені ягоди без доданого цукру; формулу імпортовано без адаптацій.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'individual_tolerance',
+        'Холодна текстура, кислотність і насіння полуниці не дають unconditional C для механічно щадного столу.',
+      ],
+      [
+        'compatible',
+        'Без смаження, 0 г жиру, гладка текстура й без гострих спецій.',
+      ],
+      [
+        'individual_tolerance',
+        'Насіння й кислотність полуниці, холодна текстура, лактоза і 3 tbsp цукру потребують індивідуальної оцінки.',
+      ],
+      ['compatible', 'Порція 1/2 cup має 70 ккал і 0 г жиру.'],
+      [
+        'individual_tolerance',
+        '16 г вуглеводів і 5 г доданих цукрів на порцію потребують розподілу.',
+      ],
+      ['compatible', '30 мг натрію й 0 г жиру на порцію.'],
+      [
+        'individual_tolerance',
+        'Холодний кислий десерт може стимулювати в окремих користувачів.',
+      ],
+      [
+        'individual_tolerance',
+        'Полуничне насіння, кислотність, лактоза й холодна текстура не дають unconditional C під час загострення.',
+      ],
+      [
+        'individual_tolerance',
+        'Переносимість ягід і молочного продукту в ремісії індивідуальна.',
+      ],
+    ]),
+    allergens: ['молоко'],
+    lactoseStatus: 'contains',
+    sourceIds: ['medlineplus-frozen-strawberry-yogurt'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
+  {
+    id: 'recipe-sweet-potato-carrot-puree-spectrum',
+    slug: 'piure-z-batatu-i-morkvy',
+    titleUk: 'Пюре з батату й моркви',
+    summaryUk:
+      'Оригінальний гарнір Health Meets Food / Spectrum Health із вареного очищеного батату й моркви, збитих до гладкого пюре.',
+    category: 'side',
+    baseServings: 8,
+    yieldAmount: 8,
+    yieldUnit: 'piece',
+    yieldDescriptionUk: '8 порцій по 1/2 cup.',
+    prepMinutes: 0,
+    cookMinutes: 20,
+    timeNotesUk:
+      'Джерело не публікує prep time. Structured cookMinutes = 10 хвилин моркви + 10 хвилин батату послідовно.',
+    ingredients: [
+      ingredient('sweet-potato-raw', 'Батат', 1.5, 'lb', 'vegetables', {
+        state: 'peeled',
+        noteUk: 'Очистити й нарізати маленькими кубиками.',
+      }),
+      ingredient('carrot', 'Морква', 1, 'cup', 'vegetables', {
+        state: 'peeled',
+        noteUk: 'Вимити, очистити й нарізати кружальцями.',
+      }),
+      ingredient('water', 'Вода для пюре', 0.25, 'cup', 'other'),
+    ],
+    stepsUk: [
+      'У середній каструлі довести до кипіння 3 quarts води. Додати моркву й варити приблизно 10 хвилин, доки вона не стане м’якою під виделкою. Перекласти в середню миску.',
+      'Додати батат у киплячу воду й варити 10 хвилин. Відцідити й додати до моркви.',
+      'Покласти овочі та 1/4 cup води в блендер і збити до гладкого пюре.',
+      'Подавати теплим.',
+    ],
+    technologyNotesUk: [
+      '3 quarts води для варіння зливаються і є process water, а не інгредієнтом формули чи закупівельною позицією.',
+      'Не додано солі, жиру, молока, бульйону чи приправ — джерело їх не передбачає.',
+    ],
+    dietCompatibility: auditedCompatibility([
+      [
+        'compatible',
+        'Очищені варені овочі збиті до гладкої механічно щадної текстури без шкірки, насіння, жиру й спецій.',
+      ],
+      [
+        'compatible',
+        'Варіння й гладке пюре без смаження, доданого жиру й гострих приправ.',
+      ],
+      [
+        'compatible',
+        'М’яке гладке пюре на воді з виміряною порцією, без жиру, молока, кислоти, цибулевих, бульйону й приправ. Це мітка сумісності, а не інструкція щодо гострих симптомів чи строків перорального харчування.',
+      ],
+      [
+        'compatible',
+        'Фіксована порція 1/2 cup без доданого жиру й цукру; 70 ккал.',
+      ],
+      [
+        'individual_tolerance',
+        '17 г вуглеводів і 5 г власних цукрів на порцію потребують індивідуального розподілу.',
+      ],
+      ['compatible', '55 мг натрію й 0 г жиру; сіль і бульйон не додаються.'],
+      [
+        'compatible',
+        'Нейтральна варена страва без спецій і стимулювальних компонентів.',
+      ],
+      [
+        'compatible',
+        'Очищене гладке пюре без шкірки й насіння, 0 г жиру; виміряна порція 1/2 cup.',
+      ],
+      [
+        'compatible',
+        'Прості очищені варені овочі без загального blocker для ремісії.',
+      ],
+    ]),
+    allergens: [],
+    lactoseStatus: 'lactose_free',
+    sourceIds: ['spectrum-sweet-potato-carrot-puree'],
+    originStatus: 'original',
+    adaptations: [],
+    reviewStatus: 'medically_checked',
+  },
 ] satisfies Recipe[];
 
 export const productionRecipes = parseRecipeCollection(rawRecipes);
@@ -9875,9 +10081,9 @@ export const productionRecipeDataContainer = parseAppDataContainer({
 assertProductionRecipeIntegrity();
 
 export function assertProductionRecipeIntegrity() {
-  if (productionRecipes.length !== 74) {
+  if (productionRecipes.length !== 76) {
     throw new Error(
-      'Production-каталог після batch 24 має містити рівно 74 рецепти.',
+      'Production-каталог після batch 25 має містити рівно 76 рецептів.',
     );
   }
 

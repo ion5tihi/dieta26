@@ -1,6 +1,23 @@
 # DIETA26 — поточний стан
 
-Останнє оновлення: 2026-09-07.
+Останнє оновлення: 2026-11-27.
+
+## Production Batch 25 — два відкладені рецепти (2026-11-27)
+
+Імпортовано рівно B26-11 `Frozen Strawberry Yogurt` (MedlinePlus / Food Hero,
+dessert, `I/C/I/C/I/C/I/I/I`) і B30-01 `Sweet Potato and Carrot Puree`
+(Spectrum Health / Health Meets Food, side, `C/C/C/C/I/C/C/C/C`). Обидва
+source URL повторно відкрито 2026-11-27; формули, yields і nutrition збігаються з
+audit docs. Нові products: `strawberries-frozen-unsweetened`,
+`yogurt-nonfat-plain`, `sweet-potato-raw`; `carrot` отримав unit `cup`.
+
+Production: 76 recipes / 212 products / 71 sources / 684 compatibility; totals
+збігаються з combined deferred projection у `RECIPE_CANDIDATES_BATCH_30.md`.
+Marker `production-catalog-2026-11-27-batch-25`; schema v1 і key
+`dieta26.shopping.v1` без змін. Історичні тести з від'ємними slice/at
+переведено на фіксовані позиції, щоб append-only імпорт не зсував їх.
+
+Перевірки: lint, format:check, 14 test files / 320 tests, production build — PASS.
 
 ## v1 release candidate — READY FOR PHONE ACCEPTANCE
 

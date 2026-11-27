@@ -3,8 +3,8 @@
 Україномовний mobile-first застосунок-довідник лікувальних режимів харчування.
 
 Поточний стан: v1 release candidate готовий до phone acceptance.
-Production-каталог містить 74 рецепти, 209 products, 69 recipe sources і 666
-compatibility records. Обсяг каталогу заморожено до post-v1.
+Production-каталог містить 76 рецептів, 212 products, 71 recipe source і 684
+compatibility records (Batch 25 додав два відкладені рецепти B26-11 і B30-01).
 Актуальні докази та phone acceptance — у `docs/PROGRESS.md`.
 
 Production-каталог доступний на hash-маршруті `#/recipes`. Demo-fixtures

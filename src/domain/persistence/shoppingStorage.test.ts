@@ -671,7 +671,7 @@ describe('production Batch 21 persistence marker', () => {
       purchased: true,
     });
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-30-batch-24',
+      'production-catalog-2026-11-27-batch-25',
     );
     expect(loaded.envelope.schemaVersion).toBe(1);
   });
@@ -739,7 +739,7 @@ describe('production Batch 22 persistence marker', () => {
     if (loaded.status !== 'loaded') return;
     expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-30-batch-24',
+      'production-catalog-2026-11-27-batch-25',
     );
     expect(loaded.envelope.schemaVersion).toBe(1);
   });
@@ -847,7 +847,7 @@ describe('production Batch 23 persistence marker', () => {
     if (loaded.status !== 'loaded') return;
     expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-30-batch-24',
+      'production-catalog-2026-11-27-batch-25',
     );
     expect(loaded.envelope.schemaVersion).toBe(1);
   });
@@ -920,7 +920,7 @@ describe('production Batch 23 persistence marker', () => {
 });
 
 describe('production Batch 24 persistence marker', () => {
-  const batch24 = productionRecipes.slice(69);
+  const batch24 = productionRecipes.slice(69, 74);
   const knownProductionIds = new Set(productionRecipes.map(({ id }) => id));
 
   it('hydrates all five new selections with marker Batch 24 after reload', () => {
@@ -947,7 +947,7 @@ describe('production Batch 24 persistence marker', () => {
     if (loaded.status !== 'loaded') return;
     expect(loaded.envelope.payload.selectedRecipes).toEqual(selections);
     expect(loaded.envelope.payload.catalogVersion).toBe(
-      'production-catalog-2026-07-30-batch-24',
+      'production-catalog-2026-11-27-batch-25',
     );
     expect(loaded.envelope.schemaVersion).toBe(1);
   });
